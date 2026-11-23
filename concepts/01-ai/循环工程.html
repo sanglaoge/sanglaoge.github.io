@@ -344,6 +344,24 @@
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>循环的成败全在检查（Valrok，2026-11-23 并入）</h2>
+<blockquote>来源：Valrok《循环工程与图工程：让智能体独立运行的完整指南》（X @v1lrok 2026-11-20，WaytoAGI 飞书 EX5UwVV0fiZBsIk9qzlcLgjAnnh → obj_token CZ24dr47vo0oBLx2h5Vc1aSNnge，lark-cli 抓取；以 JS→TS 迁移为例，脚本可跑）。</blockquote>
+<p>循环四步：<strong>产出 → 检查 → 修正 → 重跑</strong>。能不能做对，全看检查有没有效。</p>
+<p><strong>最容易踩的坑</strong>：只让另一个模型把产出读一遍——那只是"多了一个容易点头的第二意见"，不是验证。</p>
+<p><strong>什么才算验收（可脚本执行的）</strong></p>
+<ul><li>类型检查以状态码 0 退出</li><li>该单元的测试全部通过</li><li>改动只涉及这个单元允许修改的文件</li><li>改动前已有的导出项全部保留</li></ul>
+<blockquote><strong>"说做完了""看起来没问题""执行时没报错"都不算验收——没报错，也可能是检查压根没跑。</strong></blockquote>
+<p><strong>只退回失败的那个单元，并附三样</strong>：</p>
+<p>```</p>
+<p>failed:    vitest src/billing/invoice.test.ts</p>
+<p>evidence:  expected 3 line items, got 2 (invoice.ts:88)</p>
+<p>scope:     this file and its test only</p>
+<p>```</p>
+<p><strong>第三行 scope 最要紧</strong>：少了范围限制，它会看到附近还有两处问题顺手一起修，一个文件的修复悄悄变成四个文件、没人审过。</p>
+<p><strong>同一错误在两个单元都出现</strong> → 把经验写成一句规则塞进后续任务说明（例："日期传进来是字符串，先解析再比较"）。踩坑转规则，后面少踩一次。</p>
+  </section>
+
   <section id="s15" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -379,7 +397,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 循环工程</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/循环工程.md（2026-07-31 建条）· 本页生成 2026-09-21</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/循环工程.md（2026-07-31 建条）· 本页生成 2026-11-23</p>
   </footer>
 
 </main>
@@ -401,6 +419,7 @@
     <li><a href="#s12">四笔账</a></li>
     <li><a href="#s13">桑老哥适用</a></li>
     <li><a href="#s14">前提与局限</a></li>
+    <li><a href="#n1">循环的成败全在检查（Valrok，2026-11-23 并入）</a></li>
     <li><a href="#s15">关联词条</a></li>
     <li><a href="#s16">来源</a></li>
   </ul>

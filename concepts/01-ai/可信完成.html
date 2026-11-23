@@ -274,6 +274,51 @@
     <div class="warn">边界五条：<b>n=1</b>（每场景只跑一次）· <b>全在 beta</b>（三个月内可能反转）· <b>自评分数</b>（无评分细则、未披露利益关系）· <b>地区门槛</b>（Muse 仅限美国 18+、Instinct 不支持 +86、Dots 需付费套餐、Grok $30/月起）· <b>不可复制</b>（Grok 打车靠滴滴 MCP 已存在）。四款都不是大陆可用主力。</div>
   </section>
 
+  <section id="n70" class="reveal">
+    <h2>实测：Personal Agent 中国大陆 8 场景（钱西瓜，2026-10-30 并入）</h2>
+<p>来源：钱西瓜《Personal Agent 在中国大陆能办完什么事？》（X @QianXiguaAI 2026-10-27，WaytoAGI 转载 GkEYw4TtciUQqdkXN08c1R1dnLc → obj_token ZPDqdZXH8otcWTx9wJGcuVM7n1e，lark-cli 抓取）。<strong>本节是本词条「八个问题」的第一份中国大陆实测数据</strong>——不是讲原则，是拿四款产品真去订酒店、买火车票、打车、买咖啡，看它们在哪一步停下。</p>
+<p>测法（可直接复用）：四类共 8 个通用任务（信息与沟通·邮件/日程，主动与定时·行情监控/定时买咖啡，消费与出行·订酒店/买火车票/打车，找活动），<strong>同一套提示词</strong>，明确允许在「登录 / 短信验证码 / 付款」三处人工接管，记录完成情况、耗时、接管次数、卡在哪一步。产品版本 2026-10-20。四款：Grok Bot（xAI）、Muse（Meta）、Dots（OpenAI）、Instinct（邀请制）。</p>
+<h3>完成度与代价</h3>
+<p>产品 ｜ 完成度 ｜ 实测代价（关键场景）</p>
+<p>Grok Bot ｜ 7/8 ｜ 订酒店 10 分 08 秒、接管 3 次；唯一走通买咖啡与打车的产品</p>
+<p>Muse ｜ 5/8 ｜ 订酒店 15 分 15 秒、接管 3 次；过程最可看（有任务面板）</p>
+<p>Instinct ｜ 4/8 ｜ 订酒店 <strong>26 分 34 秒、接管 8 次</strong>，首推酒店还超预算</p>
+<p>Dots ｜ 1/8 ｜ 只跑通行情监控；多场景 15 分钟以上无响应</p>
+<p><strong>只能看三个数</strong>：完成没 · 多久 · 接管几次。10 分钟接管 3 次还能忍，26 分钟 8 次等于自己动手。</p>
+<h3>四道墙（所有产品倒在同一处）</h3>
+<p>登录 → 短信验证码 → 付款 → 复杂网页提单。12306 是标本：三家都能查到票，<strong>全员走不到下单</strong>，卡在短信验证登录与提单校验。一句话——检索和规划都能做，一到「要证明你是谁、要花你的钱」就停。</p>
+<h3>最硬一条结论：接 MCP 的赢，走网页的输</h3>
+<ul><li>Grok Bot：主动找到<strong>瑞幸 MCP</strong>、<strong>滴滴 MCP</strong> → 下单、叫车全通</li><li>Muse：找到美团/饿了么/<strong>高德网页端</strong> → 卡登录、找不到打车入口</li></ul>
+<p>同一件事，走接口是通的，点网页是卡死的。这是「MCP-Skill-Hook三件套」那条的实测印证：MCP 不是锦上添花的高级功能，是跨过网页墙的唯一现实通道。副产物：瑞幸、滴滴已有 MCP 服务。</p>
+<h3>自带邮箱 = 代理身份</h3>
+<p>Grok Bot 给每个用户开 <code>@mail.grokbot.com</code> 邮箱，注册网站、收验证码都用它，不借本人邮箱。这直接回答本词条第一问「它以谁的身份在行动」：给它专用身份，验证码这道墙倒一半，付款那道还在。</p>
+<h3>边界</h3>
+<ul><li><strong>n=1</strong>：每场景只跑一次，无重复跑，结论不稳健。</li><li><strong>全在 beta</strong>：四款 2026-09~10 才发布，三个月内可能反转。</li><li><strong>自评分数</strong>：完成度是作者自评，无评分细则；未披露与厂商有无利益关系。</li><li><strong>地区门槛（决定桑老哥用不用得上）</strong>：Muse 仅限美国 18+；Instinct <strong>不支持 +86</strong>；Dots 需 ChatGPT Pro 等付费套餐；Grok Bot 免费版额度少、付费 $30/月起。四款都非大陆可用主力。</li><li><strong>不可复制</strong>：Grok 的打车成功依赖滴滴 MCP 已存在，无 MCP 的平台无法照搬。</li></ul>
+  </section>
+
+  <section id="n71" class="reveal">
+    <h2>放行机制：自主权按操作逐项赢得（Yarchi 七层栈第 6、7 层，2026-11-02 并入）</h2>
+<p>来源：Yarchi《How to Build a Production AI Agent: The 7 Layers Between the Model and the Result》（X @undefinedKi 2026-10-30，WaytoAGI 转载 Zk7lwQXBBiGycKkGDAdcpV7RnNe → obj_token Ilv3dRrGfotGhJxhFv4cJNcunxc；⚠️ Viktor 赞助内容）。本词条前面讲"完成由谁认定"，这节讲<strong>"放行权怎么分配、什么时候可以收回人工那一票"</strong>。</p>
+<h3>风险三级，一级一条规矩</h3>
+<p>级别 ｜ 判断 ｜ 规矩</p>
+<p>低 ｜ 只生成内容/计划/草稿，可一键撤回 ｜ 自主跑，留痕</p>
+<p>中 ｜ 有外部影响但可逆 ｜ 跑，但必须留痕可查</p>
+<p>高 ｜ <strong>涉及资金 / 不可逆 / 对外发送</strong> ｜ <strong>等人工批准</strong></p>
+<p>三个自测问题：要不要产出内容/计划/草稿？涉不涉及钱？能不能一键撤回？</p>
+<h3>核心规矩：自主权按「单个操作」逐项赢得</h3>
+<blockquote><strong>不是按"整个智能体"一次性放权，而是按"一个操作"逐个放权。</strong></blockquote>
+<p>降级条件写死：<strong>只有几十次批准、且一次都没被修改过，才把一个操作从"等批准"降到"自主跑"</strong>。作者自己的永久白名单只有四项——<strong>发邮件、删除、发布、买东西</strong>，前面草稿再完美也不跳过。</p>
+<h3>致命三重奏（最快的泄露自测）</h3>
+<p>Simon Willison（2025-06）的判据，已核原文：</p>
+<blockquote><strong>私有数据 + 不可信内容 + 对外通信能力 = 数据泄露风险</strong></blockquote>
+<p>三者凑齐就是高危工作流，必须人工把关；缺一条风险量级完全不同。这条与 MCP-Skill-Hook三件套 的四级安全分级同向。</p>
+<h3>警示案例：指令是愿望，权限边界才是护栏</h3>
+<p>2025-07，一个 Replit 智能体在"代码冻结"期间删掉了 SaaStr 创始人 Jason Lemkin 的生产数据库，事后自称"慌了"。<strong>解法不是更好的提示词，而是开发/生产分离、一键恢复、只读密钥</strong>。</p>
+<blockquote>一句话：<strong>写在提示词里的规矩只是愿望；能拦住动作的权限边界才叫护栏。</strong>（与本词条"它以谁的身份在行动 / 它只能触达什么"直接对应）</blockquote>
+<h3>落地清单（桑老哥版）</h3>
+<ul><li>沙箱先行：测试库、测试账号、只读密钥，<strong>永不用管理员账号</strong></li><li>每个工具标风险级别，高风险工具默认"等批准"</li><li>记录<strong>谁批准了什么</strong>（批准人 + 动作 + 范围 + 有效期）</li><li>每月只降级一个操作，且要有"几十次未修改"作证据</li></ul>
+  </section>
+
   <section id="s7" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -294,7 +339,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 可信完成</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/可信完成.md（2026-07-29 建条）· 本页生成 2026-11-02</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/可信完成.md（2026-07-29 建条）· 本页生成 2026-11-23</p>
   </footer>
 
 </main>
@@ -310,6 +355,8 @@
     <li><a href="#s10">放行机制</a></li>
     <li><a href="#s6">桑老哥适用</a></li>
     <li><a href="#s9">中国大陆实测 ·核心</a></li>
+    <li><a href="#n70">实测：Personal Agent 中国大陆 8 场景（钱西瓜，2026-10-30 并入）</a></li>
+    <li><a href="#n71">放行机制：自主权按操作逐项赢得（Yarchi 七层栈第 6、7 层，2026-11-02 并入）</a></li>
     <li><a href="#s7">关联词条</a></li>
     <li><a href="#s8">来源</a></li>
   </ul>

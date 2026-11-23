@@ -276,6 +276,34 @@ details.drawer .d-body { padding:14px 18px; }
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>轻记：四条对症提示——模型变强后的常见病（老金，2026-11-23 并入）</h2>
+<blockquote>来源：老金《说GPT6.2不好用的那帮人，老金给你带来个秘籍！》（公众号·老金带你玩AI 2026-11-20，WaytoAGI 飞书 UjMiwGxHoitKNZkElqVcSOq5nCl → obj_token S5F7dMzrroKFmFxOKYKcw8kAnyg，lark-cli 抓取）。四个问题配四条提示，均与模型无关；文中模型情报（6.2 更强更便宜）时效短，不记。</blockquote>
+<p><strong>病一：讲一堆你还是不知道干啥</strong> → 加 ELI5 自定义指令（源自 OpenAI Codex 负责人 Tibo）</p>
+<blockquote>先用一句大白话把我问的事说清楚，再举个生活里的例子。先按五岁小孩也能听懂的方式讲，我追问了再讲原理和细节。</blockquote>
+<p><strong>病二：它能查的也停下来问你</strong> → 交代"谁看、看完做什么"，其余自己搞定</p>
+<blockquote>用附件做一份给老板看的 PPT，让他从两个方案里选一个。交可编辑的 .pptx，交前打开检查。缺资料先查附件，查不到再告诉我缺什么。</blockquote>
+<p>要点：<strong>要成品，不要待办清单</strong>——要 PPT 不能交一张"如何做 PPT"的清单就收工。</p>
+<p><strong>病三：只改一处它顺手全改</strong> → 圈注 + 边界写死 + 交付前自己验</p>
+<blockquote>只在标记处加报名区，沿用原来的字体和按钮，其他部分别动。交前在测试环境提交一条报名，确认后台收到记录。</blockquote>
+<p>参考图还有坑：照片只拍了正面，你要"能走进去"就得补——门要能开、里面要有东西、背面也要给。</p>
+<p><strong>病四：忙半天不如原来</strong> → 先跑基线，一次只改一处</p>
+<blockquote>用同一环境、同一份输入，各跑几次原版和改版，比较耗时和输出。一次只改一处。输出不对，或者没稳定变快，就撤回刚改的那一处。</blockquote>
+<p>实例：模型折腾 7 天，唯一"成果"是慢了 56%。<strong>没有基线，"变快了"就是错觉。</strong></p>
+<p><strong>规则分两层，还要验它真读到</strong>：跨项目通用 → 全局规则；只管这个项目 → 项目 <code>AGENTS.md</code>；加完新开会话问一句"你读了哪些规则文件？我刚加的是哪条？"</p>
+<p><strong>附：角色设定没用了？</strong> 不。模型基于上下文预测概率，<strong>身份设定本身就是上下文，通过注意力影响输出</strong>；模型变强只是语料更多、推理更强，不会凭空知道你要哪个专业视角。限定有用，但别只写一个空洞角色，细节要说完。</p>
+  </section>
+
+  <section id="n2" class="reveal">
+    <h2>轻记：六段结构 + 反直觉的顺序（Tintycke，2026-11-23 并入）</h2>
+<blockquote>来源：知识猫·Tintycke《你真的会写提示词吗！？》（X @Tynric_carter 2026-11-22，WaytoAGI 飞书 O0qkwI9FOi8JfZktl6RckQ3Dnme → obj_token OpHsdNKmBoBW6Kx5wSDc25nvnrg，lark-cli 抓取）。六段来自 Anthropic 官方拆法。</blockquote>
+<p><strong>六段</strong>：① 开场（定身份、这轮干什么）② 背景（把它猜不到的信息给全）③ 任务本体（写成有规格的：数量、依据、建议）④ 范例（贴一份旧成果，"格式和深度照这个来"）⑤ 输出格式（长度、结构定死）⑥ 结尾重述最关键的要求。</p>
+<p><strong>检验标准（Anthropic）</strong>：把模型当成<strong>聪明但刚入职的新员工</strong>——你的提示词拿给一个不了解情况的同事看，他要是会看懵，模型一样会懵。</p>
+<p><strong>顺序反直觉</strong>：第一步不是写提示词，是<strong>先定成功标准</strong>（这活做到什么样算成）；第二步准备检验办法（能拿真实案例测）；第三步才起草；第四步拿案例跑，<strong>翻一次车补一条</strong>，不是一上来把词写满。</p>
+<p><strong>详细度对照</strong>（同一个任务）：</p>
+<ul><li>一句话版："分析附件里的反馈，找出留存下降的原因" → 一堆正确的废话</li><li>六段版：背景（50–200 人科技公司、三个月留存 10%→5%）+ 任务（200 条反馈、前五大原因、每条要有数量/依据/行动建议+三条原文+一个建议）+ 范例 + 格式（Markdown、二级标题、每条 ≤100 字、全文 ≤1500 字）</li></ul>
+  </section>
+
   <section id="s8" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -302,7 +330,7 @@ details.drawer .d-body { padding:14px 18px; }
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 提示词工程</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/提示词工程.md（2026-08-03 建条）· 本页生成 2026-09-22 · 2026-10-27 补抽屉四</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/提示词工程.md（2026-08-03 建条）· 本页生成 2026-11-23 · 2026-10-27 补抽屉四</p>
   </footer>
 
 </main>
@@ -317,6 +345,8 @@ details.drawer .d-body { padding:14px 18px; }
     <li><a href="#s5">轻记抽屉三组</a></li>
     <li><a href="#s6">桑老哥适用</a></li>
     <li><a href="#s7">前提与局限</a></li>
+    <li><a href="#n1">轻记：四条对症提示——模型变强后的常见病（老金，2026-11-23 并入）</a></li>
+    <li><a href="#n2">轻记：六段结构 + 反直觉的顺序（Tintycke，2026-11-23 并入）</a></li>
     <li><a href="#s8">关联词条</a></li>
     <li><a href="#s9">来源</a></li>
   </ul>

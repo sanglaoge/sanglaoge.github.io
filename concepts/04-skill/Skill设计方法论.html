@@ -214,6 +214,18 @@
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>做 Skill 的四条手感经验（阿真口播配画面 Skill，2026-11-23 并入）</h2>
+<blockquote>来源：阿真《让AI给口播配画面，我做了一个可无限复用的开源Skill（附6模型实测）》（公众号·阿真Irene 2026-11-20，WaytoAGI 飞书 IEHkwGARbi4oaYkPy0XcQnr8nAh → obj_token M4tcdOPPaoYbR6x0jBvc6MrSnXf，lark-cli 抓取）。作者经历十几轮对话磨出 Skill，6 个模型实测直出。</blockquote>
+<p>三根支柱讲"结构怎么拆"，这四条讲<strong>拆的时候手该松还是紧</strong>。</p>
+<p><strong>① 要求不要限制太死。</strong> 把每个画面的格式写死、或强制"先做模板再填内容"，输出会像 PPT 一样死板。只把<strong>一次定好终身受用</strong>的东西写进规范：标题字号、间距、字体。其余交给模型按内容变。</p>
+<p><strong>② 要么给足参考，要么彻底放手。</strong> 作者原话：效果牛逼的代码视频只有三要素——<strong>参考、参考、还是参考</strong>。参考范围很广：参考图、动效视频、排版、配色都行；还要说清"参考哪里、改哪里"，不纯抄。没参考时别硬指挥——"你还能有 Claude 懂行？"</p>
+<p><strong>③ 给 Agent 更多可调用工具。</strong> 她的 Skill 挂了 LibTV（一个工具包办图片/视频/音效/口播音频）+ Remotion + Suno + 3D。工具越全，Skill 越不用在提示词里硬凑。</p>
+<p><strong>④ 别用默认机械音效。</strong> 默认合成音大多难听。做法：收集开源音效库，或先让它批量合成一批、人挑出满意的，再固定写进 Skill。</p>
+<p><strong>附两条判断</strong>：</p>
+<ul><li><strong>克制</strong>：酷炫动效留给宣传片；口播配画面要"排版美观 + 视觉稳定"，让人几秒内接收信息。</li><li><strong>复用</strong>：一套做好 = 1000 个。之后每次只换插图、素材、动效和文案，不必重调。</li><li><strong>模型分工</strong>（作者实测）：写 Skill 用 Claude 最省事；跑得最快的是 Codex（快好几倍）；各家旗舰直出都能用，差别在排版审美和微动效。</li></ul>
+  </section>
+
   <section id="s8" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -237,7 +249,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · Skill工程家族 · Skill设计方法论</p>
-    <p>词条源：concepts(概念库)/Skill工程/Skill设计方法论.md（2026-09-18 建条）· 本页生成 2026-09-22 · 2026-10-27 补节</p>
+    <p>词条源：concepts(概念库)/Skill工程/Skill设计方法论.md（2026-09-18 建条）· 本页生成 2026-11-23 · 2026-10-27 补节</p>
   </footer>
 
 </main>
@@ -252,6 +264,7 @@
     <li><a href="#s5">印证二：模版 vs Skill</a></li>
     <li><a href="#s6">写前先问</a></li>
     <li><a href="#s7">前提与局限</a></li>
+    <li><a href="#n1">做 Skill 的四条手感经验（阿真口播配画面 Skill，2026-11-23 并入）</a></li>
     <li><a href="#s8">关联词条</a></li>
     <li><a href="#s9">来源</a></li>
   </ul>

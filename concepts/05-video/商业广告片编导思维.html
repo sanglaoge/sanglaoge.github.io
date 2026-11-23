@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>商业广告片编导思维 · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：AI视频 · 影像黑（镜头黑场做点缀，正文走灰阶墨色） ---- */
+:root {
+  --fam:#27272a; --fam-deep:#18181b; --fam-soft:#f4f4f5; --fam-line:#d4d4d8;
+}
+
+/* 双栏对照 */
+.duo { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:768px) { .duo { grid-template-columns:1fr 1fr; } }
+.duo-cell { border-radius:var(--r-el); padding:13px 16px; font-size:15px; line-height:1.75; }
+.duo-a { background:var(--g2); border:1px dashed var(--g4); color:var(--ink-soft); }
+.duo-b { background:var(--g0); border:1.5px solid var(--fam); color:var(--g8); }
+.duo-t { display:block; font-size:14.5px; font-weight:700; margin-bottom:5px; }
+.duo-a .duo-t { color:var(--ink-faint); }
+.duo-b .duo-t { color:var(--fam-deep); }
+
+/* 卡片网格 */
+.grid2 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:768px) { .grid2 { grid-template-columns:1fr 1fr; } }
+.card { background:var(--g0); border:1px solid var(--line); border-left:3px solid var(--fam); border-radius:0 var(--r-el) var(--r-el) 0; padding:12px 15px; }
+.card h3 { font-family:var(--font-head); font-size:16.5px; margin:0 0 4px; }
+.card p { font-size:14.5px; color:var(--g8); margin:0; line-height:1.7; }
+
+/* 链条 */
+.chain { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0; }
+.chip { background:var(--g0); border:1px solid var(--fam-line); border-radius:999px; padding:4px 14px; font-size:15px; font-weight:600; color:var(--g8); }
+.ch-arrow { color:var(--ink-faint); font-weight:700; }
+
+/* 强调句 */
+.pull { font-family:var(--font-head); font-size:clamp(18px,2.4vw,21px); line-height:1.8; border-left:4px solid var(--fam); padding:10px 0 10px 16px; margin:18px 0; color:var(--ink); }
+
+/* 表格 */
+.tb-wrap { overflow-x:auto; margin:14px 0; }
+table.mini { width:100%; border-collapse:collapse; font-size:14.5px; }
+table.mini th, table.mini td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+table.mini th { background:var(--fam-soft); font-weight:700; color:var(--fam-deep); }
+
+/* 清单 */
+.check { list-style:none; padding:0; margin:12px 0; }
+.check li { position:relative; padding-left:22px; margin:7px 0; font-size:15px; line-height:1.75; }
+.check li::before { content:""; position:absolute; left:4px; top:11px; width:7px; height:7px; border-radius:2px; background:var(--fam); }
+
+/* 警示条 */
+.warn { border-left:4px solid #d97706; background:#fffbeb; border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0; color:#78350f; font-size:15.5px; }
+.warn b { color:#92400e; }
+
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">AI视频</span><span class="sep">›</span>
+    <span class="here">商业广告片编导思维</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main-col" id="top">
+
+  <div class="entry-head">
+    <p class="kicker">AI视频 · 动笔之前怎么想</p>
+    <h1>商业广告片编导思维</h1>
+    <div class="entry-meta">
+      <span class="st st-ok">稳定</span>
+      <span>建条 2026-11-23</span>
+      <span>下次复核 2027-05-19</span>
+    </div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意片子背后那层没想清的编导思路"></div>
+  </div>
+
+  <section id="s1" class="reveal">
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      片子拍砸，多半不是模型不行，是编导这层没想清——观众认不认识你、一句话核心信息是什么、卖点怎么变成看得见的画面。
+    </blockquote>
+    <p>AI 把"拍"这件事变得极便宜，瓶颈整段上移到"想拍什么、为什么这么拍"。这篇把动笔前的思考拆成可照抄的六步，并明确划线：<strong>不存在"一键生成"的 Skill，也没有一句提示词就能出好片</strong>。</p>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>分工：AI 干技术活，创意留给人</h2>
+    <div class="tb-wrap">
+      <table class="mini">
+        <thead><tr><th>阶段</th><th>AI 干</th><th>人干</th></tr></thead>
+        <tbody>
+          <tr><td>理解产品</td><td>试用产品、读官网文档、整理功能与人群、收品牌素材</td><td>亲自用过、真正理解产品和品牌</td></tr>
+          <tr><td>想创意</td><td>出多个创意选项</td><td>定方向、判断哪个对</td></tr>
+          <tr><td>剧本分镜</td><td>画分镜图、整理成表</td><td>校验逻辑、因果、可拍性</td></tr>
+          <tr><td>制作</td><td>生成镜头、转写台词</td><td>编排流程、挑素材、喂案例给 AI</td></tr>
+          <tr><td>审片</td><td>—</td><td>判断质量、提具体修改</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="pull">AI 的执行力很强，机械的技术性工作全交出去，创意主导权自己留着。</p>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>写剧本前先答五问</h2>
+    <ul class="check">
+      <li>产品是什么，能做什么</li>
+      <li>谁最需要，在什么情况下</li>
+      <li>观众知道什么、缺什么、担心什么</li>
+      <li>发在哪里，看完要他做什么</li>
+      <li>能演示的真实界面 + 品牌素材（logo、字体、配色、IP）</li>
+    </ul>
+    <p>这一步可以整段交给 AI：让它试用产品、读官网和文档，顺手把品牌字体、配色、UI 组件收进素材库。</p>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>观众认不认识你，决定片型</h2>
+    <div class="duo">
+      <div class="duo-cell duo-a">
+        <span class="duo-t">不知道你（新品牌）</span>
+        先讲清"这是什么、能干什么"。Knockin' 先解释这是 AI 名片 / 助手，再谈功能。
+      </div>
+      <div class="duo-cell duo-b">
+        <span class="duo-t">早知道（大品牌）</span>
+        直接讲故事、讲态度。红牛 Stratos 全程没介绍饮料，讲的是极限精神。
+      </div>
+    </div>
+    <div class="warn"><b>这条判断错了，后面全错</b>：新品牌拍品牌形象片，观众看完不知道你卖什么；大品牌拍功能罗列，浪费了已有的信任。</div>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>核心信息一句话，创意从产品里长出来</h2>
+    <p>核心信息按这个句式写：</p>
+    <div class="chain">
+      <span class="chip">谁</span><span class="ch-arrow">·</span>
+      <span class="chip">在什么情况下</span><span class="ch-arrow">·</span>
+      <span class="chip">因为它得到什么</span>
+    </div>
+    <p>Knockin' 版：自由职业者，在真实世界过自己的生活时，助手在线上替他处理日常事务。</p>
+    <p><strong>创意概念是把这句话讲出来的载体</strong>（世界观 / 比喻 / 故事线），所有功能装在里面讲。关键原则：<strong>创意最好从产品自带的概念里长出来，别从外部硬套。</strong></p>
+    <div class="tb-wrap">
+      <table class="mini">
+        <thead><tr><th>产品行为</th><th>画面（拟人化后）</th></tr></thead>
+        <tbody>
+          <tr><td>访客提问</td><td>有人上门，助手接待</td></tr>
+          <tr><td>该本人决定</td><td>助手回去请示主人</td></tr>
+          <tr><td>搜索名片</td><td>助手替你去找人</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>抽象程序具象化，同类手法三种：<strong>一个角色</strong>（Grok Bot / Office 回形针）、<strong>一个光标</strong>（Agent 接管电脑时只剩光标在动）、<strong>一圈光</strong>（Siri 沿屏幕边缘亮起）。</p>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>场景短片：只讲一个卖点</h2>
+    <p>几十秒只够讲一件事。结构是 AIDA：<strong>前 3 秒抓注意 → 中段放进具体场景演出来 → 结尾留印象 + 明确下一步</strong>。</p>
+    <div class="grid2">
+      <div class="card"><h3>猎奇</h3><p>一个不寻常的画面，让人想知道接下来怎样。戴墨镜扮客户发"五折，照我说的做"，画面停住。</p></div>
+      <div class="card"><h3>痛点</h3><p>直接演出观众熟悉的麻烦。约会议来回改时间，最后瘫在椅子上。</p></div>
+      <div class="card"><h3>反差</h3><p>先演蠢 AI 满口答应，再演你的守住边界。"行行行，都行"→ 五折变三折。</p></div>
+      <div class="card"><h3>结果先行</h3><p>先给结果，再倒叙怎么做到。"周一能来上班吗？""可我没面试过。"</p></div>
+    </div>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>卖点是形容词，形容词拍不出来 ·核心</h2>
+    <p>这是全篇最值钱的一层：把"专业、高效、安全"这类词，换成看得见的动作、变化或对比。</p>
+    <div class="duo">
+      <div class="duo-cell duo-a">
+        <span class="duo-t">错法</span>
+        卖点写成"专业可靠""智能高效""值得信赖"，然后配一段漂亮空镜。
+      </div>
+      <div class="duo-cell duo-b">
+        <span class="duo-t">对法</span>
+        极限演示：换四套身份试探，四次都守住，4/4。观众自己得出"可靠"。
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>极限演示</h3><p>把产品放到最极端条件跑一遍，直接给结果（4/4 守住边界）。</p></div>
+      <div class="card"><h3>对比</h3><p>同一场景拍两遍：一个胡乱答应，一个守住边界。</p></div>
+      <div class="card"><h3>反差</h3><p>斯文姑娘配大嗓门鹦鹉——用性格反差让人记住卖点。</p></div>
+      <div class="card"><h3>隐喻</h3><p>名片太薄 → 一层层加厚 → 最后变成一部手机。</p></div>
+    </div>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>Motion 动画：讲拍不出来的过程</h2>
+    <div class="grid2">
+      <div class="card"><h3>准确</h3><p>复用产品真实前端组件，杜绝 AI 生成的模糊变形。</p></div>
+      <div class="card"><h3>好改</h3><p>换组件重渲染；横版竖版英文版改参数批量出。</p></div>
+      <div class="card"><h3>清楚</h3><p>操作步骤、数据流向、后台怎么跑，画成图示一步步讲。</p></div>
+      <div class="card"><h3>可控</h3><p>每帧停多久精确对上旁白和音乐。</p></div>
+    </div>
+    <div class="warn"><b>短板</b>：Motion 不擅长情绪和场景表达。要让人感同身受，还是得交给 AI 视频或实拍。</div>
+    <p><strong>五种搭配</strong>：功能演示（问题→方案→怎么用→结果→行动指引）/ 口播 B-roll / 科普动画 / 配 AI 生图（AI 出角色场景，代码排版加动效）/ 配 AI 视频（AI 演人，代码讲界面）。</p>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>先建资产体系，再谈产量</h2>
+    <p>固定角色 + 固定画风 + 固定设定，之后每条只换剧情。三个好处：</p>
+    <ul class="check">
+      <li><strong>观众印象</strong>：同样的角色反复出现，下次一眼认出</li>
+      <li><strong>印象累积</strong>：每条接着上一条讲，品牌印象一点点攒</li>
+      <li><strong>出片更快</strong>：讲新功能只沿用已有素材和世界观，不用从头想创意</li>
+    </ul>
+    <p>案例：Duolingo 猫头鹰 Duo 加一群固定朋友 / Headspace 橙色笑脸 / GEICO 壁虎（1999 年至今）/ 米其林轮胎人（一百多年）。</p>
+  </section>
+
+  <section id="s10" class="reveal">
+    <h2>八条检验</h2>
+    <ul class="check">
+      <li>一句话说得清这条片子在讲什么吗</li>
+      <li>前 3 秒抓得住吗</li>
+      <li>关掉声音和字幕，还看得懂吗</li>
+      <li>镜头之间有因果吗、接得上吗</li>
+      <li>产品界面是准确的吗</li>
+      <li>角色、字体、颜色和品牌语言一致吗</li>
+      <li>看完知道下一步做什么吗</li>
+      <li>封面够吸引吗</li>
+    </ul>
+  </section>
+
+  <section id="s11" class="reveal">
+    <h2>桑老哥直用</h2>
+    <ul>
+      <li><strong>主图视频 / listing 视频</strong>：先答"观众认不认识这个产品"，决定开头讲功能还是讲场景</li>
+      <li><strong>AI 广告复刻系列</strong>：拆爆款时用四种钩子 + 四种转卖点法反推，比只抄运镜有用</li>
+      <li><strong>个人 IP</strong>：把"你"做成固定角色 + 固定视觉，每条内容只换剧情——这就是资产体系</li>
+      <li><strong>交付前必停点</strong>：八条检验，尤其"关掉声音和字幕还看得懂吗"</li>
+    </ul>
+  </section>
+
+  <section id="s12" class="reveal">
+    <h2>前提与局限</h2>
+    <ul>
+      <li>面向商业广告 / 产品片；纯娱乐内容、口播知识类不完全适用</li>
+      <li>案例集中在软件 / App 产品，实体商品（家纺、3C）要自己补"能演示的真实界面 / 实物"</li>
+      <li>作者明确反对"一键生成"，方法有学习成本；样本是同一作者的一批片子，不是行业统计</li>
+      <li>下篇（资产、生图、镜头衔接、配乐）尚未发布，本篇只到思维层</li>
+    </ul>
+  </section>
+
+  <section id="s13" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../05-video/视频生成提示词.html"><span class="rel-t">视频生成提示词</span><span class="rel-d">下游：把画面意图写成模型能拍的提示词</span></a>
+      <a href="../05-video/AI短剧剧本写法.html"><span class="rel-t">AI短剧剧本写法</span><span class="rel-d">同层互补：那条管叙事与台词</span></a>
+      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">广告片版分工表</span></a>
+      <a href="../05-video/创意制作分发-价值在哪一层.html"><span class="rel-t">创意制作分发-价值在哪一层</span><span class="rel-d">编导在创意层，比执行层难替代</span></a>
+      <a href="../05-video/剪辑思维七手法.html"><span class="rel-t">剪辑思维七手法</span><span class="rel-d">成片阶段的切法</span></a>
+      <a href="../05-video/动作导演六层法.html"><span class="rel-t">动作导演六层法</span><span class="rel-d">镜头内的动作怎么写</span></a>
+    </div>
+  </section>
+
+  <section id="s14" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>阿哲Phil《独立制作AI商业广告片全流程分享①：如何从编导思维开始？》（X @Formulasearch 2026-11-18）</li>
+      <li>WaytoAGI 飞书转载（RnT2wCa9riQzEXkp2gKcPd7bnRc → obj_token EVoadWWdQoPeXSxGCLqc0Cc7nJg，lark-cli 抓取）</li>
+      <li>案例：Knockin' AI 名片系列短片；作者网站 <a class="ext" href="https://rzcthink.top/" target="_blank" rel="noopener noreferrer">rzcthink.top</a></li>
+    </ul>
+  </section>
+
+  <footer class="page-foot">
+    <p><span class="foot-brand">概念馆</span> · AI视频家族 · 商业广告片编导思维</p>
+    <p>词条源：concepts(概念库)/AI视频制作/商业广告片编导思维.md（2026-11-23 建条）· 本页生成 2026-11-23</p>
+  </footer>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">分工：AI 干技术活</a></li>
+    <li><a href="#s3">写剧本前五问</a></li>
+    <li><a href="#s4">观众认知决定片型</a></li>
+    <li><a href="#s5">核心信息与创意</a></li>
+    <li><a href="#s6">场景短片与钩子</a></li>
+    <li><a href="#s7">卖点四转译 ·核心</a></li>
+    <li><a href="#s8">Motion 动画</a></li>
+    <li><a href="#s9">资产体系</a></li>
+    <li><a href="#s10">八条检验</a></li>
+    <li><a href="#s11">桑老哥直用</a></li>
+    <li><a href="#s12">前提与局限</a></li>
+    <li><a href="#s13">关联词条</a></li>
+    <li><a href="#s14">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

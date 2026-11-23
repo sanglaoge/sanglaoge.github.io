@@ -331,6 +331,23 @@
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>9. 锁脸备忘录与单变量迭代（MUSE 流水线，2026-11-23 并入）</h2>
+<blockquote>来源：锦鲤同学《MUSE 进阶实战：从锁脸出片到控运镜，搭一套完整的 AI 视频流水线》(X @loi_jinli 2026-11-17，WaytoAGI 转载 D8XbwPDfui8ScWkvAvZcifyKn6c → obj_token G4mTda4EZoerjix9Tw9clGmgnwb，lark-cli 抓取)。工具绑定 Meta Muse / Meta AI / ComfyUI / MiniMax H3；额度百分比与等待时间为作者自报。</blockquote>
+<p><strong>治什么病</strong>：换个镜头就换张脸；一动就崩、手穿脸；改三处结果脸先崩。</p>
+<p><strong>① 角色设定备忘录——把脸存成文字，不是只传图</strong></p>
+<p>让它把长相写成可复用的备忘录：<strong>只记五官轮廓、发型、发色、体型</strong>；明确禁止记背景、灯光、穿衣排版。</p>
+<p>关键动作：<strong>存完让它把原文完整发回来，自己逐句查</strong>——混进"穿着蓝色牛仔外套""站在咖啡馆门口"就回一句"删掉背景和衣服描述，只留五官发型重新保存"。</p>
+<p><strong>② 一次只改一个点</strong></p>
+<ul><li>❌ 一次提三四条修改意见 → 顾此失彼，脸先崩</li><li>✅ 原对话续改，不新开窗口："保留长相、环境、动作，只把台灯亮度调高一档，其他全部不动"</li><li>单变量迭代，才知道是哪一条起了作用</li></ul>
+<p><strong>③ 开聊先立三条规矩（治确认偏误）</strong></p>
+<ol><li>不自动加 BGM、台词配音、屏幕字幕</li><li>动作收敛成单一小动作，严禁手从脸前晃过</li><li>每次生成后自检四项（脸 / 塑料感 / 手与动作 / 光影闪烁），<strong>并主动报 1 个隐患</strong></li></ol>
+<p>第三条最值钱：逼它说问题，而不是只说"已完成"——与 出稿评审分离法 同源。</p>
+<p><strong>④ 长片别硬要，先看单次时长上限</strong></p>
+<ul><li>口径冲突记在这里：Seedance 2.5 flash <strong>一次 30 秒直出</strong>反而更稳（同段内自持记忆）；Muse 直说"生成 20 秒"会<strong>把 5 秒动作拉成慢动作</strong></li><li>判断顺序：<strong>先查模型单次上限 → 够就直出 → 不够写"10 秒 + 10 秒分段拼接"，并注明"保持正常物理速度，不要慢动作"</strong></li></ul>
+<p><strong>⑤ 两条备查</strong>：额度紧张时让贵模型只写提示词 + 当质检，渲染分给免费工具（模型分流）；高难运镜走"先白模预演再重绘"（见 AI视频白模预演，本条是又一佐证）。</p>
+  </section>
+
   <section id="s13" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -355,7 +372,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI视频家族 · AI视频连贯性手法</p>
-    <p>词条源：concepts(概念库)/AI视频制作/AI视频连贯性手法.md（2026-09-29 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/AI视频制作/AI视频连贯性手法.md（2026-09-29 建条）· 本页生成 2026-11-23</p>
   </footer>
 
 </main>
@@ -375,6 +392,7 @@
     <li><a href="#s10">世界账记账法</a></li>
     <li><a href="#s11">桑老哥适用</a></li>
     <li><a href="#s12">前提与局限</a></li>
+    <li><a href="#n1">9. 锁脸备忘录与单变量迭代（MUSE 流水线，2026-11-23 并入）</a></li>
     <li><a href="#s13">关联词条</a></li>
     <li><a href="#s14">来源</a></li>
   </ul>

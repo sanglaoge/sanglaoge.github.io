@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识工作者的普世智慧 · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：思维模型 · 赭墨棕（书卷气·大留白·低密度） ---- */
+:root {
+  --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0;
+}
+
+/* 三件套公式 */
+.formula { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:768px) { .formula { grid-template-columns:repeat(3,1fr); } }
+.f-box { background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam); border-radius:var(--r-el); padding:12px 15px; }
+.f-box .f-k { font-size:14.5px; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
+.f-box .f-t { font-family:var(--font-head); font-size:16.5px; font-weight:700; margin:2px 0 5px; }
+.f-box p { font-size:14.5px; color:var(--g8); margin:0; line-height:1.7; }
+
+/* 十二条网格 */
+.grid12 { display:grid; grid-template-columns:1fr; gap:9px; margin:14px 0; }
+@media (min-width:700px) { .grid12 { grid-template-columns:1fr 1fr; } }
+.g-item { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:11px 14px; }
+.g-item .g-no { font-size:14.5px; color:var(--fam-deep); font-weight:700; font-variant-numeric:tabular-nums; }
+.g-item .g-t { font-weight:700; font-size:15.5px; margin:0 0 3px; }
+.g-item p { font-size:14.5px; color:var(--g8); margin:0; line-height:1.65; }
+
+/* 硬规则卡 */
+.hard { display:flex; flex-direction:column; gap:10px; margin:16px 0; }
+.hard .h-card { background:var(--fam-soft); border-left:4px solid var(--fam); border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; }
+.hard .h-card h3 { font-family:var(--font-head); font-size:16.5px; margin:0 0 5px; }
+.hard .h-card p { font-size:15px; color:var(--g8); margin:0; line-height:1.75; }
+
+/* 对照 */
+.duo { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:768px) { .duo { grid-template-columns:1fr 1fr; } }
+.duo-cell { border-radius:var(--r-el); padding:12px 15px; font-size:15px; line-height:1.75; }
+.duo-a { background:var(--g2); border:1px dashed var(--g4); color:var(--ink-soft); }
+.duo-b { background:var(--g0); border:1.5px solid var(--fam); color:var(--g8); }
+.duo-t { display:block; font-size:14.5px; font-weight:700; margin-bottom:4px; }
+.duo-a .duo-t { color:var(--ink-faint); }
+.duo-b .duo-t { color:var(--fam-deep); }
+
+.warn { border-left:4px solid #d97706; background:#fffbeb; border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0; color:#78350f; font-size:15.5px; }
+.warn b { color:#92400e; }
+
+.tb-wrap { overflow-x:auto; margin:14px 0; }
+table.mini { width:100%; border-collapse:collapse; font-size:14.5px; }
+table.mini th, table.mini td { border-bottom:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+table.mini th { background:var(--fam-soft); font-weight:700; color:var(--fam-deep); }
+
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">思维模型</span><span class="sep">›</span>
+    <span class="here">知识工作者的普世智慧</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main-col" id="top">
+
+  <div class="entry-head">
+    <p class="kicker">思维模型 · 怎么把道理变成 Agent 能执行的规矩</p>
+    <h1>知识工作者的普世智慧</h1>
+    <div class="entry-meta">
+      <span class="st st-ok">稳定</span>
+      <span>建条 2026-11-23</span>
+      <span>下次复核 2027-05-23</span>
+    </div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意把道理拆成条件与动作"></div>
+  </div>
+
+  <section id="s1" class="reveal">
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      大模型早读过德鲁克、芒格、费曼——但不给明确条件，它不知道什么时候该用哪一条。所以要做的只有一件事：把道理改写成可执行的规则。
+    </blockquote>
+    <p>德鲁克说知识工作者就是管理者（未管人但在管事）；现在 Agent 接管了写代码、写方案、整理资料，它们也在管事——<strong>所以 Agent 也是知识工作者</strong>。</p>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>核心方法：三件套改写</h2>
+    <div class="formula">
+      <div class="f-box"><div class="f-k">01</div><div class="f-t">遇到什么情况</div><p>触发器。缺了它，模型不知道何时该调用这条常识。</p></div>
+      <div class="f-box"><div class="f-k">02</div><div class="f-t">必须做什么</div><p>具体动作，能被检查、能被验收。</p></div>
+      <div class="f-box"><div class="f-k">03</div><div class="f-t">禁止做什么</div><p>划红线。最常见的失控都在这条里被拦住。</p></div>
+    </div>
+    <p>写 AGENTS.md、写 Skill、写任何规则都适用。最好再加一个示例。</p>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>十二条速查</h2>
+    <div class="grid12">
+      <div class="g-item"><div class="g-no">01</div><div class="g-t">以终为始</div><p>目标/场景/验收没对齐不开写；缺关键信息才停，最多问 3 个。</p></div>
+      <div class="g-item"><div class="g-no">02</div><div class="g-t">第一性原理</div><p>分开写"已确认约束"和"未验证假设"；不照搬别人功能。</p></div>
+      <div class="g-item"><div class="g-no">03</div><div class="g-t">二八法则</div><p>3 项以上需求先定首版验收目标；只保留"删了就验收不了"的。</p></div>
+      <div class="g-item"><div class="g-no">04</div><div class="g-t">金字塔原理</div><p>估时超 30 分钟就继续拆，拆到每步 ≤30 分钟。</p></div>
+      <div class="g-item"><div class="g-no">05</div><div class="g-t">解题如登山</div><p>复杂问题先按硬条件筛可行路线，再比代价；不只爬眼前那座山。</p></div>
+      <div class="g-item"><div class="g-no">06</div><div class="g-t">系统动力学</div><p>改局部先查上下游；同一前提连错两次立刻停手，重查根因。</p></div>
+      <div class="g-item"><div class="g-no">07</div><div class="g-t">积极主动</div><p>遇阻先在权限内找替代，不原样推回给人。</p></div>
+      <div class="g-item"><div class="g-no">08</div><div class="g-t">道在中间</div><p>风险优先于步骤数：不可逆的哪怕一步也核验；低风险单步直接做。</p></div>
+      <div class="g-item"><div class="g-no">09</div><div class="g-t">逆向思考</div><p>交付前切反方视角，列 2–3 个最易出错的边界先验；没跑过标"未验证"。</p></div>
+      <div class="g-item"><div class="g-no">10</div><div class="g-t">费曼学习法</div><p>交付时附三句白话：核心逻辑/改了哪几处/哪些没验。</p></div>
+      <div class="g-item"><div class="g-no">11</div><div class="g-t">检查清单</div><p>不靠记忆，照已有清单逐项核对，交代通过项与未验证项。</p></div>
+      <div class="g-item"><div class="g-no">12</div><div class="g-t">复盘</div><p>只对"真出错且会再犯"复盘；改需求/试稿不算。</p></div>
+    </div>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>四条最硬的规则 ·核心</h2>
+    <div class="hard">
+      <div class="h-card">
+        <h3>① 30 分钟拆解法</h3>
+        <p>开工前先估时；估时超 30 分钟就继续拆，拆到最细粒度也 ≤30 分钟。<strong>一个步骤估出来超 30 分钟，说明你还没想清它的执行细节</strong>，动起手来就容易失控。</p>
+      </div>
+      <div class="h-card">
+        <h3>② 同一前提连错两次立刻停手</h3>
+        <p>基于同一假设修了两次还没解决 → 停下，用一句话写出当前隐含的前提假设，重查根因。别再微调参数、别继续局部修补。（两个无关错误各一次不触发。）</p>
+      </div>
+      <div class="h-card">
+        <h3>③ 风险优先于步骤数</h3>
+        <p>删唯一备份、批量覆盖这类不可逆操作，<strong>哪怕只有一步</strong>也先列影响范围、在副本上验证"备份能真实恢复"；转日期格式这种低风险单步小事，直接做完不套流程。</p>
+      </div>
+      <div class="h-card">
+        <h3>④ 复盘要有边界</h3>
+        <p>只对"真出错且以后可能再犯"复盘。改需求、看样图选风格属于<strong>正常试稿，不复盘</strong>；写回位置优先对应项目/技能的检查清单，别把偶发细节写进全局规则。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>七条常驻底线</h2>
+    <div class="tb-wrap">
+      <table class="mini">
+        <thead><tr><th>#</th><th>底线</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>风险判断优先于步骤数</td></tr>
+          <tr><td>2</td><td>禁止迎合既定倾向；发现漏洞、反例、风险直接指出</td></tr>
+          <tr><td>3</td><td>没实际运行或核对过的标「未验证」，不编造数据/链接/结果</td></tr>
+          <tr><td>4</td><td>禁止擅自增删约定范围；复杂任务先对齐目标、场景、验收和「本次不做」</td></tr>
+          <tr><td>5</td><td>改局部先看上下游；同一前提连错两次 → 停下写假设、重查根因</td></tr>
+          <tr><td>6</td><td>遇阻先在权限内找替代，不原样交回，也不越权降质；真被阻断时写清卡点与需要人介入的那一步</td></tr>
+          <tr><td>7</td><td>立项/架构选型/高风险/有清单的重复流程/复盘时，主动加载 uw-mode Skill</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>别整段抄进全局规则</b>：先比对自己已有的规矩，只收增量；规则越多越容易互相打架，还吃掉上下文。</div>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>边界</h2>
+    <ul>
+      <li>是常识框架，不是实证研究：12 条本身无数据支撑，价值在"改写方式"</li>
+      <li>第 7 条依赖作者的开源 skill（MIT），不装 skill 就没这条</li>
+      <li>原文另有 10 条只写给人、不给 Agent 的（认知失调/长期/复利/多元视角/反脆弱/四象限/何为本质/启发式/要事第一/存量流量）——作者明说"自己去学，别再托管给 Agent"</li>
+    </ul>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>桑老哥直用</h2>
+    <ul>
+      <li><strong>写规则用三件套</strong>：现有 AGENTS.md 多是"必须做什么"，补上"遇到什么情况"这个触发器</li>
+      <li><strong>30 分钟拆解法</strong>：批量做片、批量改图，拆到每步能单独验收</li>
+      <li><strong>同一前提连错两次就停</strong>：比"重试三次"更准——盯的是同一个假设，不是同一个动作</li>
+      <li><strong>七条底线不全收</strong>：只挑自己缺的增量</li>
+    </ul>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/约束先行.html"><span class="rel-t">约束先行</span><span class="rel-d">规矩怎么写才可执行</span></a>
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">以终为始 + 验收标准的完整版</span></a>
+      <a href="../01-ai/可信完成.html"><span class="rel-t">可信完成</span><span class="rel-d">没验证就标未验证</span></a>
+      <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">交付前主动找反例</span></a>
+      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">遇阻先自救再报</span></a>
+      <a href="../04-skill/Skill设计方法论.html"><span class="rel-t">Skill设计方法论</span><span class="rel-d">三件套就是写 Skill 的语法</span></a>
+    </div>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>龙海《写给你和 Agent 的普世智慧：12 条知识工作者的底层常识与执行规则》（X @longhaiqwe123 2026-11-20）</li>
+      <li>原始出处：Light（Flomo 联合创始人）付费专栏《知识工作者的普世智慧》</li>
+      <li>开源 Skill：<a class="ext" href="https://github.com/longhaiqwe/uw-mode" target="_blank" rel="noopener noreferrer">github.com/longhaiqwe/uw-mode</a>（MIT）</li>
+      <li>WaytoAGI 飞书转载（XpmxwpRqziQOcEkAd3rcj5rsndc → obj_token GNSGdkyqMorLsmxFr5kcq6cJnpd，lark-cli 抓取）</li>
+    </ul>
+  </section>
+
+  <footer class="page-foot">
+    <p><span class="foot-brand">概念馆</span> · 思维模型家族 · 知识工作者的普世智慧</p>
+    <p>词条源：concepts(概念库)/思维模型/知识工作者的普世智慧.md（2026-11-23 建条）· 本页生成 2026-11-23</p>
+  </footer>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">三件套改写</a></li>
+    <li><a href="#s3">十二条速查</a></li>
+    <li><a href="#s4">四条最硬的规则 ·核心</a></li>
+    <li><a href="#s5">七条常驻底线</a></li>
+    <li><a href="#s6">边界</a></li>
+    <li><a href="#s7">桑老哥直用</a></li>
+    <li><a href="#s8">关联词条</a></li>
+    <li><a href="#s9">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

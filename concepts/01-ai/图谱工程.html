@@ -357,6 +357,18 @@
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>两层配合：节点内循环、节点间图（Valrok，2026-11-23 并入）</h2>
+<blockquote>来源同 循环工程 §循环的成败全在检查（Valrok 2026-11-20）。这篇把"两层都要有"讲得最清楚：<strong>只有循环，单步打磨得好但顺序和依赖没理清；只有图没检查，错误会更快更批量地产出。</strong></blockquote>
+<p><strong>循环解决不了任务拆分。</strong> 把整个仓库一股脑交给智能体，它会按自己选的顺序改，遇到没迁移的依赖就用 <code>any</code> 填缺口——每步都过检查，整体却偏离目标。</p>
+<p><strong>图的两样东西</strong></p>
+<ul><li><strong>节点</strong> = 一项工作，有明确输入和产出</li><li><strong>边</strong> = 一个节点必须等另一个交付所需的东西才能开始</li></ul>
+<p><strong>依赖常常已经写在文件里</strong>：一个文件要迁移，得先处理它引用的文件——导入语句就是边，脚本可直接提取并分层（同层并行，下层等上层）。脚本输出 <code>cycle:</code> 表示互相依赖，那几个文件当一个单元处理。</p>
+<p><strong>四问校准</strong></p>
+<ol><li><strong>那根箭头有必要吗？</strong> 问前一个节点到底交给后一个什么（类型/导出/文件）；如果答案只是"清单上刚好排下一项"，这段等待可以省。</li><li><strong>每个执行 Agent 只拿自己那个单元</strong>（文件+测试+所引用内容的接口签名）。共享整个上下文 → 几个 Agent 得出相同判断 → 你为同一个意见付了好几次钱。</li><li><strong>共享资源要排顺序</strong>：两个文件没数据依赖，但都要改 <code>package.json</code> 或同一个 <code>index.ts</code>——要么定顺序，要么只交给一个任务。</li><li><strong>能算的交给脚本，要判断的交给模型</strong>：导入顺序算得出来；"这个函数该用什么类型"才值得上智能体。</li></ol>
+<p><strong>什么时候画图</strong>：如果还说不清该有哪些单元，先让智能体跑一遍、看它实际做了什么，再据此画。凭空规定步骤会让系统变脆。</p>
+  </section>
+
   <section id="s16" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -385,7 +397,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 图谱工程</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/图谱工程.md（2026-08-07 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/图谱工程.md（2026-08-07 建条）· 本页生成 2026-11-23</p>
   </footer>
 
 </main>
@@ -408,6 +420,7 @@
     <li><a href="#s13">从一个强循环开始</a></li>
     <li><a href="#s14">桑老哥适用</a></li>
     <li><a href="#s15">前提与局限</a></li>
+    <li><a href="#n1">两层配合：节点内循环、节点间图（Valrok，2026-11-23 并入）</a></li>
     <li><a href="#s16">关联词条</a></li>
     <li><a href="#s17">来源</a></li>
   </ul>

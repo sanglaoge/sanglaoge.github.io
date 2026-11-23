@@ -300,6 +300,33 @@
     </div>
   </section>
 
+  <section id="n9" class="reveal">
+    <h2>实操：怎么打断"改—测—改"死循环（老金，2026-11-04 并入）</h2>
+<blockquote>来源：金先森《Codex改了又测、测了又改，我一查Token才发现这个坑》（公众号·老金带你玩AI 2026-11-04，WaytoAGI 转载 O1LGwlTliiAcx6khn24cAvgNnAd）。上文核心五已收 Anthropic 的收敛数据（8.9%→1.5%、三轮上限、只审新 diff），本节只补<strong>怎么落到对话里</strong>；Token 浪费的具体量作者未给数据，只作现象描述。</blockquote>
+<p><strong>根因一句话</strong>：它不是写得差，是<strong>在猜</strong>——没有新证据时，就把昨天试过的三个办法再试一遍。</p>
+<p><strong>① 别问它"你做过什么"</strong></p>
+<blockquote>它为了回答你，会再做一遍（原作者原话："赔了衣服再赔裤衩"）。</blockquote>
+<p>正确做法是<strong>只读已有记录</strong>，让它说清四件事：最近的失败是什么 · 试过哪些办法 · 新发现了什么 · 依据在哪。<strong>不知道原因就直说，不许编。</strong>用量同理：<strong>有记录报来源与时间范围，只有总量就报总量，不猜</strong>分步消耗和余额。</p>
+<p><strong>② 先分清"缺材料"还是"缺方法"</strong></p>
+<p>缺样本文件 → 先把文件给它（它变不出文件）；外部服务连不上 → 先修连接，修不好就停；查到"导出拿到的是空数据" → 有方向，可以继续。<strong>判据：答案没找到没关系，但得知道下一步往哪找。</strong>最怕几个旧办法轮着试、测的还是同一个报错——"熟能生耗"。</p>
+<p><strong>③ 第二次修不好就停（硬规则）</strong>，配套四条可直接抄进项目规则：</p>
+<p>规则 ｜ 意思</p>
+<p>只改本次相关问题 ｜ 无关旧问题<strong>只列出</strong>，不顺手修、不加功能，扩大范围先问</p>
+<p>先找同一根因 ｜ 在本次范围内搜同模式问题，确认后一起最小修复，<strong>不全仓替换</strong></p>
+<p>每轮复查受影响的部分 ｜ 已解决且未受影响的<strong>不重复提</strong>，未解决项继续跟踪</p>
+<p>同一问题两次没修好，先停 ｜ 报已试办法、实际改动、剩余失败和待你决定的事；<strong>同样失败且无新证据，不必等满两次</strong></p>
+<p><strong>④ 防过度防御（Codex 的典型毛病）</strong></p>
+<p>症状："眼前这个一还没做好，它先把万一都安排上了"——怕以后不好扩展就多拆几层、怕功能不够就多加几项。OpenCode 团队把要求写进项目规则：<strong>为假设中的问题增加复杂度，先说清具体问题和代价，再征求同意</strong>；已有实现能用就接着用。</p>
+<p>另两类多余的勤快：<strong>已验证且未变的数据反复验证</strong>、<strong>只用一次的简单逻辑提前抽象成多个零件</strong>（以后改一次要挨个照顾）。</p>
+<blockquote>边界要留住：<strong>外部新进来的数据该查还得查，跨信任边界仍要验证，类型断言不能替代验证</strong>——是别多此一举，不是把必要的那一举也省了。</blockquote>
+<p><strong>⑤ "它说修好了"这一步千万别省</strong></p>
+<blockquote><strong>检查通过 ≠ 实际文件可用。</strong></blockquote>
+<p>自己<strong>点一次导出、下载、打开、看内容对不对</strong>，顺手再试一两个常用功能（防"导出修好了、附赠上传失败"）。两个真实反例可当验收样本：<strong>测试绑死实现细节</strong>（代码换个写法就红，结果对不对反而不查）；<strong>失败伪装成成功</strong>（搜索失败了返回空数组，看起来像"没搜到"）。<strong>不许靠删测试、跳过检查、放宽条件、隐藏错误来换通过。</strong></p>
+<p><strong>⑥ 长任务留交接记录（跨会话必备）</strong></p>
+<p>只记四样：<strong>目标与验收 · 已检查的命令和结果 · 未解决项 · 下一步</strong>；恢复时<strong>先读完再动手</strong>。一条防自欺细则：<strong>模拟测试通过，不能记成"真实流程已验收"。</strong></p>
+<p><strong>⑦ 想固化</strong>：老金提到 Kim_Service 仓库里的 <code>meta-skill-creator</code>（把常用步骤做成 Skill）。同一动作你已经在用——熟了就把流程写进 skill 或 CLAUDE.md。</p>
+  </section>
+
   <section id="s11" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -325,7 +352,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 验证阶梯</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/验证阶梯.md（2026-10-29 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/验证阶梯.md（2026-10-29 建条）· 本页生成 2026-11-23</p>
   </footer>
 
 </main>
@@ -345,6 +372,7 @@
     <li><a href="#s8">错法 → 对法</a></li>
     <li><a href="#s9">边界</a></li>
     <li><a href="#s10">桑老哥适用</a></li>
+    <li><a href="#n9">实操：怎么打断"改—测—改"死循环（老金，2026-11-04 并入）</a></li>
     <li><a href="#s11">关联词条</a></li>
     <li><a href="#s12">来源</a></li>
   </ul>
