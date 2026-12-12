@@ -94,6 +94,24 @@
 .hcard .h-t { font-weight:700; font-size:15px; color:var(--ink); }
 .hcard .h-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; }
 
+/* 边界移动三机制 */
+.mech { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
+.mech .mc {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  padding:14px 18px 12px;
+}
+.mech .mc .mc-no {
+  font-family:var(--font-head); font-size:14.5px; font-weight:700;
+  color:var(--fam-deep); letter-spacing:.06em;
+}
+.mech .mc h3 { margin:4px 0 6px; font-size:17px; }
+.mech .mc p { font-size:15px; margin-bottom:8px; }
+.mech .mc .mc-key {
+  font-size:14.5px; color:var(--fam-deep); background:var(--fam-soft);
+  border:1px solid var(--fam-line); border-radius:var(--r-el);
+  padding:8px 12px; margin:0;
+}
+
 /* 动效兜底 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
@@ -273,6 +291,43 @@
   </section>
 
   <section id="s10" class="reveal">
+    <h2>边界为什么会移动（冯骥 2026-11） ·核心</h2>
+    <p>来源：冯骥（游戏科学 / Yocar）《后 AI 时代最重要的问题》，2026-11-27。<strong>观点推演，非实证</strong>；文中「黎曼猜想被 AI 证明」「P vs NP 有进展」作者自己标为传闻，不当定案用。</p>
+    <p>上面几节讲的是「边界在哪」，这一节补的是<strong>边界为什么会移</strong>——机制比结论更耐用。</p>
+    <div class="mech">
+      <div class="mc">
+        <div class="mc-no">机制 一</div>
+        <h3>智力从「劳动要素」变成「资本要素」</h3>
+        <p>过去智力长在肉身里：会累、会病、会死，一天巅峰就几小时。老板想做大，必须向千千万万受过教育的人买工时——这撑起了几百年「勤学苦练 → 掌握技能 → 换取收入 → 获得尊重」的社会契约。现在推理、编码、写作、设计被装进机房，有地皮、变电站、显卡阵列和冷却水，就能 24 小时按度计费、无限并联复制。</p>
+        <p class="mc-key">自我判断句：「我这份活，是不是已经被装进机房了？」看它是否只靠屏幕交付、可被描述、可被验收——装进去了，稀缺性就在往下掉。</p>
+      </div>
+      <div class="mc">
+        <div class="mc-no">机制 二</div>
+        <h3>上下挤压：塔尖更强、塔基无限、中间消失</h3>
+        <p><strong>塔尖：</strong>AI 供给繁荣不削弱超级 IP，反而加强马太效应——东西越多，人越挑，越只点熟悉的名字。<strong>塔基：</strong>千百万普通用户倒贴月费做作品，你的手艺要和「别人纯图一乐」正面竞争。<strong>中间：</strong>利润被挤没。</p>
+        <p class="mc-key">作者原话：「不要只看幸存者，要看中间的 90%。」配套两句：创作工具平权了，但分发入口、算力分配、分钱方式都没平权；新东西不必进训练集，只要 Demo 进上下文，对手模型转眼把技术、结构、节奏拆干净。</p>
+      </div>
+      <div class="mc">
+        <div class="mc-no">机制 三</div>
+        <h3>不是 K 型，是 i 型分化</h3>
+        <p>K 型至少还留一条向上斜线；i 型是头顶悬着少数脱引力的点，底下是隔空相望的大多数——<strong>中间那条晋升通道没了</strong>。作者由此主张 AI 是公共品（底座来自五千年人类文明遗产），超额财富应按人头「分红」而非硅谷式 UBI「狗粮」。</p>
+        <p class="mc-key">「人不是生产的手段，人只能是生产的目的。」</p>
+      </div>
+    </div>
+    <h3>对电商设计师的映射</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>冯骥讲的</th><th>落到你身上</th></tr></thead>
+      <tbody>
+        <tr><td>智力资本化</td><td>出图、改字、量间距、站内 SEO、广告套版——都是「已装进机房」的部分</td></tr>
+        <tr><td>中间消失</td><td>只卖「熟练使用工具」的腰部岗位最危险，不是最底层最危险</td></tr>
+        <tr><td>塔尖加强</td><td>品牌调性、老客信任、供应链手感、你对某个品类的判断——越长越值钱</td></tr>
+        <tr><td>i 型分化</td><td>别指望「技能稀缺」带来溢价，要押<strong>关系、信用、不可复制的现场</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>与 <a href="../01-ai/AI与人的分工原则.html">AI与人的分工原则</a> 的关系：</strong>那篇讲怎么分工（谁干什么），这篇讲为什么分工线会移动（谁的活变便宜）。两篇一起看，才不至于把「AI 负责量、人负责质」当成永久结论——<strong>质那一侧也在被慢慢装进机房，只是装得慢一点</strong>。</p>
+  </section>
+
+  <section id="s11" class="reveal">
     <h2>桑老哥适用</h2>
     <div class="card" style="margin-bottom:10px;">
       <h3 style="margin-top:0;">设计师本行</h3>
@@ -284,10 +339,12 @@
     </div>
   </section>
 
-  <section id="s11" class="reveal">
+  <section id="s12" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">更通用的分工方法论，本条是它在电商设计岗的特化</span></a>
+      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">更通用的分工方法论；本篇讲「边界在哪」，冯骥节讲「边界为什么移」，两篇一起看才不把量质分工当永久结论</span></a>
+      <a href="../07-ip/内部AI担当.html"><span class="rel-t">内部AI担当</span><span class="rel-d">那篇讲通用知识工作法则，这篇讲「在公司里把能力变成位置」——别被当客服台</span></a>
+      <a href="../02-think/AI-native创业公司的完整图景.html"><span class="rel-t">AI-native创业公司的完整图景</span><span class="rel-d">本篇「边界在移动」的下一问：那什么搬不走？复刻潮与四条拆不走的壁垒</span></a>
       <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">分级验收 + 回滚兜底：人的时间只花在高风险和判断类</span></a>
       <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">三层架构的通用版本</span></a>
       <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">长 session 做电商任务时避免 context rot</span></a>
@@ -297,18 +354,19 @@
     <p style="margin-top:10px;"><span style="color:var(--ink-faint)">Agent-Led Growth</span>（GEO 就是它在电商的落地；原词条 2026-09-20 删，思想已并入本词条与 GEO 条）</p>
   </section>
 
-  <section id="s12" class="reveal">
+  <section id="s13" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>桑老哥实践总结（自建词条，practiced 验证）</li>
       <li>Benedict Evans：Task vs Job 论述</li>
       <li>卡兹克《时隔3年，我重新入职淘宝当了一天设计师》（公众号·数字生命卡兹克 2026-11；用户粘贴全文无链接）。一手体验（双十一前，淘宝设计团队一天），TaoDesign 为内部工具、未对外，数据为团队自述</li>
+      <li>冯骥《后 AI 时代最重要的问题》（公众号·冯骥Yocar 2026-11-27；WaytoAGI 飞书 wiki O027wbNOiiMebokqB86cIcHWnKc，2026-11-30 并入；观点推演，非实证）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 电商设计家族 · AI对跨境电商设计师的价值边界</p>
-    <p>词条源：concepts(概念库)/电商设计/AI对跨境电商设计师的价值边界.md（2026-04-11 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/电商设计/AI对跨境电商设计师的价值边界.md（2026-04-11 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -325,9 +383,10 @@
     <li><a href="#s7">淘宝设计一天实证</a></li>
     <li><a href="#s8">1997 类比</a></li>
     <li><a href="#s9">复评校正</a></li>
-    <li><a href="#s10">桑老哥适用</a></li>
-    <li><a href="#s11">关联词条</a></li>
-    <li><a href="#s12">来源</a></li>
+    <li><a href="#s10">边界为什么移动 ·核心</a></li>
+    <li><a href="#s11">桑老哥适用</a></li>
+    <li><a href="#s12">关联词条</a></li>
+    <li><a href="#s13">来源</a></li>
   </ul>
 </aside>
 </div>

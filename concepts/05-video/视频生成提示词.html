@@ -63,6 +63,12 @@
   padding:0 10px; margin-right:6px;
 }
 
+/* 灰字引用（拆出的附录词条等） */
+.grayref { color:var(--ink-faint); }
+
+/* 来源小字 */
+.src-note { font-size:14.5px; color:var(--ink-faint); line-height:1.7; }
+
 /* 短剧路线两栏要点 */
 .duo { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
 @media (min-width:720px) { .duo { grid-template-columns:1fr 1fr; } }
@@ -98,9 +104,9 @@
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
+      <span>更新 2026-11-24</span>
       <span>下次复核 2026-12-14</span>
-      <span>2026-09-18 审计并入 CINEDANCE</span>
-      <span>2026-11 并入 H3 与 Seedance 2.5 flash</span>
+      <span>2026-11-24 拆附录 · 12-07 补关联</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微笑出镜，示意这是最上手的一篇：填空就能出片"></div>
   </div>
@@ -112,6 +118,17 @@
     </blockquote>
     <p>必须用<strong>分层结构化指令</strong>显式定义主体、动作、运镜、光影、物理属性五个维度——否则模型会自行幻觉补全，导致动态坍塌、语义漂移、镜头失控。</p>
     <p>适用模型：Seedance 2.0 / 可灵 3.0 / Veo 3.1。（注意）Sora：2026-03-24 OpenAI 官宣关停，App 端 <span class="num">4/26</span>、API 端 <span class="num">9/24</span> 下线，已从推荐中移除。</p>
+  </section>
+
+  <section id="s1b" class="reveal">
+    <h2>本页地图（已拆附录，2026-11-24）</h2>
+    <ul>
+      <li><strong>框架</strong>：为什么视频比生图难 → 七层结构 → 运镜速查（12 种）</li>
+      <li><strong>模板</strong>：产品推广 10—15s → 四件套简化版 → CINEDANCE 11 维骨架</li>
+      <li><strong>实战</strong>：与生图的核心区别 → 跨路线经验 → 分辨率与 RIFE 插帧</li>
+      <li><strong>长时序</strong>：移焦写法 → 参考图分工 → 30 秒一次直出 → 变装模板 → 反网红脸（只留结论）</li>
+      <li><span class="grayref">模型档位、时效价格与场景模板明细已拆入附录词条：视频生成提示词-模型实测与模板附录</span></li>
+    </ul>
   </section>
 
   <section id="s2" class="reveal">
@@ -148,25 +165,46 @@
       <div class="lay"><span class="l-no">6</span><span class="l-t">物理</span><span class="l-en">Physics</span><span class="l-d">重力、惯性、材质交互（水溅、布料飘动）</span></div>
       <div class="lay neg"><span class="l-no">7</span><span class="l-t">负向</span><span class="l-en">Negative</span><span class="l-d">不要什么——视频模型的负向提示必须显式写出</span></div>
     </div>
-    <h3>运镜控制标准术语</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>术语</th><th>英文</th><th>效果</th></tr></thead>
-      <tbody>
-        <tr><td>推镜头</td><td>Dolly In</td><td>镜头向主体靠近，背景虚化加深</td></tr>
-        <tr><td>拉镜头</td><td>Dolly Out</td><td>镜头远离主体，展示更多环境</td></tr>
-        <tr><td>摇镜头</td><td>Pan</td><td>镜头左右旋转，主体不动视角动</td></tr>
-        <tr><td>移镜头</td><td>Tracking Shot</td><td>镜头平移跟随主体</td></tr>
-        <tr><td>升降</td><td>Crane / Tilt</td><td>镜头上下运动</td></tr>
-        <tr><td>环绕</td><td>Orbit / Arc</td><td>镜头绕主体旋转</td></tr>
-        <tr><td>手持</td><td>Handheld</td><td>模拟手持晃动，增加真实感</td></tr>
-        <tr><td>慢动作</td><td>Slow Motion</td><td>放慢动作速度，强调细节</td></tr>
-      </tbody>
-    </table></div>
+    <h3>运镜控制</h3>
+    <p>七层里的第 4 层单独展开成下一节：12 种运镜速查 + 5 条写法心法。</p>
     <h3>负向提示词四条常用</h3>
     <pre class="tpl"><code>Blurry, Low resolution          <span class="c">— 避免画质下降</span>
 Static, No motion                <span class="c">— 避免动态坍塌</span>
 Face morphing, Identity change   <span class="c">— 避免语义漂移</span>
 Camera zoom instead of dolly     <span class="c">— 避免镜头失控</span></code></pre>
+  </section>
+
+  <section id="s3b" class="reveal">
+    <h2>运镜速查：12 种 ·核心</h2>
+    <p>运镜 = 镜头怎么动。同样场景，加一句运镜指令，视频立刻有情绪、有节奏，AI 视频和真人剪辑通用。这一节是工具书，不用背，做片时翻。</p>
+    <p><strong>怎么用（3 步）：</strong>① 想要啥情绪 → 查「情绪关键词」② 套对应模板 ③ 运镜指令放开头（AI 对开头权重最高）。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>运镜</th><th>一句话</th><th>情绪关键词</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><strong>固定</strong> Fixed</td><td>画面不动，靠主体动作和光线</td><td>冷静 / 客观 / 沉稳</td></tr>
+        <tr><td class="n">2</td><td><strong>推</strong> Push In</td><td>从远到近，拽注意力</td><td>聚焦 / 紧张 / 亲密</td></tr>
+        <tr><td class="n">3</td><td><strong>拉</strong> Pull Out</td><td>从近到远，揭示环境</td><td>疏离 / 开阔 / 释然</td></tr>
+        <tr><td class="n">4</td><td><strong>水平摇</strong> Pan</td><td>站原地左右转头环顾</td><td>流畅 / 探索 / 跟随</td></tr>
+        <tr><td class="n">5</td><td><strong>垂直摇</strong> Tilt</td><td>抬头 / 低头，展纵向层次</td><td>震撼 / 揭示 / 层次</td></tr>
+        <tr><td class="n">6</td><td><strong>跟随</strong> Follow</td><td>紧跟主体同步移动</td><td>动感 / 沉浸 / 在场</td></tr>
+        <tr><td class="n">7</td><td><strong>环绕</strong> Circular</td><td>绕主体 360°，多角度</td><td>史诗 / 立体 / 高级</td></tr>
+        <tr><td class="n">8</td><td><strong>升降</strong> Crane</td><td>整个视角垂直升 / 降（非仰头）</td><td>宏大 / 壮观 / 震撼</td></tr>
+        <tr><td class="n">9</td><td><strong>希区柯克变焦</strong> Dolly Zoom</td><td>主体不变、背景扭曲拉伸</td><td>不安 / 震惊 / 眩晕</td></tr>
+        <tr><td class="n">10</td><td><strong>一镜到底</strong> Long Take</td><td>无剪切连续走完场景</td><td>流畅 / 沉浸 / 高级</td></tr>
+        <tr><td class="n">11</td><td><strong>快速甩镜</strong> Whip Pan</td><td>极速甩出 + 运动模糊，转场用</td><td>急促 / 冲击 / 转场</td></tr>
+        <tr><td class="n">12</td><td><strong>移焦</strong> Rack Focus</td><td>前景虚后景实互换，注意力跟着焦点走</td><td>揭示 / 悬念 / 关系转移</td></tr>
+      </tbody>
+    </table></div>
+    <p class="src-note">第 12 种 2026-11-23 新增，写法已拆入附录词条：<span class="grayref">视频生成提示词-模型实测与模板附录</span>（长时序与模板化）。</p>
+    <h3>5 条心法（写提示词必看）</h3>
+    <ol>
+      <li><strong>运镜放开头</strong>——AI 对开头权重高，先写「环绕镜头，画面围绕…」再写场景。</li>
+      <li><strong>写清「从哪到哪」</strong>——别只写「推镜头」，要写「从全景推近到面部特写」，给起点 + 终点。</li>
+      <li><strong>给速度 = 给情绪</strong>——缓慢 = 优雅 / 深情 / 悬疑；快速 = 紧张 / 冲击 / 惊吓。</li>
+      <li><strong>运镜 + 情绪词搭配</strong>——「缓慢推镜头，悬疑感」「环绕镜头，史诗感」，两个词 AI 才懂你要啥感觉。</li>
+      <li><strong>一条只用 1—2 种</strong>——塞多了 AI 乱套，复杂的拆成多条分别生成再拼接。</li>
+    </ol>
+    <div class="warn"><b>固定镜头的救命招：</b>固定镜头里光线 = 运镜替代品。描述光线方向变化（「阳光从云后逐渐透出照亮面部」），画面立刻有呼吸感，不死板。</div>
   </section>
 
   <section id="s4" class="reveal">
@@ -273,117 +311,82 @@ Camera zoom instead of dolly     <span class="c">— 避免镜头失控</span></
     </ol>
   </section>
 
-  <section id="s8b" class="reveal">
-    <h2>低成本短剧路线：H3 + RunningHub</h2>
-    <p>一条"角色会开口说话"的短剧路线，主打不是画质最强，而是<strong>单价极低</strong>。来源：Miller《用 Claude + H3 一个人拍 AI 短剧》（X @TuyetloanP81840，2026-11-08），一手实战教程。</p>
-
-    <h3>分工：先定演员，再开拍，最后剪</h3>
+  <section id="s8d" class="reveal">
+    <h2>时间与分辨率：Topaz 补像素，RIFE 补帧（2026-11-23 并入）</h2>
+    <p><strong>空间不够找 Topaz，时间不够找 RIFE。</strong>两件事分开做，别指望一个工具全包。</p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>环节</th><th>工具</th><th>你</th></tr></thead>
+      <thead><tr><th>维度</th><th>工具</th><th>做什么</th><th>关键数</th></tr></thead>
       <tbody>
-        <tr><td>编剧 / 分镜</td><td>Claude（没有就 DeepSeek）</td><td>制片人：定故事、挑镜头、拍板</td></tr>
-        <tr><td>美术：人物 / 场景 / 道具图</td><td>GPT Image / 即梦 / Nano Banana</td><td>—</td></tr>
-        <tr><td>摄影 + 演员</td><td>MiniMax H3（在 RunningHub 跑）</td><td>—</td></tr>
-        <tr><td>剪辑</td><td>剪映</td><td>—</td></tr>
+        <tr><td>空间</td><td>Topaz Video AI</td><td>逐帧 AI 重绘，把低分辨率放大到 4K / 8K</td><td>抽卡用 720p，定稿再放大</td></tr>
+        <tr><td>时间</td><td>RIFE 帧插值</td><td>在原帧之间补过渡帧，把 16 / 24fps 提到 60fps</td><td>源 24/30fps 倍率设 <span class="num">2</span>；源 16fps 设 <span class="num">4</span>；导出 60fps</td></tr>
       </tbody>
     </table></div>
-    <p>前期只花文字和图片的钱，改一个字不要钱；到了视频这步，改一次就是抽一次卡的钱。能在这里解决的问题都在这里解决。</p>
-
-    <h3>成本账（2026-11 价格，平台会调价）</h3>
-    <div class="warn"><b>先看更正：</b>RunningHub 已于 2026-11-05 至 11-11 把 RH 币换成积分（1 元 = 100 积分）。下表 RH 币数字是切换前口径，已作废；实际价格以登录后平台页面为准。</div>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>方案</th><th>单价</th><th>5 分钟一集（50 段 × 抽 3 次 ≈ 900 秒）</th></tr></thead>
-      <tbody>
-        <tr><td>H3 640P（省钱档，约 100 RH 币/段）</td><td>约 0.2 元/段</td><td>约 <span class="num">27</span> 元</td></tr>
-        <tr><td>Seedance 2.5 火山方舟官方示例价</td><td>约 1.51 元/秒</td><td>约 <span class="num">1360</span> 元</td></tr>
-        <tr><td>Seedance 2.5 RunningHub 8 月限时价</td><td>约 0.49 元/秒</td><td>约 <span class="num">440</span> 元</td></tr>
-      </tbody>
-    </table></div>
-    <p>H3 是 MiniMax 2026-07-31 发布、08-03 开源的模型，单段最长 15 秒，<strong>画面、对白、音效一次生成</strong>。RunningHub 是在线跑 ComfyUI 工作流的平台，不用买显卡。</p>
-    <p>三档（同一段 10 秒）：省钱档只做一采 640P；精细档一采 + 超分放大（和原片叠一半）1920 宽；极致档二采 1920 宽。RunningHub 专业版曾限时 99 元/月、送 54000 RH 币（切换前口径，1 RH 币约 0.0018 元），按此算法够做约 18 分钟成片。</p>
-    <p><strong>未核实：</strong>作者文内自标「185 和 795 是不是含一采的总价」未确认，三档配图与正文金额有对调；预算以自己账号实测为准。</p>
-
-    <h3>前期资产：先"选角"，保证同一个人</h3>
-    <div class="duo">
-      <div class="d-card"><p class="d-t">人物图</p><p class="d-b">全身、正面、白底、双手垂下、不拿东西、不做表情；一定写鞋子（不写容易只出半身）；写清身高体型年龄脸型发型服装；成年角色约 8 头身。</p></div>
-      <div class="d-card"><p class="d-t">角色身份板</p><p class="d-b">正面 / 侧面 / 背面全身 + 坐蹲姿 + 3 个表情，同一张脸同一套衣服；H3 一次最多喂 9 张参考图，喂得越干净越像同一个人。</p></div>
-      <div class="d-card"><p class="d-t">场景图</p><p class="d-b">画面里不能有人；对话戏出正打、反打、能看清站位的大全景。</p></div>
-      <div class="d-card"><p class="d-t">道具图</p><p class="d-b">纯白底，写实际尺寸（"茶杯直径约 8 厘米"），不然视频里忽大忽小。</p></div>
-    </div>
-    <p><strong>一段视频只喂一张场景图</strong>——三张都喂，AI 反而不知道用哪张。</p>
-
-    <h3>视频提示词：一段只讲一件事</h3>
-    <p>5—15 秒只处理一个动作、一次情绪转折或一句关键台词。每段固定格式：</p>
-    <pre class="tpl"><code><span class="k">【素材段落 X】（X 秒）</span>
-<span class="k">【参考】</span>@图片1：某某的长相；@图片2：场景；@图片3：道具（@音频1：某某的声音）
-<span class="k">【站位】</span>谁在左、谁在右，门在哪边，摄影机在哪一侧，道具在谁手里
-<span class="k">【画面】</span>0—X 秒：景别、机位、固定还是推拉，人物表情和动作
-<span class="k">【声音】</span>某某说：「……」（语气）；音效：……
-<span class="k">【禁止】</span>不加剧本外的人，不出现现代物品，道具不换手、不消失，人物不瞬移，不改台词，不要字幕和音乐</code></pre>
-    <p>四条硬规则：① 先写站位再写动作（不写下一段人就瞬移）；② 动作接上一段结尾，不重复已完成动作；③ 台词一字不改；④ <strong>台词分三种写——"某某说" / "某某内心独白" / "某某画外音"</strong>，不分开 AI 会让角色张嘴把心里话念出来。</p>
-
-    <h3>声音一致性（三法，从简到繁）</h3>
-    <ol>
-      <li><strong>声音描述写死</strong>：每个角色一句固定描述（年龄 / 音色 / 语速），每段原样复制。</li>
-      <li><strong>剪第一段当参考</strong>：第一段满意后剪出干净人声，之后每段传进去，提示词写"@音频1 是某某的声音"（H3 最多 3 段音频参考）。</li>
-      <li><strong>数字人模式对口型</strong>：先配音，再传该句音频，H3 按声音生成画面和口型。</li>
-    </ol>
-
-    <h3>穿帮处理与 seed 坑</h3>
-    <p>处理顺序：<strong>能剪就剪 → 能补就补 → 最后才重抽</strong>。补：截出问题前一帧、改图后当首帧，让 H3 只补这一小段（首尾帧模式）；重抽前必须先改提示词或参考图，原样再抽大概率还是错。</p>
-    <p><strong>seed 坑：</strong>工作流 seed 固定。想抽卡换一版 → 改 seed 数字；只想微调提示词、别的不动 → 保持 seed。省钱习惯：先跑 5 秒预览满意再出长片；多个角色先逐个单独试。</p>
-
-    <h3>剪辑与光影</h3>
     <ul>
-      <li><strong>对白戏</strong>：分离音频让声音不断，上层轨道盖 1—2 秒"听的人"反应镜头；反应镜头生成时顺手多跑几段 3—5 秒。</li>
-      <li><strong>声音三层</strong>：对白最大、音效其次、配乐最小；配乐统一在剪映加，不让 AI 每段配。</li>
-      <li><strong>字幕</strong>：AI 画字易乱码，提示词里禁字幕，剪映里识别后用文稿匹配逐句对。</li>
-      <li><strong>光影三条</strong>：光写具体（方向 / 软硬 / 冷暖 / 明暗，别只写"电影感"）；一场戏锁一套光；一个镜头写全六样（运镜 / 景别 / 角度 / 主体 / 运动 / 光影）。</li>
-      <li><strong>合规</strong>：2025-09-01 起《人工智能生成合成内容标识办法》要求发布 AI 生成内容主动声明并标注。</li>
+      <li><strong>为什么抽卡不用 1080p</strong>：模型对 720p 的提示词响应最好，算力便宜、速度快、抽卡次数能翻倍；1080p 看着清晰，实际效果反而可能更差。</li>
+      <li><strong>RIFE 本地做法</strong>：ComfyUI 模板库开 Frame Interpolation 工作流 → 接 <code>RIFE VFI</code> 节点（模型 rife47 或 4.0—4.9 系列）→ Video Combine 导出设 60fps。</li>
+      <li><strong>懒人做法</strong>：直接跟模型说「调用 RIFE 引擎把这段插帧到 60fps」（需该平台支持）。</li>
     </ul>
-
-    <h3>九个高频坑（速查）</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>坑</th><th>药</th></tr></thead>
-      <tbody>
-        <tr><td>每段角色不一样</td><td>角色身份板每段都喂</td></tr>
-        <tr><td>场景一会儿一个样</td><td>一段只喂一张场景图</td></tr>
-        <tr><td>人物瞬移 / 左右反</td><td>先写站位再写动作</td></tr>
-        <tr><td>角色张嘴念心里话</td><td>台词分说 / 独白 / 画外音</td></tr>
-        <tr><td>声音一会儿一个样</td><td>描述写死或剪音频参考</td></tr>
-        <tr><td>长台词画面发死</td><td>盖听的人反应镜头</td></tr>
-        <tr><td>抽卡都差不多</td><td>seed 固定，改数字</td></tr>
-        <tr><td>道具忽大忽小</td><td>出图和提示词都写尺寸</td></tr>
-        <tr><td>没电影感</td><td>光写具体、一镜写全六样</td></tr>
-      </tbody>
-    </table></div>
+    <p class="src-note">RIFE 来源：锦鲤同学《MUSE 进阶实战：从锁脸出片到控运镜，搭一套完整的 AI 视频流水线》（X @loi_jinli 2026-11-17）。待核实：原生帧率随模型 / 档位变，以自己导出文件为准。</p>
   </section>
 
-  <section id="s8c" class="reveal">
-    <h2>Seedance 2.5 flash：日更档与 7 类模板</h2>
-    <p>同一代模型分两个梯队：<strong>2.5 摸天花板，flash 跑日更</strong>。来源：冷逸《全球第二的视频模型来了！我一口气实测了 13 条片子》（公众号·沃垠AI 2026-11-13；WaytoAGI 转载，lark-cli 抓取）。价格按火山方舟 API 刊例价；质量对比为主观。</p>
+  <section id="s8b" class="reveal">
+    <h2>模型路线与模板：已拆附录（2026-11-24）</h2>
+    <blockquote>以下三块偏具体模型档位、时效价格与场景模板的实测明细已完整拆至 <span class="grayref">视频生成提示词-模型实测与模板附录</span>（不占概念红线），正文只留核心结论。</blockquote>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th></th><th>Seedance 2.5</th><th>Seedance 2.5 flash</th></tr></thead>
+      <thead><tr><th>块</th><th>核心结论</th></tr></thead>
       <tbody>
-        <tr><td>定位</td><td>摸天花板：高清晰度、多角色、多参考</td><td>日更 / 跟热点 / 投放测试</td></tr>
-        <tr><td>分辨率</td><td>更高</td><td>只到 720P</td></tr>
-        <tr><td>参考素材上限</td><td>30 图 / 10 视频 / 10 音频</td><td>10 图 / 5 视频 / 5 音频</td></tr>
-        <tr><td>15 秒 720P 价格</td><td><span class="num">22.65</span> 元</td><td><span class="num">14.85</span> 元</td></tr>
-        <tr><td>速度</td><td>基准</td><td>快约一倍</td></tr>
+        <tr><td><strong>低成本短剧（H3 + RunningHub）</strong></td><td>先定角色身份板 / 纯白底带尺寸道具图，再一段一镜出片；台词分「说 / 独白 / 画外音」，穿帮按「剪 → 补 → 重抽」处理。</td></tr>
+        <tr><td><strong>Seedance 2.5 vs 2.5 flash</strong></td><td>2.5 摸高清晰度与多角色上限；2.5 flash（限 720P）速度翻倍、积分省约 <span class="num">42%</span>，适合日更与测素材（含 7 类复用模板）。</td></tr>
+        <tr><td><strong>长时序与模板化</strong></td><td>移焦写「看谁、何时转」；参考图只锁长相不锁动作；30 秒直出单段内记忆更稳；变装模板需写死手部 / 动作触发转场。</td></tr>
       </tbody>
     </table></div>
-    <p>13 条、203 秒实测：flash 约 <span class="num">201</span> 元，全走 2.5 约 <span class="num">307</span> 元。真人哭戏两条相似度作者给到约 85%，flash 主要是人声情绪略弱。</p>
-    <h3>7 类可直接复用的模板</h3>
-    <ol>
-      <li><strong>街头纪实</strong>：同一骨架换「人 + 街」两张参考图，就能切上海话 / 粤语 / 英式英语——出海账号可抄</li>
-      <li><strong>30 秒长镜头</strong>：时间冻结 + 360° 环绕 + 世界倒放，考的是液柱与人物不穿帮</li>
-      <li><strong>真人哭戏</strong>：回头笑 → 眼眶红 → 捂脸哭，一层层往上压</li>
-      <li><strong>古装短剧</strong>：角色锁定 + 空间关系 + 分镜时间轴 + 负向约束（猫不离肩 / 脸不互换）</li>
-      <li><strong>沉浸式 ASMR</strong>：画面与声音分轨写，先见闪电后闻雷，远近层次分明</li>
-      <li><strong>萌宠连更</strong>：同一剧本只换风格行，写实 / 水墨 / 皮克斯 3D 三版</li>
-      <li><strong>电商广告</strong>：同一产品跑多场景（露营 / 烧烤摊），产品标签全程不变，用来测投放素材</li>
-    </ol>
-    <blockquote>要清晰度和多角色，上 2.5；要日更和测素材，flash 足够。</blockquote>
+    <p><span class="grayref">已拆入附录词条：视频生成提示词-模型实测与模板附录（该词条暂无概念馆页面）</span></p>
+  </section>
+
+  <section id="n1" class="reveal">
+    <h2>分镜交接：定妆图、首帧、主轴（2026-11-23 并入）</h2>
+    <p class="src-note">来源：govin.eth《Seedance + Claude/Codex：AI视频生成保姆级教程，从分镜到成片》（X @goan999999 2026-11-17）。分镜 12 列与「遮住对白自检」在 <a href="AI短剧剧本写法.html">AI短剧剧本写法</a> 第五节。</p>
+
+    <h3>1. 定妆图只干一件事：固定长相</h3>
+    <ul>
+      <li>单角色、16:9、全身站立、双脚自然分开。</li>
+      <li><strong>双臂与躯干分离、手指结构清楚</strong>（手糊成一团就是没写这条）。</li>
+      <li>头顶与脚底都留边，人物约占画面高度八成。</li>
+      <li>中性浅灰背景，明确写「<strong>不加战场、气焰、闪电和文字</strong>」。</li>
+      <li>姿态：身体转四分之一、脸略朝镜头。</li>
+      <li>一句话任务说明：「<strong>画面任务是固定角色外形，暂不展示变身、伤痕增加或攻击动作</strong>」。</li>
+    </ul>
+    <blockquote>强光战斗截图当气氛参考可以，当定妆图不行——脸看不清，参考就废了。</blockquote>
+
+    <h3>2. 首帧 ≠ 参考图</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th></th><th>定什么</th></tr></thead>
+      <tbody>
+        <tr><td>参考图</td><td>人物<strong>长相</strong>（脸、发型、服装、比例）</td></tr>
+        <tr><td>首帧</td><td>这一镜的<strong>构图与起始状态</strong>（站位、朝向、手在哪、留多少空间）</td></tr>
+      </tbody>
+    </table></div>
+    <p>混用是最常见的错：拿定妆图直接当首帧，动作就没有起跑位置。</p>
+    <p><strong>首帧里先给动作留位置：</strong></p>
+    <ul>
+      <li>要握拳 → 首帧得露出双手。</li>
+      <li>要向右放能量 → 右侧留空。</li>
+      <li>要翻滚 / 悬浮 / 出招 → 别用大特写，换全身构图。</li>
+      <li>大特写只适合抬眼、说话、情绪反应。</li>
+    </ul>
+
+    <h3>3. 主轴与视线（附声音三条）</h3>
+    <ul>
+      <li>主攻击轴先定死：谁在左、谁在右，整场不要翻。</li>
+      <li>切近景时保持视线相接。</li>
+      <li>换轴必须先交代位置（全景或移动），<strong>不许突然镜像翻转</strong>。</li>
+    </ul>
+    <p><strong>声音三条：</strong></p>
+    <ul>
+      <li>一次一人说话，别让吼声、台词、爆炸同时堆满。</li>
+      <li>对白期间降低配乐。</li>
+      <li>保留环境音：风声、喘息、落地、能量声——真实感大半在环境音。</li>
+    </ul>
   </section>
 
   <section id="s9" class="reveal">
@@ -408,9 +411,9 @@ Camera zoom instead of dolly     <span class="c">— 避免镜头失控</span></
   <section id="s11" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
+      <a href="../05-video/商业广告片编导思维.html"><span class="rel-t">商业广告片编导思维</span><span class="rel-d">上游：编导层定观众认知、核心信息与卖点转译，本文管写成模型能拍的提示词</span></a>
+      <a href="../05-video/AI%20UGC广告视频工作流.html"><span class="rel-t">AI UGC广告视频工作流</span><span class="rel-d">下游：口播带货类七步生产（参考图反推、按台词剪、审片校准）</span></a>
       <a href="../01-ai/提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">文本提示词和视觉提示词的通用技巧</span></a>
-      <a href="视频生成提示词.html"><span class="rel-t">AI视频抽卡策略</span><span class="rel-d">四件套配 2-3 秒一抽卡才是完整工作流</span></a>
-      <a href="视频生成提示词.html"><span class="rel-t">AI视频清晰度最优解</span><span class="rel-d">720p 生成 + Topaz 放大 4K 的工程化做法</span></a>
       <a href="../08-ecomm/生图提示词排查表.html"><span class="rel-t">生图提示词排查表</span><span class="rel-d">生图侧的排查镜子：语义溢出在这查</span></a>
       <a href="../05-video/剪辑思维七手法.html"><span class="rel-t">剪辑思维七手法</span><span class="rel-d">生成时留匹配剪辑接口</span></a>
       <a href="../05-video/动作导演六层法.html"><span class="rel-t">动作导演六层法</span><span class="rel-d">复杂动作的提示词升级件</span></a>
@@ -418,7 +421,7 @@ Camera zoom instead of dolly     <span class="c">— 避免镜头失控</span></
       <a href="../05-video/AI短剧剧本写法.html"><span class="rel-t">AI短剧剧本写法</span><span class="rel-d">上游：剧本阶段先定形态、分集、钩子与台词（2026-11-10 关联）</span></a>
       <a href="../05-video/AI短剧制作流水线.html"><span class="rel-t">AI短剧制作流水线</span><span class="rel-d">全流程：多机位固定镜头、时间轴提示词、浏览器自动生成、本地重配音（2026-11-13 关联）</span></a>
     </div>
-    <p><span style="color:var(--ink-faint)">Seedance（模型使用指南，未单独建条）</span></p>
+    <p><span class="grayref">已并入本页的旧词条：AI视频抽卡策略、AI视频清晰度最优解（无独立页面）。Seedance 模型使用指南待建。</span></p>
   </section>
 
   <section id="s12" class="reveal">
@@ -430,12 +433,15 @@ Camera zoom instead of dolly     <span class="c">— 避免镜头失控</span></
       <li>@bozhou_ai（Remotion + Claude Design 路线实战经验）</li>
       <li>Miller《用 Claude + H3 一个人拍 AI 短剧：一手实战教程》（X @TuyetloanP81840，2026-11-08；含 RunningHub H3 工作流、成本核算与全流程提示词）</li>
       <li>冷逸《全球第二的视频模型来了！我一口气实测了 13 条片子》（公众号·沃垠AI 2026-11-13，WaytoAGI 转载 CeIgwWickirFupkJg1qcBst5nwh；Seedance 2.5 flash 双梯队与 7 类模板，2026-11-16 并入；价格按火山方舟 API 刊例价，质量对比为主观）</li>
+      <li>教AI的尹小歪《实测 Seedance 2.5 flash：积分立省 42%、直出 30 秒大片》（公众号·小歪的AI工具箱 2026-11-18，WaytoAGI 飞书转载；移焦写法 / 参考图分工 / 30 秒直出 / 变装模板 / 反网红脸，2026-11-23 并入）</li>
+      <li>锦鲤同学《MUSE 进阶实战：从锁脸出片到控运镜，搭一套完整的 AI 视频流水线》（X @loi_jinli 2026-11-17，WaytoAGI 转载；RIFE 插帧 60fps，2026-11-23 并入；原生帧率为作者自报）</li>
+      <li>govin.eth《Seedance + Claude/Codex：AI视频生成保姆级教程，从分镜到成片》（X @goan999999 2026-11-17，WaytoAGI 飞书转载；定妆图 / 首帧 / 主轴 / 声音，2026-11-23 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI视频家族 · 视频生成提示词</p>
-    <p>词条源：concepts(概念库)/AI视频制作/视频生成提示词.md（2026-08-03 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/AI视频制作/视频生成提示词.md（2026-08-03 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -444,15 +450,18 @@ Camera zoom instead of dolly     <span class="c">— 避免镜头失控</span></
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s1b">本页地图（已拆附录）</a></li>
     <li><a href="#s2">为什么视频比生图难</a></li>
     <li><a href="#s3">七层结构框架 ·核心</a></li>
+    <li><a href="#s3b">运镜速查：12 种</a></li>
     <li><a href="#s4">产品推广视频模板</a></li>
     <li><a href="#s5">四件套简化版</a></li>
     <li><a href="#s6">CINEDANCE 11 维</a></li>
     <li><a href="#s7">与生图的区别</a></li>
     <li><a href="#s8">实战经验</a></li>
-    <li><a href="#s8b">低成本短剧路线</a></li>
-    <li><a href="#s8c">Seedance 2.5 flash</a></li>
+    <li><a href="#s8d">时间与分辨率：RIFE</a></li>
+    <li><a href="#s8b">模型路线与模板（已拆附录）</a></li>
+    <li><a href="#n1">分镜交接：定妆图/首帧/主轴</a></li>
     <li><a href="#s9">桑老哥适用</a></li>
     <li><a href="#s10">前提与局限</a></li>
     <li><a href="#s11">关联词条</a></li>

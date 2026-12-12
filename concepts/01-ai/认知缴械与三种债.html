@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>认知缴械与三种债 · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（清醒与克制） ---- */
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
+}
+/* ---- 页面专属：阶梯布局 ---- */
+.spectrum { margin:18px 0 8px; display:grid; gap:10px; }
+.step {
+  border:1px solid var(--line); border-radius:var(--r-el);
+  padding:13px 16px; background:var(--g0);
+  margin-left:0;
+}
+.step:nth-child(2) { margin-left:18px; }
+.step:nth-child(3) { margin-left:36px; }
+@media (max-width:640px){ .step:nth-child(2),.step:nth-child(3){ margin-left:0; } }
+.step .st-t { font-weight:700; color:var(--ink); display:flex; align-items:baseline; gap:8px; }
+.step .st-no { font-size:12.5px; letter-spacing:.12em; color:var(--ink-faint); font-weight:700; }
+.step .st-own { margin-left:auto; font-size:13px; color:var(--ink-faint); }
+.step p { margin:6px 0 0; font-size:15px; color:var(--ink-soft); }
+.step.deep { border-color:var(--fam-line); background:var(--fam-soft); }
+.step.deep .st-t { color:var(--fam-deep); }
+
+.debts { display:grid; gap:12px; margin:16px 0; }
+@media (min-width:760px){ .debts { grid-template-columns:repeat(3,1fr); } }
+.debt { border:1px solid var(--line); border-radius:var(--r-box); padding:14px 16px; background:#fff; }
+.debt h3 { margin:0 0 6px; font-size:16px; color:var(--fam-deep); }
+.debt .d-what { font-size:14.5px; color:var(--ink-soft); margin-bottom:8px; }
+.debt .d-pay { font-size:14.5px; color:var(--g8); border-top:1px dashed var(--line); padding-top:8px; }
+.debt .d-pay b { color:var(--fam-deep); }
+
+.warn {
+  border-left:4px solid #d97706; background:#fffbeb;
+  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
+  color:#78350f; font-size:15.5px;
+}
+.warn b { color:#92400e; }
+
+.ask { counter-reset:q; list-style:none; padding-left:0; }
+.ask li { position:relative; padding-left:34px; margin-bottom:12px; }
+.ask li::before {
+  counter-increment:q; content:counter(q);
+  position:absolute; left:0; top:1px; width:22px; height:22px; line-height:22px;
+  text-align:center; border-radius:50%; background:var(--fam); color:#fff;
+  font-size:13px; font-weight:700;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
+    <span class="here">认知缴械与三种债</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main-col" id="top">
+
+  <div class="entry-head">
+    <p class="kicker">AI底层逻辑 · 第④段 人与 AI 的边界</p>
+    <h1>认知缴械与三种债</h1>
+    <div class="entry-meta">
+      <span class="st st-ok">稳定</span>
+      <span>建条 2026-12-02</span>
+      <span>下次复核 2027-06-02</span>
+    </div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂嘴，示意有些答案说不清就已经不是自己的了"></div>
+  </div>
+
+  <section id="s1" class="reveal">
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      判断力不是突然消失的，是一步一步滑走的：先卸载，再外包，最后缴械。
+      <span class="q-src">—— Addy Osmani</span>
+    </blockquote>
+    <p>判据只有一句：<strong>如果你解释不了答案——哪怕有 agent 帮忙也解释不了——你就已经把它交出去了。</strong></p>
+    <p>这跟"用不用 AI"无关。用得多不是问题，问题是<strong>你还在不在答案的所有权链条上</strong>。</p>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>三段光谱：卸载 / 外包 / 缴械</h2>
+    <p>滑坡是渐进的，每一步都显得合理：这个答案读得仔细 → 下一个略读 → 再下一个只扫骨架 → 然后有人问你某一行什么意思，你解释不出来。</p>
+    <div class="spectrum">
+      <div class="step">
+        <div class="st-t"><span class="st-no">上</span>认知卸载（offloading）<span class="st-own">所有权：仍在你</span></div>
+        <p>把任务委托给 AI，但结果仍当作"待验证的假设"。</p>
+      </div>
+      <div class="step">
+        <div class="st-t"><span class="st-no">中</span>外包（deferral）<span class="st-own">所有权：开始模糊</span></div>
+        <p>工具的输出现成变成你的新输入，不再被验证。</p>
+      </div>
+      <div class="step deep">
+        <div class="st-t"><span class="st-no">下</span>认知缴械（cognitive surrender）<span class="st-own">所有权：已让渡</span></div>
+        <p>AI 的输出悄然变成你自己的，你觉得没必要检查。</p>
+      </div>
+    </div>
+    <p>以前认知加工发生在"问题"和"答案"之间那段以天/小时计的空间里；现在 agent 几秒给答案，而且明显错误的比例在降——输出写得漂亮、大体正确，<strong>不促使你看第二眼</strong>。</p>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>三种债：可以拿来对账</h2>
+    <div class="debts">
+      <div class="debt">
+        <h3>理解债</h3>
+        <p class="d-what">代码库看着干净、测试全绿，直到你要改一处，才发现没人懂它。文档同理：只读了目录就签字。</p>
+        <p class="d-pay"><b>怎么还：</b>不必全量持有心智模型，按需局部重建——用到哪块就让人讲那块。前提是<b>你知道自己缺什么</b>。</p>
+      </div>
+      <div class="debt">
+        <h3>意图债</h3>
+        <p class="d-what">隐含的目标、约束、理由，存在于"并非你写的产物"里；东西看起来完整，背后的想法仍然模糊。</p>
+        <p class="d-pay"><b>怎么还：</b>没人能替你还。先写请求简报：受众、范围外的事、完成的定义。</p>
+      </div>
+      <div class="debt">
+        <h3>编排税</h3>
+        <p class="d-what">你的 agent 产出速度 与 你敢署名的速度之差。</p>
+        <p class="d-pay"><b>怎么还：</b>二选一——收紧检查让更少东西需要你介入，或者放慢产出。</p>
+      </div>
+    </div>
+    <div class="warn"><b>红线：</b>当产出超过你能担保的范围，你就不再是在审查——你是在指望运气。</div>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>验证侧：绿勾只证明一个性质</h2>
+    <ul>
+      <li>「如果测试和功能犯的是同一个错误，它就会通过。」一个通过的测试只说明了一个性质，人却太容易想象它覆盖了一切。</li>
+      <li>两个问题必须成对问：<strong>它证明了什么？它没证明什么？</strong></li>
+      <li><strong>提前定义什么叫"已验证"</strong>——事后你会为任何结果找理由。</li>
+      <li>收到完成通知时：<strong>先看它跑了什么命令、返回了什么，再看摘要。</strong></li>
+      <li>验收物必须是事实性的：通过的测试、截图、日志或 trace，而不是"看起来像做完了"。</li>
+    </ul>
+    <blockquote>智能体让搭建验证变得廉价；对你来说真正困难的，是知道好的验证长什么样。</blockquote>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>阅读侧：看它替你做了哪些决定</h2>
+    <p>长会话里，agent 会替你做一堆小决定：默认值取什么、什么被划到范围外、两条需求冲突时它重释了哪一条。这些在"一切顺利"的摘要里永远看不到。</p>
+    <ol class="ask">
+      <li>让它<strong>列出自己做出的决定与假设</strong>，然后逐条考自己。</li>
+      <li>随机挑几行问："这一行是怎么回事？"</li>
+      <li>关掉文档，<strong>凭记忆写出主要论点</strong>。</li>
+      <li>让它就这次改动<strong>出份小测验</strong>，规则"只有我满分通过，我才合并"。</li>
+    </ol>
+    <p>标准线：<strong>你能否在维护它的人面前为它打赌？</strong>这就是可问责的定义。</p>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>监督悖论：越用越不会看</h2>
+    <p>Anthropic 对其工程师与研究人员的研究指出：监督 AI 所需要的，恰恰是可能因过度使用 AI 而退化的技能。</p>
+    <ul>
+      <li><strong>每周一次</strong>不用 AI 写点代码，或做一件"忘了怎么做会很糟"的真实事情。</li>
+      <li><strong>每月一次</strong>写下"我已经不再做的事"，决定哪些可以接受。</li>
+      <li>一句自检：<strong>如果 AI 不存在，你会迷失到什么程度？</strong></li>
+      <li>停止练习的技能会消失，而且比你猜的更快。</li>
+    </ul>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>边界：什么时候该缴械</h2>
+    <table class="tbl">
+      <thead><tr><th>场景</th><th>策略</th></tr></thead>
+      <tbody>
+        <tr><td>出错代价低</td><td>尽可完全委托。选酒店、挑餐厅，直接让 AI 决定。</td></tr>
+        <tr><td>别人承担后果</td><td>保留推理过程——怎么投资、给孩子什么职业建议、我们该构建什么、这次发布安不安全。</td></tr>
+        <tr><td>责任</td><td>可以外包工作，甚至外包大部分审计；<strong>不能外包责任</strong>。</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>桑老哥适用</h2>
+    <table class="tbl">
+      <thead><tr><th>你的场景</th><th>该怎么做</th></tr></thead>
+      <tbody>
+        <tr><td>四条 agent 线并行（铁柱 / ZCode / OpenCode / Lobe）</td><td>每条输出过一句：<strong>我敢在运营、领导面前为它打赌吗</strong></td></tr>
+        <tr><td>选品判断、listing 定稿、主图取舍</td><td>属于"别人承担后果"→ 不能缴械：让 AI 出方案，收尾判断必须自己下</td></tr>
+        <tr><td>竞品调研、数据汇总</td><td>可卸载：但抽查几份源文档核对摘要，检查一个关键数字算得对不对</td></tr>
+        <tr><td>概念库 / 共学笔记</td><td>天然是"反缴械"装置：写词条、讲给别人听，就是逼自己重建理解</td></tr>
+        <tr><td>全委托风险</td><td>他几乎不亲手做原活——<strong>每周留一次不用 AI 的手上活</strong>（手绘一张版式、手算一次成本）</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>四个自问</h2>
+    <ol class="ask">
+      <li><strong>提问前我是否先形成了假设？</strong>哪怕烂猜测也行——一旦读到漂亮答案，就很难再想出别的可能。</li>
+      <li><strong>我是让它帮我思考，还是替我思考？</strong>两者都可以，只要知道自己在做哪一种。</li>
+      <li><strong>要让这个结论是错的，必须满足什么条件？</strong>然后去验证那个条件。</li>
+      <li><strong>我有哪些能力已经不再练习了？</strong>可以退化，但要<strong>有意</strong>退化。</li>
+    </ol>
+  </section>
+
+  <section id="s10" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="./验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">为什么松手 vs 分级验收怎么做；本篇补：绿勾只证明一个性质</span></a>
+      <a href="./出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">评的时候该看什么：看决策，不看行</span></a>
+      <a href="./可信完成.html"><span class="rel-t">可信完成</span><span class="rel-d">"做完了"不算完成；先看命令与输出，再看摘要</span></a>
+      <a href="./AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">分工线在哪；人的认知责任不能一起分出去</span></a>
+      <a href="./AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">同为"人会顺着 AI 走"：那条讲信息层，这条讲责任层</span></a>
+      <a href="./AI交互范式.html"><span class="rel-t">AI交互范式</span><span class="rel-d">从对话框到代劳，本篇是它的人文代价</span></a>
+    </div>
+  </section>
+
+  <section id="s11" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>Addy Osmani《当智能体代劳时，批判性思维何在》（X @addyosmani 2026-11-03；WaytoAGI 飞书 wiki → docx，2026-12-02 讲解并入）</li>
+      <li>术语出处：cognitive surrender（Steven Shaw &amp; Gideon Nave, Wharton）｜comprehension debt（Jeremy Twei）｜supervision paradox（Anthropic 研究）｜盲区扫描（Thariq Shihipar）</li>
+      <li>提示：本篇为观点/经验文，无实验数据；人名、机构、报告名为原作者转述，未独立核，引用时当线索不当依据。</li>
+    </ul>
+    <p>词条源：concepts(概念库)/AI底层逻辑/认知缴械与三种债.md（2026-12-02 建条）· 本页生成 2026-12-04</p>
+  </section>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">三段光谱</a></li>
+    <li><a href="#s3">三种债</a></li>
+    <li><a href="#s4">验证侧</a></li>
+    <li><a href="#s5">阅读侧</a></li>
+    <li><a href="#s6">监督悖论</a></li>
+    <li><a href="#s7">什么时候该缴械</a></li>
+    <li><a href="#s8">桑老哥适用</a></li>
+    <li><a href="#s9">四个自问</a></li>
+    <li><a href="#s10">关联词条</a></li>
+    <li><a href="#s11">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

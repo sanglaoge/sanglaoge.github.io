@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人Agent操作系统 · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：Agent与自动化 · 深海青（装配与秩序） ---- */
+:root {
+  --fam:#0e7490; --fam-deep:#155e75; --fam-soft:#ecfeff; --fam-line:#a5f3fc;
+}
+/* ---- 页面专属：阶梯装配布局 ---- */
+.build { display:grid; gap:10px; margin:16px 0; }
+.build .b-step {
+  border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 15px; background:var(--g0);
+  display:grid; grid-template-columns:34px 1fr; gap:10px; align-items:start;
+}
+.build .b-no {
+  width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%;
+  background:var(--fam); color:#fff; font-weight:700; font-size:14px;
+}
+.build .b-t { font-weight:700; color:var(--ink); }
+.build .b-why { font-size:14.5px; color:var(--ink-soft); margin-top:2px; }
+.build .b-step.first { border-color:var(--fam-line); background:var(--fam-soft); }
+.build .b-step.first .b-t { color:var(--fam-deep); }
+
+.code {
+  background:var(--g0); border:1px solid var(--line); border-left:3px solid var(--fam);
+  border-radius:0 var(--r-el) var(--r-el) 0; padding:12px 15px; margin:14px 0;
+  font-size:14.5px; line-height:1.75; color:var(--g8); white-space:pre-wrap;
+}
+
+.warn {
+  border-left:4px solid #d97706; background:#fffbeb;
+  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
+  color:#78350f; font-size:15.5px;
+}
+.warn b { color:#92400e; }
+
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">Agent与自动化</span><span class="sep">›</span>
+    <span class="here">个人Agent操作系统</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><span class="sep">·</span><a href="/html/">文稿室</a><span class="sep">·</span><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main-col" id="top">
+
+  <div class="entry-head">
+    <p class="kicker">Agent与自动化 · 从零搭一套</p>
+    <h1>个人Agent操作系统</h1>
+    <div class="entry-meta">
+      <span class="st st-ok">稳定</span>
+      <span>建条 2026-12-07</span>
+      <span>下次复核 2027-06-07</span>
+    </div>
+    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象轻松微笑，示意从零开始搭一套自己的 Agent 系统"></div>
+  </div>
+
+  <section id="s1" class="reveal">
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      大家用的是同一个模型，差距在模型周围搭的那套配置：交代任务的方式、一份它能读的记忆、为重复工作写好的指令、检验有没有效的方法。
+    </blockquote>
+    <p>七个部件不是并列清单，是<strong>有装配顺序</strong>的。本词条是 hub，不重复零件原理，只回答三件事：<strong>先装哪个、每个部件本文独有的那一点、装到哪算完。</strong></p>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>七件套总装图</h2>
+    <table class="tbl">
+      <thead><tr><th>部件</th><th>一句话</th><th>本文独有的那一点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>① 简报</strong></td><td>像带新人一样交代任务</td><td>最后一行"开始前问我最多五个问题"；"避免"里放你已经试过没成的</td></tr>
+        <tr><td><strong>② 记忆</strong></td><td>一堆纯文本文件，开工前先读</td><td>每项任务结尾"更新大脑"；换会话前写 handoff.md</td></tr>
+        <tr><td><strong>③ 技能</strong></td><td>一页平实英文的作业说明</td><td>不从空白页写：先做对，再让它把纠正写成 SKILL.md</td></tr>
+        <tr><td><strong>④ 评估</strong></td><td>给已知好答案的工作打分</td><td>先人工读最近 30 次运行，再出题</td></tr>
+        <tr><td><strong>⑤ 品味</strong></td><td>taste.md：喜欢什么、讨厌什么</td><td>靠拒绝积累；让 AI 反推"我没写下的规则"</td></tr>
+        <tr><td><strong>⑥ 多 agent</strong></td><td>同时开几个，一个负责检查</td><td>worktree 隔离 + 用别家实验室的模型当评审</td></tr>
+        <tr><td><strong>⑦ 连接与定时</strong></td><td>接到真实工具上，自己开工</td><td>草稿模式连续 10 次认可再放权</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>装配顺序：别按文章顺序，按这个</h2>
+    <div class="build">
+      <div class="b-step first"><div class="b-no">1</div><div><div class="b-t">记忆文件夹</div><div class="b-why">作者说：如果只做一件事，就做这个——一旦它存在，其他一切都会变得更容易。</div></div></div>
+      <div class="b-step"><div class="b-no">2</div><div><div class="b-t">简报模板</div><div class="b-why">把"五问"那行加上，成本最低、收益最快。</div></div></div>
+      <div class="b-step"><div class="b-no">3</div><div><div class="b-t">一个技能</div><div class="b-why">挑你最讨厌的那项每周任务，做一遍，再让它写下来。</div></div></div>
+      <div class="b-step"><div class="b-no">4</div><div><div class="b-t">一个评估</div><div class="b-why">只围绕那个技能建，20 个真实案例，二元判分。</div></div></div>
+      <div class="b-step"><div class="b-no">5</div><div><div class="b-t">taste.md</div><div class="b-why">每次否决写一句原因，一个月就有几十条。</div></div></div>
+      <div class="b-step"><div class="b-no">6</div><div><div class="b-t">多 agent</div><div class="b-why">两三个起步，等"你审阅产出的时间"成为瓶颈再加。</div></div></div>
+      <div class="b-step"><div class="b-no">7</div><div><div class="b-t">定时</div><div class="b-why">先手动跑通 → 存成技能 → 上 routine → 草稿模式。</div></div></div>
+    </div>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>三个可直接抄的机制</h2>
+    <h3>简报的最后一行</h3>
+    <div class="code">开始之前，就任何不清楚的地方问我最多五个问题。</div>
+    <p>它在你想法还很容易改的时候，把漏洞找出来。作者说这一行比其余部分加起来都有用。</p>
+
+    <h3>任务结尾"更新大脑"</h3>
+    <div class="code">在结束之前，更新大脑：你了解到的关于我、这个项目、这个人的哪些信息，
+是你下次会想知道的？加到正确的文件里，并附上今天的日期。
+如果里面有什么现在不对了，就修正它，并说明改了什么。</div>
+    <p>判断标准：<strong>同一件事你要说两遍，就是这个文件夹缺东西。</strong></p>
+    <p>换会话前另写一页 handoff.md：决定了什么及为什么 / 哪些做完哪些没做 / 重要文件 / 试过没成的事。</p>
+
+    <h3>taste.md</h3>
+    <div class="code">我喜欢的作品：5 个例子，每个一句为什么
+我讨厌的作品：5 个例子，每个一句为什么
+总是：我希望每样东西里都有的元素
+绝不：我每次都会删掉的东西
+标准线：我愿意署上自己的名字、发给一位我敬重的人</div>
+    <ul>
+      <li><strong>靠拒绝长大：</strong>每次否掉一样东西，写一句原因进去。</li>
+      <li><strong>让 AI 反推：</strong>读 taste.md 和最近批准/否决的 20 件事，说出"我的规则似乎是什么"，包括没写下来的，每条给证据。</li>
+    </ul>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>自我改进循环（最值钱的一段）</h2>
+    <table class="tbl">
+      <thead><tr><th>步骤</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td>出题</td><td>人工读最近 30 次运行，逐次判通过/失败并写一行原因；同样的四五个错会浮出来</td></tr>
+        <tr><td>建例</td><td>20 个真实案例，至少 1/3 是难例；留 5 个调优期间绝不看</td></tr>
+        <tr><td>判分</td><td>二元 PASS/FAIL（3–6 个问题），不用 1–5 分；换一个模型当裁判；拿 10 个结果和自己对齐口径</td></tr>
+        <tr><td>抗抖动</td><td>每个用例跑 3 遍看分布——一次过、一次挂的技能有问题，平均值会掩盖它</td></tr>
+        <tr><td>改</td><td>一次只改一处，涨分才保留；只许改 SKILL.md，锁住用例和评分器</td></tr>
+        <tr><td>停</td><td>最多 20 轮，通过率到 95% 提前停；最后跑那 5 个留出例</td></tr>
+        <tr><td>记账</td><td>分数旁边写成本与耗时——涨一点分、账单翻倍，可能不值</td></tr>
+      </tbody>
+    </table>
+    <p>每晚还能加一条 routine：读当天会话，列出"我纠正过的地方 / 要我说两遍的事 / 我重复做的手工活"，写成对记忆或技能的修改建议，放进 proposed/ 等人批。</p>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>边界</h2>
+    <ul>
+      <li>个人经验指南，无实验数据；数字（30 次、20 例、1/3、10 次）是作者习惯，不是定律。</li>
+      <li>文件版与云端版不等价：云端版要额外解决"事实同步到每个 bot"。</li>
+      <li>brain/ 别和 CLAUDE.md 打架：规则只留一份，另一份只放指针。</li>
+      <li>评估的前提是有"好答案"样本；没有稳定流程时硬造 eval，是在给幻觉发证书。</li>
+      <li>多 agent 的上限是人的审阅速度，不是模型数量——先加人，别先加订阅。</li>
+    </ul>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>对桑老哥：先做三件</h2>
+    <ol>
+      <li><strong>建 taste.md</strong>（设计师最值钱）：先写 3 个喜欢 + 3 个讨厌，各一句理由；以后每次否图/否稿就加一行。</li>
+      <li><strong>简报加一行："开始前问我最多五个问题"</strong>——以后派活，这句话能省掉大半返工。</li>
+      <li><strong>加"任务结尾更新大脑"</strong>：收尾时把新决定写进账本 / CLAUDE.md 已知坑，而不是留在对话里。</li>
+    </ol>
+    <p><strong>先不做：</strong>evals（等某一项流程稳定重复了再考）、多 agent（现在瓶颈不是产出）、云端 bot（活都在本地文件里）。</p>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>一句话带走</h2>
+    <blockquote>把只存在你脑子里的东西——你想要什么、你知道什么、你怎么做、什么算好——写下来，放在 AI 读得到的地方。<strong>文件比工具活得久。</strong></blockquote>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">简报的完整版；本篇补"五问"与"避免里放失败过的方法"</span></a>
+      <a href="../01-ai/AI记忆系统三层架构.html"><span class="rel-t">AI记忆系统三层架构</span><span class="rel-d">记忆分层原理；本篇补 brain/ 结构、handoff.md</span></a>
+      <a href="../04-skill/Skill设计方法论.html"><span class="rel-t">Skill设计方法论</span><span class="rel-d">技能怎么写；本篇补"先做对再反写"</span></a>
+      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">评测原理；本篇补"先读 30 次运行"与自我改进循环</span></a>
+      <a href="./Agent组队机制.html"><span class="rel-t">Agent组队机制</span><span class="rel-d">多 agent 分工；本篇补 worktree 隔离与别家模型当评审</span></a>
+      <a href="./Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">常驻/定时 agent 的系统层（§6.5 五原语）</span></a>
+      <a href="../05-video/AI UGC广告视频工作流.html"><span class="rel-t">AI UGC广告视频工作流</span><span class="rel-d">审片校准的片场版：连续两条无新意见就交给它自审</span></a>
+    </div>
+  </section>
+
+  <section id="s10" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>Greg Isenberg《How to get dangerously good with AI agents (Claude, Grok Bot, Gemini etc)》（X @gregisenberg 2026-12-04；WaytoAGI 飞书 wiki → docx，2026-12-07 讲解并入）</li>
+      <li>提示：作者个人经验，无实验数据；引用时当方法线索，不当结论依据。</li>
+    </ul>
+    <p>词条源：concepts(概念库)/Agent与自动化/个人Agent操作系统.md（2026-12-07 建条）· 本页生成 2026-12-11</p>
+  </section>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">七件套总装图</a></li>
+    <li><a href="#s3">装配顺序</a></li>
+    <li><a href="#s4">三个可抄机制</a></li>
+    <li><a href="#s5">自我改进循环</a></li>
+    <li><a href="#s6">边界</a></li>
+    <li><a href="#s7">桑老哥先做三件</a></li>
+    <li><a href="#s8">一句话带走</a></li>
+    <li><a href="#s9">关联词条</a></li>
+    <li><a href="#s10">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

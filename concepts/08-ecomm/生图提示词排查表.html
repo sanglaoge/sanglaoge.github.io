@@ -121,6 +121,7 @@ pre.tmpl {
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-24</span>
       <span>下次复核 2027-01-28</span>
+      <span>更新 2026-12-09</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意出问题不猜咒语，逐个维度排查"></div>
   </div>
@@ -376,23 +377,127 @@ pre.tmpl {
   </section>
 
   <section id="s12" class="reveal">
+    <h2>8.5 四款新版实测：分场景偏科（2026-11-23 并入）</h2>
+    <p>来源：教AI的尹小歪《爆肝跑了100多张图，我拿10个实用场景，测透4款最新生图模型》（公众号·小歪的AI工具箱 2026-11-22）。四款同题：Nano Banana 2.1 / GPT Image 2.6 / MiniMax H3 Image / Seedream 5.5；与上面「三家盲测」互补——那篇比审美胜率，这篇比<strong>分场景偏科</strong>。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>需求</th><th>选谁</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>商业海报排版、知识信息图、自然氛围、细节巧思</td><td><strong>GPT Image 2.6</strong></td><td>指令遵循最稳（90 度俯拍、杯把朝正左都守住）</td></tr>
+        <tr><td>一张图反复改十几轮、要切机位</td><td><strong>Seedream 5.5</strong></td><td>十轮后布纹像素级干净；四家里唯一真按指令切斜俯角</td></tr>
+        <tr><td>跨场景角色一致性、四图合一电商</td><td><strong>MiniMax H3 Image</strong></td><td>三幕脸最贴参考图；四图合成最稳，树影会落到人和包上</td></tr>
+        <tr><td>素人感真实感（不磨皮、有细纹碎发）</td><td><strong>Nano Banana 2.1</strong></td><td>真人感最接地气；但多轮修改掉得最快</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><b>最值钱结论——多轮改图的画质衰减：</b>同一张图硬改 10 轮，只放大<strong>从来没要求改过的那件牛仔裤</strong>比对：Nano Banana 2.1 第 3 轮起冒暗纹、第 6 轮后爬满油画漩涡；GPT Image 2.6 中间几轮出现密集卷曲噪点，最后两轮「看着干净」是逆光+雪花遮丑；Seedream 5.5 布纹、车缝线、纽扣几乎纹丝不动。<strong>检查方法：改完放大看那块从头到尾没让改的区域</strong>，它才是衰减的显影剂。重要图到节点就换底图重来。</div>
+    <ul>
+      <li><strong>空间指令写死</strong>：坐标（左上角/正中央）+ 相对关系（正右侧约 2 cm）+ 朝向（杯把必须朝正左）+ 数量（正好 3 块饼干）。四家都没漏道具，只在细节上分高下——写法有效，模型差异在细节</li>
+      <li><strong>改图统一句式</strong>：<code>只把 X 改成 Y，其他内容完全保持不变</code>；涉及人脸时加「保持同一个人脸型骨相不变」</li>
+      <li><strong>两个电商判据</strong>：四图合一（模特+衣服+包+街景）看树影有没有落到人和包上、包上英文有没有变形；英文包装换中文四家都过及格线，差距只在字体审美与翻译地道度（Seedream 配宋体最贴原衬线气质）</li>
+    </ul>
+  </section>
+
+  <section id="s13" class="reveal">
+    <h2>8.6 Niji V8 与风格锁三件套（2026-12-03 并入）</h2>
+    <p>来源：阿真《实测 Midjourney Niji V8，依旧插画审美天花板》（公众号·阿真Irene 2026-12-02）。前面比的是写实与排版，这一节只管<strong>插画/图案</strong>这条赛道；作者口径会变。</p>
+    <h3>按任务选模型（2026-12-02 口径）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>任务</th><th>选择</th></tr></thead>
+      <tbody>
+        <tr><td><strong>美感（插画/动漫）</strong></td><td>Midjourney V8.2 / <strong>Niji V8</strong></td></tr>
+        <tr><td>高分辨率</td><td>Kling Image 4.0</td></tr>
+        <tr><td>设计 / PPT</td><td>GPT Image 2.6 / Nano Banana 2.1 / Seedream 5.5</td></tr>
+        <tr><td>人像</td><td>Wan 2.7 Image / Qwen-Image-3.0 / Nano Banana 2.1</td></tr>
+        <tr><td>图片编辑</td><td>Seedream 5.5 / Nano Banana 2.1</td></tr>
+        <tr><td>又快又便宜</td><td>MiniMax H3-Image</td></tr>
+        <tr><td>开源</td><td>MiniMax H3-Image / Qwen-Image-2.1 / FLUX 3 Image Klein / Ming-Image-0.2-Design</td></tr>
+      </tbody>
+    </table></div>
+    <p>只订一个 → <strong>聚合多模型平台的基础档</strong>：能按任务切、不为额度焦虑、不会忘取消续订。</p>
+    <h3>六段公式 + 六个参数</h3>
+<pre class="tmpl">[画面主体与动作] + [场景环境与道具细节] + [构图景别与视角]
++ [画风媒介与笔触质感] + [配色与光影氛围] + [核心参数]</pre>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>参数</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td><code>--ar</code></td><td>画幅比例</td></tr>
+        <tr><td><code>--sref</code></td><td>风格代码或参考图链接，<strong>锁画风</strong></td></tr>
+        <tr><td><code>--p</code></td><td>个性化代码，<strong>可叠多个</strong>，叠个人审美偏好</td></tr>
+        <tr><td><code>--raw</code></td><td>减少默认画风干预，更严格遵循提示词</td></tr>
+        <tr><td><code>--c</code></td><td>变化幅度，越大越发散</td></tr>
+        <tr><td><code>--niji 8</code></td><td>Discord 必填；网页端在 Settings 选 niji 8</td></tr>
+      </tbody>
+    </table></div>
+    <div class="toolcard hot">
+      <div class="tc-k">风格锁三件套（可直接沉淀成品牌画风档案）</div>
+      <div class="tc-t">先定码，再出图</div>
+      <ol>
+        <li><strong><code>--sref</code></strong>：把一张满意图的风格码存下来，或直接用参考图提炼</li>
+        <li><strong><code>--p</code></strong>：叠自己的个性化代码（可多个），把「你的口味」固定住</li>
+        <li><strong><code>--raw</code></strong>：需要严格照提示词、不要默认画风掺进来时加</li>
+      </ol>
+      <p>再配合 <strong>Moodboards</strong> 与 <code>--sref random</code> 做变体探索。风格才不飘，比每次重写一堆形容词稳。</p>
+    </div>
+    <h3>Niji V8 变了什么 / 边界在哪</h3>
+    <ul>
+      <li><strong>变好</strong>：迄今最快、原生 HD（网页开关 / Discord <code>--hd</code>）；平衡 Niji 7 审美与 Niji 6 多样性（短提示词更发散、长提示词更稳）；人体比例、眼神光影、手指与持乐器明显改善；线条更利落；<strong>空间位置理解（Spatial Prompting）</strong>与多主体互动升级，短文字渲染小改善 → 单段提示词可出简单多格条漫与三视图</li>
+      <li><strong>边界一</strong>：文字气泡与细节控制不如 GPT Image 2.6 / Nano Banana 2.1 / Seedream 5.5 / Wan 2.7 Image</li>
+      <li><strong>边界二</strong>：三视图的小配饰、口袋、对称图案仍易错，换视角细节会漂 → <strong>只当灵感稿与初版人设</strong>，定稿要改</li>
+      <li><strong>边界三</strong>：它是动漫/插画模型，写实商业摄影（床品窗帘主图那种）不是它的赛道</li>
+    </ul>
+    <h3>多格 / 三视图的可抄写法（把版式当硬约束写死）</h3>
+    <ul>
+      <li><strong>格数 + 排列</strong>：<code>exactly THREE equal wide panels stacked vertically</code> / <code>2 by 2 grid with a clean cross-shaped gutter</code></li>
+      <li><strong>每格内容逐条点名</strong>：第一格…第二格…第三格…</li>
+      <li><strong>一致性锚点</strong>：<code>consistent character design</code>、同一背景/同一道具重复描述</li>
+      <li><strong>去字</strong>：<code>--no text, lettering, speech balloons</code>（要中文气泡就只留一个，明确写 <code>hand-lettered simplified Chinese characters</code>）</li>
+      <li><strong>三视图</strong>：<code>front view, side profile view, and rear full-body view evenly spaced</code> + <code>no text labels</code></li>
+      <li><strong>融进新场景</strong>：拿三视图正面裁切做图像参考，<code>--iw 0.45</code> 控权重，并写「帽顶到鞋底全部入画、人物位于画面下三分之二」</li>
+    </ul>
+  </section>
+
+  <section id="s14" class="reveal">
+    <h2>8.7 Nano Banana 3：拆层 / 透明 / 蒙版 / HEX（2026-12-09 并入）</h2>
+    <p>来源：卡兹克《实测 Nano Banana 3，又一个极致的偏科战神》（公众号·数字生命卡兹克 2026-12-09）。<strong>一手通宵实测</strong>；作者自己承认审美对比四组全输 GPT-image 2.6；价格与额度会变。</p>
+    <p><strong>定位：偏科。</strong>底层基模仍是 <strong>Gemini 3.6 Flash</strong>（连 Gemini 4 都没换），所以<strong>出图审美几乎没提升</strong>；长板全在「把图拆开、理解、编辑」。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>能力</th><th>怎么用</th><th>注意</th></tr></thead>
+      <tbody>
+        <tr><td><strong>图层拆分</strong></td><td>一句话把图拆成 N 个独立图层（背景/主体/文字/小字），<strong>自动补全被遮挡部分</strong>（如被瓶子挡住的字母）；每层保持原画布位置与比例</td><td>复杂场景阴影仍有瑕疵；拆完回 PS 查边缘</td></tr>
+        <tr><td><strong>透明通道 PNG</strong></td><td>直出原生 Alpha：白毛、绒毛、胡须、火焰、镂空机械件</td><td>用白/黑/洋红/荧光绿四背景验一遍再入库</td></tr>
+        <tr><td><strong>精准编辑三档</strong></td><td>① 自然语言 ② 图上画圈画箭头（自动擦掉标记）③ 传 Mask（白=改、黑=保留）</td><td>多轮编辑一致性大幅改善，不再「改一处抖全图」</td></tr>
+        <tr><td><strong>工程化</strong></td><td><strong>HEX 色号</strong>指定品牌色；上传自有字体替换图中字体；8K 超分</td><td>8K 仅 API（约 $0.34/张）；直出 SVG 很弱，别指望</td></tr>
+      </tbody>
+    </table></div>
+    <p>另有 API 专属的<strong>稠密视觉感知</strong>：实例分割（逐颗玉米粒上色）、度量深度（每个像素距相机多少米，可选玻璃前/后）、表面法线（3D 凹凸朝向），一张图变结构化数据。</p>
+    <h3>拆层模板（可直接抄）</h3>
+<pre class="tmpl">将这张图片拆解成 N 个独立图层：
+图层 1：完整的背景，移除所有前景元素，并自然补全被遮挡的区域。
+图层 2：XXX。
+图层 3：XXX。
+图层 4：XXX。
+每个前景图层单独输出为带透明通道的 PNG 图片。
+完整重建被其他元素遮挡的部分，保留原有的材质、色彩、光影和细节。
+所有图层保持与原图相同的画布尺寸、元素位置和比例，确保叠加后尽可能还原原始画面。</pre>
+    <p>两个关键：<strong>明确要求补全被遮挡区域</strong>、<strong>锁定所有图层在原始画布里的位置与大小</strong>；思考等级开高。</p>
+    <div class="warn"><b>分工（评论区共识）：</b>GPT-image 2.6 / MJ 出图，Nano Banana 3 做精修与素材工厂。审美交给前者，拆层、透明、蒙版、改色交给后者。做家纺时尤其值：毛毯绒面、窗帘纱、抱枕流苏这类抠图地狱，直出透明通道最省事。</div>
+  </section>
+
+  <section id="s15" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>Su《第一性原理拆解：生图提示词究竟该怎么写？》(@Sukiea1008, X 2026-08-23, WaytoAGI 飞书转载)</li>
       <li>尹小歪《GPT Image 2.5 夯爆了！30组案例对比即梦5.0 Pro》(2026-09-10, WaytoAGI 飞书转载；修改边界法增量来源)</li>
       <li>海辛和阿文《Seedream 5.5：字节多模态的重要拼图》(公众号 2026-11-09，WaytoAGI 飞书转载；模型选型来源)</li>
       <li>豆包工作《Seedream 5.5 使用指南》(WaytoAGI 飞书转载，2026-11-09 并入；提示词技巧与风格词库)</li>
+      <li>教AI的尹小歪《爆肝跑了100多张图，我拿10个实用场景，测透4款最新生图模型》（公众号·小歪的AI工具箱 2026-11-22，2026-11-23 并入 §8.5；100+ 张图 10 场景同题实测）</li>
+      <li>阿真《实测 Midjourney Niji V8，依旧插画审美天花板》（公众号·阿真Irene 2026-12-02，2026-12-03 并入 §8.6；插画赛道选型 + 风格锁三件套 + 多格/三视图写法）</li>
+      <li>卡兹克《实测 Nano Banana 3，又一个极致的偏科战神》（公众号·数字生命卡兹克 2026-12-09，2026-12-09 并入 §8.7；图层拆分 / 透明通道 / 蒙版编辑 / HEX 与拆层模板）</li>
     </ul>
-  </section>
-
-  <section id="n1" class="reveal">
-    <h2>8.5 四款新版实测：100 张图 / 10 个场景（2026-11-23 并入）</h2>
-<blockquote>来源：教AI的尹小歪《爆肝跑了100多张图，我拿10个实用场景，测透4款最新生图模型》（公众号·小歪的AI工具箱 2026-11-22，WaytoAGI 飞书 X8FAwDOkBi00yokCE8ucGimkndc → obj_token DFAMdiEfGodilLxIg5FcvLZ5nMf，lark-cli 抓取；100+ 张图 10 场景同题实测）。四款同题：Nano Banana 2.1 / GPT Image 2.6 / MiniMax H3 Image / Seedream 5.5。与 §8「三家盲测」互补（那篇比的是审美胜率，这篇比的是<strong>分场景偏科</strong>）。</blockquote>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 电商设计家族 · 生图提示词排查表</p>
-    <p>词条源：concepts(概念库)/电商设计/生图提示词排查表.md（2026-08-24 建条）· 本页生成 2026-11-23</p>
+    <p>词条源：concepts(概念库)/电商设计/生图提示词排查表.md（2026-08-24 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -411,8 +516,10 @@ pre.tmpl {
     <li><a href="#s9">桑老哥直用</a></li>
     <li><a href="#s10">模型选型</a></li>
     <li><a href="#s11">提示词技巧补充</a></li>
-    <li><a href="#s12">来源</a></li>
-    <li><a href="#n1">8.5 四款新版实测：100 张图 / 10 个场景（2026-11-23 并入）</a></li>
+    <li><a href="#s12">8.5 四款新版实测</a></li>
+    <li><a href="#s13">8.6 Niji V8+风格锁</a></li>
+    <li><a href="#s14">8.7 Nano Banana 3</a></li>
+    <li><a href="#s15">来源</a></li>
   </ul>
 </aside>
 </div>

@@ -157,6 +157,7 @@
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-01</span>
+      <span>更新 2026-11-25</span>
       <span>下次复核 2027-03-14</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微笑，示意对AI好好说话的启发式管理"></div>
@@ -445,9 +446,142 @@
     </ul>
   </section>
 
+
   <section id="n1" class="reveal">
-    <h2>7.5 规划/执行分离与五档放手（Antigravity 手册，2026-11-23 并入）</h2>
+    <h2>7A 规划/执行分离与五档放手（Antigravity 手册，2026-11-23 并入）</h2>
+<blockquote>编号用 7A/7B：§7 的子节已占到 7.6，这两节是顶层补充，不占用子节号，也不顺延后面的 §8/§9（账本里有大量「§9 实战」的历史引用）。</blockquote>
 <blockquote>来源：知识猫《别再把 Google Antigravity 当编辑器了：保姆级实战手册》（X @GeekCatX 2026-11-21，WaytoAGI 飞书 CplXwpa4tiRbVrkgAGqcwSC3npO → obj_token HANedCh8hoCb6GxkNyVc4adcn8d，lark-cli 抓取）。官方数据（Terminal-Bench 4.1）：Orchestrator 模式成功率接近单用旗舰模型，<strong>少用 24% 额度、快 19%</strong>。</blockquote>
+<h3>规划模型 + 执行模型，中途可以交接</h3>
+<p>不是"按第一句话猜难度"的路由器，而是<strong>任务中途来回交接</strong>：</p>
+<ol><li>每条消息先交<strong>规划模型</strong>（只读探索、写计划，不改文件）</li><li>再交<strong>执行模型</strong>（改文件、跑测试）</li><li>执行模型卡壳（同一验证连续失败两次 / 接口行为不符 / 遇到未覆盖的设计选择）→ <strong>自动把接力棒交回规划模型修计划</strong></li></ol>
+<p>→ 这是 循环工程"同一前提连错两次就停"的工程实现：<strong>停的不是整件事，是把控制权换回上一层</strong>。</p>
+<h3>五档放手阶梯（按你放手的程度选，不是按工具选）</h3>
+<p>档 ｜ 形态 ｜ 什么时候用</p>
+<p>1 ｜ 直接对话 ｜ 小任务，边看边调</p>
+<p>2 ｜ <strong>先规划再干</strong>（/plan + 只问一个关键问题并给推荐答案） ｜ 需求模糊，先把坑问透</p>
+<p>3 ｜ <strong>目标驱动</strong>（/goal：写死"怎样算做完"，不中途求确认） ｜ 验收标准可写清</p>
+<p>4 ｜ 定时任务（cron / 周期自动化） ｜ 周报、巡检、晨检</p>
+<p>5 ｜ 云端 / SSH 远程（合盖继续跑） ｜ 长任务不占本机</p>
+<p><strong>配套两条</strong>：① <strong>/learn</strong>——把本次会话里纠正过的偏好提成永久规则（<strong>批准才写入</strong>，与"复盘写回规则"同源）② <strong>无头模式要预放行</strong>：脚本跑 <code>agy -p</code> 时没人点确认，需在 settings 的 <code>permissions.allow</code> 里写死具体命令（如 <code>command(git status)</code>），别用 <code>--dangerously-skip-permissions</code> 图省事。</p>
+<h3>蜂群 /swarm 的结构（难用 boost，大用 swarm，长用 teamwork）</h3>
+<ul><li><strong>协调者</strong>：当前对话变总指挥，<strong>不写业务代码</strong>，只拆活派活、随时能回你</li><li><strong>具名 worker + 独立 worktree</strong>：各管自己那块文件，不撞车；<strong>没活干时休眠不烧 token</strong></li><li><strong>@verifier 独立把关 + @monitor 沉默监工</strong>：每 2–4 个 worker 配一个 verifier 审 diff、跑测试、打回返工</li><li><strong>共享留言板 Board</strong>：谁 @ 了谁全程可回放</li></ul>
+<p>→ 与本文 §5「组不组队」的四条判据一致：<strong>分工按文件边界切、验收独立、交流留痕</strong>。</p>
+  </section>
+
+  <section id="n1b" class="reveal">
+    <h2>老金教程：实操层六条（2026-11-25 并入）</h2>
+<blockquote>来源：老金《Gemini再次伟大！Antigravity 从 0 到 1 使用教程》（公众号·老金带你玩AI 2026-11-25，WaytoAGI 飞书 AEUFwLGLXiWGfxkzVx4c6eo5nzD → docx AjjRdxprOoXHIwxyG1mc8ENbnyg，lark-cli 抓取）。注意：界面与额度随谷歌规则变；「Carbon 下放 Pro」是作者截图实证，非官方公告。</blockquote>
+    <ol class="crit">
+      <li><strong>Carbon 已下放 Pro</strong>（修正 11-23 记录）：Pro 账号模型菜单可选中 Gemini 4 Carbon Medium（带 Low / Medium / High 思考档）。三档选型：<strong>Hydrogen</strong> 改文案 / 补简单测试等杂活 → <strong>Neon</strong> 跨几个文件找原因、梳理改动 → <strong>Carbon</strong> 最复杂的活。</li>
+      <li><strong>编排可手动指定</strong>：Settings → Models → Orchestrator Settings，<strong>规划模型与执行模型分开选</strong>（示范 Neon 规划 + Hydrogen 执行）。比「自动交接」多一个人工指定入口。</li>
+      <li><strong>/browser 固定句式</strong>（可以直接抄）：
+        <pre><code>/browser 打开 【地址】。
+【做什么或测什么】
+哪一步没过，就告诉我卡在哪一步，并留一张截图。</code></pre>
+        主对话模型做决策，<strong>实际点网页的是 Flash 浏览器子代理</strong>（省额度）；多标签页可各跑各的；点错按底部 Stop 接管；改完代码能回同一页面复查。</li>
+      <li><strong>swarm 前置</strong>：开之前写明<strong>谁只读、谁能改哪份文件</strong>；作者原话「没有详细计划，它可能会疯狂输出垃圾」；卡在依赖上切 Graph 看谁在等谁。</li>
+      <li><strong>验收可复用</strong>：/run-workflow 先出步骤 → <strong>人批准再跑</strong> → 长期留用写进项目 <code>.agents/skills</code>，下次按名字调用（同 Skills 的资产化思路）。</li>
+      <li><strong>远程两档边界</strong>：<strong>Remote Control</strong>（手机接续，电脑要开着，能看到本地改动与任务）vs 云端 <strong>Remote Agents</strong>（电脑关了也能跑，但<strong>只用你交的仓库与资料——本机未提交文件、本地预览不跟过去</strong>）；SSH Host 的「本地地址」指那台 Linux，别拿本机页面当预览。</li>
+    </ol>
+    <div class="warn"><b>附：GUI 登录转圈而 CLI 正常的根因</b>——Antigravity 是 Electron 应用，主进程 Node.js 的 fetch <b>忽略系统 HTTP 代理</b>直连；CLI 走 Python 库会读代理环境变量。所以这不是账号或网络「坏了」，是代理没被 GUI 认。</div>
+  </section>
+
+  <section id="n2" class="reveal">
+    <h2>7B 多模型协同：主控三条件与派活判据（卡兹克，2026-11-23 并入）</h2>
+<blockquote>来源：卡兹克《毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的》（公众号·数字生命卡兹克，桑老哥 2026-11-23 贴全文，含 634 条留言；未取原链）。三家性格评测为作者个人体感、无数据；调度规则摘自其公开的 CLAUDE.md，文末明说可复制即用。注意：这套规则的<strong>前提是他有三家稳定订阅</strong>，桑老哥没有——所以别抄"谁站中间"，抄判据。</blockquote>
+<h3>四条判据</h3>
+<p><strong>① 主控（中间人）要同时满足三条件</strong>：能听懂人话 + 智力和主动性够 + <strong>严谨到能验收</strong>。</p>
+<p>为什么不让最会聊的 Gemini 当主控——主控要自己查代码、跑命令、调工具、读别人交回的东西、在自信满满的建议里分清真知灼见和看错的。<strong>只会给情绪价值不够</strong>，就像让一个特别会说的同事当项目负责人，会上听得很爽，执行未必到最高分。</p>
+<p><strong>② 独立出方案，不给草稿</strong>。给副手的是"我的原话和必要背景"，<strong>不是主控的草稿和倾向</strong>。先给草稿就同质化了；两份独立方案"几乎每次都会有对方没想到的地方"。这是 AI确认偏误 的工程解法。</p>
+<p><strong>③ 派活的沟通成本比活大就不派</strong>。派一次 = 写清任务 + 对方读懂 + 交回后读 diff + 自己再跑测试。五分钟能改完的错别字不开会。→ 与 §6「小任务别绕主 Bot」同一条。</p>
+<p><strong>④ 审查分两级，最多两轮</strong>。只有<strong>算错钱、丢数据、越权、发错消息、让发布出事故</strong>这种、且说得出怎么发生的，才挡上线；其余只算建议。两轮不过就弹卡片找人定。审查深度也分级：碰钱、权限登录、对外发消息、往外部写数据的文件才深审。</p>
+<p>（起因：一个合并请求被 GPT 连退三轮 12/10/8 条，后两轮 18 条基本是第一轮的延伸，很多要好几件事凑巧同时发生才出现。）</p>
+<h3>原文规则摘录（供抄句式，条件是他的）</h3>
+<p><strong>派活与独立出方案</strong></p>
+<pre><code>- 只把接口已经定死、和页面无关的独立模块（成块的后端、算法、数据处理、性能）交给本机的 Codex 写，你定接口和验收标准。修改、修审查发现、几十行的改动、要和页面来回对接口的功能自己做。
+- 大方案自己出一份，同时用 agy-ask &lt;目录&gt; "任务" 让 Gemini 独立出一份，放后台跑；只给它卡兹克的原话和必要背景，不给自己的草稿和倾向。小事自己想清楚就做。
+- 两份由你合并：有分歧以代码和线上数据为准，它标"推测"的先核实；合成一份给他，写明两份一致的、采纳了 Gemini 的、不采纳的和理由；两边都有道理、定不下来的原样摆给他拍板。</code></pre>
+<p><strong>派出去之后谁负责什么</strong></p>
+<pre><code>- 不直接调 codex exec：它默认完全访问。
+- 装依赖、联网测试、提交推送由你做。它只看得到任务和工作树，接口、验收标准、要一起改的同类都写进任务。
+- 交回后你读 diff、自己跑测试。</code></pre>
+<p><strong>请副手当文案/交互顾问</strong></p>
+<pre><code>- 界面文案和交互自己先做一版，再用 agy-ask 请 Gemini 当顾问改一遍：给它这一页是给谁用的、要让人做成什么、现在的文案和交互；它的修改由你对照功能实际怎么用核实后采纳。只改几个字的不用。</code></pre>
+<p><strong>先问清单（清单之外直接做）</strong></p>
+<pre><code>- 先问清单：删数据、停服、花钱、对外发消息（他之外有人会收到的都算）、改产品方向、新建或轮换密钥、修改权限。清单之外直接做。
+- 要问就先做完不依赖它的部分，再一次问清：要定什么、你推荐哪个、各选项的后果；能做出样子的先做给他看。</code></pre>
+<p><strong>汇报</strong></p>
+<pre><code>- 汇报简短，先说做成了什么、使用者会看到什么变化，不写命令和排查过程；数字、日期和线上状态都要是这次核对过的。</code></pre>
+<h3>边界</h3>
+<ul><li><code>agy-ask</code> / <code>codex-worker</code> 两个脚本<strong>没开源</strong>，实现学不到，只能借结构</li><li>"浏览器全交给 Codex"是他个人身体条件（不方便操作浏览器），<strong>不是通则</strong></li><li>三家性格是体感：说 Gemini 幻觉最强、GPT 不会反过来质疑你，都无数据</li><li><strong>这套规则本身是 Claude 帮他写的</strong>——见 出稿评审分离法「自指风险」</li></ul>
+  </section>
+
+  <section id="n3" class="reveal">
+    <h2>7C 拆不拆子智能体：2026 年底的反向刻度（AIE 上海 2026-11 并入）</h2>
+<blockquote>来源：iaiuse《你给 AI 加的「聪明设计」，可能正在拖累它》【AIE 观察 01】（2026-11-28，AIE Shanghai 2026 一线复盘）。与本节前半段（「该拆就拆」）互为反向刻度，两条一起看才不跑偏。</blockquote>
+    <div class="headline">
+      <p class="hl-n"><span class="num">80%</span> → <span class="num">100%</span></p>
+      <p class="hl-d">Vercel d0 删掉约 80% 专用工具、只留沙箱一个通用 bash：准确率 80%→100%、快 3.5 倍、Token 降 37%</p>
+    </div>
+    <h3>三条反向证据</h3>
+    <ol class="crit">
+      <li><strong>Anthropic 自己给多智能体降温</strong>：Sub-Agent 是 Anthropic 带火的，但他们近期公开提醒——<strong>一个足够强的单一 Agent，表现常常超过精巧设计的多智能体系统</strong>。MiniMax 自测同样结论：盲目多开子智能体，很多时候只换来白烧 token。</li>
+      <li><strong>Cognition 划界（《Don't Build Multi-Agents》）</strong>：拆多 Agent 最怕两件事——<strong>上下文不完整</strong>、<strong>动作背后的隐性架构决策</strong>。每个子 Agent 只盯局部，各自在命名风格 / 边界处理 / 数据结构上做互不兼容的假设，拼起来必然支离破碎。</li>
+      <li><strong>结论</strong>：多 Agent 只适合<strong>只读信息搜集</strong>；涉及核心决策与代码写入，必须收口到<strong>单线程主循环</strong>。</li>
+    </ol>
+    <div class="judge">
+      <b>判据更新：</b>以前问「要记的东西重不重叠」（第 5 节）；现在再加一问——<b>这个子 Agent 负责的部分，是不是「只读搜集」？</b>是 → 可以拆；要写决策 / 写代码 → 别拆。
+    </div>
+  </section>
+
+  <section id="n4" class="reveal">
+    <h2>7D 编排器 vs harness：四层与两条省 token 手法（Erwin，2026-11-30 并入）</h2>
+<blockquote>来源：Erwin《如何从零构建多智能体编排器》（X @ErwinWu000 2026-11-30，WaytoAGI 飞书 wiki Msu1wKdWBikazRkgldPcK6FhnQf → docx UDhfdL4wCo8xkGxMnyMcvQXHn5c）。拆的是 T3 Code 与 Orca 的真实架构；作者自述拆解，未附源码或实测。</blockquote>
+    <h3>两个词要分开</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>词</th><th>是什么</th><th>关键判断</th></tr></thead>
+      <tbody>
+        <tr><td><strong>harness（运行框架）</strong></td><td>模型周围的原生执行环境：工具链、提示词格式、agent 循环</td><td><strong>要发挥模型能力，原生 harness 通常最好</strong>——模型正是针对那套循环与工具格式后训练的</td></tr>
+        <tr><td><strong>编排器</strong></td><td>不取代 harness，而是<strong>包装多个彼此隔离、互不知晓的 harness，把它们变成团队</strong></td><td>单 harness 内跑多模型相对简单；编排器解决的是<strong>跨 harness 协作</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>把不同提供商的 harness 放上同一张桌子，会出现四个工程问题：<strong>能力注入</strong>（模型怎么知道自己在编排器里、能召唤别人）、<strong>智能体间通信</strong>（没有直连管道，消息怎么传）、<strong>状态与容错</strong>（崩了怎么保住全局状态）、<strong>上下文交接</strong>（各自隔离的会话，怎么不丢历史与缓存）。</p>
+    <h3>一、能力注入：MCP vs CLI + Skill</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>维度</th><th>MCP</th><th>CLI + Skill</th></tr></thead>
+      <tbody>
+        <tr><td>调用可靠性</td><td><strong>高</strong>（schema 进 API 原生 tools 参数，约束解码兜底）</td><td>中（手工拼 shell，易记错标志位、跳过手册凭记忆猜）</td></tr>
+        <tr><td>流水线编排</td><td>弱（每次调用独立往返）</td><td><strong>强</strong>（一次 Bash 里可 <code>git diff → jq → for</code> 扇出多个子任务）</td></tr>
+        <tr><td>集成成本</td><td>中（部分 agent 需插件或手动接线）</td><td><strong>很低</strong>（能跑终端就能加入）</td></tr>
+        <tr><td>上下文开销</td><td><strong>更高</strong>（全部工具 schema 预加载，<strong>不发任务也交 token 税</strong>）</td><td><strong>低</strong>（按需加载）</td></tr>
+      </tbody>
+    </table></div>
+    <p>→ 这条解释了「工具挂多了变慢变贵」的机制。</p>
+    <h3>二、通信：RPC 执行树 vs 持久化信箱</h3>
+    <ul>
+      <li><strong>RPC 执行树</strong>（T3 Code）：协调者调委派工具拿线程句柄、异步等结果。简单，但 worker 遇到问题<strong>必须中断交回协调者</strong>；协调者沦为消息中继、主线程上下文膨胀，且 <strong>worker 之间不能直接通信</strong>。</li>
+      <li><strong>持久化信箱队列</strong>（Orca，Actor 模型）：每个 agent 有收件箱、可就地挂起，收到消息再唤醒。真双向异步 + 点对点，代价是编排器要接管路由 / 排队 / 挂起 / 唤醒。</li>
+      <li>附：前沿原生 harness 也在向信箱靠拢——Claude Code 的 Agent Teams 用<strong>本地 JSON 收件箱文件</strong>、Codex Multi-Agent V2 用<strong>进程内存队列</strong>、Orca 用 <strong>SQLite</strong>。</li>
+    </ul>
+    <h3>三、容错：两种防线（不是二选一）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>阶段</th><th>手法</th><th>防什么</th></tr></thead>
+      <tbody>
+        <tr><td>派发<strong>前</strong></td><td><strong>事务性发件箱</strong>：状态更新与待派发命令在同一数据库事务提交，后台循环扫描执行</td><td>「库里标了运行中、进程却没起来」的僵尸任务</td></tr>
+        <tr><td>派发<strong>后</strong></td><td><strong>Task 与 Dispatch 分离</strong>：每次重新派发生成新 Dispatch ID，陈旧 worker 带过期 ID 回报直接丢弃</td><td>超时重派后旧 worker 复活、覆盖新结果</td></tr>
+      </tbody>
+    </table></div>
+    <p>生产级往往两者都要：发件箱重试本身可能产生重复派发，Dispatch ID 是天然的第二道防线。</p>
+    <h3>四、上下文交接：双层账本 + 增量同步（最可抄）</h3>
+    <p>切模型时最朴素的做法是<strong>新开会话重放全部轮次</strong>，两个坏处：① 之前那个模型的提示词缓存全失效，重付全价；② 它通过工具调用看过的文件内容全没了，要重读代码库。解法拆两层：</p>
+    <ul>
+      <li><code>AppThread</code>：面向用户的<strong>完整账本</strong>（第 1—6 轮全记）</li>
+      <li><code>ProviderThread</code>：每个底层 harness 的<strong>原生会话 ID</strong> + <strong>游标</strong>（已同步到第几轮）</li>
+    </ul>
+    <p>切回时查表：发现「该会话已同步到第 3 轮」，就<strong>复用原会话、只追加第 4—5 轮的增量</strong>。注意缓存 TTL 通常几分钟到一小时，隔太久增量也没用。</p>
+    <div class="judge">
+      <b>桑老哥怎么用：</b>最高价值一条——在 Claude Code / ZCode / OpenCode / Lobe 之间搬上下文，<b>每次整段重贴就是「最朴素做法」</b>（缓存全废 + 文件白读）；改成「接上一轮，差异是 X、Y」，只补增量。工具别挂太多：MCP 是全程 token 税，低频工具用完就摘。判「要不要自己造编排器」：先看现有 harness 够不够，单 harness 内跑多模型本来就简单，跨 harness 才需要编排器；你现有「人工编排」（通气站 + 交接说明）够用就不必造。
+    </div>
   </section>
 
   <section id="s11" class="reveal">
@@ -474,7 +608,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · Agent自动化家族 · Agent组队机制</p>
-    <p>词条源：concepts(概念库)/Agent与自动化/Agent组队机制.md（2026-09-01 建条）· 本页生成 2026-11-23（2026-10-27 补节 · 2026-11-07 补 Super-agent 节 · 2026-11-17 补实战节）</p>
+    <p>词条源：concepts(概念库)/Agent与自动化/Agent组队机制.md（2026-09-01 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -494,7 +628,11 @@
     <li><a href="#s8c">实战：5 个团队 · 7 条坑</a></li>
     <li><a href="#s9">桑老哥直用</a></li>
     <li><a href="#s10">前提与局限</a></li>
-    <li><a href="#n1">7.5 规划/执行分离与五档放手（Antigravity 手册，2026-11-23 并入）</a></li>
+    <li><a href="#n1">7A 规划/执行分离与五档放手</a></li>
+    <li><a href="#n1b">老金教程：实操层六条</a></li>
+    <li><a href="#n2">7B 多模型协同：主控三条件与派活判据</a></li>
+    <li><a href="#n3">7C 拆不拆子智能体</a></li>
+    <li><a href="#n4">7D 编排器 vs harness</a></li>
     <li><a href="#s11">关联词条</a></li>
     <li><a href="#s12">来源</a></li>
   </ul>

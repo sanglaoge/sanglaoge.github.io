@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI UGC广告视频工作流 · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：AI视频制作 · 炭黑（片场与剪辑） ---- */
+:root {
+  --fam:#27272a; --fam-deep:#18181b; --fam-soft:#f4f4f5; --fam-line:#d4d4d8;
+}
+/* ---- 页面专属：流程布局 ---- */
+.pipe { display:grid; gap:10px; margin:16px 0; }
+.pipe .p-step {
+  border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 14px; background:var(--g0);
+  display:grid; grid-template-columns:30px 1fr; gap:10px;
+}
+.pipe .p-no {
+  width:24px; height:24px; line-height:24px; text-align:center; border-radius:4px;
+  background:var(--fam); color:#fff; font-weight:700; font-size:12.5px;
+}
+.pipe .p-t { font-weight:700; color:var(--ink); font-size:15.5px; }
+.pipe .p-d { font-size:14.5px; color:var(--ink-soft); margin-top:3px; }
+
+.warn {
+  border-left:4px solid #d97706; background:#fffbeb;
+  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
+  color:#78350f; font-size:15.5px;
+}
+.warn b { color:#92400e; }
+
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">AI视频制作</span><span class="sep">›</span>
+    <span class="here">AI UGC广告视频工作流</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><span class="sep">·</span><a href="/html/">文稿室</a><span class="sep">·</span><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main-col" id="top">
+
+  <div class="entry-head">
+    <p class="kicker">AI视频制作 · 口播带货片</p>
+    <h1>AI UGC广告视频工作流</h1>
+    <div class="entry-meta">
+      <span class="st st-ok">稳定</span>
+      <span>建条 2026-12-07</span>
+      <span>下次复核 2027-06-07</span>
+    </div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌，示意把产品摆到镜头前讲清楚"></div>
+  </div>
+
+  <section id="s1" class="reveal">
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      真人感不是靠"真实感、8K、电影级"堆出来的，是靠一张真人参考图 + 保留瑕疵。
+    </blockquote>
+    <p>整套流程 7 步，每一步都有明确的产物，人可以只做决定、不做手工。它的价值不在"能生成视频"，在<strong>把生成拆成可验收的七步</strong>：出问题能定位到哪一步。</p>
+    <p>典型成片：30 秒左右，一个人对着手机镜头讲产品——吐槽旧办法 → 拿出新方案 → 讲体感 → 口味收尾。</p>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>七步流水线</h2>
+    <div class="pipe">
+      <div class="p-step"><div class="p-no">01</div><div><div class="p-t">台词脚本</div><div class="p-d">四段式口播稿。先调研：卖什么 / 卖给谁 / 现在用什么替代 / 对替代品最不满什么。</div></div></div>
+      <div class="p-step"><div class="p-no">02</div><div><div class="p-t">参考角色</div><div class="p-d">350—450 词英文摄影提示词。Pinterest 搜 "Get Ready with Me" 找真人自拍 → 让 AI 反推（还原任务，不是创作）。</div></div></div>
+      <div class="p-step"><div class="p-no">03</div><div><div class="p-t">定妆母图</div><div class="p-d">9:16、2K 人物图。Nano Banana Pro 跑 2—3 张，选最自然的一张；后面所有首帧都从它出发。</div></div></div>
+      <div class="p-step"><div class="p-no">04</div><div><div class="p-t">视频脚本</div><div class="p-d">分镜表（A-roll / B-roll）。美式口语、每秒约 20 字符、要求 "Yapper" 风格（对镜头喋喋不休、动作随意）。</div></div></div>
+      <div class="p-step"><div class="p-no">05</div><div><div class="p-t">首帧</div><div class="p-d">每镜一张首帧：母图 + 产品图。Muse 单段约 10 秒，所以必须按镜头拆。</div></div></div>
+      <div class="p-step"><div class="p-no">06</div><div><div class="p-t">出片</div><div class="p-d">每镜一段视频。Muse 一条消息最多 6 条；muse2api 把 Muse 变接口，单账号并发可调到 6。</div></div></div>
+      <div class="p-step"><div class="p-no">07</div><div><div class="p-t">剪辑</div><div class="p-d">Hypit（无时间轴，剪辑写成文本文件）；剪辑点按台词锚定，不按秒。</div></div></div>
+    </div>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>四段台词结构（可直接套）</h2>
+    <table class="tbl">
+      <thead><tr><th>段</th><th>时长</th><th>作用</th><th>写法</th></tr></thead>
+      <tbody>
+        <tr><td><strong>吐槽痛点</strong></td><td>~7s</td><td>先骂大家正在用的老办法</td><td>"别再买玻璃罐海藻胶了，一股海水味，两周就发霉"</td></tr>
+        <tr><td><strong>换新方案</strong></td><td>~9s</td><td>拿出自己的产品，说清它解决什么</td><td>不用吞大药丸、没海腥味、几秒冲开</td></tr>
+        <tr><td><strong>讲体感</strong></td><td>~9s</td><td>第一周的真实感受 + 一个可验证的细节</td><td>"午饭后轻快多了，每条含 90+ 海洋矿物质"</td></tr>
+        <tr><td><strong>口味收尾</strong></td><td>~7s</td><td>降低决策门槛</td><td>"喝起来像新鲜芒果、零糖；你家补剂吃灰就试试"</td></tr>
+      </tbody>
+    </table>
+    <p>结构本质：<strong>先站到用户那边骂旧方案，再把自己变成"更好的替代品"</strong>。不是念卖点。</p>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>三个可迁移的机制（比工具更重要）</h2>
+    <h3>参考真图 + 保留瑕疵</h3>
+    <ul>
+      <li>先找 5—10 个"一看就是同一张照片"的细节，篇幅优先给它们。</li>
+      <li>按顺序过：人物 → 头发妆容 → 身材服装 → 姿势 → 相机 → 构图场景 → 光线色彩 → <strong>瑕疵</strong>。</li>
+      <li><strong>真实感主要来自瑕疵：</strong>碎发、轻微模糊、衣服褶皱、杂物、不平整表面——要保留。</li>
+      <li>不猜年龄、种族、相机型号、看不见的文字；不美化、保留不对称。</li>
+    </ul>
+
+    <h3>剪辑按台词锚点，不按秒</h3>
+    <p>文件里写"说到 <em>over 90 ocean minerals</em> 时弹标签"，而不是"第 18.5 秒"；WhisperX 把口播对齐到每个英文单词，时间自己算。</p>
+    <p>好处：换开头、改语速、删一句，锚点自动跟着走；不用在时间轴上重新对字幕。</p>
+
+    <h3>审片校准（自我改进的片场版）</h3>
+    <ul>
+      <li>你每提一条意见 → 记成一条规则（my-rules.md）。</li>
+      <li>某一步<strong>连续 2 条片子没出现新规则</strong> → 这一步改成"自审"：它按清单自查、修好，只汇报结果。</li>
+      <li>你否决一次自审结果 → 这一步退回"刚开始"。</li>
+    </ul>
+    <p>跟「个人Agent操作系统」的"技能越跑越准"是同一套，只是判据从"通过率"换成"连续两条没新意见"。</p>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>工具链与限制</h2>
+    <table class="tbl">
+      <thead><tr><th>工具</th><th>作用</th><th>限制</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Muse</strong>（Meta，免费）</td><td>出真人感视频</td><td>单段约 10 秒；一条消息最多 6 条；无公开 API</td></tr>
+        <tr><td><strong>Nano Banana Pro</strong></td><td>生图（母图 / 首帧）</td><td>作者口径效果最好；可换其他支持参考图编辑的模型</td></tr>
+        <tr><td><strong>muse2api</strong>（开源）</td><td>把 Muse 变接口</td><td>需账号；默认单并发，作者改到 6</td></tr>
+        <tr><td><strong>Hypit</strong>（开源）</td><td>代码剪辑</td><td>另装；无时间轴，剪法写在文本里</td></tr>
+      </tbody>
+    </table>
+    <p><strong>手动模式：</strong>不配任何 API，在网页上逐步做，适合先跑通再自动化。</p>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>风险与合规（做电商素材必须先看）</h2>
+    <table class="tbl">
+      <thead><tr><th>风险</th><th>说明</th><th>怎么办</th></tr></thead>
+      <tbody>
+        <tr><td><strong>肖像权</strong></td><td>用真人自拍当参考、生成"同一个人"用于商用</td><td>用授权模特图，或生成后做足够区分；别直接拿网红照片</td></tr>
+        <tr><td><strong>广告宣称</strong></td><td>"90+ 矿物质""感觉更轻""零糖"在美区受 FTC 与平台政策约束</td><td>只写可证实的事实；体感类加限定语；保留检测报告</td></tr>
+        <tr><td><strong>AI 未标注</strong></td><td>以假乱真 UGC 不标 AI，平台可能限流/判违规</td><td>按平台要求标注；投放前查最新政策</td></tr>
+        <tr><td><strong>产品穿帮</strong></td><td>包装变形、文字变、镜像</td><td>提示词写 PRODUCT LOCK；每段抽帧和产品图拼对比图检查</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>对桑老哥</h2>
+    <ul>
+      <li><strong>最直接用法：</strong>家纺单品的 15—30 秒 UGC 测试片——"旧被子闷/跑绒/难洗" → "换了这款" → "睡一周的感受" → "好洗好收纳"。</li>
+      <li><strong>先做 15 秒、一个镜头：</strong>只验"人脸像不像真人、产品有没有穿帮"，别一上来做 30 秒八镜头。</li>
+      <li><strong>手动模式起步：</strong>Skills 已装 skills测评，说「我要做一条 UGC 视频」会按七步引导；先不配 API。</li>
+      <li><strong>别碰的：</strong>直接拿达人/网红照片当参考；未标注 AI 就投沃尔玛/亚马逊。</li>
+    </ul>
+    <div class="warn"><b>分工：</b>「视频生成提示词」讲单段提示词怎么写，本条讲整条片子怎么拆、怎么验收。</div>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="./视频生成提示词.html"><span class="rel-t">视频生成提示词</span><span class="rel-d">单段提示词的结构与参数；本篇管整条流水线与验收</span></a>
+      <a href="./AI短剧制作流水线.html"><span class="rel-t">AI短剧制作流水线</span><span class="rel-d">剧情类多镜头生产；本篇是口播带货类，节奏与结构不同</span></a>
+      <a href="../08-ecomm/生图提示词排查表.html"><span class="rel-t">生图提示词排查表</span><span class="rel-d">图不对时查哪里；本篇的"参考图反推"是它的上游</span></a>
+      <a href="../03-agent/个人Agent操作系统.html"><span class="rel-t">个人Agent操作系统</span><span class="rel-d">审片校准＝技能自我改进的片场版</span></a>
+      <a href="./AI短剧剧本写法.html"><span class="rel-t">AI短剧剧本写法</span><span class="rel-d">剧本结构；本篇的四段式是广告口播的对应物</span></a>
+    </div>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>弗里《用 Meta 免费的 Muse，做出分不清真假的 AI UGC 视频：完整工作流 + Skills 开源》（X @0xEcho99 2026-12-05；WaytoAGI 飞书 wiki → docx，2026-12-07 讲解）</li>
+      <li>开源仓库：github.com/Frio99/muse-ugc-skills（2026-12-07 装入 skills测评/.claude/skills/，含 muse-ugc-video 与 photo-reverse-prompt，未实测）</li>
+      <li>提示：效果为作者自述、无对比实验；工具与平台政策会变，当方法线索用，商用前自行核合规。</li>
+    </ul>
+    <p>词条源：concepts(概念库)/AI视频制作/AI UGC广告视频工作流.md（2026-12-07 建条）· 本页生成 2026-12-11</p>
+  </section>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">七步流水线</a></li>
+    <li><a href="#s3">四段台词结构</a></li>
+    <li><a href="#s4">三个可迁移机制</a></li>
+    <li><a href="#s5">工具链与限制</a></li>
+    <li><a href="#s6">风险与合规</a></li>
+    <li><a href="#s7">对桑老哥</a></li>
+    <li><a href="#s8">关联词条</a></li>
+    <li><a href="#s9">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -297,6 +297,37 @@
     <blockquote>例：<code>/compact 保留架构结论和已修改文件清单，丢弃前期试错日志，接下来补集成测试</code></blockquote>
   </section>
 
+  <section id="n2" class="reveal">
+    <h2>压缩的代价（2026-11-23 并入）</h2>
+    <p>来源：DSH 插件盘点（卡兹克）。作者实测把 35 万 token 历史压成 1.3 万摘要（只剩 3.8%），摘要可恢复、要细节时只展开那一段。但评论区两条反对要一起记：</p>
+    <ol>
+      <li><strong>压缩会破坏缓存结构</strong>——真正省钱靠的是缓存命中，一压缩缓存失效，可能省了上下文、赔了缓存</li>
+      <li><strong>可能反复压缩膨胀</strong>，触发更多工具调用</li>
+    </ol>
+    <blockquote>压缩是工具不是默认动作。动手前先问一句——这东西能不能落盘成文件？状态写进 md，换个 agent 也能接，比在窗口里反复压更稳。</blockquote>
+  </section>
+
+  <section id="n3" class="reveal">
+    <h2>2026-11 更新：上下文当「物理内存」管</h2>
+    <p>来源：iaiuse《你给 AI 加的「聪明设计」，可能正在拖累它》【AIE 观察 01】（2026-11-28）。三条实测证据 + 三个高杠杆旋钮，把上面的判断补硬。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>证据</th><th>出处</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lost in the Middle</strong></td><td>斯坦福 Nelson F. Liu / Percy Liang，TACL 2024</td><td>长文本呈 <strong>U 型曲线</strong>：开头结尾抓得准，关键事实一旦埋进中段，准确率立刻滑坡</td></tr>
+        <tr><td><strong>Context Rot</strong></td><td>Chroma 2025-07 测 18 个前沿模型</td><td><strong>100% 的模型都随输入变长静默衰减</strong>——不报错，却在噪音稀释下悄悄忘掉早期约束</td></tr>
+        <tr><td><strong>Attention Budget</strong></td><td>Anthropic《Effective Context Engineering for AI Agents》</td><td>上下文是<strong>有限注意力预算</strong>，应始终维护「最小的高信噪比 token 集」</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>KV-Cache 从「省钱技巧」升级成「头号工程指标」</strong>：Manus 首席科学家季逸超实测，多步 Agent 循环里<strong>输入:输出 token 常达 100:1</strong>，命中缓存价约为未命中的 1/10。所以 Manus 把 KV-Cache 命中率当生产级 Agent 的第一指标，死守「从第 0 个 token 起的稳定前缀」——<strong>别在前缀里插每秒在变的时间戳，别中途动态增删工具清单</strong>（一改就整锅缓存作废）。</p>
+    <h3>三个高杠杆旋钮（拆掉多余编排后，力气砸这三处）</h3>
+    <ol>
+      <li><strong>工具别全塞，按需翻菜单</strong>：MCP 动态加载会让清单抖动、击穿前缀缓存。MiniMax 用 Connector CLI 做渐进式披露；Stripe 的 Toolshed 约 500 个工具，每次任务前用确定性蓝图<strong>裁到约 15 个</strong>。工具瘦身后可上 PTC（编程工具调用）——让模型写脚本进沙箱并发跑完，只回传结果。</li>
+      <li><strong>脑手分离</strong>：云端 Harness 当「脑」管规划与验收，中间层把任务树/计划表/会话历史/文件状态<strong>持久化落盘</strong>，底层「手」按场景分流（本地资料用本机、重活给远端沙箱）。日志进主 Agent 视野前先过<strong>预算闸门</strong>（分段/截断/压缩），旧日志留外存按需回溯。实测：单张 H100 算子优化连跑 22 小时；宝可梦探索 3,000+ 轮、600 万 token 走完三分之二主线。</li>
+      <li><strong>熔断上限</strong>：Stripe 的 CI 报错自动修复<strong>最多重试 2 轮</strong>，修两次不过立刻熔断交人——不让 Agent 在死循环里空烧账单。</li>
+    </ol>
+    <div class="warn"><b>反面教材：</b>Manus 有位同事一个月烧 <span class="num">10 万美元</span> token，全程只对 AI 喊「继续」。与「脏活派 Subagent」不冲突——脏活要派，但方案与验收仍归人。</div>
+  </section>
+
   <section id="s13" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -306,6 +337,8 @@
       <a href="../01-ai/Tokenmaxxing.html"><span class="rel-t">Tokenmaxxing</span><span class="rel-d">家族：钱怎么省（反面教材）</span></a>
       <a href="../01-ai/提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">上游：怎么问才答得好</span></a>
       <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">下游：上下文喂好的循环自己跑</span></a>
+      <a href="../01-ai/推理两段式（Prefill 与 Decode）.html"><span class="rel-t">推理两段式（Prefill 与 Decode）</span><span class="rel-d">为什么前缀稳定能吃到缓存</span></a>
+      <a href="../01-ai/演示优于描述.html"><span class="rel-t">演示优于描述</span><span class="rel-d">把上下文从「说」换成「给看」</span></a>
     </div>
   </section>
 
@@ -318,12 +351,13 @@
       <li>Shen《MCP vs Skill vs CLI：AI Agent 上下文管理的本质与实践》（shens.blog 2026-03-19，<a class="ext" href="https://shens.blog/posts/202603/mcp-skill-cli/" target="_blank" rel="noopener noreferrer">shens.blog</a>，2026-09-17 并入「工具加载三方案」节）</li>
       <li>YC Paper Club《Why The Harness Matters More Than The Model》（2026-09 播客，<a class="ext" href="https://waytoagi.feishu.cn/wiki/Oi2RwbRuciQri4kfHbMcMNbenFd" target="_blank" rel="noopener noreferrer">WaytoAGI 转载</a>，2026-09-18 并入「长任务记忆三层存放＋会忘」节）</li>
       <li>DAIR.AI《10.12—10.19｜本周精选 AI 论文》之 LongHarness + Scaling Discovery Requires Forgetting（@dair_ai X 2026-10-19，WaytoAGI 转载 IXXbwvJ94iBauCkG2AXcZ9fcnpf，2026-10-20 并入「会忘」学术实证；数字 2026-11-10 核对 arXiv 原论文，一致）</li>
+      <li>iaiuse《你给 AI 加的「聪明设计」，可能正在拖累它》【AIE 观察 01】（2026-11-28；三条证据、KV-Cache 指标与三个旋钮，2026-11 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 上下文工程</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/上下文工程.md（2026-09-18 建条）· 本页生成 2026-11-23</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/上下文工程.md（2026-09-18 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -344,6 +378,8 @@
     <li><a href="#s11">桑老哥适用</a></li>
     <li><a href="#s12">前提与局限</a></li>
     <li><a href="#n8">压缩要写保留清单</a></li>
+    <li><a href="#n2">压缩的代价</a></li>
+    <li><a href="#n3">2026-11 更新：物理内存</a></li>
     <li><a href="#s13">关联词条</a></li>
     <li><a href="#s14">来源</a></li>
   </ul>

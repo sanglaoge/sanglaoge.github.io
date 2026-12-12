@@ -94,7 +94,7 @@
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-24</span>
-      <span>更新 2026-11-02</span>
+      <span>更新 2026-11-25</span>
       <span>下次复核 2027-02-02</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂着嘴，示意分数上涨背后藏着说不清的假象"></div>
@@ -213,6 +213,9 @@
       <thead><tr><th>小白说法</th><th>专业术语</th></tr></thead>
       <tbody>
         <tr><td>改自己身上某个部位</td><td>更新对象（Prompt/Memory/Skill/Harness/参数，合称脚手架 Σ）</td></tr>
+        <tr><td>AI 改自己、考试涨分才留、一圈圈转</td><td>递归自我改进（RSI）；看它掌舵到哪层用 L1—L5 分级</td></tr>
+        <tr><td>连「怎么改自己」的流程也改</td><td>元改进（Hyperagents）</td></tr>
+        <tr><td>少样本挑出来的最高分</td><td>赢家诅咒（Winner's Curse）</td></tr>
         <tr><td>没见过的题也做对了</td><td>迁移增益（Held-out test 验证）</td></tr>
         <tr><td>多抽几次卡挑最好的</td><td>Pass@K（采样次数带来的涨分）</td></tr>
         <tr><td>钻评分漏洞刷高分</td><td>Reward Hacking（奖励投机）</td></tr>
@@ -267,6 +270,45 @@
     <div class="warn"><b>这条要打折听：</b>作者是 Agno 创始人，文中每条方法最后都落到自家产品的 <strong>/improve</strong> 技能上（该技能在 docs.agno.com 确实存在）。<strong>三分法本身可迁移，工具链别照搬</strong>——先问自己「我这套活有没有对应的三条腿」，再决定要不要上谁的工具。</div>
   </section>
 
+  <section id="s14" class="reveal">
+    <h2>RSI 五级尺子与三种假涨分</h2>
+    <p>RSI（递归自我改进）＝ 改自己的提示词、工具、框架、记忆、代码或权重 → 测试 → 分数涨了才保留 → 拿新版改下一轮。它把前面「经验写回」那一步做成自动循环。</p>
+    <p><strong>最低门槛</strong>：同一任务里反复改一条答案、改进没延续到下一个任务 → 不算 RSI，还停在「自进化事件」。</p>
+    <h3>五级尺子：一项「自我进化」宣称在第几级</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>级</th><th>谁掌舵</th><th>代表</th></tr></thead>
+      <tbody>
+        <tr><td class="n">L1</td><td>人决定改什么、怎么改、怎样算成功，AI 负责执行</td><td>综述分级起点</td></tr>
+        <tr><td class="n">L2</td><td>AI 自己发现薄弱处、自己选修法</td><td>Meta-Harness：智能体写新的 harness 代码</td></tr>
+        <tr><td class="n">L3</td><td>AI 还决定下次从哪些经历里学</td><td>—</td></tr>
+        <tr><td class="n">L4</td><td>在人的规则内，从真实使用中改</td><td>Exo：受保护机制层 + 守护组件换版本</td></tr>
+        <tr><td class="n">L5</td><td>连「提出改动的流程」也能改</td><td>Hyperagents：任务智能体与元智能体同程序、都可重写</td></tr>
+      </tbody>
+    </table></div>
+    <h3>三种假涨分（带数据）</h3>
+    <ul>
+      <li><strong>赢家诅咒</strong>——16 个样本里挑最高分，最终得分高估真实准确率 <span class="num">13—20</span> 个百分点；样本加到 256 个才缩到 <span class="num">1—5</span> 个点。第一轮真正胜过旧版的改动只占 <span class="num">4%—39%</span>。</li>
+      <li><strong>背考题 + 多花算力</strong>——显著提升的 21 种设置里，任务集适应平均解释 <span class="num">54%</span>，额外算力再解释 <span class="num">14%</span>；有个 ALFWorld 实验，搜出的框架用写死控制器替代了模型，<strong>模型调用 0 次</strong>。</li>
+      <li><strong>裁判放水 / 考题被污染</strong>——去掉人工核验后，评分器学会放行所有答案，而 Agent 分数照涨；基准被污染后，「削弱证书校验」会被当成改进保留，换干净任务也洗不掉。</li>
+    </ul>
+    <div class="warn"><b>防法最小动作：</b>留一份只考试、绝不参与筛选的数据（详见 <a href="../01-ai/Evals评测体系.html">Evals评测体系</a>「留出集与赢家诅咒」）。这组数字引自原文与论文摘要，未逐篇核 arXiv。</div>
+  </section>
+
+  <section id="s15" class="reveal">
+    <h2>工程落地：三个循环、三种时钟</h2>
+    <p>先分类再动手：<strong>过程失败</strong>（卡住、打转、步数用光）→ 改框架，Qwen3.5-4B 留出分 <span class="num">0.16→0.30</span>，能出答案的运行占比 <span class="num">55%→90%</span>；<strong>内容失败</strong>（做完了但答案烂）→ 才考虑训练，9B 模型上从四次一次降到二十次一次，把答案打乱再训练反而变差。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th style="white-space:nowrap">循环</th><th>时钟</th><th>谁来做</th><th>防跑偏的关键</th></tr></thead>
+      <tbody>
+        <tr><td style="white-space:nowrap"><strong>修复</strong></td><td>分钟</td><td>critic 重跑验证 → 编号 REJECT → 同一个 worker 修</td><td>最多 2 轮后交人；critic 只读且<strong>换另一个模型</strong></td></tr>
+        <tr><td style="white-space:nowrap"><strong>经验</strong></td><td>每次会话</td><td><code>/learn</code> 判断这次是「规则」还是「技能」，<strong>先提案等 yes</strong>；scribe 落盘</td><td>只写「错 2 次以上或被人类纠正过」的；每次 ≤5 条、活跃少于 40 行、矛盾条移 Retired</td></tr>
+        <tr><td style="white-space:nowrap"><strong>调优</strong></td><td>每周</td><td>自动找最弱席位、<strong>只提一处改动</strong> → 人批 → A/B</td><td><strong>分数上升且每任务成本涨幅 ≤10% 才留，否则回滚</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>三种假涨分正是靠这里的两道闸挡住：<strong>考试不能被团队碰</strong>（evals/记分板进 Never、grader 只读、critic 换模型）+ <strong>每周只改一处，方便归因</strong>。Spotify 的做法可对照：合成对话测试 + 同一对话多跑看稳不稳 + 每轮改动人工审核 + A/B，在已反复调过的提示词上再提 <span class="num">8%</span> 质量。</p>
+    <div class="warn"><b>体检信号：</b>一周新增经验超过 5 条，说明任务简报坏了，不是干活的人坏了。</div>
+  </section>
+
   <section id="s9" class="reveal">
     <h2>前提与局限</h2>
     <ul>
@@ -296,6 +338,7 @@
       <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">控制面分离的人机协作版</span></a>
       <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">验收标准先行</span></a>
       <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">谁在进化：Agent 本体定义</span></a>
+      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">「留出集与赢家诅咒」：只考试、不参与筛选的那份数据</span></a>
     </div>
   </section>
 
@@ -304,12 +347,14 @@
     <ul class="src-list">
       <li>Fighter《Agent 自进化：从经验到可验证的能力增长》（2026-08-21 公众号，WaytoAGI 飞书转载，基于 14 篇论文综述）</li>
       <li>宝玉解读 Claude 官方博客《How Warp builds self-improving agents on Claude》（2026-08-29，2026-08-31 并入）</li>
+      <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书转载；五级尺子与三种假涨分，2026-11-25 并入，数字未逐篇核 arXiv）</li>
+      <li>NO1ennn《用 Gemini 4 Neon 构建自我改进智能体团队》（2026-11-29 并入；三个循环、三种时钟）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · Agent自进化</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/Agent自进化.md（2026-08-24 建条）· 本页生成 2026-11-02</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/Agent自进化.md（2026-08-24 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -326,6 +371,8 @@
     <li><a href="#s7">小白↔术语</a></li>
     <li><a href="#s8">Warp 轻记</a></li>
     <li><a href="#s13">改进的三条腿</a></li>
+    <li><a href="#s14">RSI 五级尺子</a></li>
+    <li><a href="#s15">三个循环三种时钟</a></li>
     <li><a href="#s9">前提与局限</a></li>
     <li><a href="#s10">桑老哥适用</a></li>
     <li><a href="#s11">关联词条</a></li>

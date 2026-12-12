@@ -55,6 +55,22 @@
 .p3 .card .p-to { font-size:14.5px; color:var(--ink-faint); margin-bottom:8px; }
 .p3 .card p { font-size:15px; }
 
+/* 四层产物爬坡卡 */
+.ladder4 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; counter-reset:l4; }
+@media (min-width:768px) { .ladder4 { grid-template-columns:1fr 1fr; } }
+.lv4 {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 46px 10px 16px; counter-increment:l4; position:relative;
+}
+.lv4::before {
+  content:counter(l4); position:absolute; top:8px; right:14px;
+  font-family:var(--font-head); font-size:24px; font-weight:700; color:var(--fam-line);
+}
+.lv4 .lv-p { font-size:14.5px; font-weight:700; color:var(--fam-deep); }
+.lv4 .lv-t { font-weight:700; font-size:15.5px; color:var(--ink); }
+.lv4 .lv-d { font-size:14.5px; color:var(--ink-soft); line-height:1.65; }
+.lv4.top { border-color:var(--fam-line); background:var(--fam-soft); }
+
 /* 状态 chip（对照表用） */
 .chip { display:inline-block; padding:0 10px; border-radius:999px; font-size:14.5px; font-weight:600; white-space:nowrap; }
 .chip-ok { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
@@ -97,7 +113,8 @@
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-06</span>
-      <span>下次复核 2026-11-21</span>
+      <span>下次复核 2027-05-24</span>
+      <span>更新 2026-11-27</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举着牌子，示意宣告本条主张：AI是教练不是按摩师"></div>
   </div>
@@ -243,6 +260,27 @@
   </section>
 
   <section id="s7" class="reveal">
+    <h2>理解度爬坡：四层产物法（卡尔，2026-11-27） ·核心</h2>
+    <p>七步回路管「学习流程怎么转」，这一节补<strong>每一步该让 AI 产出什么形态的东西</strong>——按理解度爬坡，别一步到位。</p>
+    <div class="ladder4" aria-label="四层产物：25% 科普动画、50% 交互网页、75% 可动 SVG、100% 极简速查笔记">
+      <div class="lv4"><div class="lv-p">理解度 25% · 立轮廓</div><div class="lv-t">科普动画</div><div class="lv-d">单文件 HTML、2 分钟，3Blue1Brown 式克制 2D 几何，分幕字幕+进度条。<strong>炫技 3D 是零基础的负资产</strong></div></div>
+      <div class="lv4"><div class="lv-p">理解度 50% · 摸机制</div><div class="lv-t">交互网页</div><div class="lv-d">大图少字，3 关通关小游戏；拖滑块、点按钮，哪不懂戳哪</div></div>
+      <div class="lv4"><div class="lv-p">理解度 75% · 串因果</div><div class="lv-t">可动 SVG 流程图</div><div class="lv-d">流动箭头串时间线/因果链，点节点展开解释</div></div>
+      <div class="lv4 top"><div class="lv-p">理解度 100% · 落人话</div><div class="lv-t">极简速查笔记</div><div class="lv-d">按 ASD-STE100 简化技术规范：每句短、去花哨比喻、每段 4—6 句，并直答「这事跟我有什么关系」</div></div>
+    </div>
+    <h3>四条提示词句式（可直接抄）</h3>
+    <ol>
+      <li>「我对【主题】几乎 0 基础。先充分搜索最新资料，再生成 3Blue1Brown 风格的 2 分钟单文件 HTML 讲解动画（克制 2D 几何演变，分幕字幕+播放条，不要 3D 特效），大白话讲清它是什么、为什么重要」</li>
+      <li>「我对【2—3 个似懂非懂的概念】还是有点飘。把我当 0 基础，用大图少字的 ELI5 交互式 HTML 解释，做成 3 关通关小游戏，让我拖滑块、点按钮亲手操作理解」</li>
+      <li>「做一个可动 SVG 流程图（单文件 HTML），带流动光效箭头，以第三视角展示【前因后果/时间线】，点节点在侧栏展开通俗解释」</li>
+      <li>「严格按 ASD-STE100 简化技术规范（每句简短、去比喻、每段 4—6 句），把我当聪明的中学生写《【主题】极简速查笔记》，并直答我最关心的现实问题：【具体问题】」</li>
+    </ol>
+    <p><strong>与七步的对应：</strong>25% / 50% = 第 1 步输入材料（画粗糙地图的产物化）；75% = 第 3 步分步讲解；100% = 第 6 步输出（教是最好的学）。<strong>对抗遗忘的留存层</strong>（产物和疑问归档成「一问一房」联想卡）= 第 7 步留面包屑——本项目已有对应：概念库词条 + 概念馆 + <code>flashback.sh</code> 闪回。</p>
+    <div class="warn"><b>两条独立提醒：</b>① 零基础阶段「克制的 2D 几何 &gt; 花哨 3D」——炫技动画看着唬人但增加负担，这条适用于一切教学页/科普视频；②「当下懂了，24 小时就忘」——产物必须落盘归档，散落在对话里的知识等于没学（同 <a href="../06-learn/知识图谱与主动迭代.html">知识图谱与主动迭代</a>）。</div>
+    <p style="font-size:14.5px;color:var(--ink-faint)">来源：卡尔《分享6个快速学习陌生领域的新技巧，黎曼猜想我都能看懂了》（公众号·AI沃茨 2026-11-26）。方法演示可复现；黎曼猜想事件为转述未核；第 5、6 步是产品推广，未采。</p>
+  </section>
+
+  <section id="s8" class="reveal">
     <h2>桑老哥适用：七步对照 AGI 共学</h2>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>步</th><th>你的现状</th><th>状态</th></tr></thead>
@@ -252,19 +290,19 @@
         <tr><td>分步讲解</td><td>铁柱的错法对法、大白话</td><td><span class="chip chip-ok">强</span></td></tr>
         <tr><td>输出任务</td><td>费曼笔记、概念库词条、HTML 可视化</td><td><span class="chip chip-ok">强</span></td></tr>
         <tr><td>反馈纠错</td><td>铁柱讲完就过，少「自己重做」</td><td><span class="chip chip-half">半个</span></td></tr>
-        <tr><td>间隔复习</td><td>概念库+<span style="color:var(--ink-faint)">学习账本</span>，但翻得少</td><td><span class="chip chip-wip">有但偏弱</span></td></tr>
+        <tr><td>间隔复习</td><td>概念库+学习账本+<code>flashback.sh</code> 每日闪回</td><td><span class="chip chip-ok">已打通</span></td></tr>
         <tr><td>项目交付</td><td>词条入库、HTML 页面</td><td><span class="chip chip-ok">强</span></td></tr>
       </tbody>
     </table></div>
     <p>七步占五步强，回路比大多数人完整。<strong>概念库就是「项目交付」的活体。</strong></p>
-    <p>两个最大优化点：</p>
+    <p>两个优化点，现状：</p>
     <ol>
       <li><strong>补主动回忆</strong>：下次发链接，先说「铁柱先问我 5 个问题再讲」——暴露不知道什么，吸收率更高</li>
-      <li><strong>加间隔复习</strong>：学完一周后翻概念库复习一次（现在偏弱）</li>
+      <li><strong>间隔复习已补上</strong>：<code>flashback.sh</code> 每日闪回已接通；学完一周后再翻概念库做一次主动回忆，效果更稳</li>
     </ol>
   </section>
 
-  <section id="s8" class="reveal">
+  <section id="s9" class="reveal">
     <h2>五个反模式（作者强调）</h2>
     <div class="warn">
       <b>反模式清单：</b>
@@ -278,7 +316,7 @@
     </div>
   </section>
 
-  <section id="s9" class="reveal">
+  <section id="s10" class="reveal">
     <h2>工具分工（byoungd 建议）</h2>
     <p>按任务分工，别纠结谁第一：</p>
     <div class="tbl-scroll"><table class="tbl">
@@ -293,7 +331,7 @@
     </table></div>
   </section>
 
-  <section id="s10" class="reveal">
+  <section id="s11" class="reveal">
     <h2>前提与局限</h2>
     <ul>
       <li>七步是完整理想态，不是每次都得跑满。简单概念跑前四步就够，复杂主题才跑满</li>
@@ -302,29 +340,30 @@
     </ul>
   </section>
 
-  <section id="s11" class="reveal">
+  <section id="s12" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="AI学习七步回路.html"><span class="rel-t">飞轮学习法</span><span class="rel-d">间隔复习+项目交付的积累效应</span></a>
       <a href="../06-learn/IPO知识内化方法论.html"><span class="rel-t">IPO知识内化方法论</span><span class="rel-d">输出任务那一步的理论基础</span></a>
       <a href="../06-learn/提问的智慧.html"><span class="rel-t">提问的智慧</span><span class="rel-d">主动回忆那一步怎么问好问题</span></a>
       <a href="../02-think/最后一公里.html"><span class="rel-t">最后一公里</span><span class="rel-d">「至少保留一个自己完成」的同源</span></a>
+      <a href="../06-learn/知识图谱与主动迭代.html"><span class="rel-t">知识图谱与主动迭代</span><span class="rel-d">四层产物必须落盘归档：散在对话里的知识等于没学</span></a>
     </div>
-    <p style="font-size:14.5px;color:var(--ink-faint)">另有 <span style="color:var(--ink-faint)">学习账本</span>（无独立页面）——间隔复习的落地工具。</p>
+    <p style="font-size:14.5px;color:var(--ink-faint)"><span style="color:var(--ink-faint)">「飞轮学习法」（无独立页面）</span>——间隔复习+项目交付的积累效应。另有 <span style="color:var(--ink-faint)">学习账本</span>（无独立页面）——间隔复习的落地工具。四层产物法的 5 分钟可交互版：<a href="../../消化页/2026-11-27-四层产物法.html">消化页 · 四层产物法</a>（2026-11-27 建）。</p>
   </section>
 
-  <section id="s12" class="reveal">
+  <section id="s13" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>byoungd《用 AI 学习》up 仓库 part-3（<a href="https://github.com/byoungd/up/blob/master/docs/threads/part-3/1-ai-learning.md" target="_blank" rel="noopener noreferrer">github.com/byoungd/up</a>）</li>
       <li>Hades《The Principles of Learning Faster》（@0xHvdes, X 2026-08-30；原快速学习七原则词条 2026-09-20 并入本条）</li>
+      <li>卡尔《分享6个快速学习陌生领域的新技巧，黎曼猜想我都能看懂了》（公众号·AI沃茨 2026-11-26，WaytoAGI 飞书 YPmKw5is6iyGgjkR0fzcWcPYnIb，2026-11-27 并入；黎曼猜想事件为转述未核，WorkBuddy 部分为产品推广未采）</li>
       <li>AI辅助学习五步法（本词条前身，2026-08-28 并入，壳页 2026-09-18 审计删除）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 学习方法家族 · AI学习七步回路</p>
-    <p>词条源：concepts(概念库)/学习方法/AI学习七步回路.md（2026-08-06 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/学习方法/AI学习七步回路.md（2026-08-06 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -338,12 +377,13 @@
     <li><a href="#s4">七步回路 ·核心</a></li>
     <li><a href="#s5">七原则增量并入</a></li>
     <li><a href="#s6">五步法独有增量</a></li>
-    <li><a href="#s7">桑老哥适用</a></li>
-    <li><a href="#s8">五个反模式</a></li>
-    <li><a href="#s9">工具分工</a></li>
-    <li><a href="#s10">前提与局限</a></li>
-    <li><a href="#s11">关联词条</a></li>
-    <li><a href="#s12">来源</a></li>
+    <li><a href="#s7">四层产物法 ·核心</a></li>
+    <li><a href="#s8">桑老哥适用</a></li>
+    <li><a href="#s9">五个反模式</a></li>
+    <li><a href="#s10">工具分工</a></li>
+    <li><a href="#s11">前提与局限</a></li>
+    <li><a href="#s12">关联词条</a></li>
+    <li><a href="#s13">来源</a></li>
   </ul>
 </aside>
 </div>

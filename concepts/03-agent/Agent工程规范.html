@@ -312,6 +312,118 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
     </blockquote>
   </section>
 
+  <section id="s7c" class="reveal">
+    <h2>常驻 Agent 的系统层：五原语（2026-12-07 并入）</h2>
+    <blockquote>来源：riba2534《常驻 Agent 系统架构分析：深度解读 Anthropic《Building always-on agents》》（X @riba2534 2026-12-03，WaytoAGI 飞书 PrzJwGk0DifDIjk7TCocmyvsnsg → obj_token AxdvdOrwGoK4DAxz6NHcok2ZnCn，lark-cli 抓取）。注意：二手解读，作者已逐条回源标注；个别产品细节未逐条复核。</blockquote>
+    <p><strong>核心判断：「常驻」是体验，不是运行方式。</strong>上一节是<strong>操作层</strong>（去重键 + 「无更新」回执），这一节是<strong>系统层</strong>：它为什么能成立、边界在哪。Agent 大部分时间<strong>休眠、不烧 token</strong>；被事件唤醒 → 跑一个短 run → 把状态写回外部存储 → 再睡。Agent loop 与普通 Agent 完全相同，差别全在 loop 之外：谁来唤醒、状态放哪、谁替用户把关、结果怎么送。工程上它就是一个<strong>事件驱动、状态外置的分布式系统</strong>。</p>
+    <div class="formula">
+      五原语 = 事件收件箱 + 定时器 + 记忆 + 权限 + 发件箱
+      <span class="fx">每个原语各守一条不变量；缺一条，常驻就靠运气</span>
+    </div>
+    <div class="dict">
+      <div class="term hl"><span class="t-name">event inbox</span><span class="t-eq">事件不丢、不并发</span><p class="t-d">所有触发先落一张表，由 worker 取走。两个事件同时到 → 两个 run 抢同一份记忆；进程崩了事件直接丢</p></div>
+      <div class="term"><span class="t-name">timers</span><span class="t-eq">能主动醒来</span><p class="t-d">follow-up（自己设的截止）+ schedule（固定节奏）；没有定时器，它只能被动等消息</p></div>
+      <div class="term"><span class="t-name">memory</span><span class="t-eq">断续的 run 之间保持连贯</span><p class="t-d">存指令 / 用户笔记 / 已发消息 / 任务进度；不然忘记做过什么、同一件事反复提醒</p></div>
+      <div class="term"><span class="t-name">permissions</span><span class="t-eq">无人值守时仍有人把关</span><p class="t-d">每次工具调用三选一：执行 / 拦截 / 等人；防一次误操作不可逆</p></div>
+      <div class="term"><span class="t-name">outbox</span><span class="t-eq">输出克制、可重投</span><p class="t-d">出站消息表 + dispatcher；不然要么吵，要么漏</p></div>
+    </div>
+    <h3>inbox：一张表、一个端点、一个后台服务</h3>
+    <p>最简实现三件套：<strong>事件表</strong>（关系型数据库，按来源唯一 ID 去重）+ <strong>handler</strong>（HTTP 端点，写入即返 200）+ <strong>worker</strong>（后台服务，取事件、启动 run）。</p>
+    <ul>
+      <li><strong>handler 只做轻量检查就返回</strong>——深度校验放进 run；webhook 提供方会把慢响应当失败、重发甚至停用端点</li>
+      <li><strong>inbox 是唯一事实来源</strong>——唤醒信号可以丢，表不能丢；worker 被叫醒后先拉表</li>
+      <li><strong>一个 inbox 只有一个活跃 worker</strong>——行锁 / advisory lock / 带过期时间的租约</li>
+      <li><strong>批量处理</strong>——用户连发几条，合并成一次 run，只回一次</li>
+    </ul>
+    <div class="warn"><b>至少一次语义：</b>事件不会丢，但 worker 崩溃后同一事件可能被处理两次。所以 run 里的<b>外部副作用</b>（发消息、合并 PR、写工单）必须<b>幂等</b>——发送前按稳定 ID 查。</div>
+    <h3>timers：不直接进 inbox</h3>
+    <p>定时器单独存一张表，因为 inbox 只应放「可以立即处理」的事件。<strong>scheduler</strong> 定时轮询 → 到期的 follow-up 标完成、schedule 推到下一次 → 往 inbox 写一个事件并唤醒 worker。这样定时触发也享有同样的去重、单 worker、崩溃重试保证。</p>
+    <div class="warn"><b>托管 scheduled deployment 的四个坑：</b>① 绕过 inbox 直接开 session → 和自建 inbox 形成两个入口，「单 worker」保证失效 ② 触发时间带 <b>±15% 抖动</b>（最少 5 秒、最多 9 分钟），别依赖精确到分钟 ③ 夏令时按墙钟字面匹配：春季跳过不触发、秋季重复触发两次 ④ 暂停后<b>错过的不补跑</b>；budget 是<b>单次上限</b>不是累计。</div>
+  </section>
+
+  <section id="s7d" class="reveal">
+    <h2>记忆、权限与发件箱：三条边界（2026-12-07 并入）</h2>
+    <h3>memory：只存以后查不到的东西</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>类型</th><th>存什么</th><th>何时加载</th></tr></thead>
+      <tbody>
+        <tr><td>用户指令</td><td>用户对行为的要求（CLAUDE.md 类）</td><td>每次 run 开始，单独文件</td></tr>
+        <tr><td>用户笔记</td><td>角色、偏好、纠正</td><td>先一个文件，多了拆小文件；只加载索引，细节按需读</td></tr>
+        <tr><td>已发消息</td><td>已经告诉过用户什么，防重复</td><td>每次加载，或由 worker 载入最近几条</td></tr>
+        <tr><td>任务进度</td><td>每个进行中任务一份：做完什么、还剩什么</td><td>只加载索引</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>法则：别处已经有的，只存指针</strong>（issue tracker 里有的，别再抄一遍）。</p>
+    <div class="dict">
+      <div class="term hl"><span class="t-name">宝可梦实验</span><p class="t-d">Sonnet 3.7 写了 <span class="num">225</span> 个文件夹、<span class="num">413</span> 个记忆文件，只拿 <span class="num">1</span> 枚徽章；Fable 5 只写 <span class="num">9</span> 个文件 + 一个 <code>global.md</code>，拿 <span class="num">4</span> 枚。差别是后者只记屏幕上读不到的东西：策略、计划、教训</p></div>
+      <div class="term"><span class="t-name">多人共写实验</span><p class="t-d">多个 Agent 同时写一个共享页，<span class="num">57</span> 条合同事实只剩 <span class="num">41</span> 条（<span class="num">72%</span>）；改成每份合同一页、每页一个写者，57 条全留</p></div>
+    </div>
+    <div class="warn"><b>两条边界：</b>指令应<b>只读</b>（Agent 不该在一次 run 里改写自己的指令）；<b>可写记忆会被提示注入污染</b>——处理外部内容的 run 写进去的东西，后续所有 run 都会当可信记忆，参考资料应挂只读。</div>
+    <h3>permissions：分类器不是人审</h3>
+    <div class="formula">
+      真实流量误报 <span class="num">0.4%</span> · 越权漏报 <span class="num">17%</span> · 手动模式批准 <span class="num">93%</span> 的弹窗
+      <span class="fx">Claude Code auto mode 公开数据——auto is not a human checkpoint</span>
+    </div>
+    <ul>
+      <li>分类器只看用户消息和工具调用（把模型自己的话和工具输出剥掉，防被工具结果说服）；拦截后把「找更安全的路」作为工具结果回给模型；连续 3 次或累计 20 次拒绝就停下来交给人。</li>
+      <li><strong>不可逆 + 一次出错代价高于逐条人审</strong>的动作（生产库迁移、改 IAM、轮换凭证、改基础设施），必须用固定规则（always_ask / hook）锁死。</li>
+      <li><strong>等人而不阻塞</strong>：deferred tool call——调用被挂起时 run 结束、session 停在调用中途保存；用户几小时后答复，答复作为新事件回 inbox，启动新 run 恢复 session。等待期间 worker 可以继续处理别的。</li>
+      <li><strong>凭证不进沙箱</strong>：Agent 发不带凭证的请求，代理在出站时注入真值（vault / 沙箱代理 / 网络边界代理）。已知局限：本地要用密钥签名的客户端（如 AWS SigV4）会失败；用密钥换来的新令牌可能明文回到沙箱；白名单内的域名仍可能被用来外泄。</li>
+    </ul>
+    <h3>outbox：一次 run 只有三种结束</h3>
+    <ol>
+      <li>往 outbox 发一条消息</li>
+      <li>判断这次不需要发任何东西</li>
+      <li>用 deferred tool call 请求许可或补充信息</li>
+    </ol>
+    <p>多数场景一个 <code>send</code> 工具就够；只有两种情况值得建正式 outbox：<strong>要控节奏</strong>（合并、限频、免打扰时段）或<strong>要能从投递失败中恢复</strong>（dispatcher 独立重试，不占 Agent 的 run）。</p>
+    <div class="warn"><b>发送量原则：先保持安静，再逐步赢得用户注意力。</b>提示词写死「拿不准就不写。大多数日子只有几条，有时一条也没有」；发送前回源核实；幂等发送（按稳定 ID 查）。<b>读失败 ≠ 今天没新事</b>——源打不开要在末尾注明，不能当成「没更新」。</div>
+  </section>
+
+  <section id="s7e" class="reveal">
+    <h2>成本口径与托管边界：两个数不是一把尺（2026-12-07 并入）</h2>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>数字</th><th>口径</th><th>别怎么读</th></tr></thead>
+      <tbody>
+        <tr><td><strong>78%</strong></td><td>每解决一题成本（Opus 5 → 5.5），来自接近饱和的 SWE-bench Pro 子集；解出率 91.9% → 92.8% 几乎没变</td><td>只说明「在饱和任务上更便宜」，不直接等于「长周期任务受益最多」</td></tr>
+        <tr><td><strong>40%</strong></td><td>常规负载运行成本，出自发布文</td><td>未定义「典型负载」，不能和 78% 混着引用</td></tr>
+      </tbody>
+    </table></div>
+    <p>常驻 Agent 真正相关的成本因素是<strong>缓存读取</strong>：每次 run 都要重载系统提示、工具定义、记忆文件；Opus 5.5 缓存读取价是输入价的 <span class="num">0.05</span> 倍（多数模型 0.1 倍）。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>两次 run 间隔</th><th>缓存情况</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>≤ 5 分钟</td><td>默认 TTL 命中，读取按 0.05–0.1 倍</td><td>默认即可</td></tr>
+        <tr><td>5 分钟–1 小时</td><td>5 分钟档失效；1 小时档写入一次 2 倍</td><td>固定前缀改 1 小时 TTL</td></tr>
+        <tr><td>&gt; 1 小时</td><td>两档都过期，首次调用按 1.25 倍重写</td><td>一次 run 内两次以上调用仍划算</td></tr>
+      </tbody>
+    </table></div>
+    <p>另：缓存按 <strong>tools → system → messages</strong> 前缀生效，改工具定义会让所有层失效。</p>
+    <h3>托管接管了什么，留下了什么</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>原语</th><th>托管提供</th><th>仍需自建</th></tr></thead>
+      <tbody>
+        <tr><td>run / session</td><td>harness、沙箱、日志、故障恢复、压缩</td><td>—</td></tr>
+        <tr><td>inbox</td><td>运行中事件排队</td><td>handler、事件表、去重、单 worker</td></tr>
+        <tr><td>timers</td><td>schedule（scheduled deployment）</td><td>follow-up + scheduler</td></tr>
+        <tr><td>memory</td><td>memory store（版本、只读）+ dreams</td><td>记忆结构设计</td></tr>
+        <tr><td>permissions</td><td>策略、vault</td><td>审批界面</td></tr>
+        <tr><td>outbox</td><td>—</td><td>send 工具、出站表、dispatcher</td></tr>
+      </tbody>
+    </table></div>
+    <p>托管可靠性的来源是 <strong>brain / hands 分离</strong>：session 是存在 harness 与沙箱之外、只追加的事件日志；harness 是无状态循环；沙箱按需创建。效果：容器按需创建后首 token 延迟 p50 降约 <span class="num">60%</span>、p95 降 <span class="num">90%+</span>。</p>
+    <h3>一页自检（做常驻 Agent 前过一遍）</h3>
+    <ul>
+      <li>inbox 是否<strong>唯一事实来源</strong>，且<strong>单 worker</strong>？</li>
+      <li>每个外部副作用有<strong>幂等键</strong>吗？</li>
+      <li>定时器是否也走 inbox（而不是另开入口）？</li>
+      <li>记忆里有没有<strong>别处已经有的东西</strong>（该换成指针）？</li>
+      <li>不可逆动作是否<strong>固定人审</strong>，而不是交给分类器？</li>
+      <li>发不发的判断，有没有<strong>「今天没有」这个出口</strong>？</li>
+      <li>数据源读失败时，会不会被误当成「没新事」？</li>
+    </ul>
+  </section>
+
   <section id="s8" class="reveal">
     <h2>桑老哥直用</h2>
     <ul>
@@ -334,6 +446,26 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
   <section id="n1" class="reveal">
     <h2>5.5 复刻类任务：先定级再动手（饼干哥哥，2026-11-23 并入）</h2>
 <blockquote>来源：饼干哥哥《7 个小时 21 元，用 DeepSeek Harness 操控手机，复刻所有 APP！》（公众号·饼干哥哥AGI 2026-11-20，WaytoAGI 飞书 VFwqwylJ3iB8Fckjz3VcWOoznRh → obj_token IPhwdBPAmoCMkxxjVHXckPTpn2c，lark-cli 抓取）。一手实录（7 小时、21 元、12 坑），代码与 server 已开源；本文只取可迁移部分。</blockquote>
+    <p><strong>治什么病：浅尝辄止。</strong>Agent 操控 / 调查一个东西有个通病——点一下按钮看到状态变了，马上退出来写代码搞下一个功能。泛而浅的复刻毫无价值。解法是下死命令：</p>
+    <blockquote>你要真正深度复刻，不要只是点击原 app 一层就结束了，要点进去一层，再试一下功能，不断深入到三层 / 四层 / 甚至五层，完成深度链路的处理，再完成这个链路的复刻。<span class="q-src">推广到所有任务：验收一个功能，至少走到底，别停在第一屏</span></blockquote>
+    <h3>净室复刻五步（只看公开界面，不反编译）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>步</th><th>做什么</th></tr></thead>
+      <tbody>
+        <tr><td>① <strong>定级</strong></td><td>先定做到哪一级算完成（L0–L5，他默认卡 L3「效果一致」，<strong>拒绝静态假数据</strong>）</td></tr>
+        <tr><td>② 直连</td><td>用最底层的通道接管目标（他走 ADB；对比过 mobile-mcp，底层能力不如原生 ADB 全）</td></tr>
+        <tr><td>③ 采集</td><td>语义树（控件结构 + 坐标）+ 截图（配色 / 圆角 / 字号）</td></tr>
+        <tr><td>④ 规格清单</td><td>输出「逐屏 UI 差异表」+「行为审计表」，记清每步状态变化</td></tr>
+        <tr><td>⑤ 重建与验收</td><td>装回<strong>同一台机器</strong>，左原版右复刻<strong>逐屏对照</strong>；对照 → 修复 → 再对照循环</td></tr>
+      </tbody>
+    </table></div>
+    <h3>三条可直接搬的教训</h3>
+    <ol>
+      <li><strong>「UI 像」≠「功能对」</strong>——界面一比一，功能全在细节翻车：视频延长只存新片段没合并（点完还是 8 秒）、两段分辨率不同导致后段花屏、长任务被杀要拆 jobId 落盘续查、下载要校验文件头（否则把上游错误 JSON 当 MP4 存下来）。<strong>抄形式不抄结构，交付那天全露馅。</strong></li>
+      <li><strong>环境会变，别复用旧坐标</strong>——软键盘弹起、列表滚动、误触都会让旧坐标失效；每次操作前重新采一次状态。同理：AI 上一轮记住的「页面长什么样」，下一轮可能就变了。</li>
+      <li><strong>密钥与智能体留后端</strong>——别把网关 Key 写进客户端；他从前端登录态 / 点数 / 通知反推出 18 条接口自建 server，复杂 Agent 直接放 server 调度。</li>
+    </ol>
+    <p><strong>一手实录：</strong>7 小时、21 元、12 坑；代码与 server 已开源。</p>
   </section>
 
   <section id="s10" class="reveal">
@@ -353,12 +485,14 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
     <ul class="src-list">
       <li>govin.eth（G哥）《Agent 从入门到精通》（X @goan999999，2026-09-03，WaytoAGI 飞书转载 V0PFwTkDSiHEJukIODSc2aM5nPg）</li>
       <li>《1个从Claude常驻Agent学到的省token新技巧》（公众号转载 2026-11，无作者署名，WaytoAGI 飞书 VAUFw9b7nitOo0khL0ScndPWnwd；方法源自 Anthropic 常驻智能体指南，2026-11-16 并入；效果数字为作者自报）</li>
+      <li>饼干哥哥《7 个小时 21 元，用 DeepSeek Harness 操控手机，复刻所有 APP！》（公众号·饼干哥哥AGI 2026-11-20，WaytoAGI 飞书 VFwqwylJ3iB8Fckjz3VcWOoznRh → obj_token IPhwdBPAmoCMkxxjVHXckPTpn2c，lark-cli 抓取；2026-11-23 并入 §5.5）</li>
+      <li>riba2534《常驻 Agent 系统架构分析：深度解读 Anthropic《Building always-on agents》》（X @riba2534 2026-12-03，WaytoAGI 飞书 PrzJwGk0DifDIjk7TCocmyvsnsg → obj_token AxdvdOrwGoK4DAxz6NHcok2ZnCn，lark-cli 抓取；2026-12-07 并入 §6.5）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · Agent自动化家族 · Agent工程规范</p>
-    <p>词条源：concepts(概念库)/Agent与自动化/Agent工程规范.md（2026-09-04 建条）· 本页生成 2026-11-23</p>
+    <p>词条源：concepts(概念库)/Agent与自动化/Agent工程规范.md（2026-09-04 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -374,6 +508,9 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
     <li><a href="#s6">任务合同 ·核心</a></li>
     <li><a href="#s7">六大误区</a></li>
     <li><a href="#s7b">常驻/定时 Agent 五组件</a></li>
+    <li><a href="#s7c">常驻系统层：五原语</a></li>
+    <li><a href="#s7d">记忆/权限/发件箱边界</a></li>
+    <li><a href="#s7e">成本口径与托管边界</a></li>
     <li><a href="#s8">桑老哥直用</a></li>
     <li><a href="#s9">前提与局限</a></li>
     <li><a href="#n1">5.5 复刻类任务：先定级再动手（饼干哥哥，2026-11-23 并入）</a></li>

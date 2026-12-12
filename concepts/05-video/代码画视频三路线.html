@@ -113,8 +113,9 @@
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-29</span>
+      <span>更新 2026-11-25</span>
       <span>下次复核 2027-03-28</span>
-      <span>13 篇来源</span>
+      <span>15 篇来源</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头往墙里张望，示意绕开视频模型，从代码那边进去"></div>
   </div>
@@ -412,6 +413,87 @@
     <p class="src-note">来源：卡兹克《实测 Claude Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10，一手实测）；官方参数与价格已核 Anthropic 官网。</p>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>8. Video to Code：视频定视觉、代码写页面（2026-11-25 并入）</h2>
+    <p><strong>反过来的用法</strong>：先把视觉做成视频，再让代码模型照着写成网页。</p>
+    <ol>
+      <li><strong>六宫格分镜模板 → 视频模型</strong>：生成带连续转场动势的短片（作者实例：咖啡产品，配色 + 飘带 + 转场）。</li>
+      <li><strong>代码模型读视频</strong>：读它的配色与转场动势，写「一镜到底、滚动时元素持续平滑变化」的视差滚动页——第一版即可用，只微调字体排版与动画闪烁。</li>
+      <li><strong>音频补位</strong>：视频模型只出音效不出音乐，让代码模型生成一段电子乐；因 BPM 可控，可直接绑滚动速度（滚得快节奏就快）。</li>
+      <li><strong>素材复用</strong>：透明底产品图反向当网页贴纸素材，不用再抠。</li>
+    </ol>
+    <div class="warn"><b>核心判断：</b>让 AI 凭空用 CSS 画产品官网会土；<b>先有视频定视觉参考、再让 AI 对着写</b>，效果才稳。以前这套跑不通是因视频太贵，现在一条几毛钱且一次成片，双向流程才成立。</div>
+    <p><strong>边界：</strong>视频只提供视觉与动势，交互逻辑、响应式、可访问性仍要人验收；透明底素材与配色需自己把关，别把参考视频的瑕疵一起复刻。</p>
+    <p>它和 <a href="AI视频白模预演.html">AI视频白模预演</a> 的动作灰盒互为反向：那边是代码出动作骨架、视频模型重绘；这边是视频出视觉参考、代码写页面。</p>
+  </section>
+
+  <section id="n2" class="reveal">
+    <h2>9. 参考视频拆风格 + A/B 编排表（2026-12-07 并入）</h2>
+    <p>与上一节互补：<strong>Video to Code 管「视频定视觉、代码写页面」，这一条管「参考视频定剪辑风格、编排表定节奏」</strong>。一手实操、效果自述；工具平台会变。</p>
+
+    <h3>9.1 真正的差异点是「眼睛」</h3>
+    <div class="split">
+      <div>
+        <h3>Claude / Codex 类</h3>
+        <p class="sp-sub">抽帧，再一张张看</p>
+        <ul>
+          <li>帧与帧之间<b>看不到，只能猜</b></li>
+          <li>知道哪里不对，得靠人补</li>
+        </ul>
+      </div>
+      <div class="win">
+        <h3>Gemini 4</h3>
+        <p class="sp-sub">直接读视频</p>
+        <ul>
+          <li>懂动作、节奏、镜头运动</li>
+          <li><b>能看到帧与帧之间</b></li>
+          <li>动手和看片在同一个模型，才能自己返工</li>
+        </ul>
+      </div>
+    </div>
+    <blockquote>剪辑最难的从来不是动手，是知道哪里不对。</blockquote>
+
+    <h3>9.2 三种剪法（两种不绑定模型）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>剪法</th><th>机制</th><th>可迁移性</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Editroom 自动剪辑</strong></td><td>免费开源剪辑软件自带 40+ 个 MCP 按钮，口述即成片，交付时间轴</td><td>仅 macOS 14+ / Apple Silicon（README 已核），Windows 用不了</td></tr>
+        <tr><td><strong>HyperFrames 动效</strong></td><td>网页按 60 帧截成 MP4；2D 画布 / 网页元素 / 3D / 着色器四种画法</td><td><strong>跨平台，本机已有产线</strong></td></tr>
+        <tr><td><strong>数字人网感口播</strong></td><td>给一条对标视频 → 拆成规则 → 写编排表 → 按表搭</td><td>方法通用，用 HyperFrames 实现</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>9.3 口播片四步（可套用）</h3>
+    <ol>
+      <li><strong>时间轴对齐</strong>：faster-whisper 转逐字时间轴，精确到毫秒；后面切镜、弹字、音效都卡在关键词出口那一刻。</li>
+      <li><strong>视觉编排表</strong>：让它当导演，把每句拆成「几秒到几秒 / 卡哪个词 / A 还是 B / 画面发生什么 / 配什么音效」；<strong>在表上改，比在成片上改便宜得多</strong>。</li>
+      <li><strong>搭工程</strong>：照表一镜一镜做；<strong>原片必须用框架原生视频播放</strong>（拆成图片会口型对不上）；可从口播截一帧做人像贴纸，零成本和出镜同一张脸。</li>
+      <li><strong>看片返工</strong>：每个镜头截一张图查文字溢出 / 元素相撞 / 挡脸 / 黑边；<strong>终版整条 MP4 看一遍</strong>（截图看不出卡顿与声画不同步）。</li>
+    </ol>
+
+    <h3>9.4 拆出来的规则长什么样（样例）</h3>
+    <ul>
+      <li>色板只用 <strong>3 色</strong>（芥末黄 / 深藏青 / 暖朱红）。</li>
+      <li>吐槽、讽刺句 → 黄底报纸网点拼贴，一顿一顿的定格感。</li>
+      <li>对比句 → 藏青底，上下两块斜屏，中间一个 VS。</li>
+      <li>章节切换 → 整屏红底 + 巨大数字。</li>
+      <li><strong>出镜时画面要干净，贴纸只放胸前，不挡脸。</strong></li>
+    </ul>
+
+    <h3>9.5 四条避坑</h3>
+    <div class="pair2">
+      <div class="p-card"><p class="p-t">卡点卡关键词</p><p class="p-b">不卡句首——卡句首会让整条片子系统性早一拍。</p></div>
+      <div class="p-card"><p class="p-t">原片别拆图</p><p class="p-b">别拆成图片再换，用原生播放才保口型。</p></div>
+      <div class="p-card"><p class="p-t">终版整条看</p><p class="p-b">截图看不出卡顿和声画不同步，必须整条过一遍。</p></div>
+      <div class="p-card"><p class="p-t">别复刻太像</p><p class="p-b">练手可以，长期做号要把颜色和梗换成自己的。</p></div>
+    </div>
+
+    <h3>9.6 心法</h3>
+    <blockquote><strong>你给它看什么，它就剪成什么。</strong>提示词写得再长，不如丢一条好参考。</blockquote>
+    <p>所以最值钱的不再是「会用剪映」，是<strong>眼光 + 会找参考</strong>。</p>
+    <p class="src-note">来源：叶小叔《超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1》（公众号·叶小叔101 2026-11-30，WaytoAGI 飞书转载）。</p>
+  </section>
+
   <section id="s13" class="reveal">
     <h2>桑老哥适用场景</h2>
     <div class="warn"><b>状态修正（2026-10-08）：</b>本词条所述路线桑老哥<b>已在生产一线使用近月</b>——视频工厂三系列全走 HyperFrames 线，声音时间线 / 字幕实测时长等铁律已内化成 SOP。下方起步类建议（先做小片试等）已过时；视频工厂踩坑账本（字体竞态 11 轮根治 / 渲染启动五连坑 / 气泡漂移静态抽帧验证被骗）是一手实证，比外部文章更硬，复用本词条知识时以那边为准。</div>
@@ -466,12 +548,14 @@
       <li>管三《我发现一个逆天Skill！丢进字幕，AI就能自动生成手绘动画视频》（公众号 2026-11-03，WaytoAGI 转载 VvMTwuga9iAZYgkCf4ccXbUanud → obj_token UrsidtPKYomCfzx4qbEcEAYQn4f，2026-11-02 并入第四条路；仓库 geeklee/srt-whiteboard-animation 已实核 MIT / 5349 星）</li>
       <li>卡兹克《实测 Claude Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10；2026-11-10 并入模型三级分工；官方参数与价格已核 anthropic.com/claude-fable-and-mythos-5-2 与 platform.claude.com 模型页）</li>
       <li>卡兹克《这些AI手搓的几百K的3D世界，正在让HTML再次伟大》（公众号·数字生命卡兹克 2026-11-16，mp.weixin.qq.com/s/ZJddy1ssHBvw_1sm12jrkg；现象观察 + 他人 demo，2026-11-16 并入程序化 3D）</li>
+      <li>歸藏《谷歌 Neon 加 MAGI-2 居然这么强！》（公众号 2026-11-25，WaytoAGI 飞书转载；Video to Code 与 Code to Video 2026-11-25 并入）</li>
+      <li>叶小叔《超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1》（公众号·叶小叔101 2026-11-30，WaytoAGI 飞书转载；参考视频拆风格 + A/B 编排表 + Editroom MCP，2026-12-07 并入 §9）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI视频家族 · 代码画视频三路线</p>
-    <p>词条源：concepts(概念库)/AI视频制作/代码画视频三路线.md（2026-09-29 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/AI视频制作/代码画视频三路线.md（2026-09-29 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -494,6 +578,8 @@
     <li><a href="#s11">去 AI 味三层</a></li>
     <li><a href="#s12">成本账</a></li>
     <li><a href="#s12b">模型三级分工</a></li>
+    <li><a href="#n1">8. Video to Code</a></li>
+    <li><a href="#n2">9. 参考视频拆风格 + 编排表</a></li>
     <li><a href="#s13">桑老哥适用</a></li>
     <li><a href="#s14">前提与局限</a></li>
     <li><a href="#s15">关联词条</a></li>

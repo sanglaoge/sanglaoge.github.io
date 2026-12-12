@@ -49,6 +49,9 @@ blockquote.bq p {
 }
 .warn b { color:#92400e; }
 
+/* 来源小字 */
+.src-note { font-size:14.5px; color:var(--ink-faint); line-height:1.7; }
+
 /* 原型-交付分工卡 */
 .duo { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
 @media (min-width:640px) { .duo { grid-template-columns:1fr 1fr; } }
@@ -85,6 +88,7 @@ blockquote.bq p {
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-09</span>
+      <span>更新 2026-11-25</span>
       <span>下次复核 2027-02-21</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探墙张望，示意正式开机前先在白模里预演一遍"></div>
@@ -171,6 +175,28 @@ blockquote.bq p {
     <p>前面多一道预演，后面少花几轮无效重试的时间和钱。本质是给视频模型「减负」：它擅长猜质感，不擅长猜调度——调度你来做主，质感交给它。</p>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>动作灰盒：Code to Video 反向控制（2026-11-25 并入）</h2>
+    <p>前面白模钉的是<strong>空间</strong>（走位机位），这一手钉的是<strong>时间</strong>（每一帧的动作）——让代码先生成灰盒动作视频，再交给视频模型重绘。</p>
+    <ol>
+      <li><strong>写代码生成灰盒</strong>：代码模型（如 Neon）直接生成动作灰盒视频。作者实例为 <span class="num">250</span> 帧、2D 横版 Boss 战，含跳跃、弹反、顿帧、镜头特写、连招位置——<strong>帧级可控、不漏帧</strong>。</li>
+      <li><strong>灰盒不要带音频</strong>：免得音频干扰视频参考。</li>
+      <li><strong>灰盒 + 风格设定图一起当参考</strong>：让视频模型（MAGI-2）把灰盒完整重绘成水墨风并加音效，出正式片。</li>
+    </ol>
+    <div class="duo">
+      <div class="card">
+        <h3>为什么值得</h3>
+        <p>动作不满意就改代码，比重新抽卡便宜，素材还能复用；纯靠提示词描述「第 0.8 秒顿帧」几乎控不住。</p>
+      </div>
+      <div class="card">
+        <h3>成立前提</h3>
+        <p>视频模型得便宜到一条几毛钱量级（同文实测）。否则「多一轮参考生成」的钱就吃掉收益。</p>
+      </div>
+    </div>
+    <p>它和 <a href="代码画视频三路线.html">代码画视频三路线</a> 是一条双向路的两端：那边让代码直接画成片，这边让代码只画动作骨架，质感和风格仍交给视频模型。</p>
+    <p class="src-note">来源：歸藏《谷歌 Neon 加 MAGI-2 居然这么强！解锁 AI 写代码与生视频的双向玩法》（公众号 2026-11-25）。一手实测，成片与提示词截图齐；开源 skill <code>op7418/guizang-magi2-skill</code> 已装进 skills测评待实测，未独立复核。</p>
+  </section>
+
   <section id="s5" class="reveal">
     <h2>成本清醒（重要）</h2>
     <div class="warn">
@@ -225,6 +251,7 @@ blockquote.bq p {
       <a href="../05-video/视频生成提示词.html"><span class="rel-t">视频生成提示词</span><span class="rel-d">白模解决不了的画面质感仍靠提示词</span></a>
       <a href="../05-video/动作导演六层法.html"><span class="rel-t">动作导演六层法</span><span class="rel-d">白模预演本质是走位动作的预排，六层法是它的内容标准</span></a>
       <a href="../08-ecomm/Blender入门五概念.html"><span class="rel-t">Blender入门五概念</span><span class="rel-d">白模 = Solid 灰模 + 相机视角的组合应用</span></a>
+      <a href="代码画视频三路线.html"><span class="rel-t">代码画视频三路线</span><span class="rel-d">双向路的两端：代码直接成片 vs 代码只画动作骨架</span></a>
     </div>
   </section>
 
@@ -233,12 +260,13 @@ blockquote.bq p {
     <ul class="src-list">
       <li>夕小瑶科技说《1天通关游戏，1周造城：GPT-6 Astra 这7个玩法太上头》（2026-09-08，WaytoAGI 飞书转载）</li>
       <li>宝玉《我用 GPT 6 Astra 做了一个 3D 版的〈桃花源记〉》（公众号 2026-09-20，WaytoAGI 转载 P64MdbuuKoApVvxviqXcL9OTnft；2026-09-21 补原型-交付分工一笔）</li>
+      <li>歸藏《谷歌 Neon 加 MAGI-2 居然这么强！解锁 AI 写代码与生视频的双向玩法》（公众号 2026-11-25，WaytoAGI 飞书转载；动作灰盒 2026-11-25 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI视频家族 · AI视频白模预演</p>
-    <p>词条源：concepts(概念库)/AI视频制作/AI视频白模预演.md（2026-09-09 建条）· 本页生成 2026-10-27</p>
+    <p>词条源：concepts(概念库)/AI视频制作/AI视频白模预演.md（2026-09-09 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -250,6 +278,7 @@ blockquote.bq p {
     <li><a href="#s2">治什么病</a></li>
     <li><a href="#s3">工作流两步 ·核心</a></li>
     <li><a href="#s4">原理一句话</a></li>
+    <li><a href="#n1">动作灰盒：Code to Video</a></li>
     <li><a href="#s5">成本清醒</a></li>
     <li><a href="#s6">原型-交付分工</a></li>
     <li><a href="#s7">行镖对证</a></li>

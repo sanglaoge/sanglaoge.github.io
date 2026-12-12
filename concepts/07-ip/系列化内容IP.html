@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系列化内容IP · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：个人IP · 玫瑰红（结构与持续供给） ---- */
+:root {
+  --fam:#be123c; --fam-deep:#881337; --fam-soft:#fff1f2; --fam-line:#fecdd3;
+}
+/* ---- 页面专属：流程布局 ---- */
+.flow { display:grid; gap:10px; margin:16px 0; }
+@media (min-width:760px){ .flow { grid-template-columns:repeat(5,1fr); } }
+.flow .f-step { border:1px solid var(--line); border-radius:var(--r-el); padding:12px 12px 10px; background:var(--g0); position:relative; }
+.flow .f-no { font-size:12px; letter-spacing:.1em; font-weight:700; color:var(--fam-deep); }
+.flow .f-t { font-weight:700; font-size:15px; color:var(--ink); margin:2px 0 4px; }
+.flow .f-d { font-size:13.8px; color:var(--ink-soft); line-height:1.55; }
+.flow .f-step.key { border-color:var(--fam-line); background:var(--fam-soft); }
+
+.pillars { display:grid; gap:12px; margin:16px 0; }
+@media (min-width:720px){ .pillars { grid-template-columns:1fr 1fr; } }
+.pillar { border:1px solid var(--line); border-radius:var(--r-box); padding:14px 16px; background:#fff; }
+.pillar h3 { margin:0 0 6px; font-size:16px; color:var(--fam-deep); }
+.pillar p { font-size:14.8px; color:var(--ink-soft); margin:0; }
+
+.warn {
+  border-left:4px solid #d97706; background:#fffbeb;
+  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
+  color:#78350f; font-size:15.5px;
+}
+.warn b { color:#92400e; }
+
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">个人IP</span><span class="sep">›</span>
+    <span class="here">系列化内容IP</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><span class="sep">·</span><a href="/html/">文稿室</a><span class="sep">·</span><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main-col" id="top">
+
+  <div class="entry-head">
+    <p class="kicker">个人IP · 从单条到系列</p>
+    <h1>系列化内容IP</h1>
+    <div class="entry-meta">
+      <span class="st st-ok">稳定</span>
+      <span>建条 2026-12-02</span>
+      <span>下次复核 2027-06-02</span>
+    </div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探墙张望，示意先看清结构再进入系列"></div>
+  </div>
+
+  <section id="s1" class="reveal">
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      小创意是点子，大创意是结构。好的大创意能衍生成百上千条内容，不会被一条视频消耗掉。
+    </blockquote>
+    <p>系列化 IP 的本质，就是先把"结构"建好——<strong>世界观、角色、脚本模板、视觉资产</strong>——之后每条内容只是往结构里填一个新问题。</p>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>来龙去脉：瓶颈不是单条质量，是持续供给</h2>
+    <p>品牌做内容矩阵，最大瓶颈是优质内容的持续供给；个人做账号，最大瓶颈是每条都从零想创意。这两件事是同一个问题：<strong>没有可复用的结构</strong>。</p>
+    <p>AI 把执行（生成画面、配音、剪辑）压到了近乎免费，<strong>成本转移到了"想清楚"这一步</strong>——世界观怎么搭、选题从哪来、脚本怎么写、资产怎么攒。谁能把这几步沉淀下来，谁就能以接近零的边际成本加更。</p>
+    <p>样本：护肤科普 IP「皮囊管理局」，30 天、0 粉、近千万播放、10 天有广告主。但它是一手自述、无第三方核，作者是生物化学硕士——<strong>专业背景是他不可复制的那部分</strong>。</p>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>一、大创意：一个结构，而不是一堆点子</h2>
+    <p>灵感可以直接借成熟形态——他借《工作细胞》的拟人化，把皮肤做成一个管理机构：</p>
+    <table class="tbl">
+      <thead><tr><th>元素</th><th>他的做法</th><th>通用要求</th></tr></thead>
+      <tbody>
+        <tr><td>世界设定</td><td>皮肤 = 一个管理局，有组织架构与管理制度</td><td>把抽象领域映射成一个有规则的空间</td></tr>
+        <tr><td>固定角色</td><td>皮囊局长（傻乎乎，问外行问题）+ 皮肤处长（专业解释）</td><td>至少一对认知落差角色：一个代表观众，一个代表专业</td></tr>
+        <tr><td>角色扩容规则</td><td>细胞 / 酶 / 脂质 / 活性成分，按生理功能各变一个角色</td><td>给"新角色"一条可推算的生成规则，别每次凭空设计</td></tr>
+        <tr><td>视觉规范</td><td>统一美术风格、色彩、材质、光影</td><td>先定规范，再产内容</td></tr>
+      </tbody>
+    </table>
+    <p><strong>关键动作：</strong>把这个世界观写成一个文件（组织架构 / 角色设定 / 人物关系 / 视觉风格），每次有新设定就补进去。<strong>它就是"给 AI 的长期记忆"</strong>——以后不必从 0 对话，只要把新问题转译进既有世界观即可。</p>
+    <p>先干比想全重要：他先发两期试水，有正反馈才继续扩部门。</p>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>二、选题：爆过的，值得再做一遍</h2>
+    <p>方法极朴素：<strong>去同赛道平台搜已验证的爆款，挑反认知话题。</strong></p>
+    <p>他的关键词是"护肤的几大坑"，捞出来的是"消费者正在做、但效果与认知相反"的事：过度清洁、阴天不涂防晒、疯狂叠护肤品。然后换自己的世界观重写：</p>
+    <table class="tbl">
+      <thead><tr><th>原选题（已验证）</th><th>他的表达</th></tr></thead>
+      <tbody>
+        <tr><td>天天敷面膜</td><td>城墙水浸危机</td></tr>
+        <tr><td>洗脸太狠</td><td>城墙拆迁事故</td></tr>
+        <tr><td>不涂防晒</td><td>无防备的外部入侵</td></tr>
+        <tr><td>瘦了十斤反而显老</td><td>胶原资产缩水</td></tr>
+      </tbody>
+    </table>
+    <blockquote>选题决定有没有兴趣看，故事决定愿不愿看完。选题上尊重市场，表达上大胆创新。</blockquote>
+    <p>没必要每个环节都原创——被市场验证过的需求，是创意创新最好的起点。</p>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>三、脚本：三段式（花时间最多的地方）</h2>
+    <div class="pillars">
+      <div class="pillar">
+        <h3>1 抛反认知</h3>
+        <p>抓住注意力：真实场景切入，一句话说反常识结论。</p>
+      </div>
+      <div class="pillar">
+        <h3>2 角色交锋</h3>
+        <p>让观众代入：外行角色问出观众的"想当然"，专业角色纠正。</p>
+      </div>
+      <div class="pillar">
+        <h3>3 剧情化演绎</h3>
+        <p>把不可见讲清楚：让拟人角色把机理演出来，收一句实际提醒。</p>
+      </div>
+      <div class="pillar">
+        <h3>作者判断</h3>
+        <p>执行层已经不难了，讲好故事依然难。AI 生成的第一版基本不能用，但知道自己要什么之后，反复调教能很快改到想要的效果。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>四、三类视觉资产：一致性和速度的来源</h2>
+    <table class="tbl">
+      <thead><tr><th>资产</th><th>内容</th><th>作用</th></tr></thead>
+      <tbody>
+        <tr><td>角色资产</td><td>固定角色 + 新增形象（含音色）</td><td>跨条目脸不变</td></tr>
+        <tr><td>场景资产</td><td>各部门 / 各类结构的参考图</td><td>换场景不换风格</td></tr>
+        <tr><td>视觉规范</td><td>美术风格、色彩、材质、光影</td><td>一眼看出是同一个号</td></tr>
+      </tbody>
+    </table>
+    <p>每设计好一个就存下来当后续参考——这样不同视频之间的一致性更好控制，也不需要每次从零生成。</p>
+    <p>还要按<strong>观众直觉</strong>微调角色：评论说"胶原科长看着不像胶原饱满"，他就准备改形象。<strong>设定服从直觉，不服从逻辑。</strong></p>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>五、工作流：五步 + 一条反潮流纪律</h2>
+    <div class="flow">
+      <div class="f-step"><div class="f-no">01</div><div class="f-t">脚本转分镜</div><div class="f-d">像导演一样写：景别、角度、站位、谁先说话、谁反应。</div></div>
+      <div class="f-step"><div class="f-no">02</div><div class="f-t">分镜转提示词</div><div class="f-d">带时间戳，写清镜头怎么切、光影与节奏。</div></div>
+      <div class="f-step key"><div class="f-no">03</div><div class="f-t">调用视觉资产</div><div class="f-d">角色 / 场景 / 规范三件套，保证跨条一致。</div></div>
+      <div class="f-step"><div class="f-no">04</div><div class="f-t">分段生成</div><div class="f-d">不满意单独重跑，不整条重来。</div></div>
+      <div class="f-step"><div class="f-no">05</div><div class="f-t">后期</div><div class="f-d">拼接、字幕、音效、节奏收口。</div></div>
+    </div>
+    <div class="warn"><b>反潮流纪律：</b>不要一上来就搭全自动工作流。先自己跑通整流程、做上几期，看清哪些环节重复、哪些要人判断、哪些容易出错，再把重复的交给 AI。<b>过早自动化，只是把一个不成熟的流程给固化了。</b></div>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>六、成本口径（可对照自己的模型实测）</h2>
+    <ul>
+      <li>主力 Seedance 2.5 + 2.0；分镜调到精准后<strong>抽卡次数明显减少</strong>。</li>
+      <li><strong>1 秒 1–2 元</strong>；一期约 3000 积分、生成费 <strong>300 元内</strong>（4K 更高）。</li>
+      <li>试过改用更便宜的 2.0 省钱，但效果不稳、反复抽卡，<strong>综合成本未必更低</strong>。</li>
+      <li>一句：Token 一定要花，但要花在刀刃上。</li>
+    </ul>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>前提与局限</h2>
+    <ul>
+      <li><strong>专业背景是护城河：</strong>作者能把机理讲准；换领域要问自己有没有同等密度的一手知识。</li>
+      <li><strong>平台红利有时效：</strong>成绩部分来自视频号当前流量窗口，不可当跨平台常数。</li>
+      <li><strong>自述数据未核：</strong>播放、涨粉、广告主、70+ 搬运均为作者陈述。</li>
+      <li><strong>"大创意"不是万灵药：</strong>结构错了比没结构更贵——错的结构会被规模化复制；先小成本试两三期再扩。</li>
+      <li>轻则被搬运，重则被平台判定同质化——<strong>结构可复用，表达得持续换</strong>。</li>
+    </ul>
+  </section>
+
+  <section id="s10" class="reveal">
+    <h2>桑老哥适用</h2>
+    <table class="tbl">
+      <thead><tr><th>他的现状</th><th>缺口</th></tr></thead>
+      <tbody>
+        <tr><td>视频工厂多条产线（快讯 / 概念库 / 好文 / 主图），一条一条做</td><td>缺一个能衍生多条的世界观结构；每条都在重新起意</td></tr>
+        <tr><td>IP 形象立绘 + AI角色设定集</td><td>只有角色资产，缺场景资产与视觉规范两张表</td></tr>
+        <tr><td>小红书选题库只剩 2 条</td><td>用"爆过的选题再做一遍"直接补货：搜同赛道反认知话题，换自己表达</td></tr>
+        <tr><td>Seedance / MAGI-2 已实测过价格</td><td>用他的口径（1 秒 1–2 元、一期 300 元内）做对照，验证"便宜模型反复抽卡是否真便宜"</td></tr>
+      </tbody>
+    </table>
+    <p><strong>下一步只做三件：</strong></p>
+    <ol>
+      <li>选一个可复用的领域（家纺 → "床品睡眠局"这类），先写一页世界观（机构 / 角色 / 职责 / 视觉四栏）。</li>
+      <li>建场景资产与视觉规范两张表。</li>
+      <li>用"反认知选题"补 5 条，先做两三期试水，别先搭自动化。</li>
+    </ol>
+  </section>
+
+  <section id="s11" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="./AI角色设定集.html"><span class="rel-t">AI角色设定集</span><span class="rel-d">一份角色文档约束所有输出；本篇扩展成世界观四件套</span></a>
+      <a href="./一人公司内容获客循环.html"><span class="rel-t">一人公司内容获客循环</span><span class="rel-d">先验证想法值不值得做；本篇讲验证通过后怎么持续加更</span></a>
+      <a href="./公众号写作系统.html"><span class="rel-t">公众号写作系统</span><span class="rel-d">单篇写法；本篇是系列层：一个结构产 N 条</span></a>
+      <a href="./人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">结构再熟，表达仍要具体、有判断、有在场</span></a>
+      <a href="../05-video/AI视频连贯性手法.html"><span class="rel-t">AI视频连贯性手法</span><span class="rel-d">一致性靠资产库 + 精确分镜提示词，与本篇互补</span></a>
+    </div>
+  </section>
+
+  <section id="s12" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>赛博大福《我如何从 0 粉 0 投放 30 天起一个近千万播放的护肤类爆款账号》（公众号·赛博大福 2026-11-30；WaytoAGI 飞书 wiki → docx，2026-12-02 讲解并入）</li>
+      <li>文中方法：世界观当知识库、爆过选题再做、三段式脚本、三类视觉资产、五步工作流与"先跑通再自动化"、成本口径（1 秒 1–2 元 / 一期 300 元内）</li>
+      <li>提示：一手自述、无第三方核；作者专业背景与平台红利构成不可复制条件。</li>
+    </ul>
+    <p>词条源：concepts(概念库)/个人IP/系列化内容IP.md（2026-12-02 建条）· 本页生成 2026-12-04</p>
+  </section>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">瓶颈是持续供给</a></li>
+    <li><a href="#s3">大创意</a></li>
+    <li><a href="#s4">选题</a></li>
+    <li><a href="#s5">脚本三段式</a></li>
+    <li><a href="#s6">三类视觉资产</a></li>
+    <li><a href="#s7">五步工作流</a></li>
+    <li><a href="#s8">成本口径</a></li>
+    <li><a href="#s9">前提与局限</a></li>
+    <li><a href="#s10">桑老哥适用</a></li>
+    <li><a href="#s11">关联词条</a></li>
+    <li><a href="#s12">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>

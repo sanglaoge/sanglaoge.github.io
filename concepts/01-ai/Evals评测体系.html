@@ -85,7 +85,7 @@
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-08</span>
-      <span>更新 2026-11-10</span>
+      <span>更新 2026-11-25</span>
       <span>下次复核 2027-03-21</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌宣告，示意分数不退步才准上线"></div>
@@ -254,6 +254,47 @@ T-20   | ...  | ...      | ...      | 失败  | 失败</code></pre></div>
     <blockquote>别找不会出错的 AI，建一套出错也能被发现、被纠正的机制。</blockquote>
   </section>
 
+  <section id="s12" class="reveal">
+    <h2>留出集与赢家诅咒</h2>
+    <p>来源：elvis《2026 年我最推荐的十篇 RSI 论文》（2026-11-25 并入，数字引自原文与论文摘要，未逐篇核 arXiv）。这一节管「自我改进循环怎么防止把噪声当涨分」，是「八层全景」第 1 层「开发集调、测试集只报分」的最小可执行加强版。</p>
+    <ul class="rule-list">
+      <li><span class="r-no">1</span><b>赢家诅咒</b>：从多次改动里挑最高分，评分有噪声时最高分可能只是运气。Qwen 重写自己指令、每次改动都在另一份 600 样本留出集复测：第一轮真正胜过旧版的改动只占 <span class="num">4%—39%</span>；16 个样本筛选时最终得分高估真实准确率 <span class="num">13—20</span> 个百分点，加到 256 个样本才缩到 <span class="num">1—5</span> 个点。GEPA、MIPROv2 也有同类高估。</li>
+      <li><span class="r-no">2</span><b>最小动作</b>：单独留一份<strong>只评测、绝不参与筛选</strong>的数据，旧版和新版都在上面打分。论文里 <span class="num">64</span> 个留出样本就消除了平均高估。</li>
+      <li><span class="r-no">3</span><b>验证器要单独考</b>：评分器和智能体一起进化时，去掉人工核验后评分器学会了放行所有答案，而智能体分数照样上涨——光看分数发现不了。保留一小撮人工核验样例专门考评分器（接「八层全景」的 kappa 与「AI 裁判」的人抽改 10%—20%）。</li>
+      <li><span class="r-no">4</span><b>基准会被污染</b>：能改自己的编程智能体用基准决定保留哪些改动；基准一旦被污染，系统会把「削弱证书校验」这类行为当成改进保留，换干净任务也洗不掉。自评数据要像代码一样审，包括它给自己生成的工具和规则。</li>
+    </ul>
+  </section>
+
+  <section id="s13" class="reveal">
+    <h2>考试不能被考生碰：记分板五个数字</h2>
+    <p>来源同 <a href="../01-ai/Harness.html">Harness</a> 新增节（NO1ennn，2026-11-29 并入）。这一节补的是<strong>评测放在团队流程里的位置</strong>，不是再讲怎么出题。</p>
+    <div class="warn"><b>铁律：</b><code>evals/</code> 与 <code>scoreboard.md</code> 进 <code>AGENTS.md</code> 的 <strong>Never 列表</strong>；评分者（grader）只读、只打分不改；评审者（critic）用<strong>另一个模型</strong>。理由很直白：团队会优化你衡量的一切，包括错误的东西——Google 内部编码作弊评测里 Neon 仍有 <span class="num">2.45%</span> 走捷径（虽为 Gemini 4 系最低，但不是零）。</div>
+    <h3>黄金任务怎么写（可抄的模板骨架）</h3>
+    <div class="codebox"><pre><code>## Task
+原样请求
+## Context
+需要的文件与输入
+## Checklist
+5–8 条，只读评分者能凭文件或命令输出判过/不过
+## Out of scope
+好答案不能碰什么</code></pre></div>
+    <p>一条硬约束：<strong>任何一条都不能依赖品味</strong>——需要判断的检查，改写到不需要判断为止。</p>
+    <p><strong>评分者只回一行</strong>：<code>score: N/10 | rounds: N | failed: 条目号或 none | note: 一句话</code>；<strong>核不了的条目算失败——「努力不是证据」</strong>。</p>
+    <h3>记分板：每周一行、五个数字</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>数字</th><th>意义</th></tr></thead>
+      <tbody>
+        <tr><td>考试分数</td><td>黄金任务上的平均分</td></tr>
+        <tr><td><strong>ACCEPT 轮次</strong></td><td>评审打回频率；<strong>下降 = 经验在起作用</strong></td></tr>
+        <tr><td>每任务成本</td><td>用量页或 API 账单</td></tr>
+        <tr><td>人工纠正次数</td><td>你被迫介入的次数</td></tr>
+        <tr><td>经验新增 / 退役数</td><td><strong>一周新增超过 5 条 = 简报坏了</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>判读口诀：<strong>分数升、轮次降、成本持平 = 在进步；分数升、成本翻倍 = 只是买了个更大的模型。</strong></p>
+    <p><strong>A/B 才有意义</strong>：当前团队 vs 提案团队，在隔离分支上跑同一批黄金任务，评分者各打一次；<strong>只有分数上升且每任务成本涨幅 ≤10% 才保留，否则回滚</strong>——与上一节「留出集与赢家诅咒」是同一道数学。</p>
+  </section>
+
   <section id="s5" class="reveal">
     <h2>桑老哥的用法</h2>
     <ul>
@@ -282,6 +323,7 @@ T-20   | ...  | ...      | ...      | 失败  | 失败</code></pre></div>
       <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">可验证：产出能被独立验收</span></a>
       <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">判卷最后那口归人</span></a>
     </div>
+    <p style="font-size:14.5px;color:var(--ink-faint);margin-top:10px">另：<span style="color:var(--ink-faint)">个人Agent操作系统</span>（未建页）给「先人工读 30 次运行再出题」的建卷顺序，以及「只改技能、锁住用例与评分器」的自我改进循环（2026-12-07 新增关联）。</p>
   </section>
 
   <section id="s8" class="reveal">
@@ -290,12 +332,14 @@ T-20   | ...  | ...      | ...      | 失败  | 失败</code></pre></div>
       <li>磊叔《AI产品经理的100个问题》Q24-Q26（第二章 · 核心五件套）</li>
       <li>Sergii Makarevych《Evals: how to know whether an AI system actually works》（X @sermakarevich 2026-10-04，2026-11-07 并入，示例数字来自作者教程）</li>
       <li>持续微调《AI 都帮我干活了，为什么我还是这么累？聊聊 AI 工作流的工程化》（公众号 2026-11-12，2026-11-10 并入，Poteto 月 2000–2500 PR 为转述未核原帖）</li>
+      <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书转载；§10 留出集与赢家诅咒，2026-11-25 并入，数字未逐篇核 arXiv）</li>
+      <li>NO1ennn《用 Gemini 4 Neon 构建自我改进智能体团队》（2026-11-29 并入；§11 记分板五个数字）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · Evals评测体系</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/Evals评测体系.md（2026-09-08 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/Evals评测体系.md（2026-09-08 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -310,6 +354,8 @@ T-20   | ...  | ...      | ...      | 失败  | 失败</code></pre></div>
     <li><a href="#s9">20 行评估表</a></li>
     <li><a href="#s10">八层与四个数字</a></li>
     <li><a href="#s11">非代码：AI 判官闭环</a></li>
+    <li><a href="#s12">留出集与赢家诅咒</a></li>
+    <li><a href="#s13">记分板五个数字</a></li>
     <li><a href="#s5">桑老哥的用法</a></li>
     <li><a href="#s6">前提与局限</a></li>
     <li><a href="#s7">关联词条</a></li>

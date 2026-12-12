@@ -106,6 +106,7 @@
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-18</span>
       <span>下次复核 2027-02-21</span>
+      <span>更新 2026-10-29</span>
       <span class="num">验证 practiced · 置信 medium</span>
     </div>
     <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举着牌子，示意设定集把角色身份一次性宣告定死"></div>
@@ -142,7 +143,7 @@
         <span class="ex-tag">实例 3</span>
         <p class="ex-name">IP 配图锚点图</p>
         <p class="ex-doc">载体：固定角色 + 固定骨架</p>
-        <p class="ex-what">约束配图一致性——锚点图就是设定集在配图场景的特化版，详见<a href="../08-ecomm/生图提示词排查表.html">IP配图方法论</a>。</p>
+        <p class="ex-what">约束配图一致性——锚点图就是设定集在配图场景的特化版，详见<a href="../08-ecomm/生图提示词排查表.html">生图提示词排查表 §4.5 配图三件套</a>。</p>
       </div>
     </div>
   </section>
@@ -167,7 +168,7 @@
       </div>
       <div class="term" data-no="04">
         <span class="t-name">特化版</span>
-        <p>同一思想的分领域落地：视觉层见 <a href="AI角色设定集.html">DESIGN.md-给AI的视觉角色卡</a>（电商设计，草稿），配图层见<a href="../08-ecomm/生图提示词排查表.html">IP配图方法论</a>锚点图。</p>
+        <p>同一思想的分领域落地：视觉层见下方 <a href="#design">视觉人格卡（DESIGN.md 法）</a>（草稿，2026-10-29 并入本节），配图层见<a href="../08-ecomm/生图提示词排查表.html">生图提示词排查表 §4.5 配图三件套</a>（原 IP配图方法论）。</p>
         <p class="t-note">一个思想，三个战场。</p>
       </div>
     </div>
@@ -180,20 +181,63 @@
     </div>
   </section>
 
-  <section id="s4" class="reveal">
+  <section id="design" class="reveal">
+    <h2>视觉人格卡：DESIGN.md 法（2026-10-29 并入）</h2>
+    <p style="font-size:14.5px;color:var(--ink-faint)">本节内容来自草稿词条，未经实测验证。</p>
+    <blockquote>DESIGN.md 不是 token 文件，也不是灵感网站，而是给 AI 的一份「视觉人格说明书」——告诉它产品长什么样、为什么这样、什么永远不能乱来。</blockquote>
+    <h3>解决什么问题</h3>
+    <ul>
+      <li>AI 做 UI 一股「默认模板味」：紫蓝渐变、大圆角卡片、按钮随手放、字体和间距像猜的</li>
+      <li><strong>不是模型不会设计，是它没有稳定的设计上下文</strong>——你说「像 Linear 一样干净」对设计师够用，对 AI 太软，它只会输出训练数据的平均值</li>
+    </ul>
+    <h3>两层结构：token 说「有什么值」，DESIGN.md 说「为什么、什么时候用」</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>层</th><th>内容</th><th>谁读</th></tr></thead>
+      <tbody>
+        <tr><td>YAML front matter</td><td>颜色、字体、间距、圆角、组件属性</td><td>机器</td></tr>
+        <tr><td>Markdown body</td><td>品牌气质、颜色怎么用、组件不要怎么做</td><td>人 / AI</td></tr>
+      </tbody>
+    </table></div>
+    <div class="stack-box" aria-label="三层协作：AGENTS.md 工程协作、SKILL.md 专业工作流、DESIGN.md 视觉人格">
+<pre><span class="c-core">三层协作（让 AI 像稳定团队成员）</span>
+├── <span class="c-core">AGENTS.md</span>   <span class="c-cm"># 工程协作：怎么跑项目、改代码、测试</span>
+├── <span class="c-wrap">SKILL.md</span>    <span class="c-cm"># 专业工作流：遇到某类任务怎么做</span>
+└── <span class="c-wrap">DESIGN.md</span>   <span class="c-cm"># 视觉人格：产品长什么样，什么不能乱来</span></pre>
+    </div>
+    <h3>落地四步</h3>
+    <ol>
+      <li>Refero Styles 选 1 个主风格 + 1—2 个辅助（先让 AI 有「见过好设计」的前置经验）</li>
+      <li>designmd.supply / DesignMD.me 抓目标网站 → 生成 DESIGN.md</li>
+      <li>放项目根目录 → 让 AI 读 + 复述原则 + 再写代码</li>
+      <li>截图自审 → 把新规则回写 DESIGN.md，让它越用越厚</li>
+    </ol>
+    <p><strong>DESIGN.md 不是一次性下载文件，是产品的视觉记忆</strong>，要随项目迭代持续沉淀。工具按梯队选：Refero 找方向 → designmd.supply / DesignMD.me 生成规范 → design-md-chrome 浏览器随手抓 → Neuform / getdesign.md 出页面或灵感对照。</p>
+    <h3>六条不要</h3>
+    <ul>
+      <li>不要复制大品牌外观——借的是规则不是皮肤</li>
+      <li>不要当万能药——它只提高起点，仍需截图验收和人工判断</li>
+      <li>不要只写 token——没有设计理由，AI 还是会乱用</li>
+      <li>不要一次塞太多风格——一个主方向 + 两个辅助就够</li>
+      <li>不要忘记移动端——写明断点、触控尺寸、信息密度</li>
+      <li>不要长期不更新——每次沉淀新组件都应回写</li>
+    </ul>
+    <p><strong>对桑老哥的用法：</strong>做跨境电商图片/视频时，AI 出图前加一份 DESIGN.md，「模板味」能直接缓解；入手顺序＝Refero 找 2—3 个喜欢的风格 → 存进自己的提示词库 → 后续生图/做页面都带上。定位：本词条的<strong>视觉层特化</strong>——同一套「一份角色文档约束所有输出」的思想落到视觉上。</p>
+  </section>
+
+  <section id="s5" class="reveal">
     <h2>设定集家族门厅</h2>
     <div class="lobby">
       <p class="lb-t">一家三户，从本条进</p>
       <table>
         <tr><td class="h">本条·总纲</td><td>游戏设定集方法论：核心身份管到底，封装层随便换</td></tr>
-        <tr><td class="h">视觉层特化</td><td><a href="AI角色设定集.html">DESIGN.md-给AI的视觉角色卡</a>——电商设计场景的角色卡（草稿）</td></tr>
-        <tr><td class="h">配图层特化</td><td><a href="../08-ecomm/生图提示词排查表.html">IP配图方法论</a>——锚点图+招牌特征，锁住同一张脸</td></tr>
+        <tr><td class="h">视觉层特化</td><td><a href="#design">视觉人格卡（DESIGN.md 法）</a>——电商设计场景的角色卡（草稿，已并入本节）</td></tr>
+        <tr><td class="h">配图层特化</td><td><a href="../08-ecomm/生图提示词排查表.html">生图提示词排查表 §4.5</a>——锚点图+招牌特征，锁住同一张脸（原 IP配图方法论）</td></tr>
       </table>
     </div>
     <p>对桑老哥的直接意义：铁柱已经吃到了设定集的红利（行为稳定、口播规矩自动执行）；做 IP 时，<strong>角色一致性不是靠每次手调，是靠先把设定集写对</strong>。</p>
   </section>
 
-  <section id="s5" class="reveal">
+  <section id="s6" class="reveal">
     <h2>前提与局限</h2>
     <ul>
       <li>设定集管的是<strong>基础单元</strong>，别指望它锁死一切——封装层（台词风格）该换就换</li>
@@ -202,29 +246,31 @@
     </ul>
   </section>
 
-  <section id="s6" class="reveal">
+  <section id="s7" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../08-ecomm/生图提示词排查表.html"><span class="rel-t">IP配图方法论</span><span class="rel-d">锚点图 = 设定集在配图场景的特化版</span></a>
+      <a href="../08-ecomm/生图提示词排查表.html"><span class="rel-t">生图提示词排查表 §4.5 配图三件套</span><span class="rel-d">锚点图 = 设定集在配图场景的特化版（原 IP配图方法论已并入）</span></a>
       <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">没有设定集 = 通用化产出 = AI 味根源</span></a>
-      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">设定集把"说不清但藏在选择里"的东西写成文</span></a>
+      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">设定集把「说不清但藏在选择里」的东西写成文</span></a>
       <a href="../02-think/约束先行.html"><span class="rel-t">约束先行</span><span class="rel-d">先立规矩再产出，设定集就是先行的约束</span></a>
-      <a href="AI角色设定集.html"><span class="rel-t">DESIGN.md-给AI的视觉角色卡</span><span class="rel-d">同一思想的电商视觉层落地（草稿）</span></a>
+      <a href="#design"><span class="rel-t">视觉人格卡（DESIGN.md 法）</span><span class="rel-d">同一思想的电商视觉层落地（草稿，2026-10-29 并入本节）</span></a>
+      <a href="../07-ip/系列化内容IP.html"><span class="rel-t">系列化内容IP</span><span class="rel-d">本篇讲单条/单角色怎么写；那条讲怎么让一个结构衍生上千条</span></a>
     </div>
   </section>
 
-  <section id="s7" class="reveal">
+  <section id="s8" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>《Agent 像人一样设计》reviewed（2026-05-06，游戏行业设定集方法论）</li>
       <li>《Claude Design System Prompt 反AI味设计》reviewed（2026-07-06，4/4 验证通过）</li>
-      <li>IP配图方法论（concepts 个人IP，实践交叉验证）</li>
+      <li>IP配图方法论（concepts 个人IP，实践交叉验证；已并入生图提示词排查表 §4.5）</li>
+      <li>DESIGN.md-给AI的视觉角色卡（concepts 个人IP 草稿，2026-10-29 并入本词条；WaytoAGI 飞书 wiki 归档 2026-07-13，未实测）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 个人IP家族 · AI角色设定集</p>
-    <p>词条源：concepts(概念库)/个人IP/AI角色设定集.md（2026-09-18 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/个人IP/AI角色设定集.md（2026-09-18 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -235,10 +281,11 @@
     <li><a href="#s1">一句话说清楚</a></li>
     <li><a href="#s2">三个已验证实例</a></li>
     <li><a href="#s3">设计要点 ·词典</a></li>
-    <li><a href="#s4">设定集家族门厅</a></li>
-    <li><a href="#s5">前提与局限</a></li>
-    <li><a href="#s6">关联词条</a></li>
-    <li><a href="#s7">来源</a></li>
+    <li><a href="#design">视觉人格卡 DESIGN.md</a></li>
+    <li><a href="#s5">设定集家族门厅</a></li>
+    <li><a href="#s6">前提与局限</a></li>
+    <li><a href="#s7">关联词条</a></li>
+    <li><a href="#s8">来源</a></li>
   </ul>
 </aside>
 </div>

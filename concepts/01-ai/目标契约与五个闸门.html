@@ -84,6 +84,14 @@
 .flow5 .f { background:var(--g0); border:1px solid var(--fam-line); border-radius:999px; padding:5px 14px; font-size:14.5px; color:var(--fam-deep); font-weight:600; }
 .flow5 .fa { color:var(--g5); font-weight:700; }
 
+/* 100 倍提示词：可复制代码块 */
+.codebox { background:var(--g9); border-radius:var(--r-box); padding:16px 18px; margin:14px 0; overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.codebox pre { margin:0; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.8; color:var(--g2); white-space:pre; }
+.codebox code { background:none; border:none; padding:0; font-size:inherit; color:inherit; }
+
+/* 手机端面包屑两行时，锚点别被吸顶导航盖住 */
+@media (max-width:767px) { .main-col > section { scroll-margin-top:100px; } }
+
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
@@ -294,6 +302,75 @@
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>目标放大后的四个台阶（2×/5×/10×/100×）</h2>
+    <p>1900 年起，美国工厂把蒸汽机换成电动机，布局却照旧，生产率没明显提高；直到 1920 年代改单层厂房、按流程布置设备，效果才出来（Paul David 1990）。今天说「90 天变 30 天」、计划照旧、只把原本给实习生的活交给智能体，就是<strong>把新电动机装进旧厂房</strong>。</p>
+    <blockquote>把新电动机装进旧厂房，结果还是老样子。<span class="q-src">—— Addy Osmani《你的目标有多大，决定了智能体能走多远》（2026-12-03 并入）</span></blockquote>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>倍率</th><th>在做什么</th><th>什么要变（瓶颈转向）</th><th>该问什么</th></tr></thead>
+      <tbody>
+        <tr><td class="n">2×</td><td>同样的事做更快</td><td><strong>工具</strong>：写代码 → 审查</td><td>哪些工作可以交出去</td></tr>
+        <tr><td class="n">5×</td><td>换做法、多线并行</td><td><strong>流程</strong>：审查 → 协调</td><td>我在等什么</td></tr>
+        <tr><td class="n">10×</td><td>做不同的事（十项而非三项、几周做完一季度路线图）</td><td><strong>验证方式</strong>：协调 → 验证</td><td>如果开发成本只有 1/10，我们会做什么</td></tr>
+        <tr><td class="n">100×</td><td>问不同的问题（20 次实验代替一次争论）</td><td><strong>决策方式</strong>：验证 → 取舍与审美</td><td>如果试错几乎免费，我们会尝试什么</td></tr>
+      </tbody>
+    </table></div>
+    <div class="warn"><b>最狠的诊断：</b>很多团队真实做到了 2 倍，却误以为到了 10 倍——嘴上按 10 倍派活，手上没有 10 倍的验证机制，最后把低质量归咎于 AI。真正要追的不是「10 倍产出」，是<strong>「10 倍经过验证的产出」</strong>。另外，「它只擅长做小事」往往是训练出来的：你交给它什么，就只能在这个范围内了解它。</div>
+  </section>
+
+  <section id="n2" class="reveal">
+    <h2>约束三分类，验证跟着倍率走</h2>
+    <p>把「工期 ÷30」当实验，逐条拆约束——不同类型的约束，处理方式完全不同：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>类型</th><th>长什么样</th><th>怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td style="white-space:nowrap"><strong>实际约束</strong></td><td>法务审查、迁移要跑 40 小时、企业客户要提前两周通知</td><td><strong>今天就并行启动</strong>，不必等开发</td></tr>
+        <tr><td style="white-space:nowrap"><strong>沿袭下来的约束</strong></td><td>「我们一向先做设计评审」「QA 要一周」「智能体也说得一周」</td><td><strong>逐条质疑</strong>——许多是按人工速度设的</td></tr>
+        <tr><td style="white-space:nowrap"><strong>验证上的约束</strong></td><td>「没法知道它是否奏效」「没人能一天审完」</td><td><strong>这才是真正上限，资源投这里</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>例子：原计划一季度接 SSO，智能体用测试 IdP 一天就出了可运行版；真正耗时的是安全审查与客户 IT 协调（今天就能开始），缺的是面向真实 IdP 沙盒的自动测试。</p>
+    <h3>验证必须跟着倍率走</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>目标</th><th>配套验证</th><th>达标的标志</th></tr></thead>
+      <tbody>
+        <tr><td class="n">2×</td><td>写清任务 + 本地测试 + 审查变更</td><td>范围明确的简单任务，你敢信任它提交</td></tr>
+        <tr><td class="n">5×</td><td>每条分支跑 CI、每改动有预览环境、小批量合并、多并行环境</td><td>同时推 3—5 件，几乎不用回退</td></tr>
+        <tr><td class="n">10×</td><td>自动评测 + 护栏（视觉回归、性能预算、契约测试）+ 功能开关与分阶段发布 + <strong>书面定义质量标准</strong></td><td><strong>多数改动无需逐行审查即可合并，回退率没升高</strong></td></tr>
+        <tr><td class="n">100×</td><td>实验流程（功能开关、用户分组、可信指标、门槛、<strong>终止日期</strong>）+ 按周而非按季度决策 + 常态化下线</td><td>实验达标、团队对结果没争议</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>三个必跟踪信号</strong>：回退率（验证质量）、从拿到证据到作出决定的时间（决策效率）、未达门槛的实验按时终止比例（能否止损）。</p>
+    <blockquote>「回退率在升，就先回到上一个规模把检查补齐。」</blockquote>
+    <p><strong>可直接抄的提问</strong>：给 AI 一份路线图与待办，要求它假设<strong>开发成本降到 1/10，而审查能力、用户注意力、决策流程不变</strong>，重写路线图；工期 ÷30；把每条约束分进「实际 / 沿袭 / 验证」三类；把争论改写成有成功标准与终止日期的实验。</p>
+    <div class="note-box"><b>对桑老哥的落点：</b>现在卡的不是「做图快不快」，而是<strong>验收与取舍</strong>——正对 10× 那一档，缺「自动检查 + 书面质量标准 + 回退率」。用「沿袭约束」回头审自己的计划：「周更」「先评审再动手」有多少是按人工速度设的。</div>
+  </section>
+
+  <section id="n3" class="reveal">
+    <h2>代码便宜，承诺不便宜</h2>
+    <p>低成本实现让<strong>验证想法</strong>变便宜，但<strong>维护仍要付账</strong>（支持工单、文档、边缘情况、安全暴露面、用户根本不用的功能）。「每个便宜的想法都变成永久功能，产品很快会难以理解。」</p>
+    <p>做法：<strong>先写带日期的保留标准</strong>（如上线 30 天后 15% 需求方每周在用则保留）、<strong>预设下线日期</strong>、限制影响范围、<strong>认可及时叫停</strong>——「要是停止实验会影响职业发展，大家就很难真的做实验」。</p>
+    <h3><code>IMPOSSIBLE.md</code>：记下「做不到」，隔月重跑</h3>
+    <p>在仓库里记录智能体试过但没做成的任务（提示词、上下文、没通过的检查），隔几个月重跑——「模型每隔几个月都在变，今天的判断很快过时」。</p>
+    <blockquote>「有些所谓的『做不到』，其实是任务没说清楚。」</blockquote>
+    <div class="note-box"><b>对桑老哥的落点：</b>别让「能做页面」变成「无限加页面」（概念馆、消化页已有这个苗头）；<code>IMPOSSIBLE.md</code> 可立刻在项目里用——记下「我做不到 / 做不好」的事，隔月重跑。</div>
+  </section>
+
+  <section id="n4" class="reveal">
+    <h2>「100 倍」的具体写法</h2>
+    <p>「快一点」和「快 100 倍」问的是两件事：前者让模型做局部优化（压图、调顺序），后者逼它问「为什么要把一万条全搬过来」。提示词只要说清四件事：<strong>想把什么变成什么样 / 哪几件事要保住 / 动手前先查什么 / 最后拿什么证明</strong>。</p>
+    <div class="codebox"><pre><code>假设把首屏加载缩短到现在的 1/100。
+先别改，用同一份数据测出当前耗时，拆开看花在请求、处理还是渲染。
+给两条有机会的路线，说清哪条最值得试。
+筛选、排序、翻页、导出都要照常工作。
+等我选定方案，再在隔离环境验证，交同条件的前后对照。
+到不了 100 倍，直接告诉我卡在哪、实际快了多少。</code></pre></div>
+    <p><strong>为什么有效</strong>：目标的量级改变思考的层级。要 10%，现有方法够用，人只会沿线优化；要 100 倍，现有方法理论上撑不住，才被迫问「为什么要做这件事 / 为什么用现在的方式 / 还有没有必要做」。例子：排行榜每分钟预计算一次，1 万次请求变 1 次。</p>
+    <p><strong>三模型分工</strong>：Gemini 负责探索（世界知识高、敢跳框架）→ Claude 负责独立验证（<strong>必须让它看原始代码、数据、日志，不能只把探索报告丢过去</strong>——有些报告逻辑全通，唯一的问题是第一行数据就是错的）→ Codex 负责工程实现。</p>
+    <div class="warn"><b>两条边界：</b>①目标定大是为了逼换方法，最终做到多少，验收标准一样；探索模型的倍数常是错的，验证要看原始数据，不看结论。②稳定迭代期、耦合重的项目不适合「许愿式」——新功能引入的 bug 修复可能吃掉收益。交付时可以先选「验证过的那份」，但别扔「敢想的那份」，它可能真找到了更好的做法。</div>
+    <p>通用模板可换成任何目标：<strong>不增加资源、不牺牲功能与稳定性，把某个能力提升 100 倍；从第一性原理重新审视，允许质疑现有架构与技术选型；先给方案，暂不改代码。</strong></p>
+  </section>
+
   <section id="s12" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -305,7 +382,10 @@
       <a href="../02-think/AI-native创业公司的完整图景.html"><span class="rel-t">AI-native创业公司的完整图景</span><span class="rel-d">同一洞察：AI Loop 越自动，人越要守"目标"层</span></a>
       <a href="../02-think/约束先行.html"><span class="rel-t">约束先行</span><span class="rel-d">同源：没有规矩的地方不动手</span></a>
       <a href="../06-learn/提问的智慧.html"><span class="rel-t">提问的智慧</span><span class="rel-d">延伸：AI 向自己提问也要清楚</span></a>
+      <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">执行后分层验收；新增的「验证跟着倍率走」是同一把梯子</span></a>
+      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">同作者前后篇：那篇讲人为什么松手，这篇讲目标放大后靠什么接住</span></a>
     </div>
+    <p style="font-size:14.5px;color:var(--ink-faint);margin-top:10px">另：<span style="color:var(--ink-faint)">个人Agent操作系统</span>（未建页）补「整套配置怎么装配」——它的简报模板多两处：最后一行「开始前问我最多五个问题」、「避免」里放你已经试过没成的方法（2026-12-07 新增关联）。</p>
   </section>
 
   <section id="s13" class="reveal">
@@ -318,12 +398,15 @@
       <li>CyrilXBT《如何打造能够自我纠错的 AI 循环》(2026-07)——三角色循环</li>
       <li>AJ《100 个飞书 CLI 真实案例》@ 飞书 AI 绝活大会——五要素填空</li>
       <li>AdiiX X 帖 (2026-09-14)——Astra 配置翻转；摘要见 reviewed(已审文章)/工具实操/2026-09-14-GPT6-Astra-AGENTSmd设置指南.md</li>
+      <li>Addy Osmani《你的目标有多大，决定了智能体能走多远》（X @addyosmani 长文，WaytoAGI 飞书 wiki UFVAwnsyBiNA8jkaTlzcOduEntb，2026-12-03 并入第 10 节）</li>
+      <li>Lauren Tan（@poteto）提示词，老金整理（2026-12-07）：四句话模板与 100 倍写法，2026-12-08 并入 §10.8</li>
+      <li>卡兹克《分享一个我最近玩上瘾的 Prompt，一句话把一切优化 100 倍》（公众号·数字生命卡兹克 2026-12-08；原理、三模型分工与两条边界，2026-12-08 补入 §10.8）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 目标契约与五个闸门</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/目标契约与五个闸门.md（2026-08-03 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/目标契约与五个闸门.md（2026-08-03 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -342,6 +425,10 @@
     <li><a href="#s9">运行时自纠错循环</a></li>
     <li><a href="#s10">Astra 翻转印证</a></li>
     <li><a href="#s11">桑老哥实操价值</a></li>
+    <li><a href="#n1">目标放大四台阶</a></li>
+    <li><a href="#n2">约束三分类与验证</a></li>
+    <li><a href="#n3">代码便宜承诺不便宜</a></li>
+    <li><a href="#n4">100 倍的具体写法</a></li>
     <li><a href="#s12">关联词条</a></li>
     <li><a href="#s13">来源</a></li>
   </ul>

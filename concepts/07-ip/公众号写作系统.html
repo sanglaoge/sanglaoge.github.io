@@ -68,6 +68,39 @@
 }
 .skeleton .x { color:var(--fam-line); font-weight:700; }
 
+/* AI 当编辑：五步 + 三段提示词折叠 */
+.steps5 { list-style:none; padding-left:0; margin:14px 0; counter-reset:s5; }
+.steps5 li {
+  counter-increment:s5; position:relative; padding:10px 0 10px 42px;
+  border-bottom:1px solid var(--line); font-size:15.5px; color:var(--g8);
+}
+.steps5 li:last-child { border-bottom:none; }
+.steps5 li::before {
+  content:counter(s5); position:absolute; left:0; top:9px; width:26px; height:26px;
+  line-height:26px; text-align:center; border-radius:50%; background:var(--fam);
+  color:#fff; font-weight:700; font-size:14.5px;
+}
+.steps5 b { color:var(--g9); }
+details.prompt-drawer {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  margin:10px 0; overflow:hidden;
+}
+details.prompt-drawer summary {
+  cursor:pointer; list-style:none; padding:11px 16px;
+  font-weight:700; color:var(--fam-deep); font-size:15.5px;
+  display:flex; align-items:center; gap:10px; background:var(--fam-soft);
+}
+details.prompt-drawer summary::-webkit-details-marker { display:none; }
+details.prompt-drawer summary .d-mark {
+  margin-left:auto; font-weight:400; font-size:14.5px; color:var(--ink-faint);
+}
+details.prompt-drawer[open] summary { border-bottom:1px solid var(--fam-line); }
+details.prompt-drawer .d-body { padding:12px 16px; }
+details.prompt-drawer pre {
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.8;
+  white-space:pre-wrap; color:var(--g8); margin:0;
+}
+
 /* 平台两卡（小对照，非主布局） */
 .rooms { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
 @media (min-width:768px) { .rooms { grid-template-columns:1fr 1fr; } }
@@ -258,6 +291,43 @@
   </section>
 
   <section id="s7" class="reveal">
+    <h2>AI 当编辑，不当作者（Felix 五步，2026-12-07 并入）</h2>
+    <p>来源：Felix Rieseberg《垃圾内容制造机也可以是绝佳的文字编辑》（Anthropic 工程师、德国文学背景；宝玉 @dotey 转 2026-12-05）。<strong>一手经验，无实验数据。</strong></p>
+    <blockquote>代码和数学对不对机器能自测，文字有没有灵气只能靠人打分；大规模打分筛出来的偏偏是「均值」——所以 AI 天生是套话复读机。<strong>别让它当作者，让它当思考陪练和文字编辑。</strong></blockquote>
+    <ol class="steps5">
+      <li><b>想清楚</b>——语音把零碎想法倒出来，让它复述、挑盲区、反驳；先定「读者读完要做什么」，这对质量影响最大</li>
+      <li><b>出结构</b>——让它给 3—4 个一句话大纲（倒金字塔 / 讲故事 / 问题—解法）；<b>自己先写一版再问</b>，免得被带跑</li>
+      <li><b>写初稿</b>——<b>把 AI 晾一边，自己写「垃圾初稿」</b>；写初稿是把模糊念头压成句子，外包 = 跳过思考</li>
+      <li><b>当编辑</b>——<b>新开窗口</b>贴初稿（清掉前文才是陌生读者）；按「二稿删 10%」砍废话，拗口句子单独拎出来要五个版本，别通篇重写</li>
+      <li><b>玩语言</b>——平常词说有意思的话 / 陌生化；让 AI 陪你把不同写法试一遍</li>
+    </ol>
+    <h3>三段提示词（可直接抄）</h3>
+    <details class="prompt-drawer">
+      <summary>① 理清思路<span class="d-mark">先想清楚，先不写正文</span></summary>
+      <div class="d-body"><pre>我想写关于【主题】的内容，但还不清楚自己到底想说什么。
+请帮我弄明白我的想法、立场和观点，时不时用你自己的话复述给我。
+指出我可能忽略的角度，并像持怀疑态度的读者那样质疑我。
+一定要和我一起确定：读者是谁、为什么读、读完要做什么。
+现在先不要替我写任何正文。
+我的想法是：【贴进来或口述】</pre></div>
+    </details>
+    <details class="prompt-drawer">
+      <summary>② 出结构<span class="d-mark">给方案，不写正文</span></summary>
+      <div class="d-body"><pre>我想表达的是【主要观点】。请给出三到四种结构方案，每种思路不同
+（倒金字塔 / 讲故事 / 先提问再解决）。每种用一句话列出大纲，
+并说明读者读完这一部分应该知道什么、有什么感受。先不要写正文。</pre></div>
+    </details>
+    <details class="prompt-drawer">
+      <summary>③ 当编辑<span class="d-mark">只诊断，不改写</span></summary>
+      <div class="d-body"><pre>请像第一次读到这篇文章的读者一样读我的草稿，然后告诉我：
+你在哪里读迷糊了？你认为我在主张什么？你会跳过哪一段？
+哪里语法别扭、比喻太多，或者读起来不顺？
+把每一处含糊其辞的话、每一个「非常」、每一句只是预告下一句的话都标出来。</pre></div>
+    </details>
+    <div class="warn"><b>一条原则：</b>文章越重要，越少让 AI 替你写句子，改写只当参考。自己写初稿 = 保留「解释得出来」的能力；让 AI 代写 = 跳过思考，只剩漂亮——与 <a href="../01-ai/认知缴械与三种债.html">认知缴械与三种债</a>同源。</div>
+  </section>
+
+  <section id="s8" class="reveal">
     <h2>桑老哥直用</h2>
     <ul class="use">
       <li>每篇公众号动笔前先过权重公式：选题想透了吗？标题封面留够 30% 时间了吗？</li>
@@ -267,26 +337,29 @@
     <div class="warn"><b>守人味：</b>AI 只填 xxx 不换骨——骨架、观点、起承转合是人的；短文 skill 的"去AI腔自检"与<a href="../07-ip/人味与AI味.html">人味与AI味</a>同一条线：具体、判断、在场。</div>
   </section>
 
-  <section id="s8" class="reveal">
+  <section id="s9" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
       <a href="../07-ip/一人公司内容获客循环.html"><span class="rel-t">一人公司内容获客循环</span><span class="rel-d">写作系统的下游：内容怎么变成生意</span></a>
-      <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">去AI腔自检的理论底座：加法路线三件套</span></a>
+      <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">本篇 §6 讲「AI 当编辑」的流程；那条讲为什么 AI 天生四平八稳、人味 = 偏离平均值</span></a>
       <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">完稿四条挑毛病的原型：AI 评审，人定稿</span></a>
       <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">10 个 skill = 隐性知识显性化的实体</span></a>
+      <a href="../07-ip/系列化内容IP.html"><span class="rel-t">系列化内容IP</span><span class="rel-d">单篇写完，怎么让一个结构衍生上千条：世界观四件套、爆过选题再做、三类视觉资产</span></a>
+      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">自己写初稿 = 保留解释能力；代写 = 跳过思考</span></a>
     </div>
   </section>
 
-  <section id="s9" class="reveal">
+  <section id="s10" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>空格丶《10 个 Skill 搭建日更爆文的公众号写作系统》（公众号"空格的键盘"，3万粉/三年400+篇原创，2026-08-27；skill 开源 github.com/SpaceZephyr/creator-buddy；WaytoAGI 飞书转载）</li>
+      <li>Felix Rieseberg《垃圾内容制造机也可以是绝佳的文字编辑》（Anthropic 工程师、德国文学背景；宝玉 @dotey 转 2026-12-05，WaytoAGI 飞书 wiki SSgZwvOg4icCZfkVIqIcqhucnOg，2026-12-07 并入；一手经验，无实验数据）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 个人IP家族 · 公众号写作系统</p>
-    <p>词条源：concepts(概念库)/个人IP/公众号写作系统.md（2026-08-31 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/个人IP/公众号写作系统.md（2026-08-31 建条）· 本页生成 2026-12-12</p>
   </footer>
 
 </main>
@@ -300,9 +373,10 @@
     <li><a href="#s4">人定骨架AI填肉</a></li>
     <li><a href="#s5">10 个 Skill 流水线</a></li>
     <li><a href="#s6">反直觉习惯+平台认知</a></li>
-    <li><a href="#s7">桑老哥直用</a></li>
-    <li><a href="#s8">关联词条</a></li>
-    <li><a href="#s9">来源</a></li>
+    <li><a href="#s7">AI 当编辑，不当作者</a></li>
+    <li><a href="#s8">桑老哥直用</a></li>
+    <li><a href="#s9">关联词条</a></li>
+    <li><a href="#s10">来源</a></li>
   </ul>
 </aside>
 </div>

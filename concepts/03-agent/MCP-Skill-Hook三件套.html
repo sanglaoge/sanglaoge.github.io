@@ -282,6 +282,34 @@
     </ul>
   </section>
 
+  <section id="n1" class="reveal">
+    <h2>第三方 Skill/插件：安全与克制（2026-11-23 并入）</h2>
+    <blockquote>来源：卡兹克、tashi《DeepSeek Harness发布100天了，想跟你分享这13个好用的插件玩法》。DSH 插件生态的观察，结论跨工具通用（Claude Code skill、Codex plugin、MCP 同理）。</blockquote>
+    <p><strong>插件 = 别人写的代码，在你电脑上跑，很多还能执行命令。</strong>已有人装了假插件被远程操控。skill、插件、MCP 都是这个性质——它们在 Harness 的「给能力」那一侧，给的是真权限。</p>
+    <h3>装之前扫四样（只读，30 秒）</h3>
+    <div class="tb-wrap">
+      <table class="mini">
+        <thead><tr><th>查什么</th><th>为什么</th><th>怎么查</th></tr></thead>
+        <tbody>
+          <tr><td><strong>提权</strong> <code>sudo</code></td><td>拿到 root 就没有边界了</td><td><code>grep -rn "sudo" &lt;skill目录&gt;</code></td></tr>
+          <tr><td><strong>管道执行</strong> <code>curl | sh</code></td><td>看不见的代码直接进 shell</td><td><code>grep -rnE "curl[^|]*[|]s*(ba)?sh"</code></td></tr>
+          <tr><td><strong>读凭证</strong> <code>.ssh</code> / <code>keychain</code> / <code>.env</code> / <code>API_KEY</code></td><td>密钥外泄是最贵的翻车</td><td><code>grep -rnE ".ssh|keychain|.env|SECRET"</code></td></tr>
+          <tr><td><strong>删除与外连</strong> <code>rm -rf</code> / 外部域名</td><td>删的是不是自己的临时目录；往外发到哪</td><td><code>grep -rn "rm -rf"</code>；<code>grep -rhoE "https?://[^"]+"</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>判读</strong>：<code>rm -rf</code> 出现在 <code>mktemp -d</code> 之后的清理里属正常；外连只有 <code>127.0.0.1</code>、字体站、知名模型发布页属正常。出现提权、管道执行、读凭证路径 → 停下看源码或别装。</p>
+    <blockquote>实例：2026-11-23 扫 <code>lemo-animi</code>（23 个脚本）与 <code>azhen-blue-mg-video</code>（14 个脚本），提权 0、管道执行 0、读凭证 0，删除全是清自己的临时目录——干净。</blockquote>
+    <p><strong>别让 agent 替你装</strong>：让 DSH / Claude 自己去装插件很方便，但等于<strong>让 agent 替你信任第三方代码</strong>，正是上面那条风险本身。人扫一眼再装。</p>
+    <h3>三个「少装」的硬理由</h3>
+    <ol>
+      <li><strong>会打架</strong>：插件之间互相覆盖（有人壁纸被改得乱七八糟）</li>
+      <li><strong>会失效</strong>：宿主一更新，部分插件直接不能用</li>
+      <li><strong>会偷吃上下文</strong>：有些插件往每次对话里塞东西，<strong>白烧 token</strong>——skill 也一样，换更强的模型时第一件事往往是卸载旧 skill</li>
+    </ol>
+    <p>→ <strong>按需精装，用不上的就关掉。</strong>与「约束先行」里「规矩文件别写成百科全书」同向：能力也是，塞满不等于喂好。</p>
+  </section>
+
   <section id="s10" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
@@ -308,7 +336,7 @@
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · Agent自动化家族 · MCP-Skill-Hook三件套</p>
-    <p>词条源：concepts(概念库)/Agent与自动化/MCP-Skill-Hook三件套.md（2026-07-27 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/Agent与自动化/MCP-Skill-Hook三件套.md（2026-07-27 建条）· 本页生成 2026-11-23</p>
   </footer>
 
 </main>
@@ -325,6 +353,7 @@
     <li><a href="#s7">轻记：WebMCP</a></li>
     <li><a href="#s8">前提与局限</a></li>
     <li><a href="#s9">桑老哥适用</a></li>
+    <li><a href="#n1">第三方 Skill/插件：安全与克制</a></li>
     <li><a href="#s10">关联词条</a></li>
     <li><a href="#s11">来源</a></li>
   </ul>
