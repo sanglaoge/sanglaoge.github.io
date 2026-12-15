@@ -11,8 +11,8 @@
 
 ## 常用命令
 
-- 概念馆一键发布：`./发布.sh`（rsync 同步 concepts → commit → push → Pages 自动部署）
-- 手改首页后发布：`git add index.html && git commit -m "首页：..." && git push`
+- 概念馆一键同步（跨平台 Mac / Windows）：`python ../AGI共学笔记/scripts/site_sync.py sync`（自动对齐门户与主页计数并同步 `concepts/`）→ 核对 `git status` 后按路径 commit + push（`./发布.sh` 保留为兼容薄壳）
+- 首页 `index.html` 的概念条数由 `site_sync.py sync` 自动更新；其余文案/展厅结构按需手改
 - 无构建、无测试、无包管理器
 
 ## 铁律
