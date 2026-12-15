@@ -6,13 +6,13 @@
 
 - 线上地址：https://sanglaoge.github.io/
 - 概念馆页面源目录：`~/valve/AGI共学笔记/html(可视化笔记)/concepts/`
-- 首页 `index.html`：**手工维护**，发布脚本不碰它
+- 首页 `index.html`：版式与文案手工维护；其中概念条数与家族 chip 计数由 `site_sync.py sync` 自动更新
 - 骨架样式 `concepts/assets/base.css`：全站共用，**禁改**（改一处全站变样）
 
 ## 常用命令
 
-- 概念馆一键同步（跨平台 Mac / Windows）：`python ../AGI共学笔记/scripts/site_sync.py sync`（自动对齐门户与主页计数并同步 `concepts/`）→ 核对 `git status` 后按路径 commit + push（`./发布.sh` 保留为兼容薄壳）
-- 首页 `index.html` 的概念条数由 `site_sync.py sync` 自动更新；其余文案/展厅结构按需手改
+- 概念馆一键同步（跨平台 Mac / Windows）：`python3 ../AGI共学笔记/scripts/site_sync.py sync`（自动对齐门户与主页计数、同步 `concepts/` 并重生成 `sitemap.xml`）→ 核对 `git status` 后按路径 commit + push
+- 首页 `index.html` 的文案/展厅结构按需手改；概念条数勿手改，统一走 `sync`
 - 无构建、无测试、无包管理器
 
 ## 铁律

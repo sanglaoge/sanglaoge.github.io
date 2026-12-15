@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX十原则检查表 · 概念馆</title>
+<link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
+<link rel="stylesheet" href="../assets/base.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---- 家族皮肤：电商设计 · 明快橙 ---- */
+:root {
+  --fam:#c2410c; --fam-deep:#7c2d12; --fam-soft:#fff7ed; --fam-line:#fed7aa;
+}
+.timeline { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0 22px; }
+@media (min-width:680px) { .timeline { grid-template-columns:1fr 1fr; } }
+.tcard {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:14px 16px; box-shadow:var(--sh-1); transition:border-color .15s;
+}
+.tcard:hover { border-color:var(--fam); }
+.tcard .tn {
+  display:inline-block; font-size:12px; font-weight:700; color:var(--fam-deep);
+  background:var(--fam-soft); border:1px solid var(--fam-line);
+  border-radius:999px; padding:1px 9px; margin-bottom:6px;
+}
+.tcard h3 { margin:0 0 6px; font-size:16px; color:var(--ink); }
+.tcard p { margin:0; font-size:14.5px; color:var(--g7); line-height:1.65; }
+.tcard b { color:var(--g9); }
+.anchors { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin:16px 0; }
+.an {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 10px; text-align:center;
+}
+.an .av { font-size:21px; font-weight:700; color:var(--fam-deep); font-variant-numeric:tabular-nums; line-height:1.3; }
+.an .ak { font-size:13.5px; color:var(--ink-faint); margin-top:2px; }
+.info3 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:680px) { .info3 { grid-template-columns:repeat(3,1fr); } }
+.i3c {
+  background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-el);
+  padding:13px 15px; font-size:14.5px; color:var(--g8); line-height:1.65;
+}
+.i3c b { display:block; color:var(--fam-deep); font-size:15.5px; margin-bottom:4px; }
+@media (prefers-reduced-motion:reduce) {
+  .reveal { transition:none; opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+
+<header class="site-head">
+  <nav class="crumbs" aria-label="面包屑">
+    <a href="/">首页</a><span class="sep">›</span>
+    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <span class="fam-pill">电商设计</span><span class="sep">›</span>
+    <span class="here">UX十原则检查表</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<main class="main">
+
+  <section id="s1" class="hero reveal">
+    <div class="hero-kicker">08-ecomm · 电商设计家族</div>
+    <h1>UX十原则检查表</h1>
+    <p class="one-liner"><b>UI 管长什么样，UX 管好不好用。</b>判断好不好用不用死背概念——顺着一次操作的先后顺序看一遍：<b>看懂 → 选 → 点 → 等 → 撤 → 收尾</b>。</p>
+    <div class="anchors">
+      <div class="an"><div class="av">44×44 pt</div><div class="ak">手机最小可点热区</div></div>
+      <div class="an"><div class="av">≤ 400 ms</div><div class="ak">多尔蒂阈值不断节奏</div></div>
+      <div class="an"><div class="av">≤ 3 档</div><div class="ak">希克定律定价/选项</div></div>
+      <div class="an"><div class="av">≤ 2 层</div><div class="ak">渐进式披露折叠上限</div></div>
+    </div>
+  </section>
+
+  <section id="s2" class="reveal">
+    <h2>UI 与 UX 先分清</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>层</th><th>管什么</th><th>判断方式</th></tr></thead>
+        <tbody>
+          <tr><td><b>UI</b></td><td>配色、字体、排版、图标</td><td>界面长什么样</td></tr>
+          <tr><td><b>UX</b></td><td>一眼看懂、几步办完、误操作能撤</td><td>产品好不好用</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s3" class="reveal">
+    <h2>按操作时间线的十条原则</h2>
+    <div class="timeline">
+      <div class="tcard"><span class="tn">① 看懂</span><h3>心智模型 + 雅各布定律</h3><p>用户大部分时间花在别的网站上。基础组件必须顺习惯（点 Logo 回首页、Esc 关弹窗、开关拨了立刻生效）；创意花在核心功能与视觉风格上，不花在改基础组件用法上。</p></div>
+      <div class="tcard"><span class="tn">② 感知</span><h3>意符与反馈（诺曼）</h3><p><b>意符</b>提示哪里能点（按钮要有边框底色；卡片右侧露 15% 暗示可滑）；<b>反馈</b>保证按下立刻变化（支付按钮按下即变灰锁住，防止重复下单）。</p></div>
+      <div class="tcard"><span class="tn">③ 选得快</span><h3>希克定律</h3><p>选项越多决定越慢。6 档命名相近的套餐让人直接关闭页面；缩成 <b>3 档</b>、拉开差距，并标出「大多数人选择」。</p></div>
+      <div class="tcard"><span class="tn">④ 不吓人</span><h3>渐进式披露</h3><p>首屏只留最常用的，高级参数收进下一层（避免一打开就是 12 个滑块）；<b>折叠不超过两层</b>，防迷路。</p></div>
+      <div class="tcard"><span class="tn">⑤ 点得准</span><h3>费茨定律</h3><p>越近越大越好点，手机热区建议 ≥ <b>44×44 pt</b>（整行文字可点）。贴屏幕边 = 无限高；危险操作则反向加重（滑动关机/二次确认）。</p></div>
+      <div class="tcard"><span class="tn">⑥ 等得住</span><h3>多尔蒂阈值</h3><p><b>400ms 内</b>响应节奏不断。实在快不了就让人尽早看到东西：<b>乐观更新</b>（先上屏后台再同步）+ <b>流式输出</b>（0.4 秒先出第一批字）。</p></div>
+      <div class="tcard"><span class="tn">⑦ 撤得回</span><h3>用户控制与自由</h3><p>确认弹窗常被下意识点掉；更优解是 Gmail <b>撤销发送</b>——不弹窗，后台缓冲 5 秒给撤销按钮。</p></div>
+      <div class="tcard"><span class="tn">⑧ 兜底</span><h3>软删除 + 重操作</h3><p>常规删除先入回收站；高危删除才要求输入资源名再确认。</p></div>
+      <div class="tcard"><span class="tn">⑨ 留好印象</span><h3>峰终定律（卡尼曼）</h3><p>人只记得最痛的一刻与结尾。填 20 分钟表单后「登录过期全清空」是灾难；正解是<b>原地小窗重登、草稿自动保留</b>、更新无感恢复。</p></div>
+      <div class="tcard"><span class="tn">⑩ 收尾检查</span><h3>尼尔森十原则过一遍</h3><p>上线前拿 10 条经典启发式逐项核对，查漏补缺（见下节对照表）。</p></div>
+    </div>
+  </section>
+
+  <section id="s4" class="reveal">
+    <h2>尼尔森可用性十原则对照表</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>#</th><th>原则</th><th>落地例子</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>系统状态可见</b></td><td>支付按钮变灰锁住；AI 回答流式输出</td></tr>
+          <tr><td>2</td><td><b>贴合真实世界</b></td><td>写「回收站」，不写「软删除列表」</td></tr>
+          <tr><td>3</td><td><b>用户控制与自由</b></td><td>Gmail 5 秒撤销发送</td></tr>
+          <tr><td>4</td><td><b>一致性与标准</b></td><td>拨动开关拨了就立刻生效</td></tr>
+          <tr><td>5</td><td><b>防错</b></td><td>正文写「见附件」却没传文件，发送前拦截提醒</td></tr>
+          <tr><td>6</td><td><b>识别优于回忆</b></td><td>点开搜索框直接列最近搜过的词</td></tr>
+          <tr><td>7</td><td><b>灵活高效</b></td><td>新手有按钮，熟手有快捷键</td></tr>
+          <tr><td>8</td><td><b>简洁</b></td><td>定价/套餐只留 3 档，删掉装饰噪音</td></tr>
+          <tr><td>9</td><td><b>帮助恢复错误</b></td><td>标明具体哪一栏出错，不只报「参数错误」</td></tr>
+          <tr><td>10</td><td><b>帮助说明就地放</b></td><td>复杂字段旁边放一句白话提示</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>高密度页面信息组织三问</h2>
+    <p>买家和用户不缺信息，缺的是理解和行动的顺序（并入自《高密度页面怎么组织》）：</p>
+    <div class="info3">
+      <div class="i3c"><b>1. 三问定架构</b>动手前先答：先看什么？之间怎么关联？看完干什么？详情页 = 3 秒主图卖点 → 参数场景互证 → 下单。</div>
+      <div class="i3c"><b>2. 骨架随任务选</b>要比较用<b>表格</b>（让比较发生在固定位置），看流转用<b>看板</b>，认东西用<b>卡片</b>（场景图/套装一目了然）。</div>
+      <div class="i3c"><b>3. 按问题不按类型分组</b>把「怎么洗 / 多大 / 多久到」各聚一区，别把尺寸、材质硬按类型拆堆让买家翻三处。</div>
+    </div>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>小白说法 ↔ 专业术语</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>小白说法</th><th>专业术语</th></tr></thead>
+        <tbody>
+          <tr><td>用户以为它会怎么工作</td><td>心智模型（Mental Model）</td></tr>
+          <tr><td>大家都习惯别的网站怎么用</td><td>雅各布定律（Jakob's Law）</td></tr>
+          <tr><td>一看就知道哪里能点</td><td>意符（Signifier）</td></tr>
+          <tr><td>选项越多越难选</td><td>希克定律（Hick's Law）</td></tr>
+          <tr><td>高级参数先收起来</td><td>渐进式披露（Progressive Disclosure）</td></tr>
+          <tr><td>越大越近越好点</td><td>费茨定律（Fitts's Law）</td></tr>
+          <tr><td>0.4 秒内给反应</td><td>多尔蒂阈值（Doherty Threshold）</td></tr>
+          <tr><td>先显示、后台再同步</td><td>乐观更新（Optimistic UI）</td></tr>
+          <tr><td>只记得最痛的一刻和结尾</td><td>峰终定律（Peak-End Rule）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>桑老哥直用与边界</h2>
+    <ul>
+      <li><b>验收清单</b>：详情页、落地页、个人站、看板做完，先过本表 UX 十原则，再过 <a href="海报构图16式.html">海报构图16式</a>（先好用，再好看）。</li>
+      <li><b>最立刻见效三条</b>：希克定律（SKU/套餐别一次全摊）、渐进式披露（参数折叠不超两层）、按买家问题分组（不按数据类型拆堆）。</li>
+      <li><b>边界提醒</b>：44pt、400ms 是业界通用建议非硬标准；雅各布定律不反对创新，但新用法必须明显强过重新学习成本；UX 原则治常见问题，治不了产品方向错了。</li>
+    </ul>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a class="rel-card" href="海报构图16式.html"><b>海报构图16式</b><span>那条管视觉骨架，本条管操作流程与信息组织</span></a>
+      <a class="rel-card" href="../04-skill/审美规则化.html"><b>审美规则化</b><span>把好不好看与好不好用都写成可验收的数字边界</span></a>
+      <a class="rel-card" href="../02-think/最后一公里.html"><b>最后一公里</b><span>峰终定律正是最后一公里的心理学依据</span></a>
+      <a class="rel-card" href="../02-think/聚焦原则.html"><b>聚焦原则</b><span>希克定律与渐进式披露是聚焦在界面上的落地</span></a>
+      <a class="rel-card" href="AI对跨境电商设计师的价值边界.html"><b>AI对跨境电商设计师的价值边界</b><span>UX 判断属于「定义问题、验收结果」的护城河侧</span></a>
+    </div>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>欧呦（oil-oil）《一些 UX 设计的常用原则》（X @I_am_oil_oil 2026-12-14，可交互版 book.oiloil.org/articles/ux-fundamentals-and-principles）</li>
+      <li>原始出处：NN/g、唐·诺曼《设计心理学》、Hick-Hyman 1952、Fitts 1954、Doherty Threshold 1982、卡尼曼峰终定律、尼尔森 1994 可用性十原则</li>
+      <li>Jingchao/alswl《高密度页面怎么组织》（2026-09-13，信息呈现三问并入 §高密度页面）</li>
+    </ul>
+  </section>
+
+  <footer class="page-foot">
+    <p><span class="foot-brand">概念馆</span> · 电商设计家族 · UX十原则检查表</p>
+    <p>词条源：concepts(概念库)/电商设计/UX十原则检查表.md · 本页生成 2026-12-15</p>
+  </footer>
+
+</main>
+
+<aside class="side" aria-label="章节导航">
+  <p class="toc-t">本页章节</p>
+  <ul class="toc" id="toc">
+    <li><a href="#s1">一句话 · 锚点</a></li>
+    <li><a href="#s2">UI 与 UX</a></li>
+    <li><a href="#s3">操作时间线十条</a></li>
+    <li><a href="#s4">尼尔森十原则</a></li>
+    <li><a href="#s5">高密度页面三问</a></li>
+    <li><a href="#s6">小白↔术语</a></li>
+    <li><a href="#s7">直用与边界</a></li>
+    <li><a href="#s8">关联词条</a></li>
+    <li><a href="#s9">来源</a></li>
+  </ul>
+</aside>
+</div>
+</div>
+
+<script>
+(function(){
+  var prog = document.getElementById('prog');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    }, {threshold:.08});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var links = document.querySelectorAll('#toc a');
+  var secs = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window) {
+    var io2 = new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('cur'); });
+          var a = document.querySelector('#toc a[href="#'+e.target.id+'"]');
+          if(a) a.classList.add('cur');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px'});
+    secs.forEach(function(s){ io2.observe(s); });
+  }
+})();
+</script>
+</body>
+</html>
