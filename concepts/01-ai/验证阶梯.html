@@ -109,11 +109,11 @@
 
   <section id="s2" class="reveal">
     <h2>来龙去脉</h2>
-    <p>2026-10-26，Addy Osmani 在 X 上转述 Anthropic Claude Code 团队的代码审查流程。背景数字很硬：</p>
+    <p>2026-10-26，Addy Osmani 在 X 上转述 Anthropic CLI Agent 团队的代码审查流程。背景数字很硬：</p>
     <div class="statline">
-      <div class="st-item"><b>90%</b>的 Claude Code 代码由 Claude 自己写</div>
+      <div class="st-item"><b>90%</b>的 CLI Agent 代码由 AI 自己写</div>
       <div class="st-item"><b>2,500 → 30,000+</b>单体仓库每天合并的变更（5 月→9 月）</div>
-      <div class="st-item"><b>翻一倍多</b>Claude Code 自己的 PR 数量（6 月→9 月）</div>
+      <div class="st-item"><b>翻一倍多</b>CLI Agent 自己的 PR 数量（6 月→9 月）</div>
     </div>
     <p>在这个速度下，逐行人工审查不是「变难」，是<strong>不可能</strong>。他们的解法不是少写点，也不是不审查，是把审查本身重构成一套分层系统。</p>
     <p>为什么值得单独成条：这是 2026-10-28 白皮书「门槛从能生成变成能验证」的具体实现版——白皮书说「要验证」，这篇说「怎么验证、几层、谁验、验不过怎么办」。</p>
@@ -248,7 +248,7 @@
       <b>⑤ 「它说修好了」这一步千万别省：检查通过 ≠ 实际文件可用。</b>自己点一次导出、下载、打开、看内容对不对，顺手再试一两个常用功能。两个反例：测试绑死实现细节（代码换个写法就红）；失败伪装成成功（搜索失败返回空数组，看起来像「没搜到」）。<b>不许靠删测试、跳过检查、放宽条件、隐藏错误来换通过。</b>
     </div>
     <p><strong>⑥ 长任务留交接记录（跨会话必备）</strong>：只记四样——目标与验收 · 已检查的命令和结果 · 未解决项 · 下一步；恢复时先读完再动手。一条防自欺细则：<strong>模拟测试通过，不能记成「真实流程已验收」。</strong></p>
-    <p><strong>⑦ 想固化</strong>：老金提到 <code>meta-skill-creator</code>（把常用步骤做成 Skill）。熟了就把流程写进 skill 或 CLAUDE.md。</p>
+    <p><strong>⑦ 想固化</strong>：老金提到 <code>meta-skill-creator</code>（把常用步骤做成 Skill）。熟了就把流程写进 skill 或 AGENTS.md。</p>
   </section>
 
   <section id="s8" class="reveal">
@@ -324,7 +324,7 @@
 <p>自己<strong>点一次导出、下载、打开、看内容对不对</strong>，顺手再试一两个常用功能（防"导出修好了、附赠上传失败"）。两个真实反例可当验收样本：<strong>测试绑死实现细节</strong>（代码换个写法就红，结果对不对反而不查）；<strong>失败伪装成成功</strong>（搜索失败了返回空数组，看起来像"没搜到"）。<strong>不许靠删测试、跳过检查、放宽条件、隐藏错误来换通过。</strong></p>
 <p><strong>⑥ 长任务留交接记录（跨会话必备）</strong></p>
 <p>只记四样：<strong>目标与验收 · 已检查的命令和结果 · 未解决项 · 下一步</strong>；恢复时<strong>先读完再动手</strong>。一条防自欺细则：<strong>模拟测试通过，不能记成"真实流程已验收"。</strong></p>
-<p><strong>⑦ 想固化</strong>：老金提到 Kim_Service 仓库里的 <code>meta-skill-creator</code>（把常用步骤做成 Skill）。同一动作你已经在用——熟了就把流程写进 skill 或 CLAUDE.md。</p>
+<p><strong>⑦ 想固化</strong>：老金提到 Kim_Service 仓库里的 <code>meta-skill-creator</code>（把常用步骤做成 Skill）。同一动作你已经在用——熟了就把流程写进 skill 或 AGENTS.md。</p>
   </section>
 
   <section id="s11" class="reveal">
@@ -344,7 +344,7 @@
   <section id="s12" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>Addy Osmani 转述 Anthropic Claude Code 团队《How the Claude Code team does code review》（X @addyosmani 2026-10-26 14:27）</li>
+      <li>Addy Osmani 转述 Anthropic CLI Agent 团队《How the CLI Agent team does code review》（X @addyosmani 2026-10-26 14:27）</li>
       <li>2026-10-28 知乎×魔搭《AI 时代开发者生态白皮书 2026》第 1.5 节「验证能力成为新的门槛」（同概念第一次撞见）</li>
       <li>WquGuru《Fable 5.2 从建模到 FPS 游戏完整教程》（X @wquguru 2026-11-11，WaytoAGI 飞书转载，lark-cli 抓取；AI 自检工具箱，2026-11-10 并入；开源仓库 <a class="ext" href="https://github.com/wquguru/fable52-fps-repro" target="_blank" rel="noopener noreferrer">wquguru/fable52-fps-repro</a>，成本为作者自报）</li>
     </ul>

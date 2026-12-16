@@ -123,7 +123,7 @@
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
     <blockquote>
-      不用视频模型，让 Claude 写代码画每一帧——哪帧不对改哪帧，画面文字不乱码。
+      不用视频模型，让 AI 写代码画每一帧——哪帧不对改哪帧，画面文字不乱码。
     </blockquote>
     <p>视频模型是让画家凭感觉一口气画一整段；代码画是写好程序规定每一帧。前者是抽卡，后者是定点修。</p>
     <p>这是 AI 视频家族此前真正的空白：家族里全是"怎么给视频模型写提示语"，没有"不用视频模型"这条路线。</p>
@@ -137,7 +137,7 @@
       <div class="ev">
         <p class="ev-date">2026-09-25</p>
         <p class="ev-t">先有现象，才有解释</p>
-        <p class="ev-b">Opus 5.5 发布后，一批"好看得不寻常"的 AI 视频冒出来。张梦飞拆了 10 个案例，发现共性：<b>这些视频不是视频模型生成的，是 Claude 写代码画出来的</b>（p5.js / three.js / Remotion）。代表作"末日之歌"（开源模板）、"机器人逃出虚拟世界"（12 种画风 4—5 小时没用视频模型）、《咬了一口月亮》中秋短片。</p>
+        <p class="ev-b">Opus 5.5 发布后，一批"好看得不寻常"的 AI 视频冒出来。张梦飞拆了 10 个案例，发现共性：<b>这些视频不是视频模型生成的，是 AI 写代码画出来的</b>（p5.js / three.js / Remotion）。代表作"末日之歌"（开源模板）、"机器人逃出虚拟世界"（12 种画风 4—5 小时没用视频模型）、《咬了一口月亮》中秋短片。</p>
       </div>
       <div class="ev key">
         <p class="ev-date">2026-09-29</p>
@@ -235,21 +235,21 @@
         <p class="rt-tag">路线二</p>
         <p class="rt-name">3D</p>
         <p class="rt-tools">three.js</p>
-        <p class="rt-b">先搭片场，再扛摄像机进去拍。提示词要把毛病说清（物体别悬空 / 别穿模 / 镜头别钻进地里）；做完让 Claude 开浏览器自查。写实人物仍是短板。</p>
+        <p class="rt-b">先搭片场，再扛摄像机进去拍。提示词要把毛病说清（物体别悬空 / 别穿模 / 镜头别钻进地里）；做完让 AI 开浏览器自查。写实人物仍是短板。</p>
         <p class="rt-fit"><b>适合</b>：空间感强的展示。</p>
       </div>
       <div class="rt">
         <p class="rt-tag">路线三</p>
         <p class="rt-name">多模型混合</p>
-        <p class="rt-tools">Claude 当导演</p>
-        <p class="rt-b">图片模型画角色场景 + Seedance 打底 + ElevenLabs 音效 + JS 重画。效果最炸，门槛最高：要提前备素材库 / API / 预算，让 Claude 拆分镜、写生成请求、检查结果、不合格重来。</p>
+        <p class="rt-tools">AI 当导演</p>
+        <p class="rt-b">图片模型画角色场景 + Seedance 打底 + ElevenLabs 音效 + JS 重画。效果最炸，门槛最高：要提前备素材库 / API / 预算，让 AI 拆分镜、写生成请求、检查结果、不合格重来。</p>
         <p class="rt-fit"><b>适合</b>：大片级项目。</p>
       </div>
       <div class="rt">
         <p class="rt-tag">延伸</p>
         <p class="rt-name">专业软件</p>
         <p class="rt-tools">Blender / AE + MCP 或插件</p>
-        <p class="rt-b">Claude 当遥控器：claude.ai 直接调 Blender 做黏土动画；操作 AE 剪发布片只花 Pro 额度 5%（约 150 日元），成品回 AE 还能继续改。<b>人的手艺不动，AI 跑腿。</b></p>
+        <p class="rt-b">AI 当遥控器：AI 助手 直接调 Blender 做黏土动画；操作 AE 剪发布片只花 Pro 额度 5%（约 150 日元），成品回 AE 还能继续改。<b>人的手艺不动，AI 跑腿。</b></p>
         <p class="rt-fit"><b>适合</b>：已有专业软件工作流的人。</p>
       </div>
     </div>
@@ -287,7 +287,7 @@
   <section id="s7" class="reveal">
     <h2>实操清单（《咬了一口月亮》实证）</h2>
     <ul>
-      <li><strong>起步用模板</strong>：ClaudeAnimationBase（"末日之歌"作者开源，p5.js + 手绘笔刷 + 31 个表情），让 Claude 读完 README 和动画指南再开工。</li>
+      <li><strong>起步用模板</strong>：AgentAnimationBase（"末日之歌"作者开源，p5.js + 手绘笔刷 + 31 个表情），让 AI 读完 README 和动画指南再开工。</li>
       <li><strong>两样提前备</strong>：角色设定图（各角度各姿态，或让模型手绘）、TTS 接口文档放进项目（免得最后用免费朗读声）。</li>
       <li><strong>提示词三宝</strong>：
         <ol>
@@ -306,7 +306,7 @@
     <ul>
       <li><strong>卡点别按 BPM 算</strong>——先分析真实鼓点存成表（差 0.05 秒耳朵听得出来），动画按"第几拍"写不按"第几秒"；自己作曲时让模型输出时间表，曲子就是剧本，改音乐画面自动对齐。</li>
       <li><strong>挑剔导演自查</strong>——把每镜头截图拼成联系表，6 项打分（开头 2 秒抓人 / 手机上字清楚 / 动作顺 / 变化够多 / 构图 / 卡点准），挑最差 3 个改完再交。</li>
-      <li><strong>项目放 CLAUDE.md 规则手册</strong>——"不要渐变背景 / 要卡点"等固定要求写手册，不重复说。</li>
+      <li><strong>项目放 AGENTS.md 规则手册</strong>——"不要渐变背景 / 要卡点"等固定要求写手册，不重复说。</li>
       <li><strong>类型切换只换"节奏"段</strong>：卡点 MV = 鼓点节奏，宣传片 = 信息节奏（每 2—4 秒讲清一件事），故事片 = 剧情节奏。</li>
       <li><strong>避坑</strong>：免费音乐不等于随便用（Uppbeat 免费档要署名且一码一视频，Pixabay 不强制署名）；字体加载完再截图；拼接咔哒声加淡入淡出；30fps 预览比 60fps 快近一倍。</li>
     </ul>
@@ -410,7 +410,7 @@
     <p><strong>成本实测（作者账）：</strong>200 刀 Ultra，4 小时 10 个任务（Xhigh 档）烧掉总额度约 <span class="num">24%</span>，Fable 周额度用掉约 <span class="num">50%</span>。结论：贵模型只做指挥，不做抽卡和批量。</p>
     <p><strong>最值钱的是过程：</strong>作者做上海 Apple 静安店 3D 还原（2.5 小时）时，先搜报道、找真实照片、挨张放大看细节（近 1 小时、上百张），再建模 1 小时。<strong>先查参考再动手，不是提示词魔法</strong>——这条可直接迁移到做图和做视频。</p>
     <div class="warn"><b>边界：</b>① 音效 / 配乐是短板，作者自己说调 Suno，别让一条 prompt 全包 ② 国内门槛是封号 / KYC，不是能力 ③ 官方要求 30 天数据保留 ④ 模型名和价格会变，用前现查官网。误拦截降幅、AA 分数、千子智能体造 OS 等为官方 / 作者自报，未独立核。</div>
-    <p class="src-note">来源：卡兹克《实测 Claude Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10，一手实测）；官方参数与价格已核 Anthropic 官网。</p>
+    <p class="src-note">来源：卡兹克《实测 Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10，一手实测）；官方参数与价格已核 Anthropic 官网。</p>
   </section>
 
   <section id="n1" class="reveal">
@@ -434,7 +434,7 @@
     <h3>9.1 真正的差异点是「眼睛」</h3>
     <div class="split">
       <div>
-        <h3>Claude / Codex 类</h3>
+        <h3>CLI Agent 类</h3>
         <p class="sp-sub">抽帧，再一张张看</p>
         <ul>
           <li>帧与帧之间<b>看不到，只能猜</b></li>
@@ -498,7 +498,7 @@
     <h2>桑老哥适用场景</h2>
     <div class="warn"><b>状态修正（2026-10-08）：</b>本词条所述路线桑老哥<b>已在生产一线使用近月</b>——视频工厂三系列全走 HyperFrames 线，声音时间线 / 字幕实测时长等铁律已内化成 SOP。下方起步类建议（先做小片试等）已过时；视频工厂踩坑账本（字体竞态 11 轮根治 / 渲染启动五连坑 / 气泡漂移静态抽帧验证被骗）是一手实证，比外部文章更硬，复用本词条知识时以那边为准。</div>
     <ul>
-      <li><strong>省钱分工（2026-11-10 升级为三级，见上节）</strong>：想方案 / 定审美切 Opus，批量执行丢 Sonnet 5.5（便宜一半快三成效果不打折）；这活是 Claude 家独门——CodeX 三败垫底（一个 case 用到底没合集感 / 缩放偷懒 / 配乐不卡点）。3D 也是 Opus 独门，Sonnet 只会干净执行不会"加戏"。<strong>Fable 5.2 只当指挥（贵一倍价），Opus 5.5 干活，算法后端给 GPT-6.2 Sol。</strong></li>
+      <li><strong>省钱分工（2026-11-10 升级为三级，见上节）</strong>：想方案 / 定审美切 Opus，批量执行丢 Sonnet 5.5（便宜一半快三成效果不打折）；这活是该系列模型独门——CodeX 三败垫底（一个 case 用到底没合集感 / 缩放偷懒 / 配乐不卡点）。3D 也是 Opus 独门，Sonnet 只会干净执行不会"加戏"。<strong>Fable 5.2 只当指挥（贵一倍价），Opus 5.5 干活，算法后端给 GPT-6.2 Sol。</strong></li>
       <li><strong>电商直接对口</strong>：实拍素材卡节拍剪发布片；口播剪成片（实测一单 $72）；零生成模型店铺片。配套提示词法——电商宣传片给网址自动截真实界面、找真实 logo 配色，<strong>禁止凭想象画界面</strong>；多尺寸同一套时间线分开做，<strong>禁止横屏裁竖屏</strong>。</li>
       <li><strong>产品视频字幕不再乱码</strong>：卖点字幕用代码画路线，文字就是形状，画出来就是对的。</li>
       <li>做熟的同类片打包成 skill = 「每周同类 → Skill」同构，下次口令直出。</li>
@@ -538,15 +538,15 @@
       <li>张梦飞i《Opus 5.5 实测！10 个案例拆解，全网模型审美天花板真的来了》（公众号 梦飞AI 2026-09-25，WaytoAGI 转载 YzMLwbAHtiwWxZkDESkcWRS5n9e）</li>
       <li>Eian《Opus 5.5 动效视频指南：如何从 0 开始手搓视频？》（X @EianLu 2026-09-29，WaytoAGI 转载 IHB5wFejoiLl9TkMPLWcPMMgnFg，09-30 补 8 步 SOP）</li>
       <li>云舒《Opus 5.5 能做出什么：我收藏的 50 个案例》（WaytoAGI 转载 S9TnwLwxaiqK6fkXh9PcYrlsnfX，09-30 补论点与电商三案例）</li>
-      <li>卡尔《实测 Claude Sonnet 5.5：做 AI 代码动画断档领先 gpt6 但 3D 拉了》（公众号 AI沃茨 2026-09-29，WaytoAGI 转载 PgWywvBBmiViP9k4AuhcR1Fnnfd）</li>
-      <li>宝玉《Claude Opus 5.5 是怎么做出视频的》（公众号 宝玉AI 2026-09-30，WaytoAGI 转载 Xz60wH0TMim27qkszjGctYHOnGJ，10-08 补 HyperFrames 与工程细节）</li>
+      <li>卡尔《实测 Sonnet 5.5：做 AI 代码动画断档领先 gpt6 但 3D 拉了》（公众号 AI沃茨 2026-09-29，WaytoAGI 转载 PgWywvBBmiViP9k4AuhcR1Fnnfd）</li>
+      <li>宝玉《Opus 5.5 是怎么做出视频的》（公众号 宝玉AI 2026-09-30，WaytoAGI 转载 Xz60wH0TMim27qkszjGctYHOnGJ，10-08 补 HyperFrames 与工程细节）</li>
       <li>xilo《零基础入门 Opus 5.5 做视频，万字拆解 AI 是如何用代码做视频的》（X @xilo2991 2026-09-29，WaytoAGI 转载 G6MGwsALHi4xBCk657yca5oGnld，10-08 补 7 类工具箱）</li>
       <li>成峰《Opus 5.5 正在吃掉科普视频！免费开源 15 种风格提示词》（公众号 AI产品自由 2026-10-07，WaytoAGI 转载 XhIBwaGrFi7jeWk4RK9cv2synLg）</li>
       <li>Mori《动态工程：一个机器人，五个部门，整个工作室》（X @0xjmori 2026-10-18，WaytoAGI 转载 GoGtwOQ8libLZAkZwnRcsiT3nub，10-20 补五部门流水线）</li>
       <li>空格丶《拆解 9 个方法，让 AI 写代码帮你做视频起号》（公众号·空格的键盘 2026-10-20，WaytoAGI 转载 VM7fwe8bEiQty5kikh4cqVMfnTd，10-21 补去 AI 味三板斧与 map-motion）</li>
       <li>卡尔《分享 6 个新提示语去掉 DeepSeek 新模型的 AI 味》（公众号，WaytoAGI 转载 ZtWtwovAai2qZWkEqDfcQsE1n6c，2026-10-27 补版面去 AI 味六条；作者为前序「卡尔实测 Sonnet 5.5」同一人，二撞）</li>
       <li>管三《我发现一个逆天Skill！丢进字幕，AI就能自动生成手绘动画视频》（公众号 2026-11-03，WaytoAGI 转载 VvMTwuga9iAZYgkCf4ccXbUanud → obj_token UrsidtPKYomCfzx4qbEcEAYQn4f，2026-11-02 并入第四条路；仓库 geeklee/srt-whiteboard-animation 已实核 MIT / 5349 星）</li>
-      <li>卡兹克《实测 Claude Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10；2026-11-10 并入模型三级分工；官方参数与价格已核 anthropic.com/claude-fable-and-mythos-5-2 与 platform.claude.com 模型页）</li>
+      <li>卡兹克《实测 Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10；2026-11-10 并入模型三级分工；官方参数与价格已核 anthropic.com/fable-and-mythos-5-2 与 platform.agents.com 模型页）</li>
       <li>卡兹克《这些AI手搓的几百K的3D世界，正在让HTML再次伟大》（公众号·数字生命卡兹克 2026-11-16，mp.weixin.qq.com/s/ZJddy1ssHBvw_1sm12jrkg；现象观察 + 他人 demo，2026-11-16 并入程序化 3D）</li>
       <li>歸藏《谷歌 Neon 加 MAGI-2 居然这么强！》（公众号 2026-11-25，WaytoAGI 飞书转载；Video to Code 与 Code to Video 2026-11-25 并入）</li>
       <li>叶小叔《超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1》（公众号·叶小叔101 2026-11-30，WaytoAGI 飞书转载；参考视频拆风格 + A/B 编排表 + Editroom MCP，2026-12-07 并入 §9）</li>

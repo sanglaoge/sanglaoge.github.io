@@ -242,11 +242,11 @@
         </ul>
         <div class="story">
           <span class="st-tag">实战故事 · Laurel 的公司 OS 落地</span>
-          <p>Laurel CPO Jiaona Zhang（前 Airbnb / Dropbox / Webflow PM）用 Claude Code 把五层架构落地成"公司 OS"：公司 OS 不一定一开始就是 OS，它从第一个自动化的小工作流开始。</p>
+          <p>Laurel CPO Jiaona Zhang（前 Airbnb / Dropbox / Webflow PM）用 CLI Agent 把五层架构落地成"公司 OS"：公司 OS 不一定一开始就是 OS，它从第一个自动化的小工作流开始。</p>
           <div class="tbl-scroll"><table class="tbl">
             <thead><tr><th>Tom 的理论层</th><th>Laurel 的实战落地</th></tr></thead>
             <tbody>
-              <tr><td>工作地图化</td><td>公司工作按职能拆成 GitHub 目录，每个文件夹是可被 Claude 调用的 skill</td></tr>
+              <tr><td>工作地图化</td><td>公司工作按职能拆成 GitHub 目录，每个文件夹是可被 Agent 调用的 skill</td></tr>
               <tr><td>从小自动化开始</td><td>先解决一个天天重复的烦人动作（如 Slack 里反复问产品需求背景）</td></tr>
               <tr><td>Playbook 拆成 skill</td><td>50 页 GTM playbook 把可重复部分拆成 agent，需要判断和客户关系的步骤留给人</td></tr>
               <tr><td>入口在 Slack / 邮箱</td><td>摩擦会杀死习惯：销售在 Slack 接活，按钮就在 Slack</td></tr>
@@ -270,7 +270,7 @@
           <thead><tr><th>Tom 的业务层</th><th>循环工程的工程实现</th></tr></thead>
           <tbody>
             <tr><td>传感器</td><td>触发器（webhook / 定时任务 / 文件变更）</td></tr>
-            <tr><td>规则</td><td>写下来的上下文（CLAUDE.md / Skills / Memory）</td></tr>
+            <tr><td>规则</td><td>写下来的上下文（AGENTS.md / Skills / Memory）</td></tr>
             <tr><td>工具</td><td>接入工具（MCP / API / Skill）</td></tr>
             <tr><td>质检</td><td>独立验证器（第二个 AI 检查，不能自己给自己打分）</td></tr>
             <tr><td>学习</td><td>磁盘状态（记录进度、规则库更新）</td></tr>
@@ -387,7 +387,7 @@
     <div class="evid">
       <div class="ev key">
         <p class="ev-t">平台 MCP 化（最值钱一招）</p>
-        <p class="ev-d">中台开两扇门：<b>浏览器门给人，MCP 门给 Agent</b>。发段 Prompt 给自己的 Claude / Codex 就装上了中台 MCP（飞书登录 = 权限，本质是 Agent 往自己配置里写一行），再一句话完成隔离部署 + 自动子域名 + 权限范围问答。部署 / 权限 / 分发三大难，塌缩成「跟 Agent 说一句话」。</p>
+        <p class="ev-d">中台开两扇门：<b>浏览器门给人，MCP 门给 Agent</b>。发段 Prompt 给自己的 AI / Codex 就装上了中台 MCP（飞书登录 = 权限，本质是 Agent 往自己配置里写一行），再一句话完成隔离部署 + 自动子域名 + 权限范围问答。部署 / 权限 / 分发三大难，塌缩成「跟 Agent 说一句话」。</p>
       </div>
       <div class="ev">
         <p class="ev-t">Agent 原生是双刃</p>
@@ -403,7 +403,7 @@
       </div>
       <div class="ev">
         <p class="ev-t">迭代节奏</p>
-        <p class="ev-d">1 小时开发 → 15 分钟吐槽会（飞书录音转文字）→ 扔回 Claude → 30 分钟修完上线。「事务性且机械的工作，能不让人做就不让人做。」</p>
+        <p class="ev-d">1 小时开发 → 15 分钟吐槽会（飞书录音转文字）→ 扔回 AI → 30 分钟修完上线。「事务性且机械的工作，能不让人做就不让人做。」</p>
       </div>
       <div class="ev">
         <p class="ev-t">冷水两瓢（评论区）</p>
@@ -449,7 +449,7 @@
     <div class="chain"><b>最大的类比：公司也需要 Harness。</b>企业级 Harness = 统一的模型与工具 / 知识与 Skill / 权限与安全 / 预算与成本。配套：Agent 积分制（预算→积分，员工可见 token 消耗）；自下而上验证、自上而下沉淀（先让先锋团队试，要跨团队复用、要管权限与成本时才需要公司级统筹）。</div>
     <div class="story">
       <span class="st-tag">桑老哥对照</span>
-      <p>你只有一个人加几个 Agent，「组织」就是你自己：<b>孤岛区</b> = 好用的做法只留在某次对话里没沉淀成 Skill/规则；<b>空转区</b> = 同时开太多项目的会话，协调成本高过产出。用法：<b>先把重复的经验固化成 Skill/CLAUDE.md，再决定要不要加新项目</b>，顺序一样不能反。</p>
+      <p>你只有一个人加几个 Agent，「组织」就是你自己：<b>孤岛区</b> = 好用的做法只留在某次对话里没沉淀成 Skill/规则；<b>空转区</b> = 同时开太多项目的会话，协调成本高过产出。用法：<b>先把重复的经验固化成 Skill/AGENTS.md，再决定要不要加新项目</b>，顺序一样不能反。</p>
     </div>
   </section>
 
@@ -563,7 +563,7 @@
     <ul class="src-list">
       <li>AI-native 服务公司三法则（Sam Altman / YC 相关，2026-06 共学）</li>
       <li>Tom Blomfield YC Batch Talk：How to Build a Self-Improving Company with AI</li>
-      <li>Jiaona Zhang（Laurel CPO）× Aakash Gupta：How to Build a Company OS in Claude Code（YouTube）</li>
+      <li>Jiaona Zhang（Laurel CPO）× Aakash Gupta：How to Build a Company OS in CLI Agent（YouTube）</li>
       <li>Stripe CEO Patrick Collison × Replit 创始人 Amjad Masad 对谈（2026-09-15 讲解并入）</li>
       <li>Muji（Seede AI co-founder）《AI 创业第一年复盘》</li>
       <li>整合自共学内容：<a href="../01-ai/循环工程.html">循环工程</a>、<a href="../02-think/隐性知识.html">隐性知识</a>、<a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a>、<a href="../01-ai/上下文工程.html">上下文工程</a> 四篇</li>

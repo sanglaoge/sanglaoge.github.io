@@ -390,7 +390,7 @@
     <ul>
       <li>原先靠 Opus 5.5 吸引人，成本太高后<strong>背后基本换成 Grok 4.6</strong>，写长文 / 复杂代码会翻车。</li>
       <li>真正亮点是<strong>云电脑 + 多终端协同</strong>：所有 Bot 共用文件和网页登录态；两步验证手机点「接管」手输；桌面端切「在这台电脑上执行」后，手机 App 可远程操作本地电脑。</li>
-      <li>跨端架构：Grok Bot（手机端指挥官，管定时巡检 / 收消息 / 手机交互）+ Claude（新加坡电脑，深挖广告归因 / 翻译）+ Codex（办公室常开电脑，后端 / 统计脚本）+ Notion（共享中转库）+ Cloudflare Worker（免费网关）。重活全部派给常开的 Claude 与 Codex。</li>
+      <li>跨端架构：Grok Bot（手机端指挥官，管定时巡检 / 收消息 / 手机交互）+ 主力 Agent（新加坡电脑，深挖广告归因 / 翻译）+ Codex（办公室常开电脑，后端 / 统计脚本）+ Notion（共享中转库）+ Cloudflare Worker（免费网关）。重活全部派给常开的各 CLI Agent。</li>
     </ul>
     <h3>七条踩坑</h3>
     <ol class="crit">
@@ -403,13 +403,13 @@
       <li><strong>切本机执行时关 Mac 的 App Nap</strong>：息屏后桌面端被系统暂停，云端调不动本机；用 <code>pmset</code> 设例程前几分钟自动唤醒。</li>
     </ol>
     <h3>Cloudflare Worker：免费网关 + 两级事件驱动</h3>
-    <p>Grok Bot 额度紧、云电脑不常驻，前面加一层免费 Worker：VPS 每 <span class="num">5</span> 分钟推 → Worker 过滤去重 → 真故障才 Webhook 叫醒；飞书群消息也先推给 Worker 再转发唤醒本地 Claude。本质是<strong>先用代码过滤掉 99% 的环境噪音，再唤醒模型</strong>——正是 DeepSeek Super-agent 的「程序 + 模型」两级事件驱动。</p>
+    <p>Grok Bot 额度紧、云电脑不常驻，前面加一层免费 Worker：VPS 每 <span class="num">5</span> 分钟推 → Worker 过滤去重 → 真故障才 Webhook 叫醒；飞书群消息也先推给 Worker 再转发唤醒本地 Agent。本质是<strong>先用代码过滤掉 99% 的环境噪音，再唤醒模型</strong>——正是 DeepSeek Super-agent 的「程序 + 模型」两级事件驱动。</p>
     <h3>五个团队模板（一键搭建提示词见原文）</h3>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>团队</th><th>角色</th></tr></thead>
       <tbody>
         <tr><td>TikTok 内容与广告监控</td><td>TK 增长总监（主控）/ 爆款猎手 / 脚本编导 / 投流盯盘手</td></tr>
-        <tr><td>海外 SEO + GEO</td><td>内容总编（主控）/ GEO 情报捕手 / 深度主笔（跨端调 Claude）/ 多渠道分发员</td></tr>
+        <tr><td>海外 SEO + GEO</td><td>内容总编（主控）/ GEO 情报捕手 / 深度主笔（跨端调 Agent）/ 多渠道分发员</td></tr>
         <tr><td>VOC 用户洞察</td><td>洞察负责人（主控）/ 全渠道采集员 / 痛点黑话分析师 / 需求话术转化员</td></tr>
         <tr><td>飞书 + Cloudflare Worker</td><td>网关架构师 / 飞书集成专员 / 翻译调度官 / 本土化专家</td></tr>
         <tr><td>内部 AI 产品开发</td><td>产品经理 / 交互设计 / 研发调度 / QA 验收</td></tr>
@@ -488,7 +488,7 @@
 
   <section id="n2" class="reveal">
     <h2>7B 多模型协同：主控三条件与派活判据（卡兹克，2026-11-23 并入）</h2>
-<blockquote>来源：卡兹克《毫无保留地分享一下，我是如何让Claude、GPT和Gemini完美协同的》（公众号·数字生命卡兹克，桑老哥 2026-11-23 贴全文，含 634 条留言；未取原链）。三家性格评测为作者个人体感、无数据；调度规则摘自其公开的 CLAUDE.md，文末明说可复制即用。注意：这套规则的<strong>前提是他有三家稳定订阅</strong>，桑老哥没有——所以别抄"谁站中间"，抄判据。</blockquote>
+<blockquote>来源：卡兹克《毫无保留地分享一下，我是如何让多个大模型完美协同的》（公众号·数字生命卡兹克，桑老哥 2026-11-23 贴全文，含 634 条留言；未取原链）。三家性格评测为作者个人体感、无数据；调度规则摘自其公开的 AGENTS.md，文末明说可复制即用。注意：这套规则的<strong>前提是他有三家稳定订阅</strong>，桑老哥没有——所以别抄"谁站中间"，抄判据。</blockquote>
 <h3>四条判据</h3>
 <p><strong>① 主控（中间人）要同时满足三条件</strong>：能听懂人话 + 智力和主动性够 + <strong>严谨到能验收</strong>。</p>
 <p>为什么不让最会聊的 Gemini 当主控——主控要自己查代码、跑命令、调工具、读别人交回的东西、在自信满满的建议里分清真知灼见和看错的。<strong>只会给情绪价值不够</strong>，就像让一个特别会说的同事当项目负责人，会上听得很爽，执行未必到最高分。</p>
@@ -513,7 +513,7 @@
 <p><strong>汇报</strong></p>
 <pre><code>- 汇报简短，先说做成了什么、使用者会看到什么变化，不写命令和排查过程；数字、日期和线上状态都要是这次核对过的。</code></pre>
 <h3>边界</h3>
-<ul><li><code>agy-ask</code> / <code>codex-worker</code> 两个脚本<strong>没开源</strong>，实现学不到，只能借结构</li><li>"浏览器全交给 Codex"是他个人身体条件（不方便操作浏览器），<strong>不是通则</strong></li><li>三家性格是体感：说 Gemini 幻觉最强、GPT 不会反过来质疑你，都无数据</li><li><strong>这套规则本身是 Claude 帮他写的</strong>——见 出稿评审分离法「自指风险」</li></ul>
+<ul><li><code>agy-ask</code> / <code>codex-worker</code> 两个脚本<strong>没开源</strong>，实现学不到，只能借结构</li><li>"浏览器全交给 Codex"是他个人身体条件（不方便操作浏览器），<strong>不是通则</strong></li><li>三家性格是体感：说 Gemini 幻觉最强、GPT 不会反过来质疑你，都无数据</li><li><strong>这套规则本身是主力模型帮他写的</strong>——见 出稿评审分离法「自指风险」</li></ul>
   </section>
 
   <section id="n3" class="reveal">
@@ -561,7 +561,7 @@
     <ul>
       <li><strong>RPC 执行树</strong>（T3 Code）：协调者调委派工具拿线程句柄、异步等结果。简单，但 worker 遇到问题<strong>必须中断交回协调者</strong>；协调者沦为消息中继、主线程上下文膨胀，且 <strong>worker 之间不能直接通信</strong>。</li>
       <li><strong>持久化信箱队列</strong>（Orca，Actor 模型）：每个 agent 有收件箱、可就地挂起，收到消息再唤醒。真双向异步 + 点对点，代价是编排器要接管路由 / 排队 / 挂起 / 唤醒。</li>
-      <li>附：前沿原生 harness 也在向信箱靠拢——Claude Code 的 Agent Teams 用<strong>本地 JSON 收件箱文件</strong>、Codex Multi-Agent V2 用<strong>进程内存队列</strong>、Orca 用 <strong>SQLite</strong>。</li>
+      <li>附：前沿原生 harness 也在向信箱靠拢——CLI Agent 的 Agent Teams 用<strong>本地 JSON 收件箱文件</strong>、Codex Multi-Agent V2 用<strong>进程内存队列</strong>、Orca 用 <strong>SQLite</strong>。</li>
     </ul>
     <h3>三、容错：两种防线（不是二选一）</h3>
     <div class="tbl-scroll"><table class="tbl">
@@ -580,7 +580,7 @@
     </ul>
     <p>切回时查表：发现「该会话已同步到第 3 轮」，就<strong>复用原会话、只追加第 4—5 轮的增量</strong>。注意缓存 TTL 通常几分钟到一小时，隔太久增量也没用。</p>
     <div class="judge">
-      <b>桑老哥怎么用：</b>最高价值一条——在 Claude Code / ZCode / OpenCode / Lobe 之间搬上下文，<b>每次整段重贴就是「最朴素做法」</b>（缓存全废 + 文件白读）；改成「接上一轮，差异是 X、Y」，只补增量。工具别挂太多：MCP 是全程 token 税，低频工具用完就摘。判「要不要自己造编排器」：先看现有 harness 够不够，单 harness 内跑多模型本来就简单，跨 harness 才需要编排器；你现有「人工编排」（通气站 + 交接说明）够用就不必造。
+      <b>桑老哥怎么用：</b>最高价值一条——在 CLI Agent / ZCode / OpenCode / Lobe 之间搬上下文，<b>每次整段重贴就是「最朴素做法」</b>（缓存全废 + 文件白读）；改成「接上一轮，差异是 X、Y」，只补增量。工具别挂太多：MCP 是全程 token 税，低频工具用完就摘。判「要不要自己造编排器」：先看现有 harness 够不够，单 harness 内跑多模型本来就简单，跨 harness 才需要编排器；你现有「人工编排」（通气站 + 交接说明）够用就不必造。
     </div>
   </section>
 

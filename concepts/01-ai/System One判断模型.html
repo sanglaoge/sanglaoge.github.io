@@ -316,7 +316,7 @@
     <h3>一次真实运行（作者自报，非稳定基准）</h3>
     <p>100 封邮件（半真半诈）：Jev <span class="num">1.42</span> 秒判完、约 <span class="num">$0.003</span>；置信度低于 95% 的 <span class="num">31</span> 封转 Kimi K3、约 <span class="num">$0.068</span>；整条流水线 <span class="num">16</span> 秒、<span class="num">96/100</span> 正确、约 <span class="num">$0.07</span>。</p>
 
-    <div class="warn"><b>边界（与下一节实测下半场对齐）：</b>「省 90%」依赖<strong>按 token 计费 + 调用量大</strong>；订阅制（Codex/Claude Code 月费已含判断）里加 Jev 反而多花钱——本词条实测下半场已证伪。API 细节为 2026-09 时点：<code>POST https://api.typesafe.ai/v1/systemone</code>，固定 <code>jev-1.13.0</code>，纯文本，state+问题约 64K、state+单题约 32K，速率约 1200 次/秒。</div>
+    <div class="warn"><b>边界（与下一节实测下半场对齐）：</b>「省 90%」依赖<strong>按 token 计费 + 调用量大</strong>；订阅制（Codex/CLI Agent 月费已含判断）里加 Jev 反而多花钱——本词条实测下半场已证伪。API 细节为 2026-09 时点：<code>POST https://api.typesafe.ai/v1/systemone</code>，固定 <code>jev-1.13.0</code>，纯文本，state+问题约 64K、state+单题约 32K，速率约 1200 次/秒。</div>
   </section>
 
   <section id="s9" class="reveal">
@@ -324,7 +324,7 @@
     <p>发布不到一周，huangserva 亲自跑了四败两成，比概念更值钱的是这层数据（2026-09-20 并入）。</p>
     <p><strong>「便宜 40-400 倍」的边界（最重要修正）</strong>：只对前沿大模型成立。300 判断对照实验里，Jev 94.7% 对 Qwen Flash 93.0%，各花 0.003 美元——对便宜大模型<strong>无成本优势</strong>。它真正多出来的只有两样：时间稳定（国内实测约 0.7 秒、最慢 1.5 秒，Qwen Flash 中位数相当但最慢 32 秒——赢在「无长尾」不是快）＋可分流的校准把握度。</p>
     <div class="fail4">
-      <div class="f"><b>失败一：Claude Code 压缩插件</b>——为塞 32K 先砍内容，Jev 只见工具名不见内容＝无脑删</div>
+      <div class="f"><b>失败一：CLI Agent 压缩插件</b>——为塞 32K 先砍内容，Jev 只见工具名不见内容＝无脑删</div>
       <div class="f"><b>失败二：Codex 模型路由</b>——反而多花 59-184%、每步多等 1-2 秒（代理把请求变重 2.5 倍还丢缓存）</div>
       <div class="f"><b>失败三：自稿挑 AI 味</b>——62 句误报 22 句</div>
       <div class="f"><b>失败四：40 个大视频删除判断</b>——判 0 个，纯规则能判 7 个</div>
@@ -387,14 +387,14 @@
       <li>1700 封邮件 18 美分分拣完</li>
       <li>设计公司询盘打分，销售先跟 98 分的那封</li>
       <li><strong>182 个 skill 选 1 个，错选率 16.8% → 7.3%</strong>（先便宜粗筛再精读，与桑老哥 skill 精简同构，挂 <a href="../04-skill/Skills（技能文件）.html">Skill设计方法论</a>）</li>
-      <li>Claude Code 上下文逐条压缩（判断模型当清洁工，挂 <a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a>）</li>
+      <li>CLI Agent 上下文逐条压缩（判断模型当清洁工，挂 <a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a>）</li>
     </ul>
     <p>桑老哥定位：<strong>了解级</strong>——知道是啥、用时能认出即可（无按 token 计费的大调量场景，自用路线已被实测下半场证伪；真到自建产品那天再回来翻这节）。</p>
   </section>
 
   <section id="s13" class="reveal">
     <h2>桑老哥适用</h2>
-    <p><del>视频工厂流水线里所有「要不要/是哪类/打几分」环节，现在有几分钱级的零件可换</del>——2026-09-20 实测纠偏：咱用 Codex/Claude Code 是订阅制，判断已含在月费里边际成本为零，外加 Jev 反而多花钱，「零件」只在按 token 计费、调用量大的自建产品里成立。</p>
+    <p><del>视频工厂流水线里所有「要不要/是哪类/打几分」环节，现在有几分钱级的零件可换</del>——2026-09-20 实测纠偏：咱用 Codex/CLI Agent 是订阅制，判断已含在月费里边际成本为零，外加 Jev 反而多花钱，「零件」只在按 token 计费、调用量大的自建产品里成立。</p>
     <ul>
       <li>仍然成立的方向：把它当零件做进<strong>自己的产品</strong>（如视频工厂对外服务、选品工具），走 OpenRouter 免排队直调 <code>typesafe/jev</code>；自用提效路线已被四次实测证伪</li>
       <li>值得借鉴的是<strong>思路不是模型</strong>：置信度三档门控（高自动/中转人/低不动）在任何 AI 流程里都能用便宜大模型自己实现</li>

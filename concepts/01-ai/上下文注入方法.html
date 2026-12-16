@@ -141,12 +141,12 @@
     <p class="stair-lab">台阶越往下越轻：上面的每次都进上下文，下面的按需才进。<b>横条越长＝注入越重、越常驻。</b></p>
     <div class="stairs">
       <div class="stair" style="--i:0">
-        <div class="st-row"><span class="st-no">1</span><span class="st-way">CLAUDE.md</span><span class="st-chip">常驻</span></div>
+        <div class="st-row"><span class="st-no">1</span><span class="st-way">AGENTS.md</span><span class="st-chip">常驻</span></div>
         <p>全局身份＋基本原则，每次开场全量注入。</p>
         <div class="st-bar"></div><p class="st-cap">最重：一开场就在桌面上</p>
       </div>
       <div class="stair" style="--i:1">
-        <div class="st-row"><span class="st-no">2</span><span class="st-way">子目录 CLAUDE.md</span><span class="st-chip">项目级</span></div>
+        <div class="st-row"><span class="st-no">2</span><span class="st-way">子目录 AGENTS.md</span><span class="st-chip">项目级</span></div>
         <p>这个目录下的规矩，走进来才生效。</p>
         <div class="st-bar"></div><p class="st-cap">重：跟着项目走</p>
       </div>
@@ -183,7 +183,7 @@
     <h2>记忆法：四件套怎么分</h2>
     <p>七层太多记不住，压成四句：什么形状的信息，走哪根管子。</p>
     <div class="pipes-wrap">
-    <svg class="pipes" viewBox="0 0 680 300" role="img" aria-label="四类信息各走哪根管道：事实进 CLAUDE.md，流程进 Skill，护栏进 Hook，脏活进 Subagent">
+    <svg class="pipes" viewBox="0 0 680 300" role="img" aria-label="四类信息各走哪根管道：事实进 AGENTS.md，流程进 Skill，护栏进 Hook，脏活进 Subagent">
       <defs>
         <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
           <path class="head" d="M0,0 L10,5 L0,10 z"/>
@@ -193,7 +193,7 @@
       <text class="t-type" x="65" y="41" text-anchor="middle">事实</text>
       <line class="flow" x1="140" y1="34" x2="232" y2="34" marker-end="url(#pa)"/>
       <rect class="box" x="244" y="8" width="150" height="52" rx="10"/>
-      <text class="t-pipe" x="319" y="41" text-anchor="middle">CLAUDE.md</text>
+      <text class="t-pipe" x="319" y="41" text-anchor="middle">AGENTS.md</text>
       <text class="t-eg" x="404" y="41">中文偏好、工具路径</text>
 
       <rect class="box" x="0" y="84" width="130" height="52" rx="10"/>
@@ -228,7 +228,7 @@
       <div class="cg soft">
         <h3>软约束：先问我</h3>
         <p>「先问我」这类提醒——AI 会看，但可能忘；忘了也不至于出事。</p>
-        <span class="arrow">CLAUDE.md 就够</span>
+        <span class="arrow">AGENTS.md 就够</span>
       </div>
       <div class="cg hard">
         <h3>硬约束：绝对不能、连问都省</h3>
@@ -242,9 +242,9 @@
   <section id="s6" class="reveal">
     <h2>配置坑</h2>
     <ul>
-      <li><strong>30 行流程塞进 CLAUDE.md</strong>——每次开场白先占两千字，真正要紧的三行被淹。→ 放 Skill，要时才读。</li>
+      <li><strong>30 行流程塞进 AGENTS.md</strong>——每次开场白先占两千字，真正要紧的三行被淹。→ 放 Skill，要时才读。</li>
       <li><strong>「每次 X 必须做 Y」写进提示词</strong>——它看到了，也可能忘；写在提示词里就等于指望它自觉。→ 用 Hook 自动跑。</li>
-      <li><strong>把稳定事实塞进 Hook</strong>——改一句偏好要动代码，改完还得测。→ 事实本来该放 CLAUDE.md。</li>
+      <li><strong>把稳定事实塞进 Hook</strong>——改一句偏好要动代码，改完还得测。→ 事实本来该放 AGENTS.md。</li>
     </ul>
   </section>
 
@@ -252,8 +252,8 @@
     <h2>桑老哥适用</h2>
     <p>你已经在用这套了，只是没按层命名过：</p>
     <ul>
-      <li><strong>① 全局 CLAUDE.md</strong>——身份、语言偏好、路径习惯、全局红线。</li>
-      <li><strong>② 项目 CLAUDE.md</strong>——共学笔记的存字闸门、季度大裁定规则。</li>
+      <li><strong>① 全局 AGENTS.md</strong>——身份、语言偏好、路径习惯、全局红线。</li>
+      <li><strong>② 项目 AGENTS.md</strong>——共学笔记的存字闸门、季度大裁定规则。</li>
       <li><strong>④ Skills</strong>——生图、HTML 可视化、概念馆批量生产规范这类「一套流程」。</li>
       <li><strong>⑥ Hook</strong>——日记、PAI、写文件前的校验，这些都是事件驱动，不占对话。</li>
       <li><strong>⑤ Subagent</strong>——批量审 77 条词条这种脏活，交给分身，只收结论。</li>

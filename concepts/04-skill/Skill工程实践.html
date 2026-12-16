@@ -224,7 +224,7 @@
       <thead><tr><th>模式</th><th>做法</th><th>适用场景</th></tr></thead>
       <tbody>
         <tr><td><strong>领域变体</strong></td><td>references/ 分离变体逻辑</td><td>一个 Skill 支持多个技术栈</td></tr>
-        <tr><td><strong>脚本捆绑</strong></td><td>重复写的脚本固化到 scripts/</td><td>Claude 每次写类似代码时</td></tr>
+        <tr><td><strong>脚本捆绑</strong></td><td>重复写的脚本固化到 scripts/</td><td>AI 每次写类似代码时</td></tr>
         <tr><td><strong>模板驱动</strong></td><td>SKILL.md 定义精确输出模板</td><td>固定格式的报告、邮件、review</td></tr>
         <tr><td><strong>渐进引用</strong></td><td>大文档放 references/，附目录导航</td><td>大型参考文档</td></tr>
         <tr><td><strong>认知函数</strong></td><td>定义「如何思考」不是「做什么」</td><td>第一性原理、批判性思维</td></tr>
@@ -236,7 +236,7 @@
   <section id="s6" class="reveal">
     <h2>跨平台标准与自我进化</h2>
     <h3>agentskills.io — 一份 SKILL.md，30+ 客户端</h3>
-    <p>Anthropic 主导的开放标准：Claude Code、Cursor、Codex、Copilot、Gemini CLI、VS Code 等都能加载同一份 SKILL.md。Skill 不再是某个工具的私产，而是<strong>跨平台资产</strong>（<a class="ext" href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>）。</p>
+    <p>Anthropic 主导的开放标准：CLI Agent、Cursor、Codex、Copilot、Gemini CLI、VS Code 等都能加载同一份 SKILL.md。Skill 不再是某个工具的私产，而是<strong>跨平台资产</strong>（<a class="ext" href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>）。</p>
     <h3>CQS 评分：让 Skill 自己进化</h3>
     <p>范式转移（详见关联词条·技能进化）：过去一次写 90 分才上线，现在 <strong>60 分上线，靠真实失败迭代</strong>。CQS（Character Quality Score）五个维度各 0-10 分——角色一致性、任务完成度、信息准确性、边界意识、表达清晰度。Δ &gt; +0.5 才 promote，否则 discard。关键设计：<strong>Shadow 部署</strong>（影子 session 不影响生产）+ <strong>Capsule 留底</strong>（每次改动可回滚）。</p>
   </section>

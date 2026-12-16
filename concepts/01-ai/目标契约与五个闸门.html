@@ -132,7 +132,7 @@
 
   <section id="s2" class="reveal">
     <h2>这是什么：GoalPro 与目标契约</h2>
-    <p><strong>GoalPro</strong> 是一个 Skill（github.com/KimYx0207/GoalPro），给 Codex 和 Claude Code 共用。它的任务不是替你干活，而是<strong>执行前把目标写清楚</strong>。</p>
+    <p><strong>GoalPro</strong> 是一个 Skill（github.com/KimYx0207/GoalPro），给 Codex 和 CLI Agent 共用。它的任务不是替你干活，而是<strong>执行前把目标写清楚</strong>。</p>
     <p>输入一句模糊请求，输出一份 <strong>Goal Contract（目标契约）</strong>，然后<strong>停住等你确认</strong>——默认不执行。</p>
     <h3>Goal 三要素（Codex /goal，lencx 2026-07）</h3>
     <div class="tri3">
@@ -297,7 +297,7 @@
     <h2>对桑老哥的实操价值</h2>
     <ul>
       <li>五个闸门可以当<strong>脑子里过一遍的检查清单</strong>，跟任何 AI 做大任务前用</li>
-      <li>暂停闸门和 CLAUDE.md 里"高风险操作必须确认"是同一逻辑</li>
+      <li>暂停闸门和 AGENTS.md 里"高风险操作必须确认"是同一逻辑</li>
       <li>GoalPro 已安装到全局 skills，说"用 goalpro"即可触发</li>
     </ul>
   </section>
@@ -366,7 +366,7 @@
 等我选定方案，再在隔离环境验证，交同条件的前后对照。
 到不了 100 倍，直接告诉我卡在哪、实际快了多少。</code></pre></div>
     <p><strong>为什么有效</strong>：目标的量级改变思考的层级。要 10%，现有方法够用，人只会沿线优化；要 100 倍，现有方法理论上撑不住，才被迫问「为什么要做这件事 / 为什么用现在的方式 / 还有没有必要做」。例子：排行榜每分钟预计算一次，1 万次请求变 1 次。</p>
-    <p><strong>三模型分工</strong>：Gemini 负责探索（世界知识高、敢跳框架）→ Claude 负责独立验证（<strong>必须让它看原始代码、数据、日志，不能只把探索报告丢过去</strong>——有些报告逻辑全通，唯一的问题是第一行数据就是错的）→ Codex 负责工程实现。</p>
+    <p><strong>三模型分工</strong>：Gemini 负责探索（世界知识高、敢跳框架）→ 另一模型负责独立验证（<strong>必须让它看原始代码、数据、日志，不能只把探索报告丢过去</strong>——有些报告逻辑全通，唯一的问题是第一行数据就是错的）→ Codex 负责工程实现。</p>
     <div class="warn"><b>两条边界：</b>①目标定大是为了逼换方法，最终做到多少，验收标准一样；探索模型的倍数常是错的，验证要看原始数据，不看结论。②稳定迭代期、耦合重的项目不适合「许愿式」——新功能引入的 bug 修复可能吃掉收益。交付时可以先选「验证过的那份」，但别扔「敢想的那份」，它可能真找到了更好的做法。</div>
     <p>通用模板可换成任何目标：<strong>不增加资源、不牺牲功能与稳定性，把某个能力提升 100 倍；从第一性原理重新审视，允许质疑现有架构与技术选型；先给方案，暂不改代码。</strong></p>
   </section>

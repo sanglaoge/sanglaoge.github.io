@@ -190,7 +190,7 @@
         <tr><td>Memory</td><td>改笔记本</td><td>桑老哥说「记住这个」→ 写 memory</td></tr>
         <tr><td>Tool / Skill</td><td>改工具箱</td><td>「存成 skill」→ Skill 层</td></tr>
         <tr><td>Workflow</td><td>改流程图</td><td>编排 / subagent 流程</td></tr>
-        <tr><td>Harness</td><td>改车间调度规则</td><td>改 CLAUDE.md / hooks</td></tr>
+        <tr><td>Harness</td><td>改车间调度规则</td><td>改 AGENTS.md / hooks</td></tr>
         <tr><td>模型参数</td><td>改大脑本身</td><td>换模型、微调</td></tr>
       </tbody>
     </table></div>
@@ -227,7 +227,7 @@
 
   <section id="s8" class="reveal">
     <h2>轻记：Warp 自我进化 Agent（2026-08-31 并入）</h2>
-    <p>来源：宝玉解读 Claude 官方博客《How Warp builds self-improving agents on Claude》（2026-08-29）。核心机制：<strong>别让 Agent 自己进化自己——双 Skill 结构吃人类反馈</strong>（一个干活 Skill + 一个「改 Skill 的 Skill」定期收集人类工程师评论并更新前者）。反馈零摩擦：人在正常工作里随手评论 = 标注，收集/更新全自动。这正是「人标注 → AI 改进」的分工——桑老哥纠正铁柱 → 更新词条，就是它的手动版。</p>
+    <p>来源：宝玉解读 Anthropic 官方博客《How Warp builds self-improving agents》（2026-08-29）。核心机制：<strong>别让 Agent 自己进化自己——双 Skill 结构吃人类反馈</strong>（一个干活 Skill + 一个「改 Skill 的 Skill」定期收集人类工程师评论并更新前者）。反馈零摩擦：人在正常工作里随手评论 = 标注，收集/更新全自动。这正是「人标注 → AI 改进」的分工——桑老哥纠正铁柱 → 更新词条，就是它的手动版。</p>
     <h3>六条实践</h3>
     <ol>
       <li>写原则不写死规则（写给聪明人）</li>
@@ -322,7 +322,7 @@
     <h2>桑老哥适用</h2>
     <ul>
       <li>桑老哥 = 独立裁判：铁柱自评不算数，看结果点头才算——控制面分离已在用</li>
-      <li>「桑老哥纠正铁柱 → 更新词条/CLAUDE.md」= 手动版 Learning Loop；存 memory / 存 skill = 写回</li>
+      <li>「桑老哥纠正铁柱 → 更新词条/AGENTS.md」= 手动版 Learning Loop；存 memory / 存 skill = 写回</li>
       <li><a href="../04-skill/Skill工程实践.html">技能进化</a> 是 Skill 层案例：60 分上线收失败案例，迭代到 90 分</li>
       <li>Learning Loop 完整闭合：<a href="../01-ai/循环工程.html">循环工程</a> 保存现场→提炼问题→定义验收→选层→候选→独立验证→发布→观察→撤回或巩固；<a href="../01-ai/目标契约与五个闸门.html">目标契约与五个闸门</a> 是「定义验收」的日常版</li>
     </ul>
@@ -346,7 +346,7 @@
     <h2>来源</h2>
     <ul class="src-list">
       <li>Fighter《Agent 自进化：从经验到可验证的能力增长》（2026-08-21 公众号，WaytoAGI 飞书转载，基于 14 篇论文综述）</li>
-      <li>宝玉解读 Claude 官方博客《How Warp builds self-improving agents on Claude》（2026-08-29，2026-08-31 并入）</li>
+      <li>宝玉解读 Anthropic 官方博客《How Warp builds self-improving agents》（2026-08-29，2026-08-31 并入）</li>
       <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书转载；五级尺子与三种假涨分，2026-11-25 并入，数字未逐篇核 arXiv）</li>
       <li>NO1ennn《用 Gemini 4 Neon 构建自我改进智能体团队》（2026-11-29 并入；三个循环、三种时钟）</li>
     </ul>

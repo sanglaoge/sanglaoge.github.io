@@ -93,7 +93,7 @@
     <div class="six">
       <div class="k"><div class="kt">可连接</div><div class="kd">模型能连外部世界（文件 / 接口 / 数据）——MCP 协议。</div></div>
       <div class="k"><div class="kt">可执行</div><div class="kd">能调工具、做动作、产生真实影响——MCP / Skill / Hook 三件套。</div></div>
-      <div class="k"><div class="kt">可约束</div><div class="kd">守规矩、高风险不乱来——红黄绿灯 + 闸门 + CLAUDE.md。</div></div>
+      <div class="k"><div class="kt">可约束</div><div class="kd">守规矩、高风险不乱来——红黄绿灯 + 闸门 + AGENTS.md。</div></div>
       <div class="k"><div class="kt">可观测</div><div class="kd">知道 AI 在干啥、干得怎么样——评测监控同源。</div></div>
       <div class="k"><div class="kt">可恢复</div><div class="kd">挂了能续上、能回滚到检查点——工作日记 hook + 跨会话恢复。</div></div>
       <div class="k"><div class="kt">可验证</div><div class="kd">产出能被独立验收、不被自评骗——图谱工程的验证器。</div></div>
@@ -104,7 +104,7 @@
   <section id="s3" class="reveal">
     <h2>来龙去脉：第一次给 Harness 量出分</h2>
     <p>行业等式 Model + Harness = Agent 里，左半边（模型）每次发布都有榜单，右半边（Harness）长期没有尺子。</p>
-    <p>2026-08，AOE Tech Labs（Floatboat）用最便宜的 DeepSeek-V4-Flash 做底座，跑自家 Harness，五项第三方基准全胜贵 57.1 倍的 Claude Opus 4.8。关键实验：同一个模型，接原厂 Harness 输，接 Floatboat Harness 赢——<strong>模型不变，变量只有 Harness</strong>。</p>
+    <p>2026-08，AOE Tech Labs（Floatboat）用最便宜的 DeepSeek-V4-Flash 做底座，跑自家 Harness，五项第三方基准全胜贵 57.1 倍的 Opus 4.8。关键实验：同一个模型，接原厂 Harness 输，接 Floatboat Harness 赢——<strong>模型不变，变量只有 Harness</strong>。</p>
     <h3>长程规律：为什么越长越值钱</h3>
     <p>Harness 增益按任务程长排列：<span class="num">1.9% → 9.6% → 12.6% → 19.9% → 23.6%</span>，单调递增没例外。</p>
     <ul>
@@ -186,7 +186,7 @@
     <h2>对桑老哥的落地</h2>
     <p>你做视频 / 写 Listing / 做设计，AI 跑偏不是模型笨，是你（或工具）没搭好"拽回标准"的机制。你其实已经在搭简易 Harness：</p>
     <ul>
-      <li>CLAUDE.md 规则 = 给 AI 的长期工作约束；</li>
+      <li>AGENTS.md 规则 = 给 AI 的长期工作约束；</li>
       <li>闸门系统 = 防止 AI（和你自己）跑偏的收敛机制；</li>
       <li>上下文工程三件套 = 管什么信息留窗口 / 压缩 / 丢；</li>
       <li>循环工程 = Loop 层。</li>
@@ -210,7 +210,7 @@
     <h2>附录与来源</h2>
     <p><strong>附录（来源级深潜）：</strong>DSH 四部曲 / 演化地图 / 川处安串线 / 批准拦不住（93% 安慰剂）/ 学术三道 / 长任务七层设置 / Yarchi 七层栈 / 减法细节 / 自我改进团队——见 <code>_附录/Harness-附录.md</code>。2026-12-03 拆分：主线 491 行 → 超重来源级内容移入附录。</p>
     <ul class="src-list">
-      <li>机器之心《贵57.1倍的Claude Opus 4.8五项全输，赢它的不是模型，是Harness》（2026-08-08）</li>
+      <li>机器之心《贵57.1倍的Opus 4.8五项全输，赢它的不是模型，是Harness》（2026-08-08）</li>
       <li>Floatboat Harness 基准报告：floatboat.ai/news/harness-benchmark</li>
       <li>贾克斯《AI 写代码越快，企业越需要自己的 Harness》（上海 AI Maker Summit 2026-09-13）</li>
       <li>iaiuse《你给 AI 加的"聪明设计"，可能正在拖累它》（AIE 观察 01，2026-11-28）</li>

@@ -125,7 +125,7 @@
       <table>
         <tr><td class="h">本条·管总</td><td>伞条目：机制 / 成本 / 工具加载都在这</td></tr>
         <tr><td class="h"><a href="../01-ai/上下文组织原则.html">上下文组织原则</a></td><td>一次给的东西<strong>怎么摆</strong>（5 抽屉/首尾效应）</td></tr>
-        <tr><td class="h"><a href="../01-ai/上下文注入方法.html">上下文注入方法</a></td><td>规则<strong>怎么长期送达</strong>（7 层漏斗：CLAUDE.md/Skill/Hook）</td></tr>
+        <tr><td class="h"><a href="../01-ai/上下文注入方法.html">上下文注入方法</a></td><td>规则<strong>怎么长期送达</strong>（7 层漏斗：AGENTS.md/Skill/Hook）</td></tr>
         <tr><td class="h"><a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a></td><td><strong>钱</strong>怎么省（反面教材/纠偏词条）</td></tr>
       </table>
     </div>
@@ -186,8 +186,8 @@
   </section>
 
   <section id="s5" class="reveal">
-    <h2>Claude 5 时代：少写规则，多给判断标准</h2>
-    <p>Claude Code 砍掉了 80% 系统提示词，评测没变差。旧模型靠护栏，新模型靠判断。</p>
+    <h2>新一代模型时代：少写规则，多给判断标准</h2>
+    <p>CLI Agent 砍掉了 80% 系统提示词，评测没变差。旧模型靠护栏，新模型靠判断。</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>旧做法</th><th>新做法</th></tr></thead>
       <tbody>
@@ -245,23 +245,23 @@
     <h3>KV Cache——前缀缓存的经济学</h3>
     <ul>
       <li>前面算过的内容可缓存复用，<strong>命中价只要原价的 1/10 到 1/50</strong></li>
-      <li>缓存认「前缀」——从第一个字起一字都不能变：改开头＝后面全作废，改结尾＝只破尾部。所以<strong>静态内容（系统指令/CLAUDE.md）放前面，动态对话放后面</strong></li>
+      <li>缓存认「前缀」——从第一个字起一字都不能变：改开头＝后面全作废，改结尾＝只破尾部。所以<strong>静态内容（系统指令/AGENTS.md）放前面，动态对话放后面</strong></li>
       <li>缓存有保质期（几分钟到一小时），省钱主要省在同一会话内——任务干完再关，比频繁重开划算</li>
       <li>Q/K/V 一句话：Q＝一次性提问条不缓存，K/V＝反复被查的索引卡和内容笔记才缓存</li>
     </ul>
     <h3>注意力是聚光灯（实测佐证）</h3>
     <p>把正确答案埋在一堆资料中间，正确率 <span class="num">35%-45%</span>，低于完全不给资料的约 <span class="num">56%</span>——<strong>喂错比不喂更糟</strong>。「大多数 Agent 的失败已不是模型失败，而是上下文失败」（Philipp Schmid）。</p>
-    <h3>Claude Code 的账单（X 光片）</h3>
+    <h3>CLI Agent 的账单（X 光片）</h3>
     <p>约 <span class="num">25K</span> token 开机费，构成如下：</p>
     <div class="bill">
       <div class="b-row"><span class="b-lab">工具定义</span><span class="b-bar" style="width:40%"></span><span class="b-val num">40%</span></div>
       <div class="b-row"><span class="b-lab">官方主指令</span><span class="b-bar" style="width:20%"></span><span class="b-val num">20%</span></div>
-      <div class="b-row"><span class="b-lab">项目 CLAUDE.md</span><span class="b-bar" style="width:16%"></span><span class="b-val num">16%</span></div>
+      <div class="b-row"><span class="b-lab">项目 AGENTS.md</span><span class="b-bar" style="width:16%"></span><span class="b-val num">16%</span></div>
       <div class="b-row"><span class="b-lab">memory</span><span class="b-bar" style="width:12%"></span><span class="b-val num">12%</span></div>
     </div>
-    <p><strong>六个 Token 杀手</strong>：①膨胀的 CLAUDE.md ②贪多挂 MCP（光挂载就能吃掉约 20% 窗口）③滥堆 Skill ④失控的工具输出 ⑤拖沓的历史包袱 ⑥失控的 Thinking tokens。</p>
+    <p><strong>六个 Token 杀手</strong>：①膨胀的 AGENTS.md ②贪多挂 MCP（光挂载就能吃掉约 20% 窗口）③滥堆 Skill ④失控的工具输出 ⑤拖沓的历史包袱 ⑥失控的 Thinking tokens。</p>
     <p><strong>五级防御从轻到重</strong>：文件落盘 → Snip 裁剪 → Micro Compact（留近摘远）→ 工具结果折叠 → Full Compact（九维摘要开新会话；会话摘要＝短期记忆的「遗言」，Codex 同款四要素：进度/决策/待办/关键数据）。</p>
-    <p><strong>桑老哥已在做的</strong>：CLAUDE.md 80 行红线、skill 精简、抓文章用切片＝防杀手②③①；干完一票 commit＋关会话＝防历史包袱＋吃满缓存。边界：25K/占比等数字来自作者逆向分析，量级参考非官方。</p>
+    <p><strong>桑老哥已在做的</strong>：AGENTS.md 80 行红线、skill 精简、抓文章用切片＝防杀手②③①；干完一票 commit＋关会话＝防历史包袱＋吃满缓存。边界：25K/占比等数字来自作者逆向分析，量级参考非官方。</p>
   </section>
 
   <section id="s10" class="reveal">
@@ -346,7 +346,7 @@
     <h2>来源</h2>
     <ul class="src-list">
       <li>桑老哥 AGI 共学笔记 · 地基四件套 · 2026-07-14</li>
-      <li>Claude 5 上下文工程变化（2026.7）</li>
+      <li>新一代模型上下文工程变化（2026.7）</li>
       <li>腾讯技术工程 Context Engineering 长文（2026-09-14 发布，2026-09-15 讲解并入，摘要见 reviewed(已审文章)/核心概念/2026-09-15-腾讯ContextEngineering长文.md）</li>
       <li>Shen《MCP vs Skill vs CLI：AI Agent 上下文管理的本质与实践》（shens.blog 2026-03-19，<a class="ext" href="https://shens.blog/posts/202603/mcp-skill-cli/" target="_blank" rel="noopener noreferrer">shens.blog</a>，2026-09-17 并入「工具加载三方案」节）</li>
       <li>YC Paper Club《Why The Harness Matters More Than The Model》（2026-09 播客，<a class="ext" href="https://waytoagi.feishu.cn/wiki/Oi2RwbRuciQri4kfHbMcMNbenFd" target="_blank" rel="noopener noreferrer">WaytoAGI 转载</a>，2026-09-18 并入「长任务记忆三层存放＋会忘」节）</li>
@@ -369,7 +369,7 @@
     <li><a href="#s2">Context Rot</a></li>
     <li><a href="#s3">核心公式 ·核心</a></li>
     <li><a href="#s4">五把刀</a></li>
-    <li><a href="#s5">Claude 5 时代</a></li>
+    <li><a href="#s5">新一代模型时代</a></li>
     <li><a href="#s6">七类构成五反模式</a></li>
     <li><a href="#s7">MCP/Skill/CLI</a></li>
     <li><a href="#s8">三层存放＋会忘</a></li>

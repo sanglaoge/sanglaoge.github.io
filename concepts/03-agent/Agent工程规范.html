@@ -288,8 +288,8 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
 
   <section id="s7b" class="reveal">
     <h2>常驻 / 定时 Agent：五组件与「无更新」回执（2026-11-16 并入）</h2>
-    <p><strong>来源：</strong>公众号转载《1个从Claude常驻Agent学到的省token新技巧》（2026-11，无作者署名；方法源自 Anthropic 常驻智能体指南）。效果数字为作者自报：空跑 <span class="num">18→3</span> 次/周、省 <span class="num">45%</span>、Bot 用量 <span class="num">75%→30%</span>、总用量降 <span class="num">55%</span>、<span class="num">$30</span> 档够用、年省 <span class="num">$840</span>；单 Bot 跑 <span class="num">3</span> 天。</p>
-    <p>常驻 Agent 要配齐五个组件。Claude Code 的 Skill 天然有；Routine 没有代码层，就得写进提示词 / 记忆：</p>
+    <p><strong>来源：</strong>公众号转载《1个从常驻Agent学到的省token新技巧》（2026-11，无作者署名；方法源自 Anthropic 常驻智能体指南）。效果数字为作者自报：空跑 <span class="num">18→3</span> 次/周、省 <span class="num">45%</span>、Bot 用量 <span class="num">75%→30%</span>、总用量降 <span class="num">55%</span>、<span class="num">$30</span> 档够用、年省 <span class="num">$840</span>；单 Bot 跑 <span class="num">3</span> 天。</p>
+    <p>常驻 Agent 要配齐五个组件。CLI Agent 的 Skill 天然有；Routine 没有代码层，就得写进提示词 / 记忆：</p>
     <div class="dict">
       <div class="term"><span class="t-name">事件收件箱</span><span class="t-eq">接活 + 去重</span><p class="t-d">同一件事多条消息只处理一次</p></div>
       <div class="term"><span class="t-name">定时器</span><span class="t-eq">何时醒</span><p class="t-d">10 分钟后回看 / 按定时任务</p></div>
@@ -347,7 +347,7 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>类型</th><th>存什么</th><th>何时加载</th></tr></thead>
       <tbody>
-        <tr><td>用户指令</td><td>用户对行为的要求（CLAUDE.md 类）</td><td>每次 run 开始，单独文件</td></tr>
+        <tr><td>用户指令</td><td>用户对行为的要求（AGENTS.md 类）</td><td>每次 run 开始，单独文件</td></tr>
         <tr><td>用户笔记</td><td>角色、偏好、纠正</td><td>先一个文件，多了拆小文件；只加载索引，细节按需读</td></tr>
         <tr><td>已发消息</td><td>已经告诉过用户什么，防重复</td><td>每次加载，或由 worker 载入最近几条</td></tr>
         <tr><td>任务进度</td><td>每个进行中任务一份：做完什么、还剩什么</td><td>只加载索引</td></tr>
@@ -362,7 +362,7 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
     <h3>permissions：分类器不是人审</h3>
     <div class="formula">
       真实流量误报 <span class="num">0.4%</span> · 越权漏报 <span class="num">17%</span> · 手动模式批准 <span class="num">93%</span> 的弹窗
-      <span class="fx">Claude Code auto mode 公开数据——auto is not a human checkpoint</span>
+      <span class="fx">CLI Agent auto mode 公开数据——auto is not a human checkpoint</span>
     </div>
     <ul>
       <li>分类器只看用户消息和工具调用（把模型自己的话和工具输出剥掉，防被工具结果说服）；拦截后把「找更安全的路」作为工具结果回给模型；连续 3 次或累计 20 次拒绝就停下来交给人。</li>
@@ -484,7 +484,7 @@ details.dr .dr-body p, details.dr .dr-body li { font-size:15px; color:var(--g8);
     <h2>来源</h2>
     <ul class="src-list">
       <li>govin.eth（G哥）《Agent 从入门到精通》（X @goan999999，2026-09-03，WaytoAGI 飞书转载 V0PFwTkDSiHEJukIODSc2aM5nPg）</li>
-      <li>《1个从Claude常驻Agent学到的省token新技巧》（公众号转载 2026-11，无作者署名，WaytoAGI 飞书 VAUFw9b7nitOo0khL0ScndPWnwd；方法源自 Anthropic 常驻智能体指南，2026-11-16 并入；效果数字为作者自报）</li>
+      <li>《1个从常驻Agent学到的省token新技巧》（公众号转载 2026-11，无作者署名，WaytoAGI 飞书 VAUFw9b7nitOo0khL0ScndPWnwd；方法源自 Anthropic 常驻智能体指南，2026-11-16 并入；效果数字为作者自报）</li>
       <li>饼干哥哥《7 个小时 21 元，用 DeepSeek Harness 操控手机，复刻所有 APP！》（公众号·饼干哥哥AGI 2026-11-20，WaytoAGI 飞书 VFwqwylJ3iB8Fckjz3VcWOoznRh → obj_token IPhwdBPAmoCMkxxjVHXckPTpn2c，lark-cli 抓取；2026-11-23 并入 §5.5）</li>
       <li>riba2534《常驻 Agent 系统架构分析：深度解读 Anthropic《Building always-on agents》》（X @riba2534 2026-12-03，WaytoAGI 飞书 PrzJwGk0DifDIjk7TCocmyvsnsg → obj_token AxdvdOrwGoK4DAxz6NHcok2ZnCn，lark-cli 抓取；2026-12-07 并入 §6.5）</li>
     </ul>

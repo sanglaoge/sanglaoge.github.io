@@ -7,7 +7,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <meta name="description" content="7 层控制法，从最重到最轻——把规则和知识「注入」AI，让它每次自动遵守。AI底层逻辑可视化笔记第 04 篇。">
 <meta property="og:title" content="上下文注入方法 · 7 层控制法">
-<meta property="og:description" content="从 CLAUDE.md 到 Hook，七个层级的注入管道——桑老哥 AGI 共学可视化笔记">
+<meta property="og:description" content="从 AGENTS.md 到 Hook，七个层级的注入管道——桑老哥 AGI 共学可视化笔记">
 <meta property="og:image" content="../images/04-上下文注入方法-1-封面.webp">
 <style>
 :root {
@@ -367,12 +367,12 @@ footer {
     <div class="funnel">
       <div class="layer" style="width:100%">
         <span class="layer-no">①</span>
-        <div><div class="layer-name">CLAUDE.md</div><div class="layer-use">全局身份 + 基本原则（每次都注入）</div></div>
+        <div><div class="layer-name">AGENTS.md</div><div class="layer-use">全局身份 + 基本原则（每次都注入）</div></div>
         <span class="layer-weight"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
       </div>
       <div class="layer" style="width:95%">
         <span class="layer-no">②</span>
-        <div><div class="layer-name">子目录 CLAUDE.md</div><div class="layer-use">项目级规则（进项目时注入）</div></div>
+        <div><div class="layer-name">子目录 AGENTS.md</div><div class="layer-use">项目级规则（进项目时注入）</div></div>
         <span class="layer-weight"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
       </div>
       <div class="layer" style="width:90%">
@@ -415,7 +415,7 @@ footer {
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#002FA7" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
         事实
       </div>
-      <div class="quad-dest">→ CLAUDE.md</div>
+      <div class="quad-dest">→ AGENTS.md</div>
       <div class="quad-why">你喜欢中文、工具路径这类"永远成立的背景"，每次都该在场。</div>
     </div>
     <div class="quad-card">
@@ -457,7 +457,7 @@ footer {
         软约束
       </div>
       <div class="duel-phrase">「先问我」</div>
-      <div class="duel-where">CLAUDE.md 就够</div>
+      <div class="duel-where">AGENTS.md 就够</div>
       <div class="duel-why">AI 会看，但可能忘。适合"希望你尽量这样"的偏好类规矩。</div>
     </div>
     <div class="duel-side duel-hard">
@@ -477,7 +477,7 @@ footer {
   <div class="sec-head"><span class="sec-no">§ 05</span><h2>两个常见配置坑</h2></div>
   <p class="sec-lead">东西放错层，是这套系统最常见的翻车原因。</p>
   <div class="pit">
-    <div class="pit-title">坑一 · 30 行流程塞进 CLAUDE.md</div>
+    <div class="pit-title">坑一 · 30 行流程塞进 AGENTS.md</div>
     <div class="pit-fix">全局配置越塞越重，每次对话都背着它跑。30 行流程应该放 <b>Skill</b>，触发时才加载。</div>
   </div>
   <div class="pit">
@@ -492,8 +492,8 @@ footer {
   <div class="mirror">
     <p>这 7 层不是理论——它就是铁柱的日常 work 方式：</p>
     <div class="mirror-grid">
-      <div class="mirror-item"><span class="m-key">CLAUDE.md</span><span>管全局身份和规矩</span></div>
-      <div class="mirror-item"><span class="m-key">项目 CLAUDE.md</span><span>管共学笔记等项目规则</span></div>
+      <div class="mirror-item"><span class="m-key">AGENTS.md</span><span>管全局身份和规矩</span></div>
+      <div class="mirror-item"><span class="m-key">项目 AGENTS.md</span><span>管共学笔记等项目规则</span></div>
       <div class="mirror-item"><span class="m-key">Skills</span><span>管生图、HTML 这些特定能力</span></div>
       <div class="mirror-item"><span class="m-key">Hook</span><span>管日记、播报这些自动化</span></div>
     </div>

@@ -113,7 +113,7 @@
         <div class="lift">便利贴<small>第一层</small></div>
         <div class="bd">
           <h3>内置记忆</h3>
-          <p class="how">方式：MEMORY.md + USER.md（AGENTS.md / CLAUDE.md 同层）</p>
+          <p class="how">方式：MEMORY.md + USER.md（AGENTS.md 同层）</p>
           <p class="use">每次自动注入，零成本。装高频小偏好：语言、工具路径这类每次都要用的。</p>
           <span class="cost free">零成本 · 每次都带</span>
         </div>
@@ -146,7 +146,7 @@
       <thead><tr><th>配置</th><th>属于哪层</th><th>说明</th></tr></thead>
       <tbody>
         <tr><td>AGENTS.md（全局规则）</td><td>第一层 · 内置记忆</td><td>任何会话启动自动读，便利贴</td></tr>
-        <tr><td>CLAUDE.md（项目规则）</td><td>第一层 · 内置记忆</td><td>进项目自动读，便利贴</td></tr>
+        <tr><td>AGENTS.md（项目规则）</td><td>第一层 · 内置记忆</td><td>进项目自动读，便利贴</td></tr>
         <tr><td>MEMORY.md（对话中觉得重要让铁柱存）</td><td>第一层（动态便利贴）</td><td>跨会话自动带，内容是追加的</td></tr>
         <tr><td>MemOS（向量库）</td><td>第二层 · 外部向量库</td><td>按相似度检索，按需翻，档案柜</td></tr>
         <tr><td>跨对话 session 共享（A区聊B区能用）</td><td>第一层+第二层组合</td><td>MEMORY 共享文件被多会话读 + MemOS 跨会话检索</td></tr>
@@ -188,7 +188,7 @@
   <section id="s6" class="reveal">
     <h2>桑老哥适用</h2>
     <ul>
-      <li>你的 CLAUDE.md 就是第一层——每次铁柱启动自动读；MEMORY.md 跨会话记住你的偏好和决策</li>
+      <li>你的 AGENTS.md 就是第一层——每次铁柱启动自动读；MEMORY.md 跨会话记住你的偏好和决策</li>
       <li>这是<strong>免费层，用好就够</strong>；MemOS（第二层）和 Session 搜索（第三层）是进阶，需要时再开</li>
       <li>让铁柱读链接再回答比让它凭记忆答靠谱——用的就是「翻档案比背下来准」这条</li>
     </ul>

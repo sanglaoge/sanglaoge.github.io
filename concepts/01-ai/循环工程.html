@@ -217,7 +217,7 @@
   </section>
 
   <section id="s5" class="reveal">
-    <h2>Claude Code 四类循环</h2>
+    <h2>CLI Agent 四类循环</h2>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>类型</th><th>触发</th><th>桑老哥对应</th></tr></thead>
       <tbody>
@@ -279,8 +279,8 @@
       <li><strong>可验证</strong>——给把尺子：优化类量化成 XX 率，重构/开发看测试用例通过情况</li>
       <li><strong>可收敛</strong>——每轮都向目标逼近；不收敛的目标 Loop 一万年也没用</li>
     </ol>
-    <p>模型特性（长任务选型）：Claude 系容易自我满意、糊弄式完成；GPT 系严谨，小细节不满足就继续抠。Loop 任务可换模型跑，甚至多模型对抗取长补短。</p>
-    <p><strong>Hook 阻塞案例（几行代码）</strong>：拦截 Claude Code 会话结束动作，脚本检查迁移计划待办是否全完成，没完成就阻塞打回——作者 Bun+TS 迁 Go 靠这招连跑五六小时一把过，就是 Codex Goal 式"不干完不许停"。</p>
+    <p>模型特性（长任务选型）：部分大模型容易自我满意、糊弄式完成；GPT 系严谨，小细节不满足就继续抠。Loop 任务可换模型跑，甚至多模型对抗取长补短。</p>
+    <p><strong>Hook 阻塞案例（几行代码）</strong>：拦截 CLI Agent 会话结束动作，脚本检查迁移计划待办是否全完成，没完成就阻塞打回——作者 Bun+TS 迁 Go 靠这招连跑五六小时一把过，就是 Codex Goal 式"不干完不许停"。</p>
   </section>
 
   <section id="s10" class="reveal">
@@ -328,7 +328,7 @@
     <ul>
       <li>你用铁柱（CodePilot 壳子+hook+MCP）= 已在 <strong>Harness 层</strong>，跑道建好了</li>
       <li>铁柱+爱马仕双 bot 协作 = 往 <strong>Graph 层</strong>走（图谱工程）</li>
-      <li><strong>STATE/VISION 你已经在用</strong>：概念库=STATE（当前位置），学习账本/CLAUDE.md 目标=VISION（目的地，防目标漂移）。记忆会话结束消失，仓库文件不会——这是你建概念库的本质</li>
+      <li><strong>STATE/VISION 你已经在用</strong>：概念库=STATE（当前位置），学习账本/AGENTS.md 目标=VISION（目的地，防目标漂移）。记忆会话结束消失，仓库文件不会——这是你建概念库的本质</li>
       <li><strong>文章筛选闸门=目标式循环雏形</strong>：满足过滤器四条件（天天发+闸门+预算+lark-cli），但"该不该学"是模糊判断，该保持你拍板，别全自动</li>
       <li>核心价值是"想清楚要什么"（约束先行），把执行交给 AI。每次自动干活前过一遍四问：问题/开始/反馈/结束</li>
     </ul>
@@ -384,14 +384,14 @@
     <ul class="src-list">
       <li>原始概念：Addy Osmani《Loop Engineering》(2026-06-07, <a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener noreferrer">addyosmani.com</a>)</li>
       <li>主参考：吕昊俣《对 Loop Engineering 的思考》(腾讯云开发者 2026-07-30, waytoAGI 飞书转载)</li>
-      <li>Claude Code 具体化：Mr. Buzzoni《详解 Claude 的循环工程》(@polydao, X 2026-08, waytoAGI 飞书转载)</li>
+      <li>CLI Agent 具体化：Mr. Buzzoni《详解 CLI Agent 的循环工程》(@polydao, X 2026-08, waytoAGI 飞书转载)</li>
       <li>案例：宝玉《从 TL 到 EM》(宝玉 AI 2026-07-30, waytoAGI 飞书转载)</li>
       <li>Peter Steinberger（OpenClaw 创始人）主页 steipete.me</li>
       <li>Stripe Minions 一手来源：Stripe 官方博客 Part 2 (stripe.dev)</li>
       <li>Saboo_Shubham_ + secchi_elia《7 条自改进智能体循环规则》(Google Cloud Tech 2026-08-12)</li>
       <li>Shen《模型与工程：四阶段范式转移》(shens.blog 2026-07-07；2026-09-17 并入三条件/模型特性/Hook 阻塞)</li>
       <li>YC Paper Club《Why The Harness Matters More Than The Model》(2026-09 播客；2026-09-18 并入实践补充节)</li>
-      <li>词源考证：Loop Engineering 由 Addy Osmani（Google 工程师）2026-06 命名并系统化；Osmani 引用 Steinberger（OpenClaw）和 Boris Cherny（Anthropic Claude Code 负责人）原话整合成框架——三人无单一主提出者</li>
+      <li>词源考证：Loop Engineering 由 Addy Osmani（Google 工程师）2026-06 命名并系统化；Osmani 引用 Steinberger（OpenClaw）和 Boris Cherny（Anthropic CLI Agent 负责人）原话整合成框架——三人无单一主提出者</li>
     </ul>
   </section>
 

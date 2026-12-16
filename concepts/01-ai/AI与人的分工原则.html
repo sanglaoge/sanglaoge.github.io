@@ -181,7 +181,7 @@
       <tbody>
         <tr><td>给它自检机制</td><td>测试/构建/截图，让它自己跑并出示证据；Skill、hook、subagent 都是为了收紧这个循环</td><td>把"看起来完成了"当确认，自己变成测试套件</td></tr>
         <tr><td>设定清晰上下文</td><td>只给它在仓库里看不到的：目标、约束、范围外、成功标准（指挥官意图／"上下文而非控制"）</td><td>一行任务，真正期望只在脑子里</td></tr>
-        <tr><td>让修正产生复利</td><td>同一件事纠正两次就写进 CLAUDE.md 或做成 Skill</td><td>每次会话手动纠正同一件事</td></tr>
+        <tr><td>让修正产生复利</td><td>同一件事纠正两次就写进 AGENTS.md 或做成 Skill</td><td>每次会话手动纠正同一件事</td></tr>
         <tr><td>让它决定，只硬强制不可妥协的</td><td>prompts/Skill 当"请求"，hooks/deny 当"必须"</td><td>全大写规则、给偏好设钩子</td></tr>
         <tr><td>构建前先规划</td><td>先出计划、读潜在假设再派活；大任务让另一会话做设计评审</td><td>多个 agent 抢重叠任务，下午解决合并冲突</td></tr>
         <tr><td>尽早引导，快速重置</td><td>第一分钟盯着，偏了就按 Esc；<strong>两次纠正失败就清会话重写提示词</strong>（印证 <a href="../01-ai/验证阶梯.html">验证阶梯</a>）</td><td>第三次、第四次去纠正</td></tr>
@@ -194,7 +194,7 @@
     <ul>
       <li><strong>编排税（orchestration tax）</strong>：超过最初几个 agent 后，每多一个要的注意力比前一个更多。作者日常 4–5 个后台 agent＋几个本地，有些天已太多。扩产靠"更少监控"，不是"更多监控"。</li>
       <li><strong>认知投降（cognitive surrender）</strong>：沃顿研究里，多数人接受了错误的 AI 答案，而且信心变强。对策：让 agent 先反驳自己的答案。</li>
-      <li><strong>没有经验，只有笔记本</strong>：agent 的记忆不跨会话、也不跨队友；你的判断力得写进 CLAUDE.md/团队 Skill，别指望它自己长。而且"你只有一种 agent 原型"，优缺点随模型版本变。</li>
+      <li><strong>没有经验，只有笔记本</strong>：agent 的记忆不跨会话、也不跨队友；你的判断力得写进 AGENTS.md/团队 Skill，别指望它自己长。而且"你只有一种 agent 原型"，优缺点随模型版本变。</li>
     </ul>
     <p>一句话收口：<strong>智能体执行工作，你决定重要事项；审查的单位就是理解的单位，变更保持小。</strong></p>
     <p style="font-size:14.5px;color:var(--ink-faint)">来源：Addy Osmani《你的 Coding Agent 让你成了管理者》，@addyosmani，2026-11-08，X</p>
@@ -334,7 +334,7 @@
         <tr><td>技术部门在职初级占比</td><td>21% → 14%</td><td>自 2025 年初起</td></tr>
         <tr><td>交互式 Agent 工时 ÷ 员工工时</td><td><strong>6 倍</strong></td><td>研究部门 19 倍；2026-03 起 Agent 总工时已超过人</td></tr>
         <tr><td>工程师人均 commit</td><td>6 个月前的 <strong>5.1 倍</strong></td><td>跟踪 192 名用 coding agent 的工程师 vs 74 名未用者，且 agent 写的代码被回滚比例无差别</td></tr>
-        <tr><td>交互会话里 Claude 等人回复的时间</td><td>约 <strong>80%</strong></td><td>—</td></tr>
+        <tr><td>交互会话里 Agent 等人回复的时间</td><td>约 <strong>80%</strong></td><td>—</td></tr>
         <tr><td>元工作（搭工具/写规范/盯流水线）占会话</td><td>10% → <strong>22%</strong></td><td>—</td></tr>
       </tbody>
     </table></div>

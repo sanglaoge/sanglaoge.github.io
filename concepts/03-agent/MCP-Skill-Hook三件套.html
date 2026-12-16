@@ -172,7 +172,7 @@
         <p class="p-say">被允许怎么操作</p>
         <dl>
           <dt>解决</dt><dd>安全边界：拦危险动作</dd>
-          <dt>铁柱里的对应</dt><dd>CLAUDE.md 的「别直接删」「高风险先问」「口播句强制」</dd>
+          <dt>铁柱里的对应</dt><dd>AGENTS.md 的「别直接删」「高风险先问」「口播句强制」</dd>
         </dl>
       </div>
     </div>
@@ -223,7 +223,7 @@
       <div class="sh-side sh-soft">
         <h3>prompt 约束是软的</h3>
         <ul>
-          <li>CLAUDE.md 里写一百条「不要 X」</li>
+          <li>AGENTS.md 里写一百条「不要 X」</li>
           <li>AI 一「自信」就绕过</li>
           <li>靠嘴保证，没有强制力</li>
         </ul>
@@ -250,7 +250,7 @@
       <div class="ch"><div class="ch-name">Loop 工程</div><p class="ch-do">自动循环</p></div>
       <div class="ch"><div class="ch-name">Graph 工程</div><p class="ch-do">多 AI 协调</p></div>
     </div>
-    <p>桑老哥当前位置：从 Prompt（写 CLAUDE.md）往 Context（PAI 自动加载）和 Harness（hook 系统、日记 hook）走，已到第三层。下一站 <a href="../01-ai/图谱工程.html">图谱工程</a>。</p>
+    <p>桑老哥当前位置：从 Prompt（写 AGENTS.md）往 Context（PAI 自动加载）和 Harness（hook 系统、日记 hook）走，已到第三层。下一站 <a href="../01-ai/图谱工程.html">图谱工程</a>。</p>
   </section>
 
   <section id="s7" class="reveal">
@@ -277,14 +277,14 @@
   <section id="s9" class="reveal">
     <h2>桑老哥适用场景</h2>
     <ul>
-      <li>铁柱本身就是这三件套搭的。理解底层逻辑后，优化自己的系统有方向：把 CLAUDE.md 里的「软嘴」（不要 X）逐步升级成 Hook 的「硬闸」（绕不开的强制检查）</li>
+      <li>铁柱本身就是这三件套搭的。理解底层逻辑后，优化自己的系统有方向：把 AGENTS.md 里的「软嘴」（不要 X）逐步升级成 Hook 的「硬闸」（绕不开的强制检查）</li>
       <li>配置类高风险操作（删文件/推代码/花钱）值得做成 Hook 三级（弹窗确认）或四级（硬阻断），而不是只写在 prompt 里</li>
     </ul>
   </section>
 
   <section id="n1" class="reveal">
     <h2>第三方 Skill/插件：安全与克制（2026-11-23 并入）</h2>
-    <blockquote>来源：卡兹克、tashi《DeepSeek Harness发布100天了，想跟你分享这13个好用的插件玩法》。DSH 插件生态的观察，结论跨工具通用（Claude Code skill、Codex plugin、MCP 同理）。</blockquote>
+    <blockquote>来源：卡兹克、tashi《DeepSeek Harness发布100天了，想跟你分享这13个好用的插件玩法》。DSH 插件生态的观察，结论跨工具通用（CLI Agent skill、Codex plugin、MCP 同理）。</blockquote>
     <p><strong>插件 = 别人写的代码，在你电脑上跑，很多还能执行命令。</strong>已有人装了假插件被远程操控。skill、插件、MCP 都是这个性质——它们在 Harness 的「给能力」那一侧，给的是真权限。</p>
     <h3>装之前扫四样（只读，30 秒）</h3>
     <div class="tb-wrap">
@@ -300,7 +300,7 @@
     </div>
     <p><strong>判读</strong>：<code>rm -rf</code> 出现在 <code>mktemp -d</code> 之后的清理里属正常；外连只有 <code>127.0.0.1</code>、字体站、知名模型发布页属正常。出现提权、管道执行、读凭证路径 → 停下看源码或别装。</p>
     <blockquote>实例：2026-11-23 扫 <code>lemo-animi</code>（23 个脚本）与 <code>azhen-blue-mg-video</code>（14 个脚本），提权 0、管道执行 0、读凭证 0，删除全是清自己的临时目录——干净。</blockquote>
-    <p><strong>别让 agent 替你装</strong>：让 DSH / Claude 自己去装插件很方便，但等于<strong>让 agent 替你信任第三方代码</strong>，正是上面那条风险本身。人扫一眼再装。</p>
+    <p><strong>别让 agent 替你装</strong>：让 DSH / Agent 自己去装插件很方便，但等于<strong>让 agent 替你信任第三方代码</strong>，正是上面那条风险本身。人扫一眼再装。</p>
     <h3>三个「少装」的硬理由</h3>
     <ol>
       <li><strong>会打架</strong>：插件之间互相覆盖（有人壁纸被改得乱七八糟）</li>
