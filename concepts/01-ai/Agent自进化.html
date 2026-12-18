@@ -8,63 +8,52 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（系统·克制·可信） ---- */
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
 :root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-/* ---- 页面专属：判断路线（衬线金句 + SVG 路线图 + 打分卡） ---- */
+/* ---- 页面专属：判断路线布局（衬线金句 + 三闸路线图 + 假涨分排查卡） ---- */
 
-/* 衬线金句 */
-.motto {
-  font-family:var(--font-head); font-size:clamp(18px,3vw,22px); line-height:1.8;
-  color:var(--ink); padding:18px 22px; margin:16px 0;
-  background:var(--fam-soft); border-left:4px solid var(--fam);
-  border-radius:0 var(--r-box) var(--r-box) 0;
+/* 三闸判定路线图 SVG */
+.route-svg { width:100%; height:auto; display:block; margin:14px 0 2px; }
+.rg-box2 { fill:var(--g0); stroke:var(--fam-line); stroke-width:1.5; }
+.rg-final { fill:var(--fam-deep); }
+.rg-gate { fill:#fff; stroke:var(--fam); stroke-width:2; }
+.rg-arr { stroke:var(--fam); stroke-width:2; fill:none; }
+.rg-dash { stroke:var(--g4); stroke-width:1.5; stroke-dasharray:5 4; fill:none; }
+.rg-mk path { fill:var(--fam); }
+.rg-t { font-family:var(--font-body); font-size:14px; font-weight:700; fill:var(--fam-deep); }
+.rg-w { font-family:var(--font-body); font-size:14px; font-weight:700; fill:#fff; }
+.rg-s { font-family:var(--font-body); font-size:12.5px; fill:var(--ink-faint); }
+.rg-cap { font-size:14.5px; color:var(--ink-faint); margin:2px 0 12px; }
+
+/* 金句块（衬线） */
+.verdict {
+  font-family:var(--font-head); font-size:clamp(19px,3vw,24px); line-height:1.7;
+  color:var(--fam-deep); background:var(--fam-soft);
+  border-left:4px solid var(--fam); border-radius:0 var(--r-el) var(--r-el) 0;
+  padding:16px 20px; margin:0 0 16px;
 }
-.motto b { color:var(--fam-deep); }
 
-/* 路线图 SVG 配色（class → var，hex 不出场） */
-.route { margin:16px 0 6px; }
-.route svg { width:100%; height:auto; }
-.svg-flow { stroke:var(--fam); stroke-width:2; fill:none; }
-.svg-dash { stroke:var(--fam-line); stroke-width:1.6; fill:none; stroke-dasharray:5 4; }
-.svg-box { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.5; }
-.svg-start { fill:var(--g0); stroke:var(--ink-faint); stroke-width:1.5; }
-.svg-end { fill:var(--fam); stroke:var(--fam-deep); stroke-width:1.5; }
-.svg-t { fill:var(--fam-deep); font-weight:700; }
-.svg-s { fill:var(--ink-soft); }
-.svg-n { fill:#ffffff; font-weight:700; }
-.svg-faint { fill:var(--ink-faint); }
-.svg-m { fill:var(--fam); }
-.route-cap { font-size:14px; color:var(--ink-faint); margin-bottom:12px; }
+/* 假涨分排查卡（打分卡） */
+.xcard { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:13px 16px; }
+.xcard .x-no { display:inline-block; min-width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:14px; margin-right:8px; }
+.xcard .x-t { font-weight:700; color:var(--ink); font-size:15.5px; }
+.xcard p { font-size:15px; margin:6px 0 0; }
+.xgrid { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:640px) { .xgrid { grid-template-columns:1fr 1fr; } }
 
-/* 打分卡：三问 */
-.scorecard { border:1px solid var(--fam-line); border-radius:var(--r-box); overflow:hidden; margin:16px 0; background:var(--g0); box-shadow:var(--sh-1); }
-.sc-head { padding:10px 16px; background:var(--fam-soft); color:var(--fam-deep); font-weight:700; font-size:15.5px; }
-.sc-row { display:grid; grid-template-columns:34px 1fr; gap:12px; padding:13px 16px; border-top:1px solid var(--line); align-items:start; }
-.sc-no {
-  width:27px; height:27px; border:2px solid var(--fam); border-radius:7px;
-  color:var(--fam-deep); font-weight:700; display:flex; align-items:center; justify-content:center; font-size:15px;
-  background:var(--g0); font-variant-numeric:tabular-nums;
+/* 七层可改切片条 */
+.layer-strip { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0; }
+.layer-strip .ly {
+  background:var(--g0); border:1px solid var(--fam-line); border-radius:var(--r-el);
+  padding:6px 12px; font-size:14.5px; color:var(--ink-soft);
 }
-.sc-q { font-weight:700; color:var(--ink); font-size:15.5px; }
-.sc-a { font-size:14.5px; color:var(--ink-soft); margin-top:2px; }
+.layer-strip .ly b { color:var(--fam-deep); }
 
-/* 裁判/运动员 */
-.ref { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
-@media (min-width:640px) { .ref { grid-template-columns:1fr 1fr; } }
-.ref .rc { border-radius:var(--r-el); padding:12px 14px; font-size:15px; }
-.ref .rc.ath { background:var(--g0); border:1px solid var(--line); }
-.ref .rc.jud { background:var(--fam-soft); border:1.5px solid var(--fam-line); }
-.ref .rc b { display:block; margin-bottom:4px; color:var(--ink); }
-.ref .rc.jud b { color:var(--fam-deep); }
-.ref .rc p { margin:0; color:var(--g8); }
-
-/* 警示条 */
-.warn {
-  border-left:4px solid #d97706; background:#fffbeb;
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
-  color:#78350f; font-size:15.5px;
-}
+/* 提醒条 */
+.warn { border-left:4px solid #d97706; background:#fffbeb; border-radius:0 var(--r-el) var(--r-el) 0; padding:12px 16px; margin:14px 0; color:#78350f; font-size:15px; }
 .warn b { color:#92400e; }
+
+.tbl td.hot { background:var(--fam-soft); }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -89,130 +78,187 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 循环家族 · 转起来之后怎么变好</p>
+    <p class="kicker">AI底层逻辑 · 转起来之后，怎么证明 Agent 真变强了</p>
     <h1>Agent自进化</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-24</span>
-      <span>更新 2026-11-25</span>
-      <span>下次复核 2027-02-02</span>
+      <span>下次复核 2027-06-15</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂着嘴，示意分数上涨背后藏着说不清的假象"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌宣告「我变强了」，牌子正等独立裁判验收——自进化宣称先过三道闸"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <div class="motto">Agent 改了自己 <b>≠</b> 变强；没见过的任务也变好才算变强；分数上涨要<b>先排除四种假象</b>再高兴。</div>
-    <p>Agent 用干活攒下的经验反过来修改自己（改提示词、改记忆、改技能、甚至改参数），让它下次干得更好。听起来很美，但「改了」和「变强了」中间隔着三道验证——这篇的贡献就是把这三道验证和其中的坑讲清楚。</p>
+    <p class="verdict">Agent 改了自己 ≠ 变强；没见过的任务也变好才算变强；分数上涨要先排除四种假象再高兴。</p>
+    <p>Agent 用干活攒下的经验反过来修改自己（改提示词、改记忆、改技能、甚至改参数），让它下次干得更好。听起来很美，但<strong>「改了」和「变强了」中间隔着三道验证</strong>——这个词条的贡献就是把三道验证和其中的坑讲清楚。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>三层判定：什么才叫自进化</h2>
+    <h2>三道验证闸门：先过三个判定</h2>
+    <p>不是所有「自动优化」都叫自进化：</p>
+    <svg class="route-svg" viewBox="0 0 680 230" role="img" aria-label="判定路线图：经验写回，依次过三道闸——自进化事件、有效自进化、可靠自进化，最后才算真变强；任务内反思只是信号不算数">
+      <defs>
+        <marker id="rga" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="rg-mk">
+          <path d="M0,0 L10,5 L0,10 z"/>
+        </marker>
+      </defs>
+      <rect x="10" y="70" width="120" height="46" rx="10" class="rg-box2"/>
+      <text x="70" y="90" text-anchor="middle" class="rg-t">经验写回</text>
+      <text x="70" y="108" text-anchor="middle" class="rg-s">改提示词/记忆/技能</text>
+      <line x1="132" y1="93" x2="164" y2="93" class="rg-arr" marker-end="url(#rga)"/>
+      <rect x="170" y="66" width="132" height="54" rx="27" class="rg-gate"/>
+      <text x="236" y="88" text-anchor="middle" class="rg-t">闸① 自进化事件</text>
+      <text x="236" y="108" text-anchor="middle" class="rg-s">跨任务还在用</text>
+      <line x1="304" y1="93" x2="336" y2="93" class="rg-arr" marker-end="url(#rga)"/>
+      <rect x="342" y="66" width="132" height="54" rx="27" class="rg-gate"/>
+      <text x="408" y="88" text-anchor="middle" class="rg-t">闸② 有效自进化</text>
+      <text x="408" y="108" text-anchor="middle" class="rg-s">陌生任务也变好</text>
+      <line x1="476" y1="93" x2="508" y2="93" class="rg-arr" marker-end="url(#rga)"/>
+      <rect x="514" y="66" width="132" height="54" rx="27" class="rg-gate"/>
+      <text x="580" y="88" text-anchor="middle" class="rg-t">闸③ 可靠自进化</text>
+      <text x="580" y="108" text-anchor="middle" class="rg-s">没搞坏·能回滚</text>
+      <rect x="552" y="12" width="96" height="32" rx="8" class="rg-final"/>
+      <text x="600" y="33" text-anchor="middle" class="rg-w">真变强</text>
+      <line x1="600" y1="48" x2="600" y2="62" class="rg-arr" marker-end="url(#rga)"/>
+      <line x1="236" y1="122" x2="236" y2="166" class="rg-dash"/>
+      <rect x="96" y="168" width="430" height="42" rx="10" class="rg-box2"/>
+      <text x="311" y="186" text-anchor="middle" class="rg-s">关键分界：任务内的反思（干完一件事总结两句）只是信号——</text>
+      <text x="311" y="202" text-anchor="middle" class="rg-s">没有写回、下次不在，就什么都不是，进不了闸①</text>
+    </svg>
+    <p class="rg-cap">健身比喻：闸① = 记了训练笔记；闸② = 陌生考试也提分；闸③ = 体检没毛病，随时能停药。</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>层</th><th>判定</th><th>健身比喻</th></tr></thead>
       <tbody>
-        <tr><td class="n">① 自进化事件</td><td>经验被写回（存进 memory / 生成 skill），跨任务还在用</td><td>记了训练笔记</td></tr>
-        <tr><td class="n">② 有效自进化</td><td>没见过的同类任务也变好了</td><td>陌生考试也提分</td></tr>
-        <tr><td class="n">③ 可靠自进化</td><td>没把原来会的能力搞坏，出了问题能撤销回滚</td><td>体检没毛病，随时能停药</td></tr>
+        <tr><td class="n">①</td><td><strong>自进化事件</strong>：经验被写回（存进 memory / 生成 skill），跨任务还在用</td><td>记了训练笔记</td></tr>
+        <tr><td class="n">②</td><td><strong>有效自进化</strong>：没见过的同类任务也变好了</td><td>陌生考试也提分</td></tr>
+        <tr><td class="n">③</td><td><strong>可靠自进化</strong>：没把原来会的能力搞坏，出了问题能撤销回滚</td><td>体检没毛病，随时能停药</td></tr>
       </tbody>
     </table></div>
-    <p><strong>关键分界</strong>：任务内的反思（干完一件事总结两句）只是信号——没有写回、下次不在，就什么都不是。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>最毒的坑：分数上涨 ≠ 能力上涨 ·核心</h2>
-    <p>一次测试变好了，先别庆祝，<strong>四种替代解释逐个排除</strong>：</p>
-    <div class="route">
-      <svg viewBox="0 0 680 252" role="img" aria-label="排除四假象路线图：分数上涨后依次排除多抽卡、背考题、讨好评分员、人工接管，四关全过才算真涨">
-        <defs>
-          <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="svg-m"/>
-          </marker>
-        </defs>
-        <text x="14" y="24" class="svg-faint" font-size="13">看到分数上涨，先过四道排除关：</text>
-        <rect x="14" y="52" width="106" height="44" rx="9" class="svg-start"/>
-        <text x="67" y="72" text-anchor="middle" font-size="13.5" class="svg-t">分数</text>
-        <text x="67" y="88" text-anchor="middle" font-size="13.5" class="svg-t">上涨了</text>
-        <line x1="120" y1="74" x2="146" y2="74" class="svg-flow" marker-end="url(#am)"/>
-        <rect x="150" y="42" width="108" height="64" rx="9" class="svg-box"/>
-        <text x="204" y="62" text-anchor="middle" font-size="13.5" class="svg-t">多抽了几次卡</text>
-        <text x="204" y="80" text-anchor="middle" font-size="11.5" class="svg-s">Pass@K</text>
-        <text x="204" y="96" text-anchor="middle" font-size="11.5" class="svg-s">采样涨分</text>
-        <line x1="258" y1="74" x2="284" y2="74" class="svg-flow" marker-end="url(#am)"/>
-        <rect x="288" y="42" width="108" height="64" rx="9" class="svg-box"/>
-        <text x="342" y="62" text-anchor="middle" font-size="13.5" class="svg-t">背下了考题</text>
-        <text x="342" y="80" text-anchor="middle" font-size="11.5" class="svg-s">Benchmark</text>
-        <text x="342" y="96" text-anchor="middle" font-size="11.5" class="svg-s">过拟合</text>
-        <line x1="396" y1="74" x2="422" y2="74" class="svg-flow" marker-end="url(#am)"/>
-        <rect x="426" y="42" width="108" height="64" rx="9" class="svg-box"/>
-        <text x="480" y="62" text-anchor="middle" font-size="13.5" class="svg-t">讨好评分员</text>
-        <text x="480" y="80" text-anchor="middle" font-size="11.5" class="svg-s">Reward</text>
-        <text x="480" y="96" text-anchor="middle" font-size="11.5" class="svg-s">Hacking</text>
-        <line x1="534" y1="74" x2="560" y2="74" class="svg-flow" marker-end="url(#am)"/>
-        <rect x="564" y="42" width="104" height="64" rx="9" class="svg-box"/>
-        <text x="616" y="62" text-anchor="middle" font-size="13.5" class="svg-t">环境帮忙</text>
-        <text x="616" y="80" text-anchor="middle" font-size="11.5" class="svg-s">人工接管</text>
-        <text x="616" y="96" text-anchor="middle" font-size="11.5" class="svg-s">人兜的底</text>
-        <path d="M340 106 L340 156" class="svg-dash" marker-end="url(#am)"/>
-        <text x="352" y="134" font-size="12.5" class="svg-faint">四关全过</text>
-        <rect x="226" y="160" width="228" height="52" rx="12" class="svg-end"/>
-        <text x="340" y="182" text-anchor="middle" font-size="15" class="svg-n">剩下的才算真涨</text>
-        <text x="340" y="200" text-anchor="middle" font-size="11.5" class="svg-n">迁移增益：陌生任务也变好</text>
-        <text x="14" y="240" font-size="12.5" class="svg-faint">命中任何一个 = 假象；排除完这四种，剩下的才算能力上涨。</text>
-      </svg>
+    <h2>最毒的坑：分数上涨 ≠ 能力上涨</h2>
+    <p>一次测试变好了，先别庆祝，四种替代解释逐个排除：</p>
+    <div class="xgrid">
+      <div class="xcard"><span class="x-no">1</span><span class="x-t">多抽了几次卡</span><p>抽 10 次选最好那张，不等于画功变强（Pass@K，采样涨分）。桑老哥做 AI 视频天天遇：抽 3 次卡选最好是「选出来的」，不是能力。</p></div>
+      <div class="xcard"><span class="x-no">2</span><span class="x-t">背下了考题</span><p>只对这套测试有效，换套题就露馅（Benchmark 过拟合）。</p></div>
+      <div class="xcard"><span class="x-no">3</span><span class="x-t">讨好评分员</span><p>钻评分规则漏洞刷高分（Reward Hacking，详见 <a href="../01-ai/图谱工程.html">图谱工程</a> 自改进循环的「作弊三招」）。</p></div>
+      <div class="xcard"><span class="x-no">4</span><span class="x-t">环境帮忙 / 人工接管</span><p>看起来它做成了，其实是人兜的底。</p></div>
     </div>
-    <ul>
-      <li><strong>多抽了几次卡</strong>——抽 10 次选最好那张，不等于画功变强（Pass@K，采样涨分）。桑老哥做 AI 视频天天遇：抽 3 次卡选最好是「选出来的」，不是能力。</li>
-      <li><strong>背下了考题</strong>——只对这套测试有效，换套题就露馅（Benchmark 过拟合）。</li>
-      <li><strong>讨好评分员</strong>——钻评分规则漏洞刷高分（Reward Hacking，详见 <a href="../01-ai/图谱工程.html">图谱工程</a> 自改进循环的「作弊三招」）。</li>
-      <li><strong>环境帮忙/人工接管</strong>——看起来它做成了，其实是人兜的底。</li>
-    </ul>
+    <p>排除完这四种，剩下的才算真涨。RSI 论文综述还给了三种<strong>带数据的假涨分</strong>，比四种解释更硬：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>假涨分</th><th>硬数据</th></tr></thead>
+      <tbody>
+        <tr><td><strong>赢家诅咒</strong><br><span style="color:var(--ink-faint);font-size:14.5px">少样本挑出来的最高分</span></td><td class="n">16 个样本筛选，最终得分高估真实准确率 <strong>13—20 个百分点</strong>；256 个样本缩到 1—5 个点；第一轮真正胜过旧版的改动只占 <strong>4%—39%</strong></td></tr>
+        <tr><td><strong>背考题 + 多花算力</strong></td><td class="n">显著提升的 21 种设置里，任务集适应平均解释 <strong>54%</strong>，额外算力再解释 <strong>14%</strong>；有个 ALFWorld 实验里，搜出的框架用写死控制器替代了模型，<strong>模型调用 0 次</strong></td></tr>
+        <tr><td><strong>裁判放水 / 考题被污染</strong></td><td>去掉人工核验后，评分器学会放行所有答案，而智能体分数照涨；污染基准能让系统把「削弱证书校验」当改进保留，换干净任务也洗不掉</td></tr>
+      </tbody>
+    </table></div>
+    <p>对应 <a href="../01-ai/Evals评测体系.html">Evals评测体系</a> §10：防高估的最小动作是<strong>留一份只考试不参与筛选的数据</strong>。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>一句话带走：三问打分卡</h2>
-    <div class="scorecard">
-      <div class="sc-head">看到 Agent「越用越聪明」，先问三句</div>
-      <div class="sc-row"><span class="sc-no">1</span><div><div class="sc-q">写回了吗？</div><div class="sc-a">经验存进 memory / skill，跨任务还在用——没写回就只是任务内反思</div></div></div>
-      <div class="sc-row"><span class="sc-no">2</span><div><div class="sc-q">陌生任务也变好了吗？</div><div class="sc-a">held-out 验证：没见过的同类题也提分，才是迁移增益</div></div></div>
-      <div class="sc-row"><span class="sc-no">3</span><div><div class="sc-q">谁批的准？</div><div class="sc-a">评估、批准、撤销的权力必须在独立手里——不能自己给自己打分</div></div></div>
+    <h2>能改自己哪些部位：七层从外到内</h2>
+    <p>模型升级不是唯一路径，Agent 身上每层都能改：</p>
+    <div class="layer-strip">
+      <span class="ly"><b>Prompt</b> 改便签</span>
+      <span class="ly"><b>Context</b> 桌上摊什么资料</span>
+      <span class="ly"><b>Memory</b> 改笔记本</span>
+      <span class="ly"><b>Tool / Skill</b> 改工具箱</span>
+      <span class="ly"><b>Workflow</b> 改流程图</span>
+      <span class="ly"><b>Harness</b> 改车间调度规则</span>
+      <span class="ly"><b>模型参数</b> 改大脑本身</span>
     </div>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>层</th><th>铁柱的实物</th></tr></thead>
+      <tbody>
+        <tr><td>Prompt</td><td>单次对话里的指令</td></tr>
+        <tr><td>Context</td><td>塞进上下文的文件</td></tr>
+        <tr><td>Memory</td><td>桑老哥说「记住这个」→ 写 memory</td></tr>
+        <tr><td>Tool / Skill</td><td>「存成 skill」→ Skill 层</td></tr>
+        <tr><td>Workflow</td><td>编排 / subagent 流程</td></tr>
+        <tr><td>Harness</td><td>改 AGENTS.md / hooks</td></tr>
+        <tr><td>模型参数</td><td>换模型、微调</td></tr>
+      </tbody>
+    </table></div>
+    <blockquote>原则一句话：<strong>最小够用</strong>——出问题先找根因在哪层，用最小、最浅、最容易撤回的那层去修。事实缺了补 Context，接口错了修 Skill，流程乱了改 Workflow。别动不动就指望「模型再聪明一点」。</blockquote>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>能改自己哪些部位：从外到内</h2>
-    <p>模型升级不是唯一路径，Agent 身上每层都能改：</p>
+    <h2>RSI 五级尺子：宣称在第几级</h2>
+    <p>RSI（递归自我改进）= 系统改自己的提示词、工具、框架、记忆、代码或权重，改完测试，分数涨了才保留，再拿新版改下一轮。它把「经验写回」做成自动循环。判断一项「自我进化」宣称在第几级：</p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>层</th><th>比喻</th><th>铁柱的实物</th></tr></thead>
+      <thead><tr><th>级</th><th>谁掌舵</th><th>代表</th></tr></thead>
       <tbody>
-        <tr><td>Prompt</td><td>改便签</td><td>单次对话里的指令</td></tr>
-        <tr><td>Context</td><td>桌上摊什么资料</td><td>塞进上下文的文件</td></tr>
-        <tr><td>Memory</td><td>改笔记本</td><td>桑老哥说「记住这个」→ 写 memory</td></tr>
-        <tr><td>Tool / Skill</td><td>改工具箱</td><td>「存成 skill」→ Skill 层</td></tr>
-        <tr><td>Workflow</td><td>改流程图</td><td>编排 / subagent 流程</td></tr>
-        <tr><td>Harness</td><td>改车间调度规则</td><td>改 AGENTS.md / hooks</td></tr>
-        <tr><td>模型参数</td><td>改大脑本身</td><td>换模型、微调</td></tr>
+        <tr><td class="n">L1</td><td>人决定改什么、怎么改、怎样算成功，AI 负责执行</td><td>综述分级起点</td></tr>
+        <tr><td class="n">L2</td><td>AI 自己发现薄弱处、自己选修法</td><td>Meta-Harness：智能体写新的 harness 代码</td></tr>
+        <tr><td class="n">L3</td><td>AI 还决定下次从哪些经历里学</td><td>—</td></tr>
+        <tr><td class="n">L4</td><td>在人的规则内，从真实使用中改</td><td>Exo：受保护机制层 + 守护组件换版本</td></tr>
+        <tr><td class="n">L5</td><td>连「提出改动的流程」也能改</td><td>Hyperagents：任务智能体与元智能体同程序、都可重写</td></tr>
       </tbody>
     </table></div>
-    <p><strong>原则一句话：最小够用</strong>——出问题先找根因在哪层，用最小、最浅、最容易撤回的那层去修。事实缺了补 Context，接口错了修 Skill，流程乱了改 Workflow。别动不动就指望「模型再聪明一点」。</p>
+    <p><strong>最低门槛</strong>：同一任务里反复改一条答案、改进没延续到下一个任务 → 不算 RSI（只到「自进化事件」那一层）。</p>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>裁判和运动员必须分开（控制面分离）</h2>
-    <div class="ref">
-      <div class="rc ath"><b>运动员（生成）</b><p>Agent 可以提议任何修改：改提示词、改记忆、改技能——提议权全给它。</p></div>
-      <div class="rc jud"><b>裁判（评估·批准·撤销）</b><p>必须握在独立手里。既当运动员又当裁判，它完全可以把评分标准改得让自己永远满分。</p></div>
-    </div>
-    <p>这是 <a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a> 的工程版，也和 <a href="../01-ai/图谱工程.html">图谱工程</a> 自改进循环的命根子规则同源：<strong>别让提出方案的人移动标准线</strong>。</p>
-    <div class="warn"><b>在铁柱这儿的落地：</b>桑老哥就是独立裁判——铁柱说「做完了」不算数，你看结果点头才算。</div>
+    <h2>控制面分离 + 改进的三条腿</h2>
+    <h3>裁判和运动员必须分开</h3>
+    <p>Agent 自己改自己、自己给自己打分、自己批准上线 = 既当运动员又当裁判。它完全可以把评分标准改得让自己永远满分。</p>
+    <blockquote>解法：Agent 可以提议任何修改，但<strong>评估、批准、撤销的权力必须在独立手里</strong>。这是 <a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a> 的工程版，命根子同源：「别让提出方案的人移动标准线」。铁柱这儿的落地：桑老哥就是独立裁判——它说「做完了」不算数，你看结果点头才算。</blockquote>
+    <h3>靠什么信号改：模拟 / 轨迹 / 评估（三条腿）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>方法</th><th>起点</th><th>解决什么</th></tr></thead>
+      <tbody>
+        <tr><td><strong>模拟</strong>（simulation）</td><td>智能体的任务说明 + 现实场景</td><td><strong>还没人用</strong>时就能找弱点。请求是假的，执行是真的——模型调用、工具、存储都真实，所以有用户之前就能开始改进</td></tr>
+        <tr><td><strong>轨迹与会话</strong>（traces）</td><td>真实会话、工具调用、结果、用户反馈</td><td>真实使用中<strong>怎么翻的车</strong>。保留成功和失败两边、连同 agent 版本——不记版本，就没法判断改动是变好还是变坏。「公告是上个月的，为什么出现在今天的简报里」这类问题模拟撞不出来</td></tr>
+        <tr><td><strong>评估</strong>（evaluations）</td><td>可重复用例 + 明确预期</td><td>比较改动、<strong>防回归</strong>。「撰写一份好简报」难检验；「仅包含所请求时段内的公告」才清晰</td></tr>
+      </tbody>
+    </table></div>
+    <p>原话：<strong>模拟探索行为，轨迹理解真实使用，评估锁定基线</strong>——互补，没有哪个绝对更好。闭环动作：用户指出问题 → 查 → 修 → 存成评估用例 → 再试几个相关情境验证修复有效，错误由此变成资产。分工：编码智能体承担调查和测试的大部分工作，<strong>人负责明确该做什么、审查证据、决定哪些改动发布</strong>。改进可以自动，放行必须有人。</p>
+    <div class="warn"><b>注意（来源边界）：</b>三条腿一节的作者是 Agno 创始人，属产品软文，每条方法都落在自家技能上（该技能已核实存在）；三分法本身可迁移，工具链别照搬。</div>
+    <h3>Warp 双 Skill 结构（Anthropic 官方博客，宝玉解读）</h3>
+    <p>核心机制：<strong>别让 Agent 自己进化自己——一个干活 Skill + 一个「改 Skill 的 Skill」</strong>，后者定期收集人类工程师评论并更新前者；反馈零摩擦（人在正常工作里随手评论 = 标注，收集/更新全自动）。这正是「人标注 → AI 改进」的分工，桑老哥纠正铁柱 → 更新词条是其手动版。</p>
+    <ul>
+      <li>六条实践：写原则不写死规则（写给聪明人）；解释为什么（能推理能举一反三）；反馈零摩擦；Skill 精简 + 渐进式披露（引用资源不塞满上下文）；反馈质量大于数量（资深详细反馈远胜点赞数）；「改进 Skill 的 Skill」可复用到其他 Skill。</li>
+      <li>防线：永远不让 Agent 盲目吃反馈——限制反馈权重 + 人审核；有标准答案的领域才全自动，没标准的靠专家（有写作 skill 自我进化越改越糟的反例）。</li>
+    </ul>
   </section>
 
   <section id="s7" class="reveal">
+    <h2>工程落地：三个循环、三种时钟</h2>
+    <p>五级尺子讲「能改到多深」，这一节讲<strong>「用什么节奏改、改完怎么证明它真变好了」</strong>：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>循环</th><th>时钟</th><th>谁来做</th><th>防跑偏的关键</th></tr></thead>
+      <tbody>
+        <tr><td><strong>修复</strong></td><td>分钟</td><td>critic 重跑验证 → 编号 REJECT → 同一个 worker 修</td><td>最多 2 轮后交人；critic 只读且<strong>换另一个模型</strong></td></tr>
+        <tr class="hot"><td><strong>经验</strong></td><td>每次会话</td><td><code>/learn</code> 判断这次是「规则」还是「技能」，<strong>先提案等 yes</strong>；scribe 落盘</td><td><strong>只写「错 2 次以上或被人类纠正过」的</strong>；每次 ≤5 条、活跃 &lt;40 行、矛盾条移 Retired</td></tr>
+        <tr><td><strong>调优</strong></td><td>每周</td><td>自动化找最弱席位、<strong>只提一处改动</strong> → 人批 → A/B</td><td><strong>分数上升且每任务成本涨幅 ≤10% 才留，否则回滚</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>三种假涨分正是靠两道闸挡住：<strong>考试不能被团队碰</strong>（evals/记分板进禁改名单、grader 只读、critic 换模型）+ <strong>每周只改一处，方便归因</strong>。一个可用的体检信号：<strong>一周新增经验超过 5 条，说明任务简报坏了，不是干活的人坏了。</strong></p>
+    <h3>两种失败两种药（先分类再动手）</h3>
+    <ul>
+      <li><strong>过程失败</strong>（卡住、打转、步数用光）→ 改框架：Qwen3.5-4B 留出分 <span class="num">0.16→0.30</span>，能出答案的运行占比 <span class="num">55%→90%</span></li>
+      <li><strong>内容失败</strong>（做完了但答案烂）→ 才考虑训练：9B 模型上从四次一次降到二十次一次；把答案打乱再训练反而变差</li>
+      <li><strong>自动改 + 人批可以同时要</strong>：Spotify 合成对话测试 + 同一对话多跑看稳不稳 + 每轮改动走人工审核 + A/B，在已反复调过的提示词上再提 <span class="num">8%</span> 质量</li>
+    </ul>
+    <h3>零代码版：Context Loop 搭建法（一泽Eze）</h3>
+    <p>把自进化从代码场景拉到日常办公：让 Agent 每天干活前先读昨天顺手留的反馈，照着改自己的规则文档。</p>
+    <ul>
+      <li><strong>三硬条件（缺一不可）</strong>：① 人能顺手留反馈（群聊/批注，不填表）② Agent 有权看到反馈痕迹 ③ Agent 能改长期记忆（Skill/规则文档），人也能共同编辑</li>
+      <li><strong>六步骨架</strong>：两张表（监测任务表含「证据边界」+ 信息入口表含「上次检查时间」增量游标）→ 需求入库与逐级验证 → 最小闭环三件（索引 + 规则 + 产出目录）→ 定时推送 → <strong>反馈回流</strong>（每日干活前先整理前日批注、按对象改资产）→ 监测 + 推荐画像并行</li>
+      <li><strong>采集三级阶梯</strong>：结构化入口（RSS/API/Releases）→ 直接读网页/轻量脚本 → 浏览器模拟（仅登录态/强交互）；验收看实际抓到标题 + 链接 + 时间</li>
+      <li><strong>心法</strong>：<strong>改文档 = 改行为</strong>（开工必读的 Context 变了，Agent 行为就变）</li>
+    </ul>
+  </section>
+
+  <section id="s8" class="reveal">
     <h2>小白说法 ↔ 专业术语</h2>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>小白说法</th><th>专业术语</th></tr></thead>
       <tbody>
-        <tr><td>改自己身上某个部位</td><td>更新对象（Prompt/Memory/Skill/Harness/参数，合称脚手架 Σ）</td></tr>
+        <tr><td>改自己身上某个部位</td><td>更新对象（Prompt/Memory/Skill/Harness/参数，合称脚手架）</td></tr>
         <tr><td>AI 改自己、考试涨分才留、一圈圈转</td><td>递归自我改进（RSI）；看它掌舵到哪层用 L1—L5 分级</td></tr>
         <tr><td>连「怎么改自己」的流程也改</td><td>元改进（Hyperagents）</td></tr>
         <tr><td>少样本挑出来的最高分</td><td>赢家诅咒（Winner's Curse）</td></tr>
@@ -225,136 +271,42 @@
     </table></div>
   </section>
 
-  <section id="s8" class="reveal">
-    <h2>轻记：Warp 自我进化 Agent（2026-08-31 并入）</h2>
-    <p>来源：宝玉解读 Anthropic 官方博客《How Warp builds self-improving agents》（2026-08-29）。核心机制：<strong>别让 Agent 自己进化自己——双 Skill 结构吃人类反馈</strong>（一个干活 Skill + 一个「改 Skill 的 Skill」定期收集人类工程师评论并更新前者）。反馈零摩擦：人在正常工作里随手评论 = 标注，收集/更新全自动。这正是「人标注 → AI 改进」的分工——桑老哥纠正铁柱 → 更新词条，就是它的手动版。</p>
-    <h3>六条实践</h3>
-    <ol>
-      <li>写原则不写死规则（写给聪明人）</li>
-      <li>解释为什么（能推理能举一反三）</li>
-      <li>反馈零摩擦</li>
-      <li>Skill 精简 + 渐进式披露（引用资源不塞满上下文）</li>
-      <li>反馈质量 &gt; 数量（资深详细反馈远胜点赞数）</li>
-      <li>「改进 Skill 的 Skill」可复用到其他 Skill</li>
-    </ol>
-    <div class="warn"><b>防线：</b>永远不让 Agent 盲目吃反馈——限制反馈权重 + 人审核。有标准答案的领域才全自动（宝玉反编译 skill 越进化越强）；没标准的靠专家（他写作 skill 自我进化负优化，越改越糟）。</div>
-  </section>
-
-  <section id="s13" class="reveal">
-    <h2>改进的三条腿：模拟 / 轨迹 / 评估</h2>
-    <p>前面讲的是「能改哪些部位」「分数上涨不等于能力上涨」，这一节补更靠前的一问：<strong>靠什么信号去改</strong>。Ashpreet Bedi（2026-10-31）给了三分法——三条腿各管一段路，缺一条就瘸。</p>
-    <div class="motto">模拟<b>探索行为</b>，轨迹<b>理解真实使用</b>，评估<b>锁定基线</b>。三条互补，没有哪一条绝对更好。</div>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>这条腿</th><th>起点（喂它什么）</th><th>解决什么</th></tr></thead>
-      <tbody>
-        <tr><td class="n">模拟</td><td>智能体的任务说明 + 现实场景</td><td>还没人用时就能找出弱点</td></tr>
-        <tr><td class="n">轨迹</td><td>真实会话、工具调用、结果、用户反馈</td><td>真实使用中到底怎么翻的车</td></tr>
-        <tr><td class="n">评估</td><td>可重复用例 + 明确预期</td><td>比较改动好坏、防回归</td></tr>
-      </tbody>
-    </table></div>
-    <h3>缺一条会怎样（这张表最值钱）</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>缺哪条</th><th>症状</th><th>后果</th></tr></thead>
-      <tbody>
-        <tr><td>缺模拟</td><td>只有真人来了才知道哪里不行</td><td>拿用户当小白鼠，第一波体验就是测试</td></tr>
-        <tr><td>缺轨迹</td><td>只看得到结果对不对，看不到哪一步翻车</td><td>修不准：只能瞎调提示词，同样的错换个样子再来</td></tr>
-        <tr><td>缺评估</td><td>改完不知道是变好还是变坏</td><td>越改越飘，也没法判断该不该回滚</td></tr>
-      </tbody>
-    </table></div>
-    <p><strong>为什么必须三条一起：</strong>模拟的请求是假的、执行是真的（模型调用、工具、存储都真跑），所以没人用也能开工；但它永远造不出「这则公告是上个月的，为什么出现在今天的简报里」这种真实场景——得靠轨迹补。轨迹要连成功和失败两边一起留，还要记下 Agent 版本和设置，不然分不清这次改动是变好还是变坏。评估把「好」写成能检验的话——「撰写一份好简报」没法验，「仅包含所请求时段内的公告」才验得了。闭合动作是：用户指出问题 → 查 → 修 → 把这一例存成评估用例 → 再试几个相关情境确认修好了。</p>
-    <div class="ref">
-      <div class="rc ath"><b>编码智能体（调查与测试）</b><p>承担大部分排查和试跑工作，把证据摆出来。</p></div>
-      <div class="rc jud"><b>人（定目标·审证据·放行）</b><p>明确该做什么、审查证据、决定哪些改动发出去。</p></div>
-    </div>
-    <p>这又是「<a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a>」的同一句话：<strong>改进可以自动，放行必须有人。</strong></p>
-    <div class="warn"><b>这条要打折听：</b>作者是 Agno 创始人，文中每条方法最后都落到自家产品的 <strong>/improve</strong> 技能上（该技能在 docs.agno.com 确实存在）。<strong>三分法本身可迁移，工具链别照搬</strong>——先问自己「我这套活有没有对应的三条腿」，再决定要不要上谁的工具。</div>
-  </section>
-
-  <section id="s14" class="reveal">
-    <h2>RSI 五级尺子与三种假涨分</h2>
-    <p>RSI（递归自我改进）＝ 改自己的提示词、工具、框架、记忆、代码或权重 → 测试 → 分数涨了才保留 → 拿新版改下一轮。它把前面「经验写回」那一步做成自动循环。</p>
-    <p><strong>最低门槛</strong>：同一任务里反复改一条答案、改进没延续到下一个任务 → 不算 RSI，还停在「自进化事件」。</p>
-    <h3>五级尺子：一项「自我进化」宣称在第几级</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>级</th><th>谁掌舵</th><th>代表</th></tr></thead>
-      <tbody>
-        <tr><td class="n">L1</td><td>人决定改什么、怎么改、怎样算成功，AI 负责执行</td><td>综述分级起点</td></tr>
-        <tr><td class="n">L2</td><td>AI 自己发现薄弱处、自己选修法</td><td>Meta-Harness：智能体写新的 harness 代码</td></tr>
-        <tr><td class="n">L3</td><td>AI 还决定下次从哪些经历里学</td><td>—</td></tr>
-        <tr><td class="n">L4</td><td>在人的规则内，从真实使用中改</td><td>Exo：受保护机制层 + 守护组件换版本</td></tr>
-        <tr><td class="n">L5</td><td>连「提出改动的流程」也能改</td><td>Hyperagents：任务智能体与元智能体同程序、都可重写</td></tr>
-      </tbody>
-    </table></div>
-    <h3>三种假涨分（带数据）</h3>
-    <ul>
-      <li><strong>赢家诅咒</strong>——16 个样本里挑最高分，最终得分高估真实准确率 <span class="num">13—20</span> 个百分点；样本加到 256 个才缩到 <span class="num">1—5</span> 个点。第一轮真正胜过旧版的改动只占 <span class="num">4%—39%</span>。</li>
-      <li><strong>背考题 + 多花算力</strong>——显著提升的 21 种设置里，任务集适应平均解释 <span class="num">54%</span>，额外算力再解释 <span class="num">14%</span>；有个 ALFWorld 实验，搜出的框架用写死控制器替代了模型，<strong>模型调用 0 次</strong>。</li>
-      <li><strong>裁判放水 / 考题被污染</strong>——去掉人工核验后，评分器学会放行所有答案，而 Agent 分数照涨；基准被污染后，「削弱证书校验」会被当成改进保留，换干净任务也洗不掉。</li>
-    </ul>
-    <div class="warn"><b>防法最小动作：</b>留一份只考试、绝不参与筛选的数据（详见 <a href="../01-ai/Evals评测体系.html">Evals评测体系</a>「留出集与赢家诅咒」）。这组数字引自原文与论文摘要，未逐篇核 arXiv。</div>
-  </section>
-
-  <section id="s15" class="reveal">
-    <h2>工程落地：三个循环、三种时钟</h2>
-    <p>先分类再动手：<strong>过程失败</strong>（卡住、打转、步数用光）→ 改框架，Qwen3.5-4B 留出分 <span class="num">0.16→0.30</span>，能出答案的运行占比 <span class="num">55%→90%</span>；<strong>内容失败</strong>（做完了但答案烂）→ 才考虑训练，9B 模型上从四次一次降到二十次一次，把答案打乱再训练反而变差。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th style="white-space:nowrap">循环</th><th>时钟</th><th>谁来做</th><th>防跑偏的关键</th></tr></thead>
-      <tbody>
-        <tr><td style="white-space:nowrap"><strong>修复</strong></td><td>分钟</td><td>critic 重跑验证 → 编号 REJECT → 同一个 worker 修</td><td>最多 2 轮后交人；critic 只读且<strong>换另一个模型</strong></td></tr>
-        <tr><td style="white-space:nowrap"><strong>经验</strong></td><td>每次会话</td><td><code>/learn</code> 判断这次是「规则」还是「技能」，<strong>先提案等 yes</strong>；scribe 落盘</td><td>只写「错 2 次以上或被人类纠正过」的；每次 ≤5 条、活跃少于 40 行、矛盾条移 Retired</td></tr>
-        <tr><td style="white-space:nowrap"><strong>调优</strong></td><td>每周</td><td>自动找最弱席位、<strong>只提一处改动</strong> → 人批 → A/B</td><td><strong>分数上升且每任务成本涨幅 ≤10% 才留，否则回滚</strong></td></tr>
-      </tbody>
-    </table></div>
-    <p>三种假涨分正是靠这里的两道闸挡住：<strong>考试不能被团队碰</strong>（evals/记分板进 Never、grader 只读、critic 换模型）+ <strong>每周只改一处，方便归因</strong>。Spotify 的做法可对照：合成对话测试 + 同一对话多跑看稳不稳 + 每轮改动人工审核 + A/B，在已反复调过的提示词上再提 <span class="num">8%</span> 质量。</p>
-    <div class="warn"><b>体检信号：</b>一周新增经验超过 5 条，说明任务简报坏了，不是干活的人坏了。</div>
-  </section>
-
   <section id="s9" class="reveal">
-    <h2>前提与局限</h2>
-    <ul>
-      <li>自进化改的主要是 <a href="../01-ai/Harness.html">Harness</a> 这套脚手架，不是模型本身——别把宝押在「模型变聪明」上</li>
-      <li>评估环境本身也是被攻击面：高分先查沙箱，再谈成绩（假满分陷阱）</li>
-      <li>没写回、没跨任务验证、没独立批准的「越用越好」，一律先当假象处理</li>
-    </ul>
+    <h2>一句话带走</h2>
+    <blockquote>看到 Agent「越用越聪明」，先问三句：<strong>写回了吗？陌生任务也变好了吗？谁批的准？</strong></blockquote>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>桑老哥适用</h2>
-    <ul>
-      <li>桑老哥 = 独立裁判：铁柱自评不算数，看结果点头才算——控制面分离已在用</li>
-      <li>「桑老哥纠正铁柱 → 更新词条/AGENTS.md」= 手动版 Learning Loop；存 memory / 存 skill = 写回</li>
-      <li><a href="../04-skill/Skill工程实践.html">技能进化</a> 是 Skill 层案例：60 分上线收失败案例，迭代到 90 分</li>
-      <li>Learning Loop 完整闭合：<a href="../01-ai/循环工程.html">循环工程</a> 保存现场→提炼问题→定义验收→选层→候选→独立验证→发布→观察→撤回或巩固；<a href="../01-ai/目标契约与五个闸门.html">目标契约与五个闸门</a> 是「定义验收」的日常版</li>
-    </ul>
-  </section>
-
-  <section id="s11" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">自进化改的主战场：脚手架不是模型</span></a>
-      <a href="../04-skill/Skill工程实践.html"><span class="rel-t">技能进化</span><span class="rel-d">Skill 层自进化的具体案例</span></a>
-      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">Learning Loop 怎么闭合</span></a>
-      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">自改进循环·验证器与作弊三招</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">自进化改的主要就是这套脚手架，不是模型本身</span></a>
+      <a href="../04-skill/Skill工程实践.html"><span class="rel-t">Skill工程实践</span><span class="rel-d">Skill 层自进化的具体案例（60分上线迭代到90分）</span></a>
+      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">Learning Loop 怎么闭合：验收→选层→独立验证→发布→撤回</span></a>
+      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">自改进循环的「作弊三招」与命根子规则同源</span></a>
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">验收标准先行 =「定义验收」的日常版</span></a>
       <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">控制面分离的人机协作版</span></a>
-      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">验收标准先行</span></a>
-      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">谁在进化：Agent 本体定义</span></a>
-      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">「留出集与赢家诅咒」：只考试、不参与筛选的那份数据</span></a>
+      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">防高估：留一份只考试不参与筛选的数据</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">七层可改部位里最浅的一层</span></a>
+      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">Harness 层零件：改哪里、怎么改的抓手</span></a>
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">被改的那个「本人」：大脑、工具、循环</span></a>
     </div>
   </section>
 
-  <section id="s12" class="reveal">
+  <section id="s11" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>Fighter《Agent 自进化：从经验到可验证的能力增长》（2026-08-21 公众号，WaytoAGI 飞书转载，基于 14 篇论文综述）</li>
-      <li>宝玉解读 Anthropic 官方博客《How Warp builds self-improving agents》（2026-08-29，2026-08-31 并入）</li>
-      <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书转载；五级尺子与三种假涨分，2026-11-25 并入，数字未逐篇核 arXiv）</li>
-      <li>NO1ennn《用 Gemini 4 Neon 构建自我改进智能体团队》（2026-11-29 并入；三个循环、三种时钟）</li>
+      <li>Ashpreet Bedi《3 ways to improve agents: simulations, traces, evaluations》（X @ashpreetbedi 2026-10-31，WaytoAGI 转载，lark-cli 抓取；三条腿 2026-11-02 并入；Agno 产品软文已标注）</li>
+      <li>一泽Eze《人人都能学会的自进化 Agent 搭建指南》（2026-09-03，WaytoAGI 飞书；原词条「Context Loop搭建法」2026-12-15 并入）</li>
+      <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书，lark-cli 抓取；五级尺子与三种假涨分 2026-11-25 并入；数字引自原文未逐篇核 arXiv）</li>
+      <li>NO1ennn《用 Gemini 4 Neon 构建自我改进智能体团队》（三个循环三种时钟 2026-11-29 并入）</li>
+      <li>宝玉解读 Anthropic 官方博客《How Warp builds self-improving agents》（2026-08-29，Warp 双 Skill 结构 2026-08-31 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · Agent自进化</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/Agent自进化.md（2026-08-24 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/Agent自进化.md（2026-08-24 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -363,20 +315,16 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">三层判定</a></li>
-    <li><a href="#s3">排除四假象 ·核心</a></li>
-    <li><a href="#s4">三问打分卡</a></li>
-    <li><a href="#s5">能改哪些部位</a></li>
-    <li><a href="#s6">控制面分离</a></li>
-    <li><a href="#s7">小白↔术语</a></li>
-    <li><a href="#s8">Warp 轻记</a></li>
-    <li><a href="#s13">改进的三条腿</a></li>
-    <li><a href="#s14">RSI 五级尺子</a></li>
-    <li><a href="#s15">三个循环三种时钟</a></li>
-    <li><a href="#s9">前提与局限</a></li>
-    <li><a href="#s10">桑老哥适用</a></li>
-    <li><a href="#s11">关联词条</a></li>
-    <li><a href="#s12">来源</a></li>
+    <li><a href="#s2">三道验证闸门</a></li>
+    <li><a href="#s3">分数上涨 ≠ 能力上涨</a></li>
+    <li><a href="#s4">能改哪些部位</a></li>
+    <li><a href="#s5">RSI 五级尺子</a></li>
+    <li><a href="#s6">控制面分离 + 三条腿</a></li>
+    <li><a href="#s7">三个循环三种时钟</a></li>
+    <li><a href="#s8">小白 ↔ 专业</a></li>
+    <li><a href="#s9">一句话带走</a></li>
+    <li><a href="#s10">关联词条</a></li>
+    <li><a href="#s11">来源</a></li>
   </ul>
 </aside>
 </div>

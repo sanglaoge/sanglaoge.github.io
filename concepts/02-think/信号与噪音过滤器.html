@@ -9,69 +9,59 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* ---- 家族皮肤：思维模型 · 赭墨棕（书卷气·大留白·低密度） ---- */
-:root { --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0; }
-/* ---- 页面专属：判断路线布局（三问关卡路线 + 打分卡） ---- */
-
+:root {
+  --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0;
+}
+/* ---- 页面专属：对比布局（三问对照 + 四象限图 + 减法清单） ---- */
+.main-col { font-variant-numeric:tabular-nums; }
 .main-col > section { margin-bottom:52px; }
+.entry-head blockquote, .creed { font-family:var(--font-head); }
 .creed {
-  font-family:var(--font-head);
   font-size:clamp(19px,3vw,24px); line-height:1.8; color:var(--g9);
-  padding:22px 8px 4px; max-width:38em;
+  padding:26px 8px 6px; max-width:36em;
 }
 .creed .mark { color:var(--fam); font-weight:700; }
 
-/* 三问路线图 */
-.route { margin:24px 0 8px; }
-.route svg { width:100%; height:auto; display:block; }
-.route .mk { fill:var(--fam); }
-.route .mkg { fill:var(--g5); }
-.route .ln { stroke:var(--fam); stroke-width:2; fill:none; }
-.route .lng { stroke:var(--g5); stroke-width:1.8; fill:none; }
-.route .gate { fill:var(--fam-soft); stroke:var(--fam); stroke-width:2; }
-.route .src { fill:#ffffff; stroke:var(--fam-line); stroke-width:1.6; }
-.route .out-ok { fill:var(--fam-deep); }
-.route .out-no { fill:var(--g2); stroke:var(--g4); stroke-width:1.6; }
-.route .tx { fill:var(--fam-deep); }
-.route .tx-g { fill:var(--ink-faint); }
-.route .tx-gd { fill:#57534e; }
-.route .tx-w { fill:#ffffff; }
-.route .tx-sw { fill:var(--fam-line); }
-.route-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
+/* 三问：对错对照行 */
+.qa { margin:18px 0; counter-reset:qa; }
+.qa .qa-row {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  padding:14px 18px 12px; margin-bottom:12px;
+}
+.qa .qa-q { font-weight:700; color:var(--ink); margin-bottom:8px; }
+.qa .qa-q::before {
+  counter-increment:qa; content:counter(qa);
+  display:inline-block; width:24px; height:24px; line-height:24px; text-align:center;
+  background:var(--fam); color:#fff; border-radius:50%;
+  font-size:14.5px; margin-right:8px;
+}
+.qa .qa-cols { display:grid; grid-template-columns:1fr; gap:8px; }
+@media (min-width:640px) { .qa .qa-cols { grid-template-columns:1fr 1fr; } }
+.qa .cell { border-radius:var(--r-el); padding:8px 12px; font-size:15px; }
+.qa .cell .lab { display:block; font-size:14.5px; font-weight:700; margin-bottom:2px; }
+.qa .good { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+.qa .good .lab { color:#166534; }
+.qa .bad { background:var(--g2); color:var(--g7); border:1px solid var(--line); }
+.qa .bad .lab { color:var(--g7); }
 
-/* 打分卡 */
-.verdict { margin:18px 0; }
-.verdict .v-row {
-  display:flex; align-items:flex-start; gap:12px;
-  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
-  padding:12px 16px; margin-bottom:8px;
-}
-.verdict .v-q { flex:1; font-size:15.5px; color:var(--g8); }
-.verdict .v-a { flex:none; font-size:14px; font-weight:700; white-space:nowrap; padding:2px 12px; border-radius:999px; margin-top:2px; }
-.v-sig { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
-.v-mid { background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
-.v-noi { background:var(--g2); color:var(--g6); border:1px solid var(--line); }
-.verdict .v-d { flex:none; font-size:14.5px; color:var(--ink-soft); white-space:nowrap; margin-top:3px; }
+/* 四象限图 */
+.quad { margin:22px 0 10px; }
+.quad svg { width:100%; height:auto; display:block; }
+.quad .q { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.6; }
+.quad .q-hl { fill:#ffffff; stroke:var(--fam); stroke-width:1.8; }
+.quad .q-skip { fill:var(--g2); stroke:var(--line); stroke-width:1.6; }
+.quad .ax { stroke:var(--g4); stroke-width:1.6; }
+.quad .tx { fill:var(--fam-deep); font-weight:700; }
+.quad .tx-dim { fill:var(--g7); font-weight:700; }
+.quad .tx-s { fill:var(--ink-faint); }
+.quad .mv { stroke:var(--fam); stroke-width:2; fill:none; stroke-dasharray:6 5; }
+.quad .mk { fill:var(--fam); }
+.quad-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
 
-/* p-hacking 数据卡 */
-.phack { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; align-items:stretch; }
-@media (min-width:768px) { .phack { grid-template-columns:1fr 1fr 1fr; } }
-.ph-card {
-  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
-  padding:14px 16px; text-align:center;
-}
-.ph-card .n {
-  font-family:var(--font-head); font-weight:700;
-  font-size:clamp(24px,4vw,30px); color:var(--fam);
-  font-variant-numeric:tabular-nums; line-height:1.4;
-}
-.ph-card .d { font-size:14.5px; color:var(--ink-soft); }
-.ph-motto {
-  font-family:var(--font-head); font-size:clamp(17px,2.6vw,21px); color:var(--fam-deep);
-  background:var(--fam-soft); border:1px dashed var(--fam-line);
-  border-radius:var(--r-box); padding:14px 20px; text-align:center; margin:14px 0;
-}
+/* 减法清单 */
+.cut-list { margin:14px 0; }
+.cut-list li { margin-bottom:7px; font-size:15.5px; }
 
-/* 动效兜底 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -83,7 +73,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">思维模型</span><span class="sep">›</span>
     <span class="here">信号与噪音过滤器</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -94,167 +84,153 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">思维模型 · 进知识库前的闸门</p>
+    <p class="kicker">思维模型 · 学习清单的安检口</p>
     <h1>信号与噪音过滤器</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-15</span>
-      <span>更新 2026-12-08</span>
       <span>下次复核 2027-02-07</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象贴墙探头张望，示意新框架进门之前先探头过三问"></div>
+    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微微一笑，示意先花十分钟冷静判断值不值得学、错过几天也没关系的从容"></div>
   </div>
 
   <section id="s1" class="reveal">
     <p class="creed">AI 行业每天生产一百个"颠覆性框架"，其中九十九个是噪音。过滤器不是让你不学，是让你<span class="mark">先花十分钟判断值不值得学</span>，再决定花不花十小时。</p>
-    <p>遇到新框架、新技巧、新模型发布，先过三问再决定收不收——它是噪音就不进知识库，是信号才走学习流程。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>三问过滤法</h2>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>问</th><th>判什么</th><th>反面案例</th></tr></thead>
-      <tbody>
-        <tr><td><strong>① 基础单元能活几年？</strong></td><td>把框架拆到最核心的那条规则，问它三年后还成立吗。核心身份能活的=信号；具体台词、参数、玩法这类封装层，会过时</td><td>某技巧今天有效，明天模型一更新就失效=封装层噪音</td></tr>
-        <tr><td><strong>② 别只看 demo 上限，看平均表现</strong></td><td>演示视频是百里挑一挑出来的；要问"普通人正常用，十次里几次成"</td><td>demo 惊艳、上手翻车=<a href="../01-ai/锯齿智能.html">锯齿智能</a>的展示偏差</td></tr>
-        <tr><td><strong>③ 有没有退出标准？</strong></td><td>靠谱的方法论自带"什么时候不适用"；说不出边界条件的慎收</td><td>只讲神效不讲失效场景=半成品</td></tr>
-      </tbody>
-    </table></div>
+    <h2>三问过滤法 ·核心</h2>
+    <p>遇到新框架 / 新技巧 / 新模型发布，先过三问再决定收不收——它是噪音就不进知识库，是信号才走学习流程。每一问都是一次"信号 vs 噪音"的对照：</p>
+    <div class="qa">
+      <div class="qa-row">
+        <p class="qa-q">基础单元能活几年？</p>
+        <div class="qa-cols">
+          <p class="cell good"><span class="lab">信号</span>把框架拆到最核心的那条规则，问它三年后还成立吗——核心身份能活的才是信号</p>
+          <p class="cell bad"><span class="lab">噪音</span>具体台词 / 参数 / 玩法这类封装层：今天有效，明天模型一更新就失效</p>
+        </div>
+      </div>
+      <div class="qa-row">
+        <p class="qa-q">别只看 demo 上限，看平均表现</p>
+        <div class="qa-cols">
+          <p class="cell good"><span class="lab">信号</span>问"普通人正常用，十次里几次成"</p>
+          <p class="cell bad"><span class="lab">噪音</span>演示视频是百里挑一挑出来的：demo 惊艳、上手翻车（锯齿智能的展示偏差）</p>
+        </div>
+      </div>
+      <div class="qa-row">
+        <p class="qa-q">有没有退出标准？</p>
+        <div class="qa-cols">
+          <p class="cell good"><span class="lab">信号</span>靠谱的方法论自带"什么时候不适用"</p>
+          <p class="cell bad"><span class="lab">噪音</span>只讲神效、不讲失效场景，说不出边界条件的慎收（半成品）</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>过滤路线图 ·核心</h2>
-    <div class="route">
-      <svg viewBox="0 0 680 470" role="img" aria-label="过滤路线图：新框架进入后依次过三道关卡，三关全过判为信号走学习流程入库，任何一关不过判为噪音放过">
-        <defs>
-          <marker id="sa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
-          </marker>
-          <marker id="sg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="mkg"/>
-          </marker>
-        </defs>
-        <!-- 入口 -->
-        <rect x="235" y="12" width="210" height="46" rx="23" class="src"/>
-        <text x="340" y="41" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c1917">新框架 · 新技巧 · 新模型发布</text>
-        <line x1="340" y1="58" x2="340" y2="88" class="ln" marker-end="url(#sa)"/>
-        <!-- 关卡一 -->
-        <rect x="140" y="92" width="400" height="64" rx="10" class="gate"/>
-        <text x="340" y="118" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">问① 基础单元能活几年？</text>
-        <text x="340" y="141" text-anchor="middle" font-size="12.5" class="tx-g">核心身份能活=过 · 台词参数层会过时=拦</text>
-        <line x1="340" y1="156" x2="340" y2="186" class="ln" marker-end="url(#sa)"/>
-        <!-- 关卡二 -->
-        <rect x="140" y="190" width="400" height="64" rx="10" class="gate"/>
-        <text x="340" y="216" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">问② 看平均表现，别看 demo 上限</text>
-        <text x="340" y="239" text-anchor="middle" font-size="12.5" class="tx-g">普通人正常用，十次里几次成？</text>
-        <line x1="340" y1="254" x2="340" y2="284" class="ln" marker-end="url(#sa)"/>
-        <!-- 关卡三 -->
-        <rect x="140" y="288" width="400" height="64" rx="10" class="gate"/>
-        <text x="340" y="314" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">问③ 有没有退出标准？</text>
-        <text x="340" y="337" text-anchor="middle" font-size="12.5" class="tx-g">说得出"什么时候不适用"=过 · 说不出=拦</text>
-        <!-- 双出口 -->
-        <line x1="340" y1="352" x2="180" y2="400" class="ln" marker-end="url(#sa)"/>
-        <line x1="340" y1="352" x2="500" y2="400" class="lng" marker-end="url(#sg)"/>
-        <text x="212" y="386" font-size="14" font-weight="700" class="tx">三关全过</text>
-        <text x="432" y="386" font-size="14" font-weight="700" class="tx-gd">任何一关不过</text>
-        <rect x="40" y="404" width="280" height="54" rx="14" class="out-ok"/>
-        <text x="180" y="427" text-anchor="middle" font-size="15.5" font-weight="700" class="tx-w">信号</text>
-        <text x="180" y="447" text-anchor="middle" font-size="12.5" class="tx-sw">走学习流程，入库建词条</text>
-        <rect x="360" y="404" width="280" height="54" rx="14" class="out-no"/>
-        <text x="500" y="427" text-anchor="middle" font-size="15.5" font-weight="700" fill="#57534e">噪音</text>
-        <text x="500" y="447" text-anchor="middle" font-size="12.5" fill="#78716c">放过，不进知识库</text>
-      </svg>
-      <p class="route-cap">过滤的对象不是"学不学 AI"，是"这一条值不值得占用你的十小时"</p>
-    </div>
+    <h2>三问的统计学地基：p-hacking 量化账</h2>
+    <p>一天 1 万次独立检验 × 5% 显著性 ≈ 必然冒出<strong>约 500 个"看起来完美"的假信号</strong>。所以看任何 AI 批量产出的"成功案例"，先问<strong>分母多大</strong>——试了多少次？被毙掉的有几个？被毙的不能删，删了分母就是假的。</p>
+    <p>量化交易圈用 Bonferroni / FDR / Deflated Sharpe Ratio 把这套正规化；日常版就是一句：<strong>"别看它找到了什么，看它筛掉了什么。"</strong></p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>打分卡：已经在实践的子案例</h2>
-    <p>本词条是几条已有实践共同的思维模型母体——同一把尺在不同场景的用法：</p>
-    <div class="verdict">
-      <div class="v-row"><p class="v-q"><a href="../02-think/四阶段验证框架.html">四阶段验证框架</a>："平均表现+退出标准"的工程化，每阶段有退出标准</p><span class="v-a v-sig">信号</span><span class="v-d">已入库</span></div>
-      <div class="v-row"><p class="v-q">姚金刚 GEO 方法论：基础单元过了"能活几年"测试才收录，验收三层框架（被看见/被说对/变成生意）就是过滤器落地</p><span class="v-a v-sig">信号</span><span class="v-d">并入 <a href="../08-ecomm/GEO生成式引擎优化.html">GEO生成式引擎优化</a></span></div>
-      <div class="v-row"><p class="v-q">"AI 写代码越快，企业越需要自己的 <a href="../01-ai/Harness.html">Harness</a>"这类命题：用同一套尺判断</p><span class="v-a v-sig">信号</span><span class="v-d">尺的练习场</span></div>
-      <div class="v-row"><p class="v-q">demo 惊艳的 AI 工具：百里挑一挑出来的展示，普通人上手翻车</p><span class="v-a v-noi">噪音</span><span class="v-d">看平均表现</span></div>
-      <div class="v-row"><p class="v-q">只讲神效、不讲失效场景的方法论：说不出边界条件</p><span class="v-a v-noi">噪音</span><span class="v-d">慎收</span></div>
-      <div class="v-row"><p class="v-q">AI 教育宣传（"AI 教孩子什么都行"）：验过程不验成品、人主导能判断，也是这把尺</p><span class="v-a v-mid">用尺处</span><span class="v-d"><a href="../01-ai/AI与人的分工原则.html">AI与人的分工原则</a> 学习场景</span></div>
+    <h2>二维版：离生产力多近 × 保鲜期多长</h2>
+    <p>三问是单篇内容的过滤，二维版是<strong>整个学习清单</strong>的过滤——两根轴搭一个格子，先把"要不要学"分层，再谈怎么学。（并入自 reviewed《AI学习四象限法》，2026-10-29）</p>
+    <div class="quad">
+      <svg viewBox="0 0 680 400" role="img" aria-label="学习四象限：横轴离生产力远近，纵轴保鲜期长短；右下值得试试会向右上深度投入移动">
+        <defs>
+          <marker id="qm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
+          </marker>
+        </defs>
+        <rect x="100" y="40" width="260" height="150" rx="14" class="q"/>
+        <text x="230" y="72" text-anchor="middle" font-size="15.5" class="tx">维持地图感</text>
+        <text x="230" y="100" text-anchor="middle" font-size="13" class="tx-s">RAG · 思维链 · AI 幻觉 · 多模态</text>
+        <text x="230" y="126" text-anchor="middle" font-size="13" class="tx-s">读一篇好解读 15 分钟</text>
+        <text x="230" y="146" text-anchor="middle" font-size="13" class="tx-s">不用会，但要听得懂别人在聊什么</text>
+        <rect x="360" y="40" width="260" height="150" rx="14" class="q-hl"/>
+        <text x="490" y="72" text-anchor="middle" font-size="15.5" class="tx">深度投入</text>
+        <text x="490" y="100" text-anchor="middle" font-size="13" class="tx-s">软件工程 · 上下文工程 · CLI Agent</text>
+        <text x="490" y="126" text-anchor="middle" font-size="13" class="tx-s">认真对待、深度使用</text>
+        <text x="490" y="146" text-anchor="middle" font-size="13" class="tx-s">信号：已在用但只用了 20% 能力＋成熟团队</text>
+        <rect x="100" y="190" width="260" height="150" rx="14" class="q-skip"/>
+        <text x="230" y="222" text-anchor="middle" font-size="15.5" class="tx-dim">直接跳过</text>
+        <text x="230" y="250" text-anchor="middle" font-size="13" class="tx-s">融资新闻 · 模型跑分 · AI 八卦 · 套壳产品</text>
+        <rect x="360" y="190" width="260" height="150" rx="14" class="q"/>
+        <text x="490" y="222" text-anchor="middle" font-size="15.5" class="tx">值得试试</text>
+        <text x="490" y="250" text-anchor="middle" font-size="13" class="tx-s">AI 画图工具 · 浏览器智能体</text>
+        <text x="490" y="276" text-anchor="middle" font-size="13" class="tx-s">花几小时上手，别花一周精通</text>
+        <text x="490" y="298" text-anchor="middle" font-size="13" class="tx-s">陷阱：提示词工程可能一夜贬值</text>
+        <line x1="100" y1="40" x2="100" y2="340" class="ax"/>
+        <line x1="100" y1="340" x2="620" y2="340" class="ax"/>
+        <text x="92" y="52" text-anchor="end" font-size="13.5" class="tx-s">保鲜期长</text>
+        <text x="92" y="332" text-anchor="end" font-size="13.5" class="tx-s">保鲜期短</text>
+        <text x="230" y="366" text-anchor="middle" font-size="13.5" class="tx-s">离生产力远</text>
+        <text x="490" y="366" text-anchor="middle" font-size="13.5" class="tx-s">离生产力近</text>
+        <path d="M 648 300 C 672 250 672 130 628 100" class="mv" marker-end="url(#qm)"/>
+        <text x="665" y="210" text-anchor="middle" font-size="13" class="tx" transform="rotate(-90 665 210)">象限会移动</text>
+      </svg>
+      <p class="quad-cap">象限会移动：OpenClaw 4 个月从右下角冲到右上角。判移动看 3 个信号——谁在用（不追新的同事也开始用了）、背后的投入（大公司 / 成熟团队在做）、形态是否收敛（做法趋同＝保鲜期变长）</p>
     </div>
+    <p>一句话兜底：<strong>"错过一些 AI 资讯没什么的，真正有价值的知识、工具，晚几天也没什么。"</strong></p>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>统计学的地基：p-hacking 量化账（2026-09-20 并入）</h2>
-    <p>三问背后的统计学事实——批量检验必然批量出"假信号"（Shen Huang《如何做一个 Trading Agent》，X 2026-09-19）：</p>
-    <div class="phack">
-      <div class="ph-card"><p class="n">10,000</p><p class="d">一天跑的独立检验次数</p></div>
-      <div class="ph-card"><p class="n">× 5%</p><p class="d">显著性阈值</p></div>
-      <div class="ph-card"><p class="n">≈ 500</p><p class="d">必然冒出的"看起来完美"假信号</p></div>
-    </div>
-    <p>所以看任何 AI 批量产出的"成功案例"，先问<strong>分母多大</strong>：试了多少次？被毙掉的有几个？被毙的不能删，删了分母就是假的。量化交易圈用 Bonferroni、FDR、Deflated Sharpe Ratio 正规化这套；日常版一句话就够：</p>
-    <div class="ph-motto">别看它找到了什么，看它筛掉了什么。</div>
-  </section>
-
-  <section id="n1" class="reveal">
     <h2>信息源做减法（卡尔，2026-12-08 并入）</h2>
-    <blockquote>来源：卡尔《我也毫无保留公开一下，我是如何定向获取一手 AI 热点的》（公众号·卡尔的AI沃茨 2026-12-07，WaytoAGI 飞书 wiki RddHwqhg8iYEVxkdxq5c2GTcnCd，lark-cli 抓取）。核心不是「多订阅」，是<strong>砍到只剩一个高信噪比入口</strong>。</blockquote>
-    <p>12 个平台 → 1 个 List + 一扇破圈窗口。先做平台取舍：</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>平台</th><th>怎么对</th></tr></thead>
-      <tbody>
-        <tr><td>微博 / B 站</td><td>只看热搜里的 AI，别大海捞针</td></tr>
-        <tr><td>公众号</td><td>用语鲸</td></tr>
-        <tr><td>即刻 / YouTube / 抖音</td><td><strong>不铺监控</strong>：吃推荐流，大号风险高</td></tr>
-        <tr><td>小红书</td><td><strong>只留搜索</strong>：大小号搜索结果只差 <span class="num">10–15%</span></td></tr>
-        <tr><td>X</td><td><strong>真正值得重手抓的只有这里</strong></td></tr>
-      </tbody>
-    </table></div>
+    <p>核心不是"多订阅"，是<strong>砍到只剩一个高信噪比入口</strong>——12 个平台收敛成 1 个 List ＋ 一扇破圈窗口。</p>
+    <h3>六条取舍</h3>
+    <ul class="cut-list">
+      <li>微博 / B 站 → 只看热搜里的 AI，别大海捞针</li>
+      <li>公众号 → 用语鲸</li>
+      <li>即刻 / YouTube / 抖音 → <strong>不铺监控</strong>（吃推荐流、大号风险高）</li>
+      <li>小红书 → <strong>只留搜索</strong>（大小号搜索结果只差 10–15%）</li>
+      <li><strong>真正值得重手抓的只有 X</strong></li>
+    </ul>
     <h3>五条检索设计（可直接抄到任何信息流）</h3>
-    <ol>
+    <ol class="cut-list">
       <li><strong>严格时间窗</strong>：24 小时内；旧帖被重提不算，除非新帖有实测</li>
-      <li><strong>分路 + 覆盖透明</strong>：主路 24h 高互动、补路近 6h 新帖与带外链的；<strong>扫不全必须在开头写明，不许假装读完</strong></li>
-      <li><strong>一手溯源</strong>：转帖必须追到原作者 / 原 thread；做「一跳核验」——作者续帖、高赞回复里的翻车 / 反证、仓库版本号</li>
+      <li><strong>分路＋覆盖透明</strong>：主路 24h 高互动、补路近 6h 新帖与带外链的；扫不全必须在开头写明，不许假装读完</li>
+      <li><strong>一手溯源</strong>：转帖必须追到原作者 / 原 thread；做"一跳核验"——作者续帖、高赞回复里的翻车 / 反证、仓库版本号</li>
       <li><strong>事件级去重</strong>：同一事件只留 1 条最强一手；有独立实测 / 反驳才加 1 条</li>
-      <li><strong>可核对硬门槛 + 信源层级</strong>：必须有版本号、时间、仓库、指标、价格或复现路径；每条标「官方一手 / 独立实测反驳 / 二手整理」</li>
+      <li><strong>可核对硬门槛＋信源层级</strong>：必须有版本号、时间、仓库、指标、价格或复现路径；每条标"官方一手 / 独立实测反驳 / 二手整理"</li>
     </ol>
     <h3>破圈两招</h3>
-    <ul>
-      <li><strong>List 外溢</strong>：≥ <span class="num">2</span> 个 List 内账号转发同一条圈外原帖，就把它拎进候选池，借高信噪比账号的眼睛往圈外瞄一眼</li>
-      <li><strong>增速榜</strong>：按「发帖时长校准后的浏览增速」抓刚起势的黑马，不只看总赞</li>
+    <ul class="cut-list">
+      <li><strong>List 外溢</strong>：≥2 个 List 内账号转发同一条圈外原帖，就把它拎进候选池——借高信噪比账号的眼睛往圈外瞄一眼</li>
+      <li><strong>增速榜</strong>：按"发帖时长校准后的浏览增速"抓刚起势的黑马，而不是只看总赞</li>
     </ul>
-    <div class="phack">
-      <div class="ph-card"><p class="n">46 人</p><p class="d">List 订阅规模</p></div>
-      <div class="ph-card"><p class="n">228 条</p><p class="d">去重后的候选</p></div>
-      <div class="ph-card"><p class="n">25 条</p><p class="d">最终留用：一手 14 / 实测反驳 4 / 二手 7</p></div>
-    </div>
-    <p class="route-cap">作者自报信噪比，单账号实践；平台规则与算法会变，数字当参考不当标准。</p>
-    <blockquote>赫伯特·西蒙：<strong>信息的富足，造就了注意力的贫乏。</strong></blockquote>
+    <p>作者自报信噪比：46 人 List → 228 条去重 → <strong>25 条</strong>，其中一手 14、实测反驳 4、二手只 7。</p>
+    <blockquote>信息的富足，造就了注意力的贫乏。<span class="q-src">赫伯特·西蒙</span></blockquote>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>关联词条</h2>
+    <h2>已经在实践的子案例</h2>
+    <p>本词条是几条已有实践共同的思维模型母体：</p>
     <div class="rel-grid">
-      <a href="../02-think/四阶段验证框架.html"><span class="rel-t">四阶段验证框架</span><span class="rel-d">第②③问的工程化：不跳步验证+退出标准</span></a>
-      <a href="../01-ai/AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">噪音为什么总显得像信号</span></a>
-      <a href="../01-ai/锯齿智能.html"><span class="rel-t">锯齿智能</span><span class="rel-d">demo 上限与平均表现的落差来源</span></a>
-      <a href="../02-think/聚焦原则.html"><span class="rel-t">聚焦原则</span><span class="rel-d">过滤是为了把时间聚焦在信号上</span></a>
-      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">基础单元（核心身份）vs 封装层的原始语境</span></a>
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">用这把尺判断过的典型命题</span></a>
+      <a href="../02-think/四阶段验证框架.html"><span class="rel-t">四阶段验证框架</span><span class="rel-d">"别只看 demo 上限，看平均表现"＋"不跳步验证"，每阶段有退出标准＝第②③问的工程化</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">判断"AI 写代码越快，企业越需要自己的 Harness"这类命题是不是信号，用的是同一套尺</span></a>
+      <a href="../08-ecomm/GEO生成式引擎优化.html"><span class="rel-t">GEO生成式引擎优化</span><span class="rel-d">姚金刚的方法论过了"基础单元能活几年"测试才收录；验收三层框架（被看见/被说对/变成生意）是过滤器在 GEO 场景的落地</span></a>
+      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">验过程不验成品、人主导能判断——也是过滤"AI 教育宣传"的尺</span></a>
     </div>
+    <p style="margin-top:12px;font-size:15px;color:var(--g8)">另相关的词条：<a href="../01-ai/AI确认偏误.html">AI确认偏误</a> · <a href="../01-ai/锯齿智能.html">锯齿智能</a>（demo 惊艳、上手翻车＝展示偏差） · <a href="../02-think/聚焦原则.html">聚焦原则</a> · <a href="../02-think/隐性知识.html">隐性知识</a></p>
   </section>
 
   <section id="s7" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>Demis Hassabis AGI 路线图（2026-05-19 reviewed）：AlphaFold 三条件=判断 AI 突破是否为"信号"的具体框架</li>
-      <li>《Agent 像人一样设计》（2026-05-06 reviewed）：核心身份是基础单元（能活几年），具体台词风格是封装层（会过时）</li>
-      <li>《Harness-Engineering 五维度框架》（2026-05-26 reviewed）：判断新框架是信号还是噪音</li>
+      <li>桑老哥共学总结（本词条为多条学习线的思维模型母体，2026-09-15 补建）</li>
+      <li>Demis Hassabis AGI 路线图（reviewed 2026-05-19：AlphaFold 三条件＝判断 AI 突破是否为"信号"的具体框架）</li>
+      <li>《Agent 像人一样设计》（reviewed 2026-05-06：核心身份是基础单元能活几年，具体台词风格是封装层会过时）</li>
+      <li>《GEO 生成式引擎优化》（concepts 电商设计，姚金刚方法论过测试案例）</li>
+      <li>《Harness-Engineering 五维度框架》（reviewed 2026-05-26）</li>
       <li>Shen Huang《如何做一个 Trading Agent》（X 2026-09-19，WaytoAGI 转载；2026-09-20 轻记并入 p-hacking 量化账）</li>
-      <li>桑老哥共学实践综合（2026-09-15 铁柱补建词条）</li>
+      <li>《AI学习四象限法》（reviewed 2026-10-29，二维版并入）</li>
+      <li>卡尔《我也毫无保留公开一下，我是如何定向获取一手 AI 热点的》（公众号·卡尔的AI沃茨 2026-12-07，WaytoAGI 飞书 wiki；2026-12-08 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 思维模型家族 · 信号与噪音过滤器</p>
-    <p>词条源：concepts(概念库)/思维模型/信号与噪音过滤器.md（2026-09-15 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/思维模型/信号与噪音过滤器.md（2026-09-15 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -263,12 +239,11 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">三问过滤法</a></li>
-    <li><a href="#s3">过滤路线图 ·核心</a></li>
-    <li><a href="#s4">打分卡：子案例</a></li>
-    <li><a href="#s5">p-hacking 量化账</a></li>
-    <li><a href="#n1">信息源做减法（卡尔）</a></li>
-    <li><a href="#s6">关联词条</a></li>
+    <li><a href="#s2">三问过滤法 ·核心</a></li>
+    <li><a href="#s3">p-hacking 量化账</a></li>
+    <li><a href="#s4">二维四象限</a></li>
+    <li><a href="#s5">信息源做减法</a></li>
+    <li><a href="#s6">实践的子案例与关联</a></li>
     <li><a href="#s7">来源</a></li>
   </ul>
 </aside>

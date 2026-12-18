@@ -9,90 +9,46 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-/* ---- 页面专属：阶梯布局（五闸门台阶逐级抬升 + 契约三要素） ---- */
-
-/* 契约三要素 */
-.tri3 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:768px) { .tri3 { grid-template-columns:1fr 1fr 1fr; } }
-.tri3 .t { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:14px 16px; }
-.tri3 .t .t-en { font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; color:var(--fam-deep); font-weight:700; }
-.tri3 .t h3 { margin:4px 0 6px; font-size:16.5px; }
-.tri3 .t p { font-size:14.5px; color:var(--ink-soft); }
-
-/* 五闸门台阶 */
-.stairs { display:grid; grid-template-columns:1fr; gap:12px; margin:20px 0 8px; }
-@media (min-width:900px) {
-  .stairs { grid-template-columns:repeat(5,1fr); gap:10px; align-items:end; }
-  .stairs .stair:nth-child(1) { min-height:250px; }
-  .stairs .stair:nth-child(2) { min-height:285px; }
-  .stairs .stair:nth-child(3) { min-height:320px; }
-  .stairs .stair:nth-child(4) { min-height:355px; }
-  .stairs .stair:nth-child(5) { min-height:390px; }
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-.stair { background:var(--g0); border:1px solid var(--line); border-bottom:4px solid var(--fam-line); border-radius:var(--r-el); padding:14px 15px; position:relative; }
-.stair .g-no {
-  display:inline-block; width:26px; height:26px; line-height:26px; text-align:center; border-radius:50%;
-  background:var(--fam-line); color:var(--fam-deep); font-weight:700; font-size:14.5px; margin-right:7px;
+/* ---- 页面专属：流程布局（五闸门流水线 + 契约卡 + 台阶表） ---- */
+.gate-svg { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); padding:14px 8px 4px; margin:18px 0; }
+.gate-svg svg { width:100%; height:auto; display:block; }
+.sv-f-soft { fill:var(--fam-soft); }
+.sv-f-zero { fill:var(--g0); }
+.sv-stroke { stroke:var(--fam); fill:none; }
+.sv-arrow { fill:var(--fam); }
+.sv-t1 { font-size:15px; font-weight:700; fill:var(--fam-deep); }
+.sv-t2 { font-size:12px; fill:var(--g8); }
+.sv-t3 { font-size:12px; font-weight:700; fill:#92400e; }
+
+/* 契约卡 */
+.contract {
+  background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-box);
+  padding:16px 18px; margin:16px 0;
 }
-.stair h3 { display:inline; font-size:16.5px; vertical-align:middle; }
-.stair .g-role { display:block; font-size:14.5px; color:var(--fam-deep); font-weight:600; margin:8px 0 4px; }
-.stair p { font-size:14.5px; color:var(--ink-soft); margin:0; }
-.stair.key { background:var(--fam-soft); border-color:var(--fam-line); border-bottom-color:var(--fam); }
-.stair.key .g-no { background:var(--fam); color:#fff; }
-.stair .g-flag {
-  display:inline-block; margin-top:8px; font-size:14.5px; font-weight:700; color:var(--fam-deep);
-  border:1px dashed var(--fam); border-radius:999px; padding:0 10px;
+.contract .c-t { font-weight:700; color:var(--fam-deep); margin-bottom:8px; font-size:16px; }
+.contract table { width:100%; border-collapse:collapse; font-size:15px; }
+.contract td { padding:6px 8px 6px 0; vertical-align:top; color:var(--g8); }
+.contract td.h { white-space:nowrap; font-weight:600; color:var(--ink); }
+
+/* 三要素 */
+.g3 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
+@media (min-width:768px) { .g3 { grid-template-columns:1fr 1fr 1fr; } }
+.g3 .card h3 { margin:0 0 6px; font-size:16px; color:var(--fam-deep); }
+.g3 .card p { font-size:15px; margin:0; }
+.g3 code { font-size:.85em; }
+
+/* 100倍模板 */
+.tpl {
+  background:var(--g2); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 14px; margin:12px 0; font-size:14.5px; line-height:1.75;
+  font-family:"SF Mono",Menlo,Consolas,monospace; color:var(--g8);
+  white-space:pre-wrap; word-break:break-word;
 }
-.stairs-cap { font-size:14.5px; color:var(--ink-faint); }
+.tpl .tp-t { font-family:var(--font-body); display:block; font-size:14.5px; font-weight:700; color:var(--fam-deep); margin-bottom:6px; }
 
-/* 适用/不适用 chips（文字版，不用符号图示） */
-.chip-use, .chip-skip { display:inline-block; font-size:14.5px; font-weight:600; border-radius:999px; padding:0 12px; white-space:nowrap; }
-.chip-use { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
-.chip-skip { background:#fffbeb; color:#92400e; border:1px solid #fde68a; }
-
-/* 对照 bad/good */
-.bg-pair { display:grid; gap:8px; margin:12px 0; }
-.bg-pair p { border-radius:var(--r-el); padding:9px 13px; font-size:15px; margin:0; }
-.bg-pair .bad { background:var(--g2); border-left:3px solid var(--g4); color:var(--ink-soft); }
-.bg-pair .bad b { color:var(--g6); }
-.bg-pair .good { background:var(--fam-soft); border-left:3px solid var(--fam); color:var(--g8); }
-.bg-pair .good b { color:var(--fam-deep); }
-
-/* 三角色 */
-.role3 { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
-@media (min-width:768px) { .role3 { grid-template-columns:1fr 1fr 1fr; } }
-.role3 .ro { background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam); border-radius:0 0 var(--r-el) var(--r-el); padding:13px 15px; }
-.role3 .ro h3 { margin:0 0 6px; font-size:16.5px; color:var(--fam-deep); }
-.role3 .ro p { font-size:14.5px; color:var(--ink-soft); }
-
-/* 警示条 */
-.warn {
-  border-left:4px solid #d97706; background:#fffbeb;
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
-  color:#78350f; font-size:15.5px;
-}
-.warn b { color:#92400e; }
-.note-box {
-  border-left:4px solid var(--fam); background:var(--fam-soft);
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0; color:var(--g8); font-size:15.5px;
-}
-.note-box b { color:var(--fam-deep); }
-
-/* 五步循环条 */
-.flow5 { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0; }
-.flow5 .f { background:var(--g0); border:1px solid var(--fam-line); border-radius:999px; padding:5px 14px; font-size:14.5px; color:var(--fam-deep); font-weight:600; }
-.flow5 .fa { color:var(--g5); font-weight:700; }
-
-/* 100 倍提示词：可复制代码块 */
-.codebox { background:var(--g9); border-radius:var(--r-box); padding:16px 18px; margin:14px 0; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.codebox pre { margin:0; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.8; color:var(--g2); white-space:pre; }
-.codebox code { background:none; border:none; padding:0; font-size:inherit; color:inherit; }
-
-/* 手机端面包屑两行时，锚点别被吸顶导航盖住 */
-@media (max-width:767px) { .main-col > section { scroll-margin-top:100px; } }
-
-/* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -103,11 +59,10 @@
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">目标契约与五个闸门</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -115,79 +70,88 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 执行前定规矩</p>
+    <p class="kicker">AI底层逻辑 · 执行方法论 · 执行前把目标写死</p>
     <h1>目标契约与五个闸门</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2027-01-07</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌宣告，示意动手前先把目标契约亮出来定焦点"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意在执行入口处逐个闸门查看放行条件"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>核心洞见</h2>
-    <blockquote>AI 现在最吓人的地方，不是它懒，是它太勤快。方向一旦歪，它会非常认真地把错误做完整。<span class="q-src">—— 老金（金先森）</span></blockquote>
+    <blockquote>AI 现在最吓人的地方，不是它懒，是它太勤快。方向一旦歪，它会非常认真地把错误做完整。
+    <span class="q-src">—— 老金（金先森）</span></blockquote>
+    <p><strong>GoalPro</strong> 是一个 Skill（github.com/KimYx0207/GoalPro），给 Codex 和 CLI Agent 共用。它的任务不是替你干活，而是<strong>执行前把目标写清楚</strong>：输入一句模糊请求，输出一份 Goal Contract（目标契约），然后<strong>停住等你确认——默认不执行</strong>。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>这是什么：GoalPro 与目标契约</h2>
-    <p><strong>GoalPro</strong> 是一个 Skill（github.com/KimYx0207/GoalPro），给 Codex 和 CLI Agent 共用。它的任务不是替你干活，而是<strong>执行前把目标写清楚</strong>。</p>
-    <p>输入一句模糊请求，输出一份 <strong>Goal Contract（目标契约）</strong>，然后<strong>停住等你确认</strong>——默认不执行。</p>
-    <h3>Goal 三要素（Codex /goal，lencx 2026-07）</h3>
-    <div class="tri3">
-      <div class="t"><span class="t-en">outcome</span><h3>要什么结果</h3><p>不止说"做什么"，说清达成什么才算数</p></div>
-      <div class="t"><span class="t-en">constraints</span><h3>不能碰什么</h3><p>边界、禁区、必须问人的风险</p></div>
-      <div class="t"><span class="t-en">verification</span><h3>怎么算完成</h3><p>由外部证据说话，不由模型自述</p></div>
+    <h2>Goal 三要素（Codex /goal，lencx 2026-07）</h2>
+    <div class="g3">
+      <div class="card"><h3>outcome</h3><p>要什么结果</p></div>
+      <div class="card"><h3>constraints</h3><p>不能碰什么</p></div>
+      <div class="card"><h3>verification</h3><p>怎么算完成</p></div>
     </div>
-    <p>完成与否<strong>不能由模型自述</strong>，要由测试、可测指标、diff、截图、外部状态或人工验收确认。目标可暂停、恢复、编辑，但不会因此获得更宽的 sandbox 或审批权限。</p>
-    <div class="warn"><b>没有停止条件和预算上限的 Goal，本质是无限循环。</b>（来源：lencx《Agent 开发指南》2026-07-28，waytoAGI 飞书）</div>
+    <p>完成与否<strong>不能由模型自述</strong>，要由测试、可测指标、diff、截图、外部状态或人工验收确认。目标可暂停、恢复、编辑，但不会因此获得更宽的 sandbox 或审批权限。<strong>没有停止条件和预算上限的 Goal，本质是无限循环。</strong></p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>五个闸门（逐级抬升的台阶）</h2>
-    <div class="stairs" aria-label="五个闸门阶梯：意图、边界、证据、暂停、验收，逐级抬升">
-      <div class="stair">
-        <span class="g-no">1</span><h3>意图</h3>
-        <span class="g-role">翻出真实不满，不复述原话</span>
-        <p>"优化项目"背后到底是嫌可维护性差、交付不可信、还是上一个 AI 跑偏了？要挖出来。</p>
-      </div>
-      <div class="stair">
-        <span class="g-no">2</span><h3>边界</h3>
-        <span class="g-role">做 / 不做 / 必须问人的风险</span>
-        <p>没边界，AI 会把自己的"合理扩展"当成你的需求。</p>
-      </div>
-      <div class="stair key">
-        <span class="g-no">3</span><h3>证据</h3>
-        <span class="g-role">防"假完成"</span>
-        <p>命令通过 ≠ 结构检查 ≠ 本地验证 ≠ 线上验证 ≠ 人工验收——很多失控就是把其中一个当成全部。</p>
-        <span class="g-flag">老金最看重</span>
-      </div>
-      <div class="stair key">
-        <span class="g-no">4</span><h3>暂停</h3>
-        <span class="g-role">写进目标的硬规则</span>
-        <p>删数据 / 碰密钥 / 改公共接口 / 发布上线 / 路线互斥 / 无法验证 → 必须停。不是软建议。</p>
-        <span class="g-flag">老金最看重</span>
-      </div>
-      <div class="stair">
-        <span class="g-no">5</span><h3>验收</h3>
-        <span class="g-role">交出证明目标达成的材料</span>
-        <p>测试、截图、diff、行为变化、剩余风险，要对回最初的目标。</p>
-      </div>
+    <h2>五个闸门 ·核心</h2>
+    <div class="gate-svg">
+    <svg viewBox="0 0 680 150" role="img" aria-label="五个闸门流水线：意图、边界、证据、暂停、验收，其中证据与暂停为老金最看重">
+      <defs>
+        <marker id="ar4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="sv-arrow"/>
+        </marker>
+      </defs>
+      <text x="281" y="30" text-anchor="middle" class="sv-t3">关键（防假完成）</text>
+      <text x="419" y="30" text-anchor="middle" class="sv-t3">关键（防不可逆）</text>
+      <rect x="8" y="42" width="112" height="56" rx="10" class="sv-f-zero sv-stroke"/>
+      <text x="64" y="66" text-anchor="middle" class="sv-t1">① 意图</text>
+      <text x="64" y="86" text-anchor="middle" class="sv-t2">翻出真实不满</text>
+      <rect x="146" y="42" width="112" height="56" rx="10" class="sv-f-zero sv-stroke"/>
+      <text x="202" y="66" text-anchor="middle" class="sv-t1">② 边界</text>
+      <text x="202" y="86" text-anchor="middle" class="sv-t2">做/不做/不能碰</text>
+      <rect x="281" y="42" width="112" height="56" rx="10" class="sv-f-soft sv-stroke" stroke-width="2"/>
+      <text x="337" y="66" text-anchor="middle" class="sv-t1">③ 证据</text>
+      <text x="337" y="86" text-anchor="middle" class="sv-t2">五种验证不混</text>
+      <rect x="416" y="42" width="112" height="56" rx="10" class="sv-f-soft sv-stroke" stroke-width="2"/>
+      <text x="472" y="66" text-anchor="middle" class="sv-t1">④ 暂停</text>
+      <text x="472" y="86" text-anchor="middle" class="sv-t2">六种必停场景</text>
+      <rect x="551" y="42" width="112" height="56" rx="10" class="sv-f-zero sv-stroke"/>
+      <text x="607" y="66" text-anchor="middle" class="sv-t1">⑤ 验收</text>
+      <text x="607" y="86" text-anchor="middle" class="sv-t2">交回最初目标</text>
+      <line x1="120" y1="70" x2="140" y2="70" class="sv-stroke" stroke-width="2" marker-end="url(#ar4)"/>
+      <line x1="258" y1="70" x2="275" y2="70" class="sv-stroke" stroke-width="2" marker-end="url(#ar4)"/>
+      <line x1="393" y1="70" x2="410" y2="70" class="sv-stroke" stroke-width="2" marker-end="url(#ar4)"/>
+      <line x1="528" y1="70" x2="545" y2="70" class="sv-stroke" stroke-width="2" marker-end="url(#ar4)"/>
+      <text x="340" y="128" text-anchor="middle" class="sv-t2">闸门①②③④⑤ = 动手前定规矩；自纠错循环 = 动手后保质量</text>
+    </svg>
     </div>
-    <p class="stairs-cap">台阶越走越高：从挖清意图，到交出证据——③④两道是防"太勤快做完整错"的关键闸。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>闸门</th><th>作用</th><th>大白话</th></tr></thead>
+      <tbody>
+        <tr><td class="n">①</td><td><strong>意图</strong></td><td>翻出真实不满，不复述原话</td><td>「优化项目」背后到底是嫌可维护性差、交付不可信、还是上一个 AI 跑偏了？要挖出来</td></tr>
+        <tr><td class="n">②</td><td><strong>边界</strong></td><td>做/不做/不能碰的文件/必须问人的风险</td><td>没边界，AI 会把自己的「合理扩展」当成你的需求</td></tr>
+        <tr><td class="n">③</td><td><strong>证据</strong></td><td>命令通过 ≠ 结构检查 ≠ 本地验证 ≠ 线上验证 ≠ 人工验收</td><td><strong>防「假完成」</strong>——很多失控就是把其中一个当成全部</td></tr>
+        <tr><td class="n">④</td><td><strong>暂停</strong></td><td>删数据/碰密钥/改公共接口/发布上线/路线互斥/无法验证 → 必须停</td><td>不是软建议，是写进目标的硬规则</td></tr>
+        <tr><td class="n">⑤</td><td><strong>验收</strong></td><td>交出证明目标达成的材料</td><td>测试、截图、diff、行为变化、剩余风险，要对回最初的目标</td></tr>
+      </tbody>
+    </table></div>
+    <blockquote><strong>老金最看重③和④</strong>：因为 AI 最吓人的是太勤快，方向歪了会认真把错误做完整。证据闸门防假完成，暂停闸门防不可逆。</blockquote>
   </section>
 
   <section id="s4" class="reveal">
     <h2>prompt-only 闸门（设计灵魂）</h2>
-    <p><strong>Skill mention ≠ 执行授权。</strong>你说"goalpro"，它写目标；你说"按这个目标执行"，它才动手。</p>
-    <p>老金的设计哲学：</p>
+    <p><strong>Skill mention ≠ 执行授权。</strong>你说「goalpro」，它写目标；你说「按这个目标执行」，它才动手。</p>
     <ul>
-      <li><strong>目标生成阶段最怕越权</strong></li>
-      <li><strong>执行阶段最怕没目标</strong></li>
+      <li>目标生成阶段最怕越权</li>
+      <li>执行阶段最怕没目标</li>
       <li>两件事混在一起，体验上省一步，但边界会变糊</li>
     </ul>
-    <blockquote>很多失控不是从大错误开始的，而是从一句顺手的"我来继续"开始的。</blockquote>
+    <blockquote>很多失控不是从大错误开始的，而是从一句顺手的「我来继续」开始的。</blockquote>
   </section>
 
   <section id="s5" class="reveal">
@@ -195,49 +159,40 @@
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>场景</th><th>用不用</th></tr></thead>
       <tbody>
-        <tr><td>改错别字、查文件名、补一句文案</td><td><span class="chip-skip">别用，太重</span></td></tr>
-        <tr><td>跨文件、跨模块、影响发布、需要研究判断</td><td><span class="chip-use">用，先写 Goal Contract</span></td></tr>
-        <tr><td>自己都觉得容易跑偏的任务</td><td><span class="chip-use">用，先写</span></td></tr>
+        <tr><td>改错别字、查文件名、补一句文案</td><td><strong>别用，太重</strong></td></tr>
+        <tr><td>跨文件、跨模块、影响发布、需要研究判断</td><td><strong>先写 Goal Contract</strong></td></tr>
+        <tr><td>自己都觉得容易跑偏的任务</td><td><strong>先写</strong></td></tr>
       </tbody>
     </table></div>
+    <div class="contract">
+      <p class="c-t">与奖励工程的分工（2026-08-16 定）</p>
+      <table>
+        <tr><td class="h">同源</td><td>Goal 三要素与 <a href="奖励工程RewardEngineering.html">奖励工程RewardEngineering</a> 三步法（定目标/设负向约束/定验收）同源同一套</td></tr>
+        <tr><td class="h">分工一句话</td><td><strong>奖励工程管「规则写得对不对」（内容论），目标契约管「放不放行」（流程风控论）</strong></td></tr>
+        <tr><td class="h">本条增量</td><td>① 先确认再执行（prompt-only，对菜单再下单）② 防假完成（证据五级不混）③ 暂停门六必停 + 最终验收人 + 两套模板</td></tr>
+      </table>
+    </div>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>与奖励工程的分工（2026-08-16 桑老哥讨论定）</h2>
-    <p>Goal 三要素（outcome/constraints/verification）与<a href="../01-ai/奖励工程RewardEngineering.html">奖励工程RewardEngineering</a>三步法（定目标/设负向约束/定验收）<strong>同源同一套</strong>，不重复讲内容。</p>
-    <div class="note-box"><b>分工一句话：</b>奖励工程管「规则写得对不对」（内容论），目标契约管「放不放行」（流程风控论）。本条的增量全在：① 先确认再执行（prompt-only，对菜单再下单）② 防假完成（证据五级不混）③ 暂停门六必停 + 最终验收人 + 两套模板（五要素填空/长任务卡）。</div>
-  </section>
-
-  <section id="s7" class="reveal">
-    <h2>五要素填空：日常小任务模板</h2>
-    <p>长任务用长任务卡，日常给 AI（铁柱/lark-cli/任何 Agent）下任务用五要素填空——本质是 Goal 三要素拆成的 5 个填空题。来源：AJ《100 个飞书 CLI 真实案例》@ 飞书 AI 绝活大会。</p>
+    <h2>轻量任务模板：五要素填空</h2>
+    <p>日常给 AI（铁柱/lark-cli/任何 Agent）下任务用五要素填空——本质是 Goal 三要素拆成的 5 个填空题（来源：AJ《100 个飞书 CLI 真实案例》）：</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>要素</th><th>问自己</th><th>例子</th></tr></thead>
       <tbody>
-        <tr><td><strong>范围</strong></td><td>哪个时间段/哪个群/哪个项目？</td><td>"上周的课程群"</td></tr>
-        <tr><td><strong>目标</strong></td><td>要解决什么问题？</td><td>"把高频问题沉淀成 Q&amp;A"</td></tr>
-        <tr><td><strong>处理</strong></td><td>去重/分类/分级/脱敏？</td><td>"合并重复问法、补答、清敏感信息"</td></tr>
-        <tr><td><strong>交付</strong></td><td>写成文档/表格/回复群？</td><td>"写成飞书文档"</td></tr>
-        <tr><td><strong>校验</strong></td><td>完成后查什么？</td><td>"核对每条回答出处"</td></tr>
+        <tr><td><strong>范围</strong></td><td>哪个时间段/哪个群/哪个项目？</td><td>「上周的课程群」</td></tr>
+        <tr><td><strong>目标</strong></td><td>要解决什么问题？</td><td>「把高频问题沉淀成 Q&amp;A」</td></tr>
+        <tr><td><strong>处理</strong></td><td>去重/分类/分级/脱敏？</td><td>「合并重复问法、补答、清敏感信息」</td></tr>
+        <tr><td><strong>交付</strong></td><td>写成文档/表格/回复群？</td><td>「写成飞书文档」</td></tr>
+        <tr><td><strong>校验</strong></td><td>完成后查什么？</td><td>「核对每条回答出处」</td></tr>
       </tbody>
     </table></div>
-    <div class="bg-pair">
-      <p class="bad"><b>随手派活</b>：「帮我整理下这个课程群」→ AI 一头雾水，不知道边界</p>
-      <p class="good"><b>五要素版</b>：「范围 上周课程群 / 目标 沉淀高频问题为 Q&amp;A / 处理 合并重复、补答、清敏感 / 交付 飞书文档 / 校验 核对出处」→ AI 知道干啥、干到啥程度、交到哪、怎么算对</p>
-    </div>
-    <p><strong>配套五步循环（飞书 CLI 实战）：</strong></p>
-    <div class="flow5">
-      <span class="f">找（定位时间/人/项目）</span><span class="fa">→</span>
-      <span class="f">读（理解原文上下文）</span><span class="fa">→</span>
-      <span class="f">理（去重/分类/分级）</span><span class="fa">→</span>
-      <span class="f">写（写回文档/Base/群）</span><span class="fa">→</span>
-      <span class="f">验（重新读取确认）</span>
-    </div>
-    <p>简单任务前两步够，<strong>任务越重要越要走到"验"</strong>——校验产生信任，成本最低的信任。验的内容：记录数 / 权限 / 链接。</p>
+    <p>对照：错法「帮我整理下这个课程群」→ AI 一头雾水；对法五要素填全 → AI 知道干啥、干到啥程度、交到哪、怎么算对。</p>
+    <p><strong>配套五步循环</strong>：找（定位时间/人/项目）→ 读（理解原文上下文）→ 理（去重/分类/分级）→ 写（结果写回文档/Base/群）→ 验（重新读取确认：记录数/权限/链接）。简单任务前两步够，<strong>任务越重要越要走到「验」——校验产生信任，成本最低的信任。</strong></p>
   </section>
 
-  <section id="s8" class="reveal">
-    <h2>长任务卡模板（老金《百万行背后 19 个坑》2026-07）</h2>
+  <section id="s7" class="reveal">
+    <h2>长任务卡模板（老金《百万行背后 19 个坑》）</h2>
     <p>大任务放手跑前，先填这张卡（与五个闸门一一对应）：</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>长任务卡字段</th><th>对应闸门</th><th>说明</th></tr></thead>
@@ -251,162 +206,112 @@
         <tr><td><strong>最终验收人</strong></td><td><strong>⑤验收</strong></td><td>谁为点通过负责（AI 扛不起责任）</td></tr>
       </tbody>
     </table></div>
-    <blockquote>填不出完成标准先别扩 Agent；裁判没拿坏样本测过先别信；账本只在聊天里先别跑一夜；断点说不清先把任务缩到一次会话能收住。<span class="q-src">—— 老金原话</span></blockquote>
+    <blockquote>老金原话：填不出完成标准先别扩 Agent；裁判没拿坏样本测过先别信；账本只在聊天里先别跑一夜；断点说不清先把任务缩到一次会话能收住。</blockquote>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>运行时自纠错循环（CyrilXBT，2026-07）</h2>
+    <p>长任务卡管「动手前」，这一节管「跑起来后怎么自己抓错、别让你当人肉校对」。<strong>三个角色必须分开（核心是隔离盲点）：</strong></p>
+    <ul>
+      <li><strong>构建者</strong>：产出第一次结果，给最大创造空间，不要求一次完美</li>
+      <li><strong>评审者</strong>：不产出，只按<strong>书面标准</strong>挑错；关键是它得有构建者<strong>没有的真实依据</strong>（原始要求/源文档/测试/数据），否则只能看「通不通顺」，一份自信地错、格式优雅的答案每次都能混过去</li>
+      <li><strong>管理者</strong>：读评审判定，决定交回重写 / 升级给你 / 标记完成；<strong>停止条件在这</strong></li>
+    </ul>
+    <p><strong>结构化交接（比提示词重要）</strong>：构建者输出「交付物 + 置信度 + 已知不确定项 + 所做假设」；评审者回「通过/失败/需修订 + 核查依据 + 具体问题描述 + 置信度」。松散文字会漂移，第 100 次也得稳。</p>
+    <p><strong>停止条件必须写死在逻辑里（不是软提示词）</strong>：<span class="num">1</span>）最大迭代次数（如 3 次还失败就停，交回给你）；<span class="num">2</span>）可机械验证的阈值（「5 项要求全打勾」，不是「差不多」）；<span class="num">3</span>）成本/时间上限（超了立刻停，不管完没完）。</p>
+    <blockquote><strong>同上下文自查没用</strong>：让模型在同一段对话里「检查你刚写的」会护短——用产生错误的同一套思路审自己，越看越对。必须换调用、换提示词、换参照框架，让评判不被同一组盲点污染。这就是 <a href="循环工程.html">循环工程</a> 独立验证器的来由。</blockquote>
+    <p>与五个闸门的关系：闸门①②③④⑤是「动手前定规矩」，自纠错循环是「动手后保质量」。评审者 = 证据闸门③的运行时版，管理者 + 硬停止条件 = 暂停闸门④的运行时版。</p>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>运行时自纠错循环（CyrilXBT 2026-07）</h2>
-    <p>长任务卡管的是"动手前"，这一节管的是"跑起来后怎么自己抓错、别让你当人肉校对"。<strong>三个角色必须分开（核心是隔离盲点）：</strong></p>
-    <div class="role3">
-      <div class="ro">
-        <h3>构建者</h3>
-        <p>产出第一次结果，给最大创造空间，不要求一次完美</p>
-      </div>
-      <div class="ro">
-        <h3>评审者</h3>
-        <p>不产出，只按<strong>书面标准</strong>挑错；关键是它得有构建者<strong>没有的真实依据</strong>（原始要求/源文档/测试/数据），否则只能看"通不通顺"，一份自信地错、格式优雅的答案每次都能混过去</p>
-      </div>
-      <div class="ro">
-        <h3>管理者</h3>
-        <p>读评审判定，决定交回重写 / 升级给你 / 标记完成；<strong>停止条件在这</strong></p>
-      </div>
-    </div>
-    <p><strong>结构化交接（比提示词重要）：</strong>构建者输出"交付物 + 置信度 + 已知不确定项 + 所做假设"；评审者回"通过/失败/需修订 + 核查依据 + 具体问题描述 + 置信度"。松散文字会漂移，第 100 次也得稳。</p>
-    <p><strong>停止条件必须写死在逻辑里（不是软提示词）：</strong></p>
-    <ol>
-      <li>最大迭代次数（如 3 次还失败就停，交回给你）</li>
-      <li>可机械验证的阈值（"5 项要求全打勾"，不是"差不多"）</li>
-      <li>成本/时间上限（超了立刻停，不管完没完）</li>
-    </ol>
-    <div class="warn"><b>同上下文自查没用：</b>让模型在同一段对话里"检查你刚写的"会护短——用产生错误的同一套思路审自己，越看越对。必须换调用、换提示词、换参照框架，让评判不被同一组盲点污染。这就是<a href="../01-ai/循环工程.html">循环工程</a>独立验证器的来由。</div>
-    <div class="note-box"><b>与五个闸门的关系：</b>闸门①②③④⑤是"动手前定规矩"，自纠错循环是"动手后保质量"。评审者=证据闸门（③）的运行时版，管理者+硬停止条件=暂停闸门（④）的运行时版。两者合起来：任务前先写契约，任务中自己纠错，出了真问题才交回人。</div>
+    <h2>目标放大后的台阶（2×/5×/10×/100×）</h2>
+    <p>来源：Addy Osmani《你的目标有多大，决定了智能体能走多远》（框架来自 Felix Rieseberg 的 10x 目标文与 Astro Teller 的「10 倍比 10% 容易」；观点/方法文，无实验数据）。与 <a href="认知缴械与三种债.html">认知缴械与三种债</a> 同作者——那篇讲「人为什么松手」，这篇讲「目标放大后靠什么接住」。</p>
+    <blockquote>1900 年起，美国工厂用电动机替换蒸汽机，但布局照旧——还靠贯穿楼层的传动轴和皮带，设备必须挨着传动轴，生产率没有明显提高。直到 1920 年代，工厂才给每台机器配一台电动机、改单层厂房、按工作流程布置设备，效果才出来（Paul David 1990）。<strong>把新电动机装进旧厂房，结果还是老样子。</strong></blockquote>
+    <p>对应今天：「我们能提速三倍，90 天变 30 天」——计划和三项功能照旧，交给智能体的仍是原本会给实习生的活，最后也只看它做这些小事的表现。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>倍率</th><th>在做什么</th><th>什么要变</th><th>瓶颈转向</th><th>该问什么</th></tr></thead>
+      <tbody>
+        <tr><td class="n"><strong>2×</strong></td><td>同样的事做更快</td><td><strong>工具</strong></td><td>写代码 → 审查</td><td>哪些工作可以交出去</td></tr>
+        <tr><td class="n"><strong>5×</strong></td><td>换做法、多线并行</td><td><strong>流程</strong></td><td>审查 → 协调</td><td>我在等什么</td></tr>
+        <tr><td class="n"><strong>10×</strong></td><td>做不同的事（十项而非三项、几周做完一季度路线图）</td><td><strong>验证方式</strong></td><td>协调 → 验证</td><td>如果开发成本只有 1/10，我们会做什么</td></tr>
+        <tr><td class="n"><strong>100×</strong></td><td>问不同的问题（20 次实验代替一次争论、试做没把握的产品）</td><td><strong>决策方式</strong></td><td>验证 → 取舍与审美</td><td>如果试错几乎免费，我们会尝试什么</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>真正要追的不是「10 倍的产出」，而是<strong>「10 倍经过验证的产出」</strong>：确认做对了、判断值不值得发布、不值得就及时停。</li>
+      <li>最狠的诊断：<strong>「很多团队真实做到了 2 倍，却误以为到了 10 倍」</strong>——嘴上按 10 倍派活，手上没有 10 倍的验证机制，最后会把低质量归咎于 AI。</li>
+      <li>反向心理门槛：<strong>「它只擅长做小事」往往是训练出来的</strong>——你交给它什么，就只能在这个范围内了解它。按「它具备超级智能」的假设设计任务，不必相信这个假设，跑一次大版本看它能完成多少。</li>
+    </ul>
+    <p><strong>约束三分类</strong>：<strong>实际约束</strong>（法务审查、迁移要跑 40 小时、客户要提前两周通知）→ 今天就并行启动；<strong>沿袭下来的约束</strong>（「我们一向先做设计评审」「QA 要一周」）→ 逐条质疑，许多是按人工速度设的；<strong>验证上的约束</strong>（「没法知道它是否奏效」「没人能一天审完」）→ <strong>这才是你能走多快的真正上限，资源投这里</strong>。</p>
+    <p><strong>验证必须跟着倍率走</strong>：10× 那一档 = 自动评测 + 护栏（视觉回归、性能预算、契约测试）+ 功能开关与分阶段发布 + <strong>书面定义质量标准</strong>，达标标志是「多数改动无需逐行审查即可合并，回退率没升高」。三个必跟踪信号：<strong>回退率</strong>（验证质量）、<strong>从拿到证据到作出决定的时间</strong>（决策效率）、<strong>未达门槛的实验按时终止比例</strong>（能否止损）。回退率在升，就先回到上一个规模把检查补齐。</p>
+    <p><strong>两条原则：代码便宜，承诺不便宜。</strong>① 低成本实现让<strong>验证想法</strong>变便宜，但<strong>维护仍要付账</strong>（支持工单、文档、边缘情况、安全暴露面、用户根本不用的功能）——「每个便宜的想法都变成永久功能，产品很快会难以理解」；做法：先写带日期的保留标准、预设下线日期、限制影响范围、<strong>认可及时叫停</strong>。② <strong>IMPOSSIBLE.md</strong>：在仓库里记录智能体试过但没做成的任务（提示词、上下文、没通过的检查），隔几个月重跑——「模型每隔几个月都在变，今天的判断很快过时」。</p>
+    <blockquote>有些所谓的「做不到」，其实是任务没说清楚。</blockquote>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>Astra 配置翻转印证（2026-09-14，AdiiX X 帖）</h2>
-    <p>模型换代，约束跟着翻转——"为旧模型装的每个刹车，都是给本来就会刹车的车又装刹车"：</p>
-    <ul>
-      <li><strong>完成契约必须可脚本检查</strong>：DONE 的定义 = "文件存在/测试通过"这类能跑命令验证的，不是"觉得做完了"——正是停止条件"可机械验证的阈值"的同源印证</li>
-      <li><strong>授权台账（新增概念）</strong>：哪些动作能自动做、哪些必须点头，写成清单——别让它猜。咱家红黄绿灯分级就是台账的民间版</li>
-      <li><strong>删刹车三例</strong>：读全部文档→给地图；"有风险先问"→列具体类别清单；做完停下等确认→审批放最后一步。感觉词全换类别清单</li>
-    </ul>
-    <p style="font-size:14.5px;color:var(--ink-faint);">摘要详见 reviewed(已审文章)/工具实操/2026-09-14-GPT6-Astra-AGENTSmd设置指南.md；验证器侧增量见<a href="../01-ai/图谱工程.html">图谱工程</a> Verifier 节。</p>
+    <h2>「100 倍」的具体写法（poteto / 卡兹克）</h2>
+    <p><strong>「快一点」和「快 100 倍」问的是两件事</strong>——前者让模型做局部优化（压图、调顺序），后者逼它问「为什么要把一万条全搬过来」。四句话：想把什么变成什么样 / 哪几件事要保住 / 动手前先查什么 / 最后拿什么证明。</p>
+    <div class="tpl"><span class="tp-t">通用模板（可换任何目标）</span>在不增加资源、不牺牲任何功能、正确性、稳定性和可维护性的前提下，
+把【系统/流程/内容】的【XX 能力】提升 100 倍。
+请从第一性原理出发，重新审视整个系统。
+允许质疑所有现有的架构、技术选型和实现方式，
+甚至可以思考某些工作本身是否还有存在的必要。
+基于真实的代码和运行数据，寻找这个系统真正的极限。
+先充分探索，给我一份有证据、有收益评估、有验证方法的方案，暂时不要修改代码。</div>
+    <p><strong>实证作弊码（2026-12-14 补）</strong>：只喊「快 100 倍」会空烧 token 或<strong>偷删功能作弊</strong>。必须补一句 <code>be empirical / prove empirically</code>：改动前先测基线，改完摊开前后耗时/行数/资源变化，并写死「<strong>严禁靠删需求、降画质或偷删测试来凑数</strong>」。社区已有 <code>be-delusional</code> skill：把温和需求改写成「狠目标 + 硬底线 + 实证验收线」，写完先停下等你确认。</p>
+    <p><strong>为什么有效</strong>（卡兹克）：<strong>目标的量级改变思考的层级</strong>。要 10%，现有方法够用，人只会沿线优化；要 100 倍，现有方法理论上撑不住，才被迫问「为什么要做这件事 / 为什么用现在的方式 / 这件事还有没有必要做」。例子：排行榜每分钟预计算一次，1 万次请求变 1 次。</p>
+    <p><strong>三模型分工</strong>：Gemini 负责探索（世界知识高、敢下判断）→ 另一模型负责独立验证（<strong>必须让它看原始代码、数据、日志，不能只把探索报告丢过去</strong>——有些报告逻辑全通，唯一的问题是第一行数据就是错的）→ Codex 负责工程实现。</p>
+    <p><strong>两条边界</strong>：① 探索模型的倍数常是错的（作者让另一个模型复核，驳掉一大半），<strong>验证要看原始数据，不看结论</strong>；② 稳定迭代期、耦合重的项目不适合「许愿式」——新功能引入的 bug 修复可能吃掉收益。</p>
+    <p><strong>反向追问（2026-12-14 补）</strong>：长跑模式下只说「多优化几轮做到最好」几乎必翻车——它跑完第一遍、截几张静态图没报错就自信交付半成品。派活第一句改成：</p>
+    <div class="tpl"><span class="tp-t">反向追问</span>别急着动手。关于做到什么程度才算合格、哪些原文件不能碰，你来问我，
+一次只问一个问题，直到你能复述出完整验收标准、我点头确认后再开跑。</div>
+    <p>这与「证据闸门」同源：<strong>验收标准由它复述、由你确认</strong>，比由你单向写清楚更不容易漏。</p>
   </section>
 
   <section id="s11" class="reveal">
-    <h2>对桑老哥的实操价值</h2>
+    <h2>桑老哥适用</h2>
     <ul>
-      <li>五个闸门可以当<strong>脑子里过一遍的检查清单</strong>，跟任何 AI 做大任务前用</li>
-      <li>暂停闸门和 AGENTS.md 里"高风险操作必须确认"是同一逻辑</li>
-      <li>GoalPro 已安装到全局 skills，说"用 goalpro"即可触发</li>
+      <li>五个闸门可以当<strong>脑子里过一遍的检查清单</strong>，跟任何 AI 做大任务前用；暂停闸门和 AGENTS.md 里「高风险操作必须确认」是同一逻辑；GoalPro 已装到全局 skills，说「用 goalpro」即可触发。</li>
+      <li>现在卡的不是「做图快不快」，而是<strong>验收与取舍</strong>——正对 10× 那一档，缺「自动检查 + 书面质量标准 + 回退率」。</li>
+      <li>用「沿袭约束」回头审自己的计划：「周更」「先评审再动手」有多少是按人工速度设的。</li>
+      <li>「代码便宜，承诺不便宜」→ 别让「能做页面」变成「无限加页面」（概念馆、消化页已有这个苗头）；<code>IMPOSSIBLE.md</code> 可立刻在项目里用：记下「我做不到/做不好」的事，隔月重跑。</li>
     </ul>
-  </section>
-
-  <section id="n1" class="reveal">
-    <h2>目标放大后的四个台阶（2×/5×/10×/100×）</h2>
-    <p>1900 年起，美国工厂把蒸汽机换成电动机，布局却照旧，生产率没明显提高；直到 1920 年代改单层厂房、按流程布置设备，效果才出来（Paul David 1990）。今天说「90 天变 30 天」、计划照旧、只把原本给实习生的活交给智能体，就是<strong>把新电动机装进旧厂房</strong>。</p>
-    <blockquote>把新电动机装进旧厂房，结果还是老样子。<span class="q-src">—— Addy Osmani《你的目标有多大，决定了智能体能走多远》（2026-12-03 并入）</span></blockquote>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>倍率</th><th>在做什么</th><th>什么要变（瓶颈转向）</th><th>该问什么</th></tr></thead>
-      <tbody>
-        <tr><td class="n">2×</td><td>同样的事做更快</td><td><strong>工具</strong>：写代码 → 审查</td><td>哪些工作可以交出去</td></tr>
-        <tr><td class="n">5×</td><td>换做法、多线并行</td><td><strong>流程</strong>：审查 → 协调</td><td>我在等什么</td></tr>
-        <tr><td class="n">10×</td><td>做不同的事（十项而非三项、几周做完一季度路线图）</td><td><strong>验证方式</strong>：协调 → 验证</td><td>如果开发成本只有 1/10，我们会做什么</td></tr>
-        <tr><td class="n">100×</td><td>问不同的问题（20 次实验代替一次争论）</td><td><strong>决策方式</strong>：验证 → 取舍与审美</td><td>如果试错几乎免费，我们会尝试什么</td></tr>
-      </tbody>
-    </table></div>
-    <div class="warn"><b>最狠的诊断：</b>很多团队真实做到了 2 倍，却误以为到了 10 倍——嘴上按 10 倍派活，手上没有 10 倍的验证机制，最后把低质量归咎于 AI。真正要追的不是「10 倍产出」，是<strong>「10 倍经过验证的产出」</strong>。另外，「它只擅长做小事」往往是训练出来的：你交给它什么，就只能在这个范围内了解它。</div>
-  </section>
-
-  <section id="n2" class="reveal">
-    <h2>约束三分类，验证跟着倍率走</h2>
-    <p>把「工期 ÷30」当实验，逐条拆约束——不同类型的约束，处理方式完全不同：</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>类型</th><th>长什么样</th><th>怎么处理</th></tr></thead>
-      <tbody>
-        <tr><td style="white-space:nowrap"><strong>实际约束</strong></td><td>法务审查、迁移要跑 40 小时、企业客户要提前两周通知</td><td><strong>今天就并行启动</strong>，不必等开发</td></tr>
-        <tr><td style="white-space:nowrap"><strong>沿袭下来的约束</strong></td><td>「我们一向先做设计评审」「QA 要一周」「智能体也说得一周」</td><td><strong>逐条质疑</strong>——许多是按人工速度设的</td></tr>
-        <tr><td style="white-space:nowrap"><strong>验证上的约束</strong></td><td>「没法知道它是否奏效」「没人能一天审完」</td><td><strong>这才是真正上限，资源投这里</strong></td></tr>
-      </tbody>
-    </table></div>
-    <p>例子：原计划一季度接 SSO，智能体用测试 IdP 一天就出了可运行版；真正耗时的是安全审查与客户 IT 协调（今天就能开始），缺的是面向真实 IdP 沙盒的自动测试。</p>
-    <h3>验证必须跟着倍率走</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>目标</th><th>配套验证</th><th>达标的标志</th></tr></thead>
-      <tbody>
-        <tr><td class="n">2×</td><td>写清任务 + 本地测试 + 审查变更</td><td>范围明确的简单任务，你敢信任它提交</td></tr>
-        <tr><td class="n">5×</td><td>每条分支跑 CI、每改动有预览环境、小批量合并、多并行环境</td><td>同时推 3—5 件，几乎不用回退</td></tr>
-        <tr><td class="n">10×</td><td>自动评测 + 护栏（视觉回归、性能预算、契约测试）+ 功能开关与分阶段发布 + <strong>书面定义质量标准</strong></td><td><strong>多数改动无需逐行审查即可合并，回退率没升高</strong></td></tr>
-        <tr><td class="n">100×</td><td>实验流程（功能开关、用户分组、可信指标、门槛、<strong>终止日期</strong>）+ 按周而非按季度决策 + 常态化下线</td><td>实验达标、团队对结果没争议</td></tr>
-      </tbody>
-    </table></div>
-    <p><strong>三个必跟踪信号</strong>：回退率（验证质量）、从拿到证据到作出决定的时间（决策效率）、未达门槛的实验按时终止比例（能否止损）。</p>
-    <blockquote>「回退率在升，就先回到上一个规模把检查补齐。」</blockquote>
-    <p><strong>可直接抄的提问</strong>：给 AI 一份路线图与待办，要求它假设<strong>开发成本降到 1/10，而审查能力、用户注意力、决策流程不变</strong>，重写路线图；工期 ÷30；把每条约束分进「实际 / 沿袭 / 验证」三类；把争论改写成有成功标准与终止日期的实验。</p>
-    <div class="note-box"><b>对桑老哥的落点：</b>现在卡的不是「做图快不快」，而是<strong>验收与取舍</strong>——正对 10× 那一档，缺「自动检查 + 书面质量标准 + 回退率」。用「沿袭约束」回头审自己的计划：「周更」「先评审再动手」有多少是按人工速度设的。</div>
-  </section>
-
-  <section id="n3" class="reveal">
-    <h2>代码便宜，承诺不便宜</h2>
-    <p>低成本实现让<strong>验证想法</strong>变便宜，但<strong>维护仍要付账</strong>（支持工单、文档、边缘情况、安全暴露面、用户根本不用的功能）。「每个便宜的想法都变成永久功能，产品很快会难以理解。」</p>
-    <p>做法：<strong>先写带日期的保留标准</strong>（如上线 30 天后 15% 需求方每周在用则保留）、<strong>预设下线日期</strong>、限制影响范围、<strong>认可及时叫停</strong>——「要是停止实验会影响职业发展，大家就很难真的做实验」。</p>
-    <h3><code>IMPOSSIBLE.md</code>：记下「做不到」，隔月重跑</h3>
-    <p>在仓库里记录智能体试过但没做成的任务（提示词、上下文、没通过的检查），隔几个月重跑——「模型每隔几个月都在变，今天的判断很快过时」。</p>
-    <blockquote>「有些所谓的『做不到』，其实是任务没说清楚。」</blockquote>
-    <div class="note-box"><b>对桑老哥的落点：</b>别让「能做页面」变成「无限加页面」（概念馆、消化页已有这个苗头）；<code>IMPOSSIBLE.md</code> 可立刻在项目里用——记下「我做不到 / 做不好」的事，隔月重跑。</div>
-  </section>
-
-  <section id="n4" class="reveal">
-    <h2>「100 倍」的具体写法</h2>
-    <p>「快一点」和「快 100 倍」问的是两件事：前者让模型做局部优化（压图、调顺序），后者逼它问「为什么要把一万条全搬过来」。提示词只要说清四件事：<strong>想把什么变成什么样 / 哪几件事要保住 / 动手前先查什么 / 最后拿什么证明</strong>。</p>
-    <div class="codebox"><pre><code>假设把首屏加载缩短到现在的 1/100。
-先别改，用同一份数据测出当前耗时，拆开看花在请求、处理还是渲染。
-给两条有机会的路线，说清哪条最值得试。
-筛选、排序、翻页、导出都要照常工作。
-等我选定方案，再在隔离环境验证，交同条件的前后对照。
-到不了 100 倍，直接告诉我卡在哪、实际快了多少。</code></pre></div>
-    <p><strong>为什么有效</strong>：目标的量级改变思考的层级。要 10%，现有方法够用，人只会沿线优化；要 100 倍，现有方法理论上撑不住，才被迫问「为什么要做这件事 / 为什么用现在的方式 / 还有没有必要做」。例子：排行榜每分钟预计算一次，1 万次请求变 1 次。</p>
-    <p><strong>三模型分工</strong>：Gemini 负责探索（世界知识高、敢跳框架）→ 另一模型负责独立验证（<strong>必须让它看原始代码、数据、日志，不能只把探索报告丢过去</strong>——有些报告逻辑全通，唯一的问题是第一行数据就是错的）→ Codex 负责工程实现。</p>
-    <div class="warn"><b>两条边界：</b>①目标定大是为了逼换方法，最终做到多少，验收标准一样；探索模型的倍数常是错的，验证要看原始数据，不看结论。②稳定迭代期、耦合重的项目不适合「许愿式」——新功能引入的 bug 修复可能吃掉收益。交付时可以先选「验证过的那份」，但别扔「敢想的那份」，它可能真找到了更好的做法。</div>
-    <p>通用模板可换成任何目标：<strong>不增加资源、不牺牲功能与稳定性，把某个能力提升 100 倍；从第一性原理重新审视，允许质疑现有架构与技术选型；先给方案，暂不改代码。</strong></p>
   </section>
 
   <section id="s12" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="提示词工程.html"><span class="rel-t">Prompt三原则</span><span class="rel-d">TERMINATION = 暂停闸门的停止条件落地</span></a>
-      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">独立验证器与三角色互补：闸门管前，循环管后</span></a>
-      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">同源三要素：它管规则内容，本条管放行风控</span></a>
-      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">Verifier 节承接"只能验出口"的增量</span></a>
-      <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skill设计方法论</span><span class="rel-d">prompt-only 不执行 = 触发精准度的最高体现</span></a>
-      <a href="../02-think/AI-native创业公司的完整图景.html"><span class="rel-t">AI-native创业公司的完整图景</span><span class="rel-d">同一洞察：AI Loop 越自动，人越要守"目标"层</span></a>
+      <a href="验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">五闸门管执行前，验证阶梯管执行后：分层验收 + 回滚兜底</span></a>
+      <a href="认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">同作者前后篇：那篇讲人为什么会松手，本篇第 10 节讲靠什么接住</span></a>
+      <a href="提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">暂停闸门与 TERMINATION 停止条件同源</span></a>
+      <a href="循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">证据闸门与独立验证器互补</span></a>
+      <a href="奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">同源同一套：规则内容论 vs 流程风控论</span></a>
+      <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">prompt-only 不执行：触发精准度的实战案例</span></a>
+      <a href="../02-think/AI-native创业公司的完整图景.html"><span class="rel-t">AI-native创业公司的完整图景</span><span class="rel-d">同一洞察：Loop 越自动，人越要守「目标」层</span></a>
+      <a href="../06-learn/提问的智慧.html"><span class="rel-t">提问的智慧</span><span class="rel-d">不只是你向 AI 提问要清楚，AI 向自己提问也要清楚</span></a>
       <a href="../02-think/约束先行.html"><span class="rel-t">约束先行</span><span class="rel-d">同源：没有规矩的地方不动手</span></a>
-      <a href="../06-learn/提问的智慧.html"><span class="rel-t">提问的智慧</span><span class="rel-d">延伸：AI 向自己提问也要清楚</span></a>
-      <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">执行后分层验收；新增的「验证跟着倍率走」是同一把梯子</span></a>
-      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">同作者前后篇：那篇讲人为什么松手，这篇讲目标放大后靠什么接住</span></a>
+      <a href="图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">验证器侧增量见其 Verifier 节</span></a>
+      <a href="../03-agent/个人Agent操作系统.html"><span class="rel-t">个人Agent操作系统</span><span class="rel-d">本篇管目标写清，那条管整套配置怎么装配</span></a>
     </div>
-    <p style="font-size:14.5px;color:var(--ink-faint);margin-top:10px">另：<span style="color:var(--ink-faint)">个人Agent操作系统</span>（未建页）补「整套配置怎么装配」——它的简报模板多两处：最后一行「开始前问我最多五个问题」、「避免」里放你已经试过没成的方法（2026-12-07 新增关联）。</p>
   </section>
 
   <section id="s13" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>老金（金先森）开源项目 GoalPro：github.com/KimYx0207/GoalPro</li>
-      <li>原文：waytoagi 飞书 Wiki《老金开源 GoalPro，别让 AI 把目标越写越烂》</li>
-      <li>lencx《Agent 开发指南》(2026-07-28，waytoAGI 飞书)——Goal 三要素</li>
-      <li>老金《百万行背后 19 个坑》(2026-07)——长任务卡</li>
-      <li>CyrilXBT《如何打造能够自我纠错的 AI 循环》(2026-07)——三角色循环</li>
-      <li>AJ《100 个飞书 CLI 真实案例》@ 飞书 AI 绝活大会——五要素填空</li>
-      <li>AdiiX X 帖 (2026-09-14)——Astra 配置翻转；摘要见 reviewed(已审文章)/工具实操/2026-09-14-GPT6-Astra-AGENTSmd设置指南.md</li>
-      <li>Addy Osmani《你的目标有多大，决定了智能体能走多远》（X @addyosmani 长文，WaytoAGI 飞书 wiki UFVAwnsyBiNA8jkaTlzcOduEntb，2026-12-03 并入第 10 节）</li>
-      <li>Lauren Tan（@poteto）提示词，老金整理（2026-12-07）：四句话模板与 100 倍写法，2026-12-08 并入 §10.8</li>
-      <li>卡兹克《分享一个我最近玩上瘾的 Prompt，一句话把一切优化 100 倍》（公众号·数字生命卡兹克 2026-12-08；原理、三模型分工与两条边界，2026-12-08 补入 §10.8）</li>
+      <li>老金（金先森）开源项目 GoalPro：github.com/KimYx0207/GoalPro；原文：waytoagi 飞书 Wiki《老金开源GoalPro，别让AI把目标越写越烂》</li>
+      <li>lencx《Agent 开发指南》（2026-07-28，waytoAGI 飞书；Goal 三要素来源）</li>
+      <li>Addy Osmani《你的目标有多大，决定了智能体能走多远》（X @addyosmani 长文，WaytoAGI 飞书 wiki，2026-12-03 讲解并入第 10 节）</li>
+      <li>卡兹克《分享一个我最近玩上瘾的 Prompt，一句话把一切优化 100 倍》（公众号·数字生命卡兹克 2026-12-08；原理、三模型分工、通用模板与两条边界补入）</li>
+      <li>Lauren Tan（@poteto）提示词，老金整理（2026-12-07）：四句话模板与 100 倍写法；实证作弊码 2026-12-14 补（蒸馏 @poteto）</li>
+      <li>CyrilXBT《如何打造能够自我纠错的 AI 循环》（2026-07；运行时自纠错三角色）</li>
+      <li>AdiiX X 帖（2026-09-14；Astra 配置翻转印证：授权台账、删刹车三例）</li>
+      <li>AJ《100 个飞书 CLI 真实案例》@ 飞书 AI 绝活大会（五要素填空来源）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 目标契约与五个闸门</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/目标契约与五个闸门.md（2026-08-03 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/目标契约与五个闸门.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -415,20 +320,16 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">GoalPro 与契约</a></li>
+    <li><a href="#s2">Goal 三要素</a></li>
     <li><a href="#s3">五个闸门 ·核心</a></li>
     <li><a href="#s4">prompt-only 闸门</a></li>
     <li><a href="#s5">适用与不适用</a></li>
-    <li><a href="#s6">与奖励工程的分工</a></li>
-    <li><a href="#s7">五要素填空</a></li>
-    <li><a href="#s8">长任务卡模板</a></li>
-    <li><a href="#s9">运行时自纠错循环</a></li>
-    <li><a href="#s10">Astra 翻转印证</a></li>
-    <li><a href="#s11">桑老哥实操价值</a></li>
-    <li><a href="#n1">目标放大四台阶</a></li>
-    <li><a href="#n2">约束三分类与验证</a></li>
-    <li><a href="#n3">代码便宜承诺不便宜</a></li>
-    <li><a href="#n4">100 倍的具体写法</a></li>
+    <li><a href="#s6">五要素填空</a></li>
+    <li><a href="#s7">长任务卡</a></li>
+    <li><a href="#s8">运行时自纠错</a></li>
+    <li><a href="#s9">目标放大台阶</a></li>
+    <li><a href="#s10">100 倍写法</a></li>
+    <li><a href="#s11">桑老哥适用</a></li>
     <li><a href="#s12">关联词条</a></li>
     <li><a href="#s13">来源</a></li>
   </ul>

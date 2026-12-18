@@ -8,70 +8,44 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（冷静·可靠·结构性） ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-
-/* ---- 页面专属：判断路线布局（衬线金句 + SVG 路线图 + 打分卡） ---- */
-.heroq {
-  font-family:var(--font-head); font-size:clamp(20px,3.4vw,28px);
-  line-height:1.65; color:var(--ink); font-weight:700;
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-.heroq em { font-style:normal; color:var(--fam-deep); }
+/* ---- 页面专属：流程布局（题型卡+级联图+实测案例卡） ---- */
 
-/* 三种题型打分卡 */
-.qtype { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:768px) { .qtype { grid-template-columns:1fr 1fr 1fr; } }
-.qt {
-  background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam);
-  border-radius:var(--r-box); padding:14px 16px; box-shadow:var(--sh-1);
-}
-.qt .qt-en { font-size:14.5px; color:var(--ink-faint); font-weight:700; letter-spacing:.08em; }
-.qt h3 { margin:2px 0 6px; font-size:17px; color:var(--fam-deep); }
-.qt .qt-ret {
-  display:inline-block; margin-top:8px; padding:1px 9px; border-radius:999px;
-  background:var(--fam-soft); border:1px solid var(--fam-line);
-  color:var(--fam-deep); font-size:14.5px; font-weight:600;
-}
+/* 三种题型卡 */
+.type3 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:640px) { .type3 { grid-template-columns:1fr 1fr 1fr; } }
+.type3 .card h3 { margin-top:0; font-size:16px; color:var(--fam-deep); }
+.type3 .card .ret { font-size:14.5px; color:var(--ink-faint); border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; }
 
-/* 数字速览 */
-.statrow { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
-@media (min-width:760px) { .statrow { grid-template-columns:repeat(4,1fr); } }
-.stat {
-  background:var(--g0); border:1px solid var(--fam-line); border-radius:var(--r-el);
-  padding:10px 12px;
-}
-.stat .sv { font-size:21px; font-weight:700; color:var(--fam-deep); font-variant-numeric:tabular-nums; line-height:1.35; }
-.stat .sl { font-size:14.5px; color:var(--ink-soft); line-height:1.5; }
+/* 级联图配色（class→var） */
+.cascade svg { width:100%; height:auto; display:block; margin:14px 0; }
+.cs-box { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.4; }
+.cs-box2 { fill:var(--g0); stroke:var(--fam); stroke-width:1.1; }
+.cs-t { font-size:15px; font-weight:700; fill:var(--fam-deep); }
+.cs-s { font-size:13px; fill:var(--ink-soft); }
+.cs-arrow { stroke:var(--fam); stroke-width:1.8; fill:none; }
 
-/* 门控路线图 + 侧卡 */
-.gate-wrap { display:grid; grid-template-columns:1fr; gap:16px; margin:16px 0; align-items:center; }
-@media (min-width:900px) { .gate-wrap { grid-template-columns:1.7fr 1fr; } }
-.gate-wrap svg { width:100%; height:auto; }
-.lane { display:grid; gap:10px; }
-.lane .ln {
-  background:var(--g0); border:1px solid var(--line); border-left:4px solid var(--fam);
-  border-radius:var(--r-el); padding:10px 14px; font-size:15px;
-}
-.lane .ln b { color:var(--fam-deep); }
+/* 三档门控 */
+.gate3 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:640px) { .gate3 { grid-template-columns:1fr 1fr 1fr; } }
+.gate3 .g { border-radius:var(--r-el); padding:12px 14px; border:1px solid var(--line); background:var(--g0); }
+.gate3 .g .g-t { font-weight:700; color:var(--ink); }
+.gate3 .g .g-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; }
+.gate3 .g.hi { background:#f0fdf4; border-color:#bbf7d0; }
+.gate3 .g.mid { background:#fffbeb; border-color:#fde68a; }
+.gate3 .g.lo { background:var(--fam-soft); border-color:var(--fam-line); }
 
-/* 用法三招 */
-.moves { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:768px) { .moves { grid-template-columns:1fr 1fr 1fr; } }
-.move { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); padding:14px 16px; box-shadow:var(--sh-1); }
-.move .mv-no {
-  display:inline-block; width:26px; height:26px; line-height:26px; text-align:center;
-  border-radius:50%; background:var(--fam); color:#ffffff; font-weight:700; font-size:14.5px; margin-right:8px;
-}
-.move h3 { display:inline; font-size:16.5px; color:var(--ink); }
-.move p { font-size:15px; margin:8px 0 0; }
+/* 实测案例卡 */
+.run2 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media (min-width:768px) { .run2 { grid-template-columns:1fr 1fr; } }
+.run2 .card h3 { margin-top:0; font-size:16px; color:var(--fam-deep); }
+.run2 .stat { font-size:26px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
+.run2 .stat small { font-size:14px; font-weight:400; color:var(--ink-faint); display:block; }
 
-/* 四次失败案例 */
-.fail4 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
-@media (min-width:700px) { .fail4 { grid-template-columns:1fr 1fr; } }
-.fail4 .f { background:var(--g0); border:1px dashed var(--line); border-radius:var(--r-el); padding:10px 14px; font-size:15px; }
-.fail4 .f b { color:var(--ink); }
-
-/* 警示条（琥珀，与样张一致） */
+/* 警示条 */
 .warn {
   border-left:4px solid #d97706; background:#fffbeb;
   border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
@@ -79,19 +53,7 @@
 }
 .warn b { color:#92400e; }
 
-/* 玩法案例 chips */
-.chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
-.chip {
-  background:var(--fam-soft); border:1px solid var(--fam-line); color:var(--fam-deep);
-  border-radius:999px; padding:4px 13px; font-size:14.5px; line-height:1.6;
-}
-
-/* SVG 用色一律 class→var */
-.c-fam{fill:var(--fam);} .c-deep{fill:var(--fam-deep);} .c-soft{fill:var(--fam-soft);}
-.c-ink{fill:var(--g8);} .c-faint{fill:var(--g6);} .c-w{fill:#ffffff;} .c-line{fill:var(--fam-line);}
-.s-fam{stroke:var(--fam);} .s-line{stroke:var(--fam-line);} .s-deep{stroke:var(--fam-deep);} .s-dash{stroke:var(--g4);} .s-ink{stroke:var(--g6);}
-.nof{fill:none;}
-
+/* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -103,7 +65,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">System One判断模型</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -114,337 +76,220 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 判断题专用零件</p>
+    <p class="kicker">AI底层逻辑 · 判断模型类目（了解级）</p>
     <h1>System One判断模型</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
+      <span>首个模型 Jev</span>
       <span>建条 2026-09-19</span>
       <span>下次复核 2027-03-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举着牌子宣告判断结果，示意判断模型只交判断不写作文"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象高举牌子亮出判断结果，示意只做判断题不写作文：布尔概率、选项分布、置信度上牌"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <p class="heroq">只做判断题，不写作文——ChatGPT 给人写答案，<em>Jev 给程序做判断</em>。</p>
-    <p>平时让大模型干的事，一大半根本不需要它写作文：判断一条内容要不要进日报、判断客户要退款还是问物流、判断 Agent 下一步调哪个工具——全是判断题。System One 模型把「判断」这一个环节单独做成了模型类目。</p>
+    <blockquote>
+      只做判断题不写作文的模型——<strong>ChatGPT 给人写答案，Jev 给程序做判断。</strong>
+    </blockquote>
+    <p>平时让大模型干的事，一大半根本不需要它写作文：判断一条内容要不要进日报、判断客户要退款还是问物流、判断 Agent 下一步调哪个工具——全是判断题。以前为了这道判断题，得动用几十上百亿参数的大模型：等它慢吞吞吐两秒钟字、花几分钱、再写一堆防御逻辑从它吐出的废话里抠结果。TypeSafe（旧金山创业公司，2026-09-15 出隐身，<span class="num">4000</span> 万美元种子轮，创始人 Diogo Almeida 是 InstructGPT 论文作者之一）把这一环节单独做成了模型类目：<strong>System One 模型</strong>，名字取自卡尼曼《思考，快与慢》的快思考（System 1）；首个模型 Jev 取自提出杰文斯悖论的经济学家——<strong>判断成本降到一分钱以下，判断的用量会不降反升。</strong></p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>来龙去脉：一道判断题的浪费</h2>
-    <p>以前为了「这条留言在骂客服吗」这道判断题，得动用几十上百亿参数的大模型：等它慢吞吞吐两秒钟字、花几分钱、再写一堆防御逻辑从它吐出的废话里抠结果。</p>
-    <p><strong>TypeSafe</strong>（旧金山创业公司，2026-09-15 出隐身，4000 万美元种子轮，创始人 Diogo Almeida 是 InstructGPT 论文作者之一）把这一环节做成了独立模型类目：</p>
+    <h2>Why 层：为什么非要单独搞判断模型（橘AI，2026-09-24 并入）</h2>
     <ul>
-      <li><strong>类目名 System One</strong>：取自卡尼曼《思考，快与慢》的快思考（System 1）</li>
-      <li><strong>首模型 Jev</strong>：取自提出杰文斯悖论的经济学家——判断成本降到一分钱以下，判断的用量会不降反升</li>
+      <li><strong>能力的巅峰，信任的谷底</strong>：AI 能解没人解过的数学题，企业却只许客服机器人让用户翻文档、不敢让它做决定。因为软件不能自己决策，人就得一直在循环里纠偏；不敢担结果的责任 → 只能给建议让用户自己选 → 按结果收费无从谈起。<strong>最大价值来自决策，不是执行和提效</strong></li>
+      <li><strong>根因：RLHF 把人放进了循环</strong>。训练目标是人的满意，要人满意就得有人在场——为取悦屏幕前的人而生的模型，永远到不了完全自动化</li>
+      <li><strong>谄媚与幻觉同根</strong>（机制详见 <a href="../01-ai/AI确认偏误.html">AI确认偏误</a>）：谄媚是挑最让人满意的回答；幻觉是同一个病的另一面——奖励模型里犹豫太容易被看出来、一看出来就挨罚，模型学会丢掉犹豫装自信。Jev 让模型以置信度数字返回、不知道分数就低，装自信没有奖励，这类幻觉失去生存土壤</li>
+      <li><strong>三条路（后训练各自的北极星）</strong>：RLHF 优化人类偏好 / RLVR 优化纯粹正确（对错可验证）/ Jev 押第三条：<strong>校准的决策</strong>。主流模型 RLHF+RLVR 混训——agentic 变强的同时开始不听话，两个奖励方向左右摇摆，这就是自动化卡壳的机制；CEO 定性："RLHF 是一段奇怪的弯路"</li>
+      <li><strong>苦涩教训反转</strong>：Sutton"算法胜过算力"在游戏成立、现实不成立——<strong>数据比算力重要，选对任务比做数据更重要</strong></li>
+      <li><strong>软件行业窘境佐证</strong>：SaaS 2019 至今没变，只是旁边挂了聊天机器人；软件没有更聪明，只是写起来更便宜了——vibe coding 改变的是写的过程，没改变软件的结果（量变非质变）</li>
+      <li><strong>同批佐证·下棋实验</strong>：wondertwins/jev-benchmark 裸 FEN 喂棋局，结果接近随机甚至低于随机基线——Jev 得自己算哪些棋子能走/哪步吃子/国王是否暴露，基础事实算错，选择就没了依据；先让代码把合法走法/吃子/危险关系算好再交给 Jev，表现明显改善，但仍只是初学者到入门俱乐部水平、弱于深度 1 的 Stockfish。重点不是棋力，是<strong>先把可计算的事实准备好，判断才有用</strong></li>
     </ul>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>Why 层：为什么非要单独搞判断模型</h2>
-    <p>来源：橘AI 记 Jev CEO 发布前演讲（2026-09-24 并入，原文 youtube.com/watch?v=cJ0EOzey--o）。推理链是：<strong>现状悖论 → 根因在训练范式 → 第三条路</strong>。</p>
-
-    <h3>能力的巅峰，信任的谷底</h3>
-    <p>AI 能解没人解过的数学题，企业却只许客服机器人让用户翻文档、不敢让它做决定。因为软件不能自己决策，人就得一直在循环里纠偏；不敢担结果的责任 → 只能给建议让用户自己选 → 按结果收费无从谈起。<strong>最大价值来自决策，不是执行和提效。</strong></p>
-
-    <h3>根因：RLHF 把人放进了循环</h3>
-    <p>训练目标是人的满意，要人满意就得有人在场——<strong>为取悦屏幕前的人而生的模型，永远到不了完全自动化。</strong></p>
-    <p>谄媚与幻觉同根（机制见 <a href="../01-ai/AI确认偏误.html">AI确认偏误</a>）：谄媚是挑最让人满意的回答（放屁音效也能夸出"奇怪的氛围感"）；幻觉是同一个病的另一面——奖励模型里犹豫太容易被看出来、一看出来就挨罚，模型就学会丢掉犹豫装自信。<strong>幻觉是优化人类偏好内生的结果</strong>。而 Jev 让模型以置信度数字返回、不知道分数就低，装自信没有奖励，这类幻觉失去生存土壤。</p>
-
-    <h3>三条路：后训练各自的北极星</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>路线</th><th>优化什么</th><th>后果</th></tr></thead>
-      <tbody>
-        <tr><td>RLHF</td><td>人类偏好</td><td>讨人喜欢，但校准变差</td></tr>
-        <tr><td>RLVR</td><td>纯粹正确（对错可验证）</td><td>数学/代码变强，别的管不了</td></tr>
-        <tr><td><strong>Jev</strong></td><td><strong>校准的决策</strong></td><td>押的是第三条路</td></tr>
-      </tbody>
-    </table></div>
-    <p>主流模型是 RLHF + RLVR 混训——agentic 变强的同时开始不听话，两个奖励方向左右摇摆，<strong>这就是自动化卡壳的机制</strong>。CEO 定性："RLHF 是一段奇怪的弯路。"</p>
-
-    <h3>三个佐证</h3>
-    <ul>
-      <li><strong>苦涩教训反转</strong>：Sutton"算法胜过算力"在游戏成立、现实不成立——<strong>数据比算力重要，选对任务比做数据更重要</strong></li>
-      <li><strong>软件行业窘境</strong>：SaaS 2019 至今没变，只是旁边挂了聊天机器人；软件没有更聪明，只是写起来更便宜了。vibe coding 改变的是写的过程，没改变软件的结果（量变非质变）</li>
-      <li><strong>下棋实验</strong>：wondertwins/jev-benchmark 裸 FEN 喂棋局，结果接近随机甚至低于随机基线——Jev 得自己算哪些棋子能走、哪步吃子、国王是否暴露，基础事实算错，选择就没了依据。先让代码把合法走法/吃子/危险关系算好再交给 Jev，表现明显改善，但仍只到初学者水平、弱于深度 1 的 Stockfish。重点不是棋力，是<strong>先把可计算的事实准备好，判断才有用</strong>——与弱项清单"数数算数归代码"互证</li>
-    </ul>
+    <h2>三种题型</h2>
+    <div class="type3">
+      <div class="card"><h3>Noul 判断题</h3><p>是/否（这条留言在骂客服吗？）</p><p class="ret">返回：布尔概率（如 <span class="num">0.94</span>）</p></div>
+      <div class="card"><h3>Choice 选择题</h3><p>选项定死的单选（工单归哪类？上限 <span class="num">255</span> 项）</p><p class="ret">返回：所选项 + 完整分布 + 置信度</p></div>
+      <div class="card"><h3>Score 打分题</h3><p>在你描述的等级尺上定位（怒气值 1-5）</p><p class="ret">返回：分数 + 分布 + 置信度</p></div>
+    </div>
+    <p>杀手锏：<strong>读一遍材料并行答题</strong>——同一状态可挂十几道题，几百毫秒一起交卷，加题几乎不加延迟只加便宜 token。价格：百万输入 token 约 <span class="num">4.2</span> 美分，输出免费（因为它几乎没有输出）。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>三种题型（打分卡）</h2>
-    <div class="qtype">
-      <div class="qt">
-        <span class="qt-en">Noul</span>
-        <h3>判断题</h3>
-        <p>是/否。如「这条留言在骂客服吗？」</p>
-        <span class="qt-ret">返回：布尔概率（如 0.94）</span>
-      </div>
-      <div class="qt">
-        <span class="qt-en">Choice</span>
-        <h3>选择题</h3>
-        <p>选项定死的单选。如「工单归哪类？」上限 255 项</p>
-        <span class="qt-ret">返回：所选项＋完整分布＋置信度</span>
-      </div>
-      <div class="qt">
-        <span class="qt-en">Score</span>
-        <h3>打分题</h3>
-        <p>在你描述的等级尺上定位。如「怒气值 1-5」</p>
-        <span class="qt-ret">返回：分数＋分布＋置信度</span>
-      </div>
-    </div>
-    <p><strong>杀手锏：读一遍材料并行答题</strong>——同一状态可挂十几道题，几百毫秒一起交卷，加题几乎不加延迟只加便宜 token。</p>
-    <div class="statrow">
-      <div class="stat"><div class="sv num">70-500ms</div><div class="sl">延迟（大模型同类判断 3-329 秒）</div></div>
-      <div class="stat"><div class="sv num">4.2 美分</div><div class="sl">百万输入 token；输出免费（几乎没有输出）</div></div>
-      <div class="stat"><div class="sv num">12 倍便宜</div><div class="sl">官方案例 13 题并答 vs 13 次顺序调用（还快 10 倍）</div></div>
-      <div class="stat"><div class="sv num">约 32K</div><div class="sl">上下文上限（实测补充）</div></div>
-    </div>
-  </section>
-
-  <section id="s5" class="reveal">
-    <h2>为什么快、为什么敢信</h2>
-    <div class="gate-wrap">
-      <svg viewBox="0 0 680 268" role="img" aria-label="置信度三档门控路线图：材料交给打分模型，按置信度分流为自动放行、转人工确认、不动作三条路">
-        <defs>
-          <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="c-fam"/>
-          </marker>
-        </defs>
-        <rect x="8" y="104" width="120" height="58" rx="10" class="c-soft" stroke-width="1.6"/>
-        <rect x="8" y="104" width="120" height="58" rx="10" class="nof s-fam" stroke-width="1.6"/>
-        <text x="68" y="128" text-anchor="middle" font-size="15" font-weight="700" class="c-deep">读一遍材料</text>
-        <text x="68" y="150" text-anchor="middle" font-size="13" class="c-faint">状态只发一次</text>
-
-        <line x1="128" y1="133" x2="196" y2="133" class="nof s-fam" stroke-width="2" marker-end="url(#ar1)"/>
-
-        <rect x="198" y="96" width="150" height="74" rx="10" class="c-fam"/>
-        <text x="273" y="124" text-anchor="middle" font-size="16" font-weight="700" class="c-w">打分不生成</text>
-        <text x="273" y="148" text-anchor="middle" font-size="13" class="c-w">一次读出概率分布</text>
-
-        <line x1="348" y1="120" x2="414" y2="52" class="nof s-fam" stroke-width="2" marker-end="url(#ar1)"/>
-        <line x1="348" y1="133" x2="414" y2="133" class="nof s-fam" stroke-width="2" marker-end="url(#ar1)"/>
-        <line x1="348" y1="146" x2="414" y2="214" class="nof s-fam" stroke-width="2" marker-end="url(#ar1)"/>
-
-        <rect x="416" y="20" width="248" height="58" rx="10" class="c-fam"/>
-        <text x="540" y="44" text-anchor="middle" font-size="15.5" font-weight="700" class="c-w">高置信 → 自动放行</text>
-        <text x="540" y="66" text-anchor="middle" font-size="13" class="c-w">实测 ≥90% 档 255 判断全对</text>
-
-        <rect x="416" y="104" width="248" height="58" rx="10" class="c-line"/>
-        <text x="540" y="128" text-anchor="middle" font-size="15.5" font-weight="700" class="c-deep">中置信 → 转人工确认</text>
-        <text x="540" y="150" text-anchor="middle" font-size="13" class="c-ink">80% 放行线放掉 89% 请求只错 1 个</text>
-
-        <rect x="416" y="188" width="248" height="58" rx="10" class="nof" stroke-width="1.6"/>
-        <rect x="416" y="188" width="248" height="58" rx="10" class="nof s-ink" stroke-width="1.6"/>
-        <text x="540" y="212" text-anchor="middle" font-size="15.5" font-weight="700" class="c-ink">低置信 → 不动作</text>
-        <text x="540" y="234" text-anchor="middle" font-size="13" class="c-faint">影子测试：模糊 rm -rf 得 0.33 转问人</text>
-
-        <text x="340" y="262" text-anchor="middle" font-size="13" class="c-faint">阈值写在代码里，归人定、可修改——红黄绿灯的模型版</text>
-      </svg>
-      <div class="lane">
-        <div class="ln"><b>快</b>：不逐字生成（无自回归），输出层直接算概率分布——结构上吐不出格式外的值（「0% 类型错误率」是结构保证不是统计保证）</div>
-        <div class="ln"><b>敢信</b>：RLCD（强化学习校准决策）训练出校准的概率——说 80% 把握，一百次里真对八十次左右，模型自带仪表盘</div>
-        <div class="ln"><b>门控</b>：高自动放行 / 中转人工 / 低不动作——任何 AI 流程都能抄这个思路</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="s6" class="reveal">
-    <h2>用法三招</h2>
-    <div class="moves">
-      <div class="move"><span class="mv-no">1</span><h3>投机扇出</h3><p>状态只发一次，问题全并行问（连「可能用不上」的也一起问）。别一次次顺序调用。</p></div>
-      <div class="move"><span class="mv-no">2</span><h3>组合评分</h3><p>别问「优先级多高」这种大问题，拆成几个 Score 在代码里加权（如严重度 0.6 / 愤怒度 0.3 / 报告质量 0.1）。排名不合意改系数即可，不用重写提示词。</p></div>
-      <div class="move"><span class="mv-no">3</span><h3>意图路由</h3><p>查订单走数据库不碰 LLM，产品咨询才叫大模型，投诉按「需要多少思考」分流转人工——贵的资源只为需要的请求开机。</p></div>
-    </div>
-  </section>
-
-  <section id="s7" class="reveal">
-    <h2>短板红线（官方自曝 jaggedness 页）</h2>
+    <h2>为什么快，为什么敢信</h2>
     <ul>
-      <li><strong>数数、精确算数、日期先后全不行</strong>——留给代码（数「列表里几个是水果」＝每项一个 Noul 再求和）</li>
+      <li><strong>快</strong>：不逐字生成（无自回归），输出层直接算概率分布——结构上吐不出格式外的值（"0% 类型错误率"是<strong>结构保证</strong>不是统计保证）。延迟 <span class="num">70</span>–<span class="num">500</span>ms，对比大模型同类判断任务 <span class="num">3</span>–<span class="num">329</span> 秒</li>
+      <li><strong>敢信</strong>：RLCD（强化学习校准决策）训练出<strong>校准的概率</strong>——说 80% 把握，一百次里真对八十次左右。于是程序里能写置信度三档门控（=红黄绿灯的模型版，模型自带仪表盘）：</li>
+    </ul>
+    <div class="gate3">
+      <div class="g hi"><p class="g-t">高 → 自动放行</p><p class="g-d">分数够高，程序直接走</p></div>
+      <div class="g mid"><p class="g-t">中 → 转人工确认</p><p class="g-d">拿不准的交给人过目</p></div>
+      <div class="g lo"><p class="g-t">低 → 不动作</p><p class="g-d">宁可不做，不瞎做</p></div>
+    </div>
+    <h3>用法三招</h3>
+    <ol>
+      <li><strong>投机扇出</strong>：状态只发一次，问题全并行问（连"可能用不上"的也一起问）；官方案例 13 题并答比 13 次顺序调用便宜 <span class="num">12</span> 倍快 <span class="num">10</span> 倍</li>
+      <li><strong>组合评分</strong>：别问"优先级多高"这种大问题，拆成几个 Score 在代码里加权（如严重度 <span class="num">0.6</span>/愤怒度 <span class="num">0.3</span>/报告质量 <span class="num">0.1</span>）；排名不合意改系数即可，不用重写提示词</li>
+      <li><strong>意图路由</strong>：查订单走数据库不碰 LLM，产品咨询才叫大模型，投诉按"需要多少思考"分流转人工——贵的资源只为需要的请求开机</li>
+    </ol>
+    <h3>短板红线（官方自曝 jaggedness 页）</h3>
+    <ul>
+      <li>数数、精确算数、日期先后全不行——留给代码（数"列表里几个是水果"= 每项一个 Noul 再求和）</li>
       <li>中文比英文弱，上线前先小样本测试</li>
-      <li><strong>提示词注入仍有效</strong>——退款/资金/删库类高危动作，硬代码权限拦截该留还得留（＝「分析可全自动，花钱不行」金律）</li>
+      <li>提示词注入仍有效——退款/资金/删库类高危动作，硬代码权限拦截该留还得留（=「分析可全自动，花钱不行」金律）</li>
       <li>状态塞无关内容准确率就掉——判断模型也要做上下文卫生</li>
-      <li>写题诀窍：<strong>描述情境，不描述程度</strong>（「功能损坏但有变通方案」有用，「中等严重」没用）</li>
+      <li>写题诀窍：<strong>描述情境，不描述程度</strong>（"功能损坏但有变通方案"有用，"中等严重"没用）</li>
     </ul>
   </section>
 
-  <section id="s8" class="reveal">
-    <h2>生态位：军师＋传令兵</h2>
-    <p>大模型坐军师（拆解复杂任务/生成核心代码创意），判断模型当前线传令兵（工具分拣/条件路由/合规拦截）——一次用户操作背后可以是几十次隐形小判断，完全不显示 AI 界面。</p>
-    <p>LangChain 的 AutoMode 中间件已把「工具执行前先分级」做成现成零件（只读/可逆/不可逆，低置信度转问人）＝权限金律产品化；早期影子测试里一条模糊 <code>rm -rf</code> 拿到 0.33 低置信度，代码自动转问人而非瞎执行。</p>
-  </section>
-
-  <section id="s17" class="reveal">
-    <h2>工程化补充：四桶分步 + 级联</h2>
-    <p>来源：Mr. Buzzoni《如何用 Jev Engineering 和 Kimi K3 削减 90% 的智能体账单》（X @Mr_Buzzoni，2026-09-29，2026-11-09 并入）。这篇是「怎么把 Jev 放进 agent 流水线」的工程版；读它时记住下一节「实测下半场」的边界——省不省钱取决于计费方式。</p>
-
+  <section id="s5" class="reveal">
+    <h2>生态位与级联：代码 → Jev → 大模型 → 你（Mr. Buzzoni，2026-11-09 并入）</h2>
+    <p>大模型坐军师（拆解复杂任务/生成核心代码创意），判断模型当前线传令兵（工具分拣/条件路由/合规拦截）——一次用户操作背后可以是几十次隐形小判断，完全不显示 AI 界面。LangChain 的 AutoMode 中间件已把"工具执行前先分级"做成现成零件（只读/可逆/不可逆，低置信度转问人）= 权限金律产品化；早期影子测试里一条模糊 <code>rm -rf</code> 拿到 <span class="num">0.33</span> 低置信度，代码自动转问人而非瞎执行。</p>
     <h3>四桶分步：先给 agent 每一步归类</h3>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>该步骤</th><th>归到</th><th>例子</th></tr></thead>
       <tbody>
-        <tr><td>必须创造文本/代码/计划</td><td>LLM</td><td>草稿、修复、摘要、给人看的理由</td></tr>
-        <tr><td>遵循精确规则</td><td>代码</td><td>重试上限、预算、白名单、日期计算、计数</td></tr>
-        <tr><td>从你预设的答案里挑</td><td>Jev</td><td>路由、排序、保留或丢弃、安全与否、完成与否</td></tr>
-        <tr><td>不可逆</td><td>你</td><td>发送、付款、发布、删除、改权限</td></tr>
+        <tr><td>必须创造文本/代码/计划</td><td><strong>LLM</strong></td><td>草稿、修复、摘要、给人看的理由</td></tr>
+        <tr><td>遵循精确规则</td><td><strong>代码</strong></td><td>重试上限、预算、白名单、日期计算、计数</td></tr>
+        <tr><td>从你预设的答案里挑</td><td><strong>Jev</strong></td><td>路由、排序、保留或丢弃、安全与否、完成与否</td></tr>
+        <tr><td>不可逆</td><td><strong>你</strong></td><td>发送、付款、发布、删除、改权限</td></tr>
       </tbody>
     </table></div>
-    <p>作者说「第三个桶总比预期大」——那就是省钱的地方；其余保持原样。</p>
-
-    <h3>级联：代码 → Jev → Kimi K3 → 你</h3>
-    <p>停在第一个确定的层级。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>层</th><th>管什么</th><th>速度</th><th>成本</th></tr></thead>
-      <tbody>
-        <tr><td>代码</td><td>精确规则</td><td>即时</td><td>免费</td></tr>
-        <tr><td>Jev</td><td>高于阈值的有界判断</td><td>约 100ms</td><td>$0.042/百万输入 token</td></tr>
-        <tr><td>Kimi K3</td><td>低于阈值、或需要书面理由</td><td>秒级</td><td>$3 输入 / $15 输出 每百万</td></tr>
-        <tr><td>你</td><td>不可逆、两个模型都不确定</td><td>随时看</td><td>你的时间</td></tr>
-      </tbody>
-    </table></div>
+    <p>作者说"第三个桶总比预期大"——那就是省钱的地方；其余保持原样。</p>
+    <h3>级联：停在第一个确定的层级</h3>
+    <div class="cascade">
+      <svg viewBox="0 0 680 316" role="img" aria-label="级联图：代码先判，Jev 判有界判断，Kimi K3 判需要理由的，人管不可逆，停在第一个确定的层级">
+        <rect x="90" y="10" width="500" height="52" rx="10" class="cs-box"/>
+        <text x="110" y="32" class="cs-t">代码</text>
+        <text x="110" y="52" class="cs-s">精确规则 · 即时 · 免费</text>
+        <path d="M340 62 V88" class="cs-arrow"/>
+        <rect x="90" y="90" width="500" height="52" rx="10" class="cs-box"/>
+        <text x="110" y="112" class="cs-t">Jev</text>
+        <text x="110" y="132" class="cs-s">高于阈值的有界判断 · 约 100ms · $0.042/百万输入 token</text>
+        <path d="M340 142 V168" class="cs-arrow"/>
+        <rect x="90" y="170" width="500" height="52" rx="10" class="cs-box"/>
+        <text x="110" y="192" class="cs-t">Kimi K3</text>
+        <text x="110" y="212" class="cs-s">低于阈值、或需要书面理由 · 秒级 · $3 输入 / $15 输出 每百万</text>
+        <path d="M340 222 V248" class="cs-arrow"/>
+        <rect x="90" y="250" width="500" height="52" rx="10" class="cs-box2"/>
+        <text x="110" y="272" class="cs-t">你</text>
+        <text x="110" y="292" class="cs-s">不可逆、两个模型都不确定 · 随时看 · 你的时间</text>
+        <text x="620" y="150" text-anchor="middle" class="cs-s" transform="rotate(90 620 150)">停在第一个确定的层级</text>
+      </svg>
+    </div>
     <p>Kimi K3 适合接升级：升级常要整段对话历史，1M 上下文同价；能读截图和扫描 PDF；权重开放可自托管。</p>
-
     <h3>问题写法（补库里没有的几条）</h3>
     <ul>
-      <li>一个问题只问一个判断（「紧急且来自付费客户」= 两个问题，拆开、在代码里合并）</li>
-      <li>每个等级要独立成立（「比上一级更差」对模型无意义）</li>
+      <li>一个问题只问一个判断（"紧急且来自付费客户"= 两个问题，拆开、在代码里合并）</li>
+      <li>每个等级要独立成立（"比上一级更差"对模型无意义）</li>
       <li>每个 Choice 都加 <code>other</code>/<code>none</code> 出口，给不确定性一个去处</li>
       <li>指向确切字段（如 <code>order.charges</code>），别让模型猜</li>
       <li>先过滤再发：无关 state 堆越多越不准</li>
       <li>提取要转成选择：它不能生成 schema 外的值，给它候选列表让它选</li>
     </ul>
+    <div class="run2">
+      <div class="card"><h3>一次真实运行（作者自报，非稳定基准）</h3><p class="stat">16 秒 · 96/100<small>100 封邮件（半真半诈）整条流水线，约 $0.07</small></p><p>Jev <span class="num">1.42</span> 秒判完、约 $0.003；置信度低于 95% 的 <span class="num">31</span> 封转 Kimi K3、约 $0.068。</p></div>
+      <div class="card"><h3>省 90% 的边界</h3><p class="stat">按 token 计费 + 调用量大<small>两个前提缺一不可</small></p><p>订阅制（Codex/CLI Agent 月费已含判断）里加 Jev 反而多花钱——本词条实测下半场已证伪。API 细节为 2026-09 时点：<code>POST https://api.typesafe.ai/v1/systemone</code>，固定 <code>jev-1.13.0</code>，纯文本，state+问题约 64K、state+单题约 32K，速率约 1200 次/秒。</p></div>
+    </div>
+  </section>
 
-    <h3>一次真实运行（作者自报，非稳定基准）</h3>
-    <p>100 封邮件（半真半诈）：Jev <span class="num">1.42</span> 秒判完、约 <span class="num">$0.003</span>；置信度低于 95% 的 <span class="num">31</span> 封转 Kimi K3、约 <span class="num">$0.068</span>；整条流水线 <span class="num">16</span> 秒、<span class="num">96/100</span> 正确、约 <span class="num">$0.07</span>。</p>
+  <section id="s6" class="reveal">
+    <h2>实测下半场：剔掉虚火之后的真实账（huangserva，2026-09-20 并入）</h2>
+    <p>发布不到一周，huangserva 亲自跑了四败两成，比概念更值钱的是这层数据：</p>
+    <p><strong>硬参数补充</strong>：上下文上限约 <span class="num">32K</span> token（要准就得给它看内容，给它看内容就超上限）；不想排队可走 OpenRouter 直调 <code>typesafe/jev</code>；官方自建基准准确率约 <span class="num">68%</span>（接近中等大模型）。</p>
+    <div class="warn"><b>"便宜 40-400 倍"的边界（最重要修正）：</b>只对前沿大模型成立。300 判断对照实验里，Jev 94.7% 对 Qwen Flash 93.0%，各花 0.003 美元——对便宜大模型无成本优势。谁拿"便宜"当选它的理由，谁就选错了。它真正多出来的只有两样：<b>时间稳定</b>（国内实测约 0.7 秒、最慢 1.5 秒，Qwen Flash 中位数相当但最慢 32 秒——赢在"无长尾"不是快）+ <b>可分流的校准把握度</b>（≥90% 档 255 判断全对；80% 放行线放掉 89% 请求只错 1 个）。</div>
+    <h3>四次自用全失败，三条根因</h3>
+    <ol>
+      <li>CLI Agent 压缩插件——为塞 32K 先砍内容，Jev 只见工具名不见内容 = 无脑删</li>
+      <li>Codex 模型路由——反而多花 <span class="num">59</span>-<span class="num">184%</span>、每步多等 <span class="num">1</span>-<span class="num">2</span> 秒（代理把请求变重 <span class="num">2.5</span> 倍还丢缓存）</li>
+      <li>自稿挑 AI 味——<span class="num">62</span> 句误报 <span class="num">22</span> 句；<span class="num">40</span> 个大视频删除判断——判 <span class="num">0</span> 个，纯规则能判 <span class="num">7</span> 个</li>
+    </ol>
+    <p>根因都不在模型：<strong>看不到内容 / 订阅制杀死经济学（Codex/CC 判断已含在月费里边际成本为零）/ 只会判断不会干活</strong>。<span class="num">217</span> 个生态项目审计：今天真能用的 <span class="num">15</span> 个里 <span class="num">14</span> 个是 LangChain/pydantic-ai 等框架接口层，唯一应用是 browser-use 的 jev-ultrafast（机票搜索 <span class="num">9.5</span> 秒→<span class="num">7.1</span> 秒）。</p>
+    <p><strong>三步落地法（huangserva 版）</strong>：列出业务里"LLM 只返回一个选项"的调用（没有就别追）→ 挑一个用真实历史数据盲测，重点盯 <span class="num">70%</span>-<span class="num">90%</span> 档的真实正确率 → 在大模型前加 Jev 闸门，90% 阈值起步看数据下调。结论一句话：<strong>想拿它给自己提效，走不通；把它当零件做进产品，才有可能。</strong></p>
+    <h3>部署方法论（Akshay 篇增量）</h3>
+    <p>7 步安全上线：选边界清晰的低风险决策 → 先定 rubric → 采集含模糊/对抗样本 → 影子模式并行 → 画准确度-置信度曲线按数据定阈值 → 先自动化最安全分支 → 固定模型版本/问题/标准/阈值可重放。Agent 里第三种放法"验证与监督"（测试过没？是否重复空转？输出合规吗？）。幻觉要精确说：<strong>schema 错误 0% ≠ 决策正确 100%</strong>——它不会答选项外的答案，但会自信地选错合法选项（TypeSafe CEO 自己承认），合规错误仍会退错款。</p>
+  </section>
 
-    <div class="warn"><b>边界（与下一节实测下半场对齐）：</b>「省 90%」依赖<strong>按 token 计费 + 调用量大</strong>；订阅制（Codex/CLI Agent 月费已含判断）里加 Jev 反而多花钱——本词条实测下半场已证伪。API 细节为 2026-09 时点：<code>POST https://api.typesafe.ai/v1/systemone</code>，固定 <code>jev-1.13.0</code>，纯文本，state+问题约 64K、state+单题约 32K，速率约 1200 次/秒。</div>
+  <section id="s7" class="reveal">
+    <h2>打分机制拆解：快 200 倍的原理（CY + Avi Chawla，2026-09-21 并入）</h2>
+    <ul>
+      <li><strong>改考卷不写作文</strong>：普通调用是自回归逐 token"写"答案；Jev 是预填充后一次读出所有候选的 logits，打分归一化直接交卷。警惕冒牌货——"让模型吐 JSON"（结构化输出）看着像选择题，其实仍逐字生成，一点没省。<strong>判断一个产品是否真用上决策模型：看它是生成答案，还是打分选择</strong>（快的原理=跳过 decode 直接读概率，接 <a href="../01-ai/推理两段式（Prefill%20与%20Decode）.html">推理两段式（Prefill 与 Decode）</a>）</li>
+      <li><strong>分数强弱本身是信号</strong>：两张工单都判给计费，<span class="num">91%</span> 遥遥领先 vs <span class="num">46%</span> 几乎打平——margin（差距）大小决定自动处理还是转人工，阈值写在代码里归人定改（=置信度门控的机制底座）</li>
+      <li><strong>confidence ≠ 正确率</strong>：confidence 由分布集中度算出，分布集中也可能全错，不能当本次回答的正确率用；0.91 只是押注比例，拿带标签的真实结果回头对账才是校准</li>
+      <li><strong>本地可复现</strong>：Jev 闭源，但打分推理路径开源就能复现（SGLang /v1/score 接口 + Qwen/DeepSeek 实测）——护城河不在打分技术，在 RLCD 校准训练</li>
+    </ul>
+    <h3>应用篇快照（四篇应用文增量，2026-09-22 并入）</h3>
+    <ul>
+      <li><strong>AI 交警定位</strong>：Jev 是路口交警——只分诊不开车（决定谁走哪条道），开车（生成内容）仍是大模型的事。腾讯版比喻："Jev 是拿手柄的玩家，代码是游戏本身"</li>
+      <li><strong>判断成本塌了 = 一切案例成立的原因</strong>：<span class="num">70</span>-<span class="num">500</span>ms、每百万输入 token 约 <span class="num">4.2</span> 美分（百万次判断约 $42）——以前舍不得做的小判断，现在塞得起了。三个适用信号：反复调用/能减少串行步骤/程序需要识别"犹豫"</li>
+      <li><strong>用好三条</strong>：① 一次并行问三样（"可能用不上"的也一起问）② 阈值自己定（90% 放行/60% 转人是策略不是参数，归人调）③ 权限决策留在代码（它说"该退款"，钱不出它手——判断模型的判断 ≠ 执行权）</li>
+      <li><strong>弱项照旧翻车</strong>：算术/计数/日期/字面措辞/对抗性状态——比特币信号案例翻车即栽在字面措辞</li>
+      <li><strong>实战样本</strong>：<span class="num">1700</span> 封邮件 <span class="num">18</span> 美分分拣完；设计公司询盘打分，销售先跟 <span class="num">98</span> 分的那封；<strong><span class="num">182</span> 个 skill 选 1 个，错选率 <span class="num">16.8%</span>→<span class="num">7.3%</span></strong>（先便宜粗筛再精读，与桑老哥 skill 精简同构，挂 <a href="../04-skill/Skills（技能文件）.html">Skills（技能文件）</a>）；CLI Agent 上下文逐条压缩（判断模型当清洁工，挂 <a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a>）</li>
+    </ul>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>桑老哥适用</h2>
+    <ul>
+      <li><del>视频工厂流水线里所有"要不要/是哪类/打几分"环节，现在有几分钱级的零件可换</del>（2026-09-20 实测纠偏：咱用 Codex/CLI Agent 是订阅制，判断已含在月费里边际成本为零，外加 Jev 反而多花钱——"零件"只在按 token 计费、调用量大的自建产品里成立）</li>
+      <li>仍然成立的方向：把它当零件做进<strong>自己的产品</strong>（如视频工厂对外服务、选品工具），走 OpenRouter 免排队；自用提效路线已被四次实测证伪</li>
+      <li>值得借鉴的是<strong>思路不是模型</strong>：置信度三档门控（高自动/中转人/低不动）在任何 AI 流程里都能用便宜大模型自己实现；"列出业务里 LLM 只返回一个选项的调用"这个清单动作，今天就能做</li>
+      <li>定位：<strong>了解级</strong>——知道是啥、用时能认出即可（无按 token 计费的大调量场景，真到自建产品那天再回来翻这页）</li>
+    </ul>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>实测下半场：剔掉虚火之后的真实账</h2>
-    <p>发布不到一周，huangserva 亲自跑了四败两成，比概念更值钱的是这层数据（2026-09-20 并入）。</p>
-    <p><strong>「便宜 40-400 倍」的边界（最重要修正）</strong>：只对前沿大模型成立。300 判断对照实验里，Jev 94.7% 对 Qwen Flash 93.0%，各花 0.003 美元——对便宜大模型<strong>无成本优势</strong>。它真正多出来的只有两样：时间稳定（国内实测约 0.7 秒、最慢 1.5 秒，Qwen Flash 中位数相当但最慢 32 秒——赢在「无长尾」不是快）＋可分流的校准把握度。</p>
-    <div class="fail4">
-      <div class="f"><b>失败一：CLI Agent 压缩插件</b>——为塞 32K 先砍内容，Jev 只见工具名不见内容＝无脑删</div>
-      <div class="f"><b>失败二：Codex 模型路由</b>——反而多花 59-184%、每步多等 1-2 秒（代理把请求变重 2.5 倍还丢缓存）</div>
-      <div class="f"><b>失败三：自稿挑 AI 味</b>——62 句误报 22 句</div>
-      <div class="f"><b>失败四：40 个大视频删除判断</b>——判 0 个，纯规则能判 7 个</div>
-    </div>
-    <p>根因都不在模型：<strong>看不到内容 / 订阅制杀死经济学（Codex/CC 判断已含在月费里边际成本为零）/ 只会判断不会干活</strong>。217 个生态项目审计：今天真能用的 15 个里 14 个是 LangChain/pydantic-ai 等框架接口层，唯一应用是 browser-use 的 jev-ultrafast（机票搜索 9.5 秒→7.1 秒）。</p>
-    <p><strong>三步落地法（huangserva 版）</strong>：列出业务里「LLM 只返回一个选项」的调用（没有就别追）→ 挑一个用真实历史数据盲测，重点盯 70%-90% 档的真实正确率 → 在大模型前加 Jev 闸门，90% 阈值起步看数据下调。</p>
-    <div class="warn"><b>结论一句话：</b>想拿它给自己提效，走不通；把它当零件做进产品，才有可能。</div>
+    <h2>前提与局限</h2>
+    <ul>
+      <li>发布仅 4 天（2026-09-15），社区案例全是早期 demo，<strong>演示≠生产力</strong>（同 <a href="../05-video/AI视频白模预演.html">AI视频白模预演</a> 的成本清醒；217 项目审计里今天真能用的仅 15 个）</li>
+      <li>快 200 倍便宜 400 倍是厂商工作流自评上限且<strong>只对前沿模型成立</strong>，对便宜大模型无优势（94.7% vs 93.0%、花费打平）；实际按"每解决一个任务的成本"算综合账</li>
+      <li>"永不幻觉"要精确理解：不会答选项外的答案 ≠ 不会选错（CEO 承认），schema 零错误不保证判断正确</li>
+      <li>完全闭源只有云 API；仅文本不支持图像音视频；上下文仅约 32K；数数算数日期归代码，无法提取未知值（先找候选再选），多步隐藏推理吃力</li>
+      <li>需要文本生成时仍需大模型——<strong>两者是组合不是替代</strong></li>
+    </ul>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>打分机制拆解：快 200 倍的原理</h2>
-    <ul>
-      <li><strong>改考卷不写作文</strong>：普通调用是自回归逐 token「写」答案；Jev 是预填充后一次读出所有候选的 logits，打分归一化直接交卷。警惕冒牌货——「让模型吐 JSON」（结构化输出）看着像选择题，其实仍逐字生成，一点没省。<strong>判断一个产品是否真用上决策模型：看它是生成答案，还是打分选择</strong></li>
-      <li><strong>分数强弱本身是信号</strong>：两张工单都判给计费，91% 遥遥领先 vs 46% 几乎打平——margin（差距）大小决定自动处理还是转人工，阈值写在代码里归人定改（＝置信度门控的机制底座）</li>
-      <li><strong>confidence ≠ 正确率</strong>：confidence 由分布集中度算出，分布集中也可能全错，不能当本次回答的正确率用；0.91 只是押注比例，拿带标签的真实结果回头对账才是校准</li>
-      <li><strong>本地可复现</strong>：Jev 闭源，但打分推理路径开源就能复现（SGLang /v1/score 接口＋Qwen/DeepSeek 实测）——护城河不在打分技术，在 RLCD 校准训练</li>
-    </ul>
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">判断模型是壳里的一类零件</span></a>
+      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">循环里的判断环节可外判</span></a>
+      <a href="../03-agent/Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">权限与验证的落点</span></a>
+      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">置信度要拿真实结果回头对账</span></a>
+      <a href="../01-ai/Tokenmaxxing.html"><span class="rel-t">Tokenmaxxing</span><span class="rel-d">判断模型反向当上下文清洁工</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">状态塞无关内容准确率就掉</span></a>
+      <a href="../01-ai/推理两段式（Prefill%20与%20Decode）.html"><span class="rel-t">推理两段式（Prefill 与 Decode）</span><span class="rel-d">快的原理：跳过 decode 直接读概率（2026-10-20 新增）</span></a>
+      <a href="../01-ai/预训练与后训练.html"><span class="rel-t">预训练与后训练</span><span class="rel-d">校准塌陷的来路：SFT 只教"没把握也要像样地答"（2026-10-23 新增）</span></a>
+      <a href="../01-ai/AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">谄媚幻觉同根，Jev 是治本思路</span></a>
+    </div>
   </section>
 
   <section id="s11" class="reveal">
-    <h2>部署方法论：7 步安全上线</h2>
-    <ol>
-      <li>选边界清晰的低风险决策</li>
-      <li>先定 rubric（评分标准）</li>
-      <li>采集含模糊/对抗样本</li>
-      <li>影子模式并行（先旁路观察，不接管）</li>
-      <li>画准确度-置信度曲线，按数据定阈值</li>
-      <li>先自动化最安全分支</li>
-      <li>固定模型版本/问题/标准/阈值，可重放</li>
-    </ol>
-    <p>Agent 里第三种放法是「验证与监督」（测试过没？是否重复空转？输出合规吗？）。</p>
-    <div class="warn"><b>幻觉要精确说：</b>schema 错误 0% ≠ 决策正确 100%——它不会答选项外的答案，但会自信地选错合法选项（TypeSafe CEO 自己承认），合规错误仍会退错款。</div>
-    <p><strong>玩法案例库（逛逛GitHub 汇编）</strong>：</p>
-    <div class="chips">
-      <span class="chip">40 秒拆 37 品牌 724 条广告只要 9 美分</span>
-      <span class="chip">浏览器查航班 7 秒 0.39 美分</span>
-      <span class="chip">MuJoCo 火箭回收 245 次调用 4 美分</span>
-      <span class="chip">游戏实时控制 0.7 秒/步</span>
-      <span class="chip">写作实时测传播潜力</span>
-      <span class="chip">用 Jev 给别的 Agent 压上下文（接 <a href="../01-ai/上下文工程.html">上下文工程</a>）</span>
-    </div>
-  </section>
-
-  <section id="s12" class="reveal">
-    <h2>应用篇收尾：四篇应用文的了解级快照</h2>
-    <p>四篇应用文（Greg Isenberg 播客实战 / DAIR.AI 初学者指南 / 腾讯技术工程工程账 / WaytoAGI 15 案例合集，2026-09-22 并入）与前两日内容约一半重合，只记增量。</p>
-    <h3>AI 交警：只分诊不开车</h3>
-    <p>Jev 是路口交警——决定谁走哪条道，开车（生成内容）仍是大模型的事。腾讯版的比喻："Jev 是拿手柄的玩家，代码是游戏本身。"</p>
-    <h3>判断成本塌了，一切案例才成立</h3>
-    <div class="warn"><b>70—500ms、每百万输入 token 约 4.2 美分</b>（百万次判断约 $42）。以前舍不得做的小判断（每封邮件打四项分、每次工具调用先分级），现在塞得起了。三个适用信号：反复调用 / 能减少串行步骤 / 程序需要识别"犹豫"。</div>
-    <h3>用好三条</h3>
-    <ol>
-      <li><strong>一次并行问三样</strong>——状态只发一次，问题全并行，"可能用不上"的也一起问</li>
-      <li><strong>阈值自己定</strong>——90% 放行 / 60% 转人是策略不是参数，归人调</li>
-      <li><strong>权限决策留在代码</strong>——它说"该退款"，钱不出它手；判断模型的判断 ≠ 执行权</li>
-    </ol>
-    <p><strong>弱项照旧翻车</strong>：算术 / 计数 / 日期 / 字面措辞 / 对抗性状态——比特币信号案例翻车即栽在字面措辞。</p>
-    <h3>四个实战样本</h3>
-    <ul>
-      <li>1700 封邮件 18 美分分拣完</li>
-      <li>设计公司询盘打分，销售先跟 98 分的那封</li>
-      <li><strong>182 个 skill 选 1 个，错选率 16.8% → 7.3%</strong>（先便宜粗筛再精读，与桑老哥 skill 精简同构，挂 <a href="../04-skill/Skills（技能文件）.html">Skill设计方法论</a>）</li>
-      <li>CLI Agent 上下文逐条压缩（判断模型当清洁工，挂 <a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a>）</li>
-    </ul>
-    <p>桑老哥定位：<strong>了解级</strong>——知道是啥、用时能认出即可（无按 token 计费的大调量场景，自用路线已被实测下半场证伪；真到自建产品那天再回来翻这节）。</p>
-  </section>
-
-  <section id="s13" class="reveal">
-    <h2>桑老哥适用</h2>
-    <p><del>视频工厂流水线里所有「要不要/是哪类/打几分」环节，现在有几分钱级的零件可换</del>——2026-09-20 实测纠偏：咱用 Codex/CLI Agent 是订阅制，判断已含在月费里边际成本为零，外加 Jev 反而多花钱，「零件」只在按 token 计费、调用量大的自建产品里成立。</p>
-    <ul>
-      <li>仍然成立的方向：把它当零件做进<strong>自己的产品</strong>（如视频工厂对外服务、选品工具），走 OpenRouter 免排队直调 <code>typesafe/jev</code>；自用提效路线已被四次实测证伪</li>
-      <li>值得借鉴的是<strong>思路不是模型</strong>：置信度三档门控（高自动/中转人/低不动）在任何 AI 流程里都能用便宜大模型自己实现</li>
-      <li>「列出业务里 LLM 只返回一个选项的调用」这个清单动作，今天就能做</li>
-    </ul>
-  </section>
-
-  <section id="s14" class="reveal">
-    <h2>前提与局限</h2>
-    <ul>
-      <li>发布仅 4 天（2026-09-15），社区案例全是早期 demo，<strong>演示 ≠ 生产力</strong>（217 项目审计里今天真能用的仅 15 个）</li>
-      <li>快 200 倍便宜 400 倍是厂商工作流自评上限且<strong>只对前沿模型成立</strong>；实际按「每解决一个任务的成本」算综合账</li>
-      <li>「永不幻觉」要精确理解：不会答选项外的答案 ≠ 不会选错</li>
-      <li>完全闭源只有云 API；仅文本不支持图像音视频；上下文仅约 32K</li>
-      <li>数数算数日期归代码，无法提取未知值（先找候选再选），多步隐藏推理吃力</li>
-      <li>需要文本生成时仍需大模型——两者是组合不是替代</li>
-    </ul>
-  </section>
-
-  <section id="s15" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">安全跑道：判断模型在跑道上做分拣</span></a>
-      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">循环里的隐形小判断零件</span></a>
-      <a href="../03-agent/Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">Agent 侧的工程护栏，与判断门控互补</span></a>
-      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">打分卡背后的评测思想</span></a>
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">判断模型也要做上下文卫生；还能反向压上下文</span></a>
-      <a href="../01-ai/Tokenmaxxing.html"><span class="rel-t">Tokenmaxxing</span><span class="rel-d">反面教材：省 token 的账怎么算</span></a>
-    </div>
-  </section>
-
-  <section id="s16" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>TypeSafe 官方博客《Introducing System One Models &amp; Jev》（2026-09-15，<a class="ext" href="https://typesafe.ai" target="_blank" rel="noopener noreferrer">typesafe.ai</a>，存在性/创始人已核）</li>
+      <li>TypeSafe 官方博客《Introducing System One Models &amp; Jev》（2026-09-15，typesafe.ai，存在性/创始人已核）</li>
       <li>泊舟《火爆全网的Jev到底是什么？》（X @bozhou_ai 2026-09-18，WaytoAGI 转载）</li>
-      <li>Flavio Copes《A deep dive into Jev》（<a class="ext" href="https://flaviocopes.com/jev" target="_blank" rel="noopener noreferrer">flaviocopes.com/jev</a> 2026-09-18，WaytoAGI 转载）</li>
+      <li>Flavio Copes《A deep dive into Jev》（flaviocopes.com/jev 2026-09-18，WaytoAGI 转载）</li>
       <li>Sydney Runkle（LangChain）《Building a Harness with Jev》（X 2026-09-18，WaytoAGI 转载）</li>
-      <li>Akshay《详解 Jev 模型》（X @akshay_pachaar 2026-09-19，WaytoAGI 转载，2026-09-20 并入）</li>
-      <li>huangserva《拿到Jev，然后呢？剔掉虚火之后的一份真实落地清单》（X @servasyy_ai 2026-09-19，WaytoAGI 转载，2026-09-20 并入，实测级）</li>
-      <li>逛逛GitHub《外网3500万人围观的Jev模型，有这10个神奇玩法》（2026-09-19，WaytoAGI 转载，2026-09-20 并入，案例汇编）</li>
-      <li>CY《一口气搞懂 Jev：它是什么、有什么用、怎么用？》（2026-09-20，WaytoAGI 转载，2026-09-21 并入）</li>
-      <li>Avi Chawla《Build your own Jev (100% local)》（X 2026-09-20，WaytoAGI 转载，2026-09-21 并入，技术复现）</li>
-      <li>Mr. Buzzoni《如何用 Jev Engineering 和 Kimi K3 削减 90% 的智能体账单》（X @Mr_Buzzoni，2026-09-29，2026-11-09 并入，工程化补充）</li>
+      <li>Akshay《详解 Jev 模型》（X @akshay_pachaar 2026-09-19，WaytoAGI 转载；2026-09-20 并入）</li>
+      <li>huangserva《拿到Jev，然后呢？剔掉虚火之后的一份真实落地清单》（X @servasyy_ai 2026-09-19，WaytoAGI 转载；2026-09-20 并入，实测级）</li>
+      <li>逛逛GitHub《外网3500万人围观的Jev模型，有这10个神奇玩法》（2026-09-19，WaytoAGI 转载；案例汇编）</li>
+      <li>CY《一口气搞懂 Jev：它是什么、有什么用、怎么用？》（2026-09-20，WaytoAGI 转载；2026-09-21 并入）</li>
+      <li>Avi Chawla《Build your own Jev (100% local)》（X 2026-09-20，WaytoAGI 转载；技术复现）</li>
+      <li>Greg Isenberg 播客 Jev 实战（Capihom 整理 2026-09-21，WaytoAGI 转载；应用篇）</li>
+      <li>DAIR.AI《Jev 初学者指南》（elvis 2026-09-21，WaytoAGI 转载）；腾讯技术工程 Jev 工程账（mason 2026-09-21，WaytoAGI 转载）；WaytoAGI《Jev 15 案例合集》（2026-09-21 策展）</li>
+      <li>橘AI《Jev 背后的野心，是完全的自动化》（公众号 2026-09-22，WaytoAGI 转载；CEO 发布前演讲笔记·Why 层，2026-09-24 并入）</li>
+      <li>职场AI新视界《JEV 深度解读（附安装教程）》（公众号 2026-09-22，WaytoAGI 转载；唯一增量下棋实验）</li>
+      <li>Mr. Buzzoni《如何用 Jev Engineering 和 Kimi K3 削减 90% 的智能体账单》(@Mr_Buzzoni, 2026-09-29, X 原文；2026-11-09 并入「工程化补充」)</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · System One判断模型</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/System One判断模型.md（2026-09-19 建条）· 本页生成 2026-11-17</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/System One判断模型.md（2026-09-19 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -452,23 +297,17 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">来龙去脉</a></li>
-    <li><a href="#s3">Why 层：为什么非要判断模型</a></li>
-    <li><a href="#s4">三种题型 ·核心</a></li>
-    <li><a href="#s5">为什么快、为什么敢信</a></li>
-    <li><a href="#s6">用法三招</a></li>
-    <li><a href="#s7">短板红线</a></li>
-    <li><a href="#s8">生态位</a></li>
-    <li><a href="#s17">工程化补充</a></li>
-    <li><a href="#s9">实测下半场</a></li>
-    <li><a href="#s10">打分机制拆解</a></li>
-    <li><a href="#s11">部署方法论</a></li>
-    <li><a href="#s12">应用篇收尾</a></li>
-    <li><a href="#s13">桑老哥适用</a></li>
-    <li><a href="#s14">前提与局限</a></li>
-    <li><a href="#s15">关联词条</a></li>
-    <li><a href="#s16">来源</a></li>
+    <li><a href="#s1">一句话 + 来龙去脉</a></li>
+    <li><a href="#s2">Why 层</a></li>
+    <li><a href="#s3">三种题型</a></li>
+    <li><a href="#s4">为什么快为什么敢信</a></li>
+    <li><a href="#s5">四桶分步 + 级联 ·核心</a></li>
+    <li><a href="#s6">实测下半场</a></li>
+    <li><a href="#s7">打分机制拆解</a></li>
+    <li><a href="#s8">桑老哥适用</a></li>
+    <li><a href="#s9">前提与局限</a></li>
+    <li><a href="#s10">关联词条</a></li>
+    <li><a href="#s11">来源</a></li>
   </ul>
 </aside>
 </div>
@@ -476,6 +315,7 @@
 
 <script>
 (function(){
+  // 阅读进度条
   var prog = document.getElementById('prog');
   function onScroll(){
     var h = document.documentElement;
@@ -485,6 +325,7 @@
   document.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  // 渐入（reduced-motion 下 CSS 已直接显示）
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
@@ -494,6 +335,7 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
+  // TOC 当前节高亮
   var links = document.querySelectorAll('#toc a');
   var secs = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window) {

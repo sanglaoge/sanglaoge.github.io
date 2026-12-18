@@ -8,128 +8,63 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：Agent自动化 · 机械青（冷峻·工程感·护栏） ---- */
-:root {
-  --fam:#0e7490; --fam-deep:#155e75; --fam-soft:#ecfeff; --fam-line:#a5f3fc;
-}
-/* ---- 页面专属：流程布局（缺陷条 + 机制SVG + 对照案例卡） ---- */
+/* ---- 家族皮肤：Agent自动化 · 青碧（冷静的工程感） ---- */
+:root { --fam:#0e7490; --fam-deep:#155e75; --fam-soft:#ecfeff; --fam-line:#a5f3fc; }
+/* ---- 页面专属：判断路线（衬线金句 + SVG 决策路线图 + 打分卡） ---- */
 
-/* 大数字结论卡 */
-.headline {
-  background:var(--g0); border:1.5px solid var(--fam-line); border-radius:var(--r-box);
-  padding:18px 20px; margin:16px 0; text-align:center; box-shadow:var(--sh-1);
+/* 衬线金句 */
+.verdict {
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(20px,3.6vw,27px); line-height:1.5; color:var(--ink);
+  padding:16px 20px; margin:16px 0;
+  border-left:4px solid var(--fam); background:var(--fam-soft);
+  border-radius:0 var(--r-box) var(--r-box) 0;
 }
-.headline .hl-n {
-  font-size:clamp(26px,4.5vw,34px); font-weight:700; color:var(--fam-deep);
-  font-variant-numeric:tabular-nums; line-height:1.3;
-}
-.headline .hl-d { font-size:15px; color:var(--ink-soft); margin-top:6px; }
+.verdict .v-sub { display:block; margin-top:8px; font-family:var(--font-body); font-weight:400; font-size:15px; color:var(--ink-soft); line-height:1.8; }
 
-/* 四大缺陷条（Leader-Worker 的毛病） */
+/* 四大缺陷 */
 .flaws { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:640px) { .flaws { grid-template-columns:1fr 1fr; } }
-.flaw {
-  background:var(--g0); border:1px solid var(--line); border-left:4px solid var(--fam);
-  border-radius:var(--r-el); padding:12px 14px; box-shadow:var(--sh-1);
-}
-.flaw .f-t { font-weight:700; color:var(--ink); font-size:15.5px; }
-.flaw .f-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; line-height:1.6; }
+@media (min-width:640px){ .flaws { grid-template-columns:1fr 1fr; } }
+.flaws .card b { color:var(--fam-deep); }
+.flaws .card p { margin:2px 0 0; font-size:14.5px; color:var(--ink-soft); line-height:1.7; }
 
-/* 三步开工流程图 */
-.flow { margin:18px 0 6px; }
-.flow svg { width:100%; height:auto; display:block; }
-.flow .dia { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.8; }
-.flow .dia-end { fill:var(--fam); stroke:var(--fam); stroke-width:1.8; }
-.flow .ln { stroke:var(--fam); stroke-width:2; fill:none; }
-.flow .ed { stroke:var(--fam-line); stroke-width:1.6; fill:none; }
-.flow .mk { fill:var(--fam); }
-.flow .tx { fill:var(--fam-deep); font-weight:700; }
-.flow .tx-w { fill:#ffffff; font-weight:700; }
-.flow .tx-w2 { fill:var(--fam-soft); }
-.flow .tx-s { fill:var(--ink-faint); }
-.flow-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
+/* 打分卡：判据逐条过 */
+.judge { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:768px){ .judge { grid-template-columns:1fr 1fr; } }
+.judge .j-card { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 14px; }
+.judge .j-card.new { border-color:var(--fam-line); background:var(--fam-soft); }
+.judge .j-no { display:inline-block; width:24px; height:24px; line-height:24px; text-align:center; border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:14px; margin-right:8px; }
+.judge .j-src { font-size:14.5px; color:var(--ink-faint); margin-left:6px; }
+.judge .j-card p { margin:6px 0 0; font-size:15px; color:var(--g8); line-height:1.7; }
 
-/* 好领导四条 */
-.lead4 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:640px) { .lead4 { grid-template-columns:1fr 1fr; } }
-.lead4 .l-card {
-  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
-  padding:12px 14px; box-shadow:var(--sh-1);
-}
-.lead4 .l-no {
-  display:inline-block; width:24px; height:24px; line-height:24px; text-align:center;
-  border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:14.5px;
-  margin-right:8px;
-}
-.lead4 .l-t { font-weight:700; color:var(--ink); }
-.lead4 .l-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; line-height:1.6; }
-
-/* 启发式管理对照双卡 */
-.vs2 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
-@media (min-width:768px) { .vs2 { grid-template-columns:1fr 1fr; } }
-.vs2 .card { padding:16px 18px; }
-.vs2 .card h3 { margin:0 0 8px; font-size:16.5px; }
-.vs2 .cmd h3 { color:var(--g6); }
-.vs2 .enc h3 { color:var(--fam-deep); }
-.vs2 .cmd { background:var(--g2); border-color:var(--g4); }
-.vs2 .enc { background:var(--fam-soft); border-color:var(--fam-line); }
-.vs2 .say {
-  font-size:15.5px; line-height:1.8; padding:10px 14px; border-radius:var(--r-el);
-  background:var(--g0); border:1px dashed var(--g4); margin-bottom:8px;
-}
-.vs2 .enc .say { border-color:var(--fam-line); }
-.vs2 .card p { font-size:14.5px; margin-bottom:6px; }
+/* 双栏对照（命令式 vs 鼓励式） */
+.modes { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:640px){ .modes { grid-template-columns:1fr 1fr; } }
+.modes .m-card { border-radius:var(--r-el); padding:12px 14px; font-size:15px; line-height:1.7; }
+.modes .m-cold { background:var(--g2); color:var(--ink-soft); }
+.modes .m-warm { background:var(--fam-soft); color:var(--g8); }
+.modes .m-tag { font-weight:700; font-size:14.5px; display:inline-block; padding:0 9px; border-radius:999px; margin-bottom:6px; }
+.modes .m-cold .m-tag { background:var(--g0); color:var(--ink-faint); border:1px solid var(--g4); }
+.modes .m-warm .m-tag { background:var(--g0); color:var(--fam-deep); border:1px solid var(--fam-line); }
 
 /* 警示条 */
-.warn {
-  border-left:4px solid #d97706; background:#fffbeb;
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
-  color:#78350f; font-size:15.5px;
-}
+.warn { border-left:4px solid #d97706; background:#fffbeb; border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0; color:#78350f; font-size:15.5px; }
 .warn b { color:#92400e; }
 
-/* 两家官方结论（默认单干） */
-.std2 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:768px) { .std2 { grid-template-columns:1fr 1fr; } }
-.std2 .sd {
-  background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam);
-  border-radius:var(--r-el); padding:12px 16px;
-}
-.std2 .sd-n { font-size:14.5px; font-weight:700; color:var(--fam); }
-.std2 .sd p { font-size:15px; line-height:1.75; margin:6px 0 0; color:var(--g8); }
+/* 可抄文本块 */
+.codebox { background:var(--g9); color:#e7e5e4; border-radius:var(--r-el); padding:14px 16px; margin:14px 0; font-size:14.5px; line-height:1.85; overflow-x:auto; }
+.codebox code { font-family:"SF Mono",Menlo,Consolas,monospace; background:none; border:none; color:#e7e5e4; padding:0; white-space:pre-wrap; }
 
-/* 编号判据 / 操作细节 */
-.crit { list-style:none; padding-left:0; margin:14px 0; counter-reset:cr; }
-.crit li {
-  counter-increment:cr; position:relative; padding:9px 0 9px 40px;
-  border-bottom:1px solid var(--line); font-size:15.5px; line-height:1.75; color:var(--g8);
-}
-.crit li:last-child { border-bottom:none; }
-.crit li::before {
-  content:counter(cr); position:absolute; left:0; top:9px; width:25px; height:25px; line-height:25px;
-  text-align:center; border-radius:50%; background:var(--fam); color:#ffffff;
-  font-size:14.5px; font-weight:700;
-}
+/* SVG 配色走 class → var（家族 hex 只在 :root 出现） */
+.rt-box { fill:var(--fam-soft); stroke:var(--fam-line); }
+.rt-box-main { fill:var(--g0); stroke:var(--fam); stroke-width:1.6; }
+.rt-box-stop { fill:var(--fam-soft); stroke:var(--fam); stroke-width:2.2; }
+.rt-t { fill:var(--fam-deep); font-weight:700; }
+.rt-s { fill:var(--g7); }
+.rt-tag { fill:var(--ink-faint); }
+.rt-line { stroke:var(--fam); fill:none; stroke-width:1.6; }
+.rt-head { fill:var(--fam); }
 
-/* 记忆边界：共享 vs 各自独立 */
-.memo { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:640px) { .memo { grid-template-columns:1fr 1fr; } }
-.memo .m-card {
-  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 16px;
-}
-.memo .m-card.share { background:var(--fam-soft); border-color:var(--fam-line); }
-.memo .m-t { font-weight:700; font-size:15.5px; color:var(--fam-deep); }
-.memo .m-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; line-height:1.65; }
-
-/* 反向判据 */
-.judge {
-  border-left:4px solid var(--fam); background:var(--fam-soft);
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:12px 16px; margin:16px 0;
-  font-size:15.5px; line-height:1.8; color:var(--g8);
-}
-.judge b { color:var(--fam-deep); }
-
-/* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -141,7 +76,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">Agent自动化</span><span class="sep">›</span>
     <span class="here">Agent组队机制</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -152,463 +87,347 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">Agent自动化 · 真实瓶颈在「协作语义」，官方默认答案是先别组队</p>
+    <p class="kicker">Agent自动化 · 多 Agent 协作：架构选型与管理学透镜</p>
     <h1>Agent组队机制</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-01</span>
-      <span>更新 2026-11-25</span>
       <span>下次复核 2027-03-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微笑，示意对AI好好说话的启发式管理"></div>
+    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象轻松微笑，示意组队协作从单干起步、别急着拉群的轻松心态"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>
-      现在的 AI 组队是「包工头派活」——Leader 当分发器、成员互相隔离。该学真团队：懂业务能兜底、好好说话、先商量再开工、成员互相通气。反过来的官方共识（2026-10 补）：<strong>默认单干，拿不出理由别组队。</strong>
-    </blockquote>
-    <div class="headline">
-      <p class="hl-n">砍掉协作机制，<span class="num">20</span> 个 Agent 干活 = <span class="num">1</span> 个 Agent</p>
-      <p class="hl-d">多 Agent 的价值 <span class="num">100%</span> 来自协作机制本身，堆数量不产生任何价值</p>
+    <div class="verdict">
+      默认单干，拿不出理由别组队。
+      <span class="v-sub">现在的 AI 组队多是「包工头派活」：Leader 切任务扔给 Worker、成员互相隔离。该学真团队——砍掉协作机制，<b class="num">20</b> 个 Agent 干活 = <b class="num">1</b> 个 Agent；反过来，多 Agent 的价值 100% 来自协作机制本身，堆数量不产生任何价值。（两家官方共识，2026-10 补）</span>
     </div>
   </section>
 
   <section id="s2" class="reveal">
     <h2>现状：Leader-Worker 架构的毛病</h2>
-    <p>主流框架（CrewAI / AutoGen / MetaGPT）的 Leader 本质是调度器：切任务→扔给 Worker→收结果。对比真团队有四大缺陷：</p>
+    <p>主流框架（CrewAI / AutoGen / MetaGPT）的 Leader 本质是调度器：切任务→扔给 Worker→收结果。对比真团队，四大缺陷：</p>
     <div class="flaws">
-      <div class="flaw"><span class="f-t">无方案讨论</span><p class="f-d">直接拆活，不商量怎么干</p></div>
-      <div class="flaw"><span class="f-t">Worker 互相隔离</span><p class="f-d">只跟 Leader 单线联系，互相不通气</p></div>
-      <div class="flaw"><span class="f-t">无进度管理</span><p class="f-d">干到哪了没人跟踪</p></div>
-      <div class="flaw"><span class="f-t">改方案不审查</span><p class="f-d">出错才返工</p></div>
+      <div class="card"><b>无方案讨论</b><p>拿到活直接拆，不从各视角先对一遍</p></div>
+      <div class="card"><b>Worker 互相隔离</b><p>只跟 Leader 单线联系，成员之间不通气</p></div>
+      <div class="card"><b>无进度管理</b><p>做到哪了没人看得见</p></div>
+      <div class="card"><b>改方案不审查</b><p>出错才返工，局部最优毁全局</p></div>
     </div>
-    <p>阿里 AgentTeams 开源案例证明：<strong>基础设施已成熟</strong>（通信、共享存储、安全都解决了），<strong>缺的是协作语义</strong>——「能不能说话」解决了，「该说什么、怎么共识、说完怎么沉淀」没解决。</p>
+    <p>阿里 AgentTeams 开源案例证明：<strong>基础设施已成熟（通信/共享存储/安全都解决了），缺的是协作语义</strong>——「能不能说话」解决了，「该说什么、怎么共识、说完怎么沉淀」没解决。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>五问五答：五篇论文串成生命周期链</h2>
+    <h2>五问五答：学术前沿到哪了</h2>
+    <p>五篇论文串成一条生命周期链：</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>问题</th><th>代表工作</th><th>答了一半的</th></tr></thead>
       <tbody>
-        <tr><td>队形怎么排</td><td>协作类型学 (arXiv 2501.06322)</td><td>五种形态（Flat/Hierarchical/Team/Society/Hybrid）无银弹；需互相救场的活 Flat 反而优于层级</td></tr>
+        <tr><td>队形怎么排</td><td>协作类型学（arXiv 2501.06322）</td><td>五种形态（Flat/Hierarchical/Team/Society/Hybrid）无银弹；需互相救场的活 Flat 反而优于层级</td></tr>
         <tr><td>活怎么分</td><td>MetaGPT / Agent-Oriented Planning</td><td>写死流程求稳 vs 动态拆解求准；但都是自上而下，Worker 不参与定目标</td></tr>
-        <tr><td>目标怎么对齐</td><td>OKR-Agent (arXiv 2311.16542)</td><td>OKR 搬给 AI 可行；但 Worker 只能领任务，不能说「这活我干不了」</td></tr>
-        <tr><td>经验怎么攒</td><td>Experiential Co-Learning (ACL 2024)</td><td>个体长记性（<span class="num">0.43 → 0.73</span>）；攒的是「我手艺更好」不是「我们配合更好」，未成团队资产</td></tr>
-        <tr><td>团队怎么进化</td><td>Meta-Team / EvoChamber</td><td>三层演化（个体/交互/团队）+ <span class="num">6.6%</span>；刺眼数字：去掉协作机制，<span class="num">20</span> Agent = <span class="num">1</span> Agent</td></tr>
+        <tr><td>目标怎么对齐</td><td>OKR-Agent（arXiv 2311.16542）</td><td>OKR 搬给 AI 可行；但 Worker 只能领任务，不能说「这活我干不了」</td></tr>
+        <tr><td>经验怎么攒</td><td>Experiential Co-Learning（ACL 2024）</td><td>个体长记性（<span class="num">0.43</span>→<span class="num">0.73</span>）；攒的是「我手艺更好」不是「我们配合更好」，未成团队资产</td></tr>
+        <tr><td>团队怎么进化</td><td>Meta-Team / EvoChamber</td><td>三层演化（个体/交互/团队）+ <span class="num">6.6</span>%；刺眼数字：去掉协作机制，<span class="num">20</span> Agent = <span class="num">1</span> Agent</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>作者方案：好领导四条 + 三步开工 ·核心</h2>
-    <div class="lead4">
-      <div class="l-card"><span class="l-no">1</span><span class="l-t">深度参与方案制定</span><p class="l-d">不是黑盒切分，Leader 懂业务</p></div>
-      <div class="l-card"><span class="l-no">2</span><span class="l-t">先商量共识再执行</span><p class="l-d">与 Worker 讨论后再动工</p></div>
-      <div class="l-card"><span class="l-no">3</span><span class="l-t">能兜底</span><p class="l-d">Leader 用更强模型 + 更长 context，不是弱化版 Worker</p></div>
-      <div class="l-card"><span class="l-no">4</span><span class="l-t">审查方案变更</span><p class="l-d">防局部最优毁全局</p></div>
-    </div>
-    <div class="flow">
-      <svg viewBox="0 0 680 170" role="img" aria-label="三步开工流程：Leader提方案，Worker从各自视角反馈，共识后动工">
-        <defs>
-          <marker id="fa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
-          </marker>
-        </defs>
-        <rect x="16" y="40" width="170" height="64" rx="10" class="dia"/>
-        <text x="101" y="66" text-anchor="middle" font-size="15" class="tx">① Leader 提方案</text>
-        <text x="101" y="88" text-anchor="middle" font-size="12.5" class="tx-s">不是黑盒切分</text>
-        <line x1="190" y1="72" x2="248" y2="72" class="ln" marker-end="url(#fa)"/>
-        <rect x="252" y="40" width="176" height="64" rx="10" class="dia"/>
-        <text x="340" y="66" text-anchor="middle" font-size="15" class="tx">② Worker 反馈</text>
-        <text x="340" y="88" text-anchor="middle" font-size="12.5" class="tx-s">从各自视角提意见</text>
-        <line x1="432" y1="72" x2="490" y2="72" class="ln" marker-end="url(#fa)"/>
-        <rect x="494" y="40" width="170" height="64" rx="10" class="dia-end"/>
-        <text x="579" y="66" text-anchor="middle" font-size="15" class="tx-w">③ 共识后动工</text>
-        <text x="579" y="88" text-anchor="middle" font-size="12.5" class="tx-w2">执行有共同目标</text>
-        <path d="M579 108 C 579 150, 101 150, 101 108" class="ed" stroke-dasharray="5 4" marker-end="url(#fa)"/>
-        <text x="340" y="146" text-anchor="middle" font-size="12.5" class="tx-s">有分歧回到①再议</text>
-      </svg>
-    </div>
-    <p class="flow-cap">人类的开会成本（沟通/等待/情绪）在 Agent 侧几乎为零，三步秒级完成</p>
+    <h2>好领导四条 + 三步开工</h2>
+    <p>作者方案（蒋泽林）：① 深度参与方案制定（不是黑盒切分）② 与 Worker 讨论共识后再执行 ③ 能兜底（Leader 用更强模型+更长 context，不是弱化版 Worker）④ 审查方案变更（防局部最优毁全局）。</p>
+    <p>三步开工：Leader 提方案 → Worker 从各自视角反馈 → 共识后动工。人类的开会成本（沟通/等待/情绪）在 Agent 侧几乎为零，三步秒级完成。</p>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>最值钱发现：启发式管理（对 AI 好好说话） ·核心</h2>
-    <p>同一个 AI、同一个任务，两种派活姿势，产出两副面孔：</p>
-    <div class="vs2">
-      <div class="card cmd">
-        <h3>命令式</h3>
-        <p class="say">「你负责 X，别搞砸了。」</p>
-        <p>产出保守机械，只做最低要求。</p>
-      </div>
-      <div class="card enc">
-        <h3>鼓励式</h3>
-        <p class="say">「这块我看好你，放开试几种思路。」</p>
-        <p>深度和创造性肉眼可见提升。</p>
-      </div>
+    <h2>最值钱发现：启发式管理（对 AI 好好说话）</h2>
+    <div class="modes">
+      <div class="m-card m-cold"><span class="m-tag">命令式</span><br>「你负责 X，别搞砸了」<br>产出保守机械，只做最低要求</div>
+      <div class="m-card m-warm"><span class="m-tag">鼓励式</span><br>「这块我看好你，放开试几种思路」<br>深度和创造性肉眼可见提升</div>
     </div>
-    <p><strong>机理</strong>：主流模型经 RLHF 对齐——「鼓励探索」语境挂着高质量回复分布，「命令否定」语境挂着保守免责分布。<strong>给 Agent 什么语气，就激活什么行为模式。</strong></p>
-    <h3>派活姿势两条</h3>
-    <ul>
-      <li>不说「你去做 X」，说「这个方向你的视角比我细，先说你会怎么切入」</li>
-      <li>验收不只挑毛病，明确指出好在哪里——为下次高水平输出立锚点</li>
-    </ul>
-    <div class="warn"><b>冷冰冰的派发 = 永远只用到 AI 的 <span class="num">60%</span> 能力。</b></div>
+    <p>机理：主流模型经 RLHF 对齐，「鼓励探索」语境挂着高质量回复分布，「命令否定」语境挂着保守免责分布——<strong>给 Agent 什么语气，就激活什么行为模式</strong>。冷冰冰的派发 = 永远只用到 AI 的 <span class="num">60</span>% 能力。</p>
+    <p>派活姿势：不说「你去做 X」，说「这个方向你的视角比我细，先说你会怎么切入」；验收不只挑毛病，明确指出好在哪里（为下次高水平输出立锚点）。</p>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>组不组队：两家官方怎么说 ·核心</h2>
-    <p>这一节补的是反面：上面讲的都是「怎么组好」，而两家官方文档给的第一句都是<strong>先别组</strong>。</p>
-    <div class="std2">
-      <div class="sd">
-        <p class="sd-n">LangChain · 2026-01-15</p>
-        <p>从单智能体开始，先加工具，再加智能体。</p>
-      </div>
-      <div class="sd">
-        <p class="sd-n">Anthropic · 2026-10-22</p>
-        <p>带技能的单智能体，质量往往优于子智能体设计，成本和延迟通常更低。</p>
-      </div>
+    <h2>组不组队：先过路线图，再数判据</h2>
+    <svg viewBox="0 0 680 320" width="100%" role="img" aria-label="组不组队决策路线：默认单干，过四条判据，拿得出再看是否只读搜集，只读可拆、写决策收口单循环，拿不出保持单干">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="rt-head"/>
+        </marker>
+      </defs>
+      <g font-size="14.5">
+        <rect class="rt-box-main" x="240" y="6" width="200" height="32" rx="8"/>
+        <text class="rt-t" x="340" y="27" text-anchor="middle">一个任务来了</text>
+        <path class="rt-line" d="M340,38 V52" marker-end="url(#ah)"/>
+        <rect class="rt-box" x="210" y="56" width="260" height="32" rx="8"/>
+        <text class="rt-t" x="340" y="77" text-anchor="middle">默认先单干：先加工具，再加智能体</text>
+        <path class="rt-line" d="M340,88 V102" marker-end="url(#ah)"/>
+        <rect class="rt-box" x="220" y="106" width="240" height="32" rx="8"/>
+        <text class="rt-t" x="340" y="127" text-anchor="middle">数一遍 Anthropic 四条判据</text>
+        <path class="rt-line" d="M340,138 V148" marker-end="url(#ah)"/>
+        <path class="rt-line" d="M170,148 H510" />
+        <path class="rt-line" d="M170,148 V164" marker-end="url(#ah)"/>
+        <path class="rt-line" d="M510,148 V164" marker-end="url(#ah)"/>
+        <text class="rt-tag" x="170" y="143" text-anchor="middle" font-size="13.5">拿得出至少一条</text>
+        <text class="rt-tag" x="515" y="143" text-anchor="middle" font-size="13.5">一条都拿不出</text>
+        <rect class="rt-box" x="40" y="168" width="260" height="40" rx="8"/>
+        <text class="rt-t" x="170" y="187" text-anchor="middle">加一问：这部分是「只读搜集」吗？</text>
+        <text class="rt-s" x="170" y="202" text-anchor="middle" font-size="13.5">Cognition 划界（2026 年底的反向刻度）</text>
+        <rect class="rt-box-stop" x="440" y="168" width="150" height="40" rx="8"/>
+        <text class="rt-t" x="515" y="193" text-anchor="middle">保持单干</text>
+        <path class="rt-line" d="M170,208 V218" marker-end="url(#ah)"/>
+        <path class="rt-line" d="M108,218 H355" />
+        <path class="rt-line" d="M108,218 V234" marker-end="url(#ah)"/>
+        <path class="rt-line" d="M355,218 V234" marker-end="url(#ah)"/>
+        <rect class="rt-box" x="8" y="238" width="200" height="44" rx="8"/>
+        <text class="rt-t" x="108" y="256" text-anchor="middle">是：可以拆子 Agent</text>
+        <text class="rt-s" x="108" y="273" text-anchor="middle" font-size="13.5">干完即弃，别让它写核心</text>
+        <rect class="rt-box" x="255" y="238" width="200" height="44" rx="8"/>
+        <text class="rt-t" x="355" y="256" text-anchor="middle">否：别拆</text>
+        <text class="rt-s" x="355" y="273" text-anchor="middle" font-size="13.5">写决策写代码收口单线程主循环</text>
+      </g>
+      <text class="rt-s" x="340" y="308" text-anchor="middle" font-size="13.5">判据来源：Anthropic；「只读搜集」一问：Cognition《Don't Build Multi-Agents》+ AIE 上海观察（2026-11）</text>
+    </svg>
+    <h3>四条判据打分卡（Anthropic 给的，拿不出任何一条就别开子智能体）</h3>
+    <div class="judge">
+      <div class="j-card"><span class="j-no">1</span><b>上下文膨胀</b><span class="j-src">可衡量的</span><p>单循环因上下文膨胀出现<strong>可衡量的</strong>性能下降</p></div>
+      <div class="j-card"><span class="j-no">2</span><b>真并行</b><p>多个任务需在全新窗口并行、干完即弃</p></div>
+      <div class="j-card"><span class="j-no">3</span><b>选不准工具</b><p>单个智能体选不准工具</p></div>
+      <div class="j-card"><span class="j-no">4</span><b>指令打架</b><p>系统提示词里有<strong>互相冲突的指令</strong></p></div>
+      <div class="j-card new"><span class="j-no">5</span><b>只读搜集？</b><span class="j-src">2026 年底新增刻度</span><p>这个子 Agent 负责的部分是不是「只读信息搜集」？是→可以拆；要写决策/写代码→别拆。MiniMax 自测同样结论：盲目多开子智能体，很多时候只换来白烧 token</p></div>
     </div>
-    <h3>四条判据：拿不出任何一条，就别开子智能体</h3>
-    <ol class="crit">
-      <li>单循环因上下文膨胀，出现<strong>可衡量的</strong>性能下降</li>
-      <li>多个任务需要在全新窗口并行，干完即弃</li>
-      <li>单个智能体<strong>选不准工具</strong></li>
-      <li>系统提示词里有<strong>互相冲突的指令</strong></li>
-    </ol>
-    <h3>选型表：四种需求换四种架构</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>你的需求</th><th>该用哪种</th><th>关键代价</th></tr></thead>
-      <tbody>
-        <tr><td>多个不同领域（日历 / 邮件 / CRM），要并行执行</td><td><strong>子智能体</strong>（主管集中编排）</td><td>结果要多绕一道回主管，每轮多一次模型调用</td></tr>
-        <tr><td>一个智能体多种专业，轻量组合</td><td><strong>技能</strong></td><td>上下文累积，多领域时 token 最贵</td></tr>
-        <tr><td>带状态转换的顺序流程，全程与用户对话</td><td><strong>交接</strong></td><td>必须顺序执行，无法并行</td></tr>
-        <tr><td>不同垂直领域，并行查多源再综合</td><td><strong>路由器</strong></td><td>无状态，每次重复付路由开销</td></tr>
-      </tbody>
-    </table></div>
-    <p>注意这张表读法：<strong>技能是默认档</strong>，子智能体只在「多领域 + 要并行 + 结果可汇总」时赢；否则多花的每一次调用都是纯成本。</p>
+    <div class="warn"><b>反向刻度：</b>连 Sub-Agent 的鼻祖 Anthropic 自己都在降温——一个足够强的单一 Agent，表现常常超过精巧设计的多智能体系统。Vercel d0 的账本：<span class="num">16</span> 个专用工具 + 厚提示词护栏，准确率卡死 <span class="num">80</span>%；删掉约 <span class="num">80</span>% 工具、只留沙箱一个通用 bash → <span class="num">80</span>%→<span class="num">100</span>%、快 <span class="num">3.5</span> 倍、Token 降 <span class="num">37</span>%。</div>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>组队的账：三个数字与四个坑</h2>
-    <p>两家都给实测数字，账不是按「谁更强」算，是按场景算：</p>
+    <h2>真要拆：选型表与代价</h2>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>场景</th><th>单智能体路线</th><th>子智能体</th></tr></thead>
+      <thead><tr><th>你的需求</th><th>该用哪种</th><th>关键代价</th></tr></thead>
       <tbody>
-        <tr><td>一次性请求</td><td>技能 / 交接 / 路由器各 <span class="num">3</span> 次模型调用</td><td><span class="num">4</span> 次</td></tr>
-        <tr><td>同一请求第二轮</td><td>技能与交接降到 <span class="num">2</span> 次（<strong>省 40%</strong>）</td><td>恒定 <span class="num">4</span> 次</td></tr>
-        <tr><td>多领域查询（比较三种语言）</td><td>技能 3 次 / <span class="num">15K</span> token</td><td>5 次 / <span class="num">9K</span> token（<strong>少 67%</strong>）</td></tr>
+        <tr><td>多个不同领域（日历/邮件/CRM），要并行执行</td><td>子智能体（主管集中编排）</td><td>结果要多绕一道回主管，每轮多一次模型调用</td></tr>
+        <tr><td>一个智能体多种专业，轻量组合</td><td>技能</td><td>上下文累积，多领域时 token 最贵</td></tr>
+        <tr><td>带状态转换的顺序流程，全程与用户对话</td><td>交接</td><td>必须顺序执行，无法并行</td></tr>
+        <tr><td>不同垂直领域，并行查多源再综合</td><td>路由器</td><td>无状态，每次重复付路由开销</td></tr>
       </tbody>
     </table></div>
-    <p>最狠的一条来自企业客户对比：拿自家多智能体框架跟单智能体循环比，<strong>后者快约 2 倍</strong>。也就是说，组队只在「本来就必须并行」的活上划算。</p>
-    <h3>四个失败模式：组织问题投影成架构</h3>
-    <div class="flaws">
-      <div class="flaw"><span class="f-t">上下文交接有损</span><p class="f-d">每传一次手，信息掉一层</p></div>
-      <div class="flaw"><span class="f-t">子智能体泛滥</span><p class="f-d">每团队一个，几百个重叠、无主</p></div>
-      <div class="flaw"><span class="f-t">弗兰肯提示词</span><p class="f-d">各团队各加一句，规则互相打架</p></div>
-      <div class="flaw"><span class="f-t">评估被稀释</span><p class="f-d">各自过拟合自己那一格，整体没人看</p></div>
-    </div>
-    <div class="warn">Anthropic 的原话意思：<b>架构成了组织架构图的翻版——康威定律。</b>你公司怎么分组，你的 Agent 就怎么分裂。</div>
-    <h3>三条操作细节（都是踩过坑换来的）</h3>
-    <ol class="crit">
-      <li><strong>按上下文划分，不按问题类型划分</strong>——按问题分就变成传话游戏，每交接一次失真一次；好的切法是独立研究路径 / 接口清晰的组件 / 黑盒验证</li>
-      <li><strong>折叠要一次一个，用端到端评估对比</strong>——他们踩过：折完延迟降了，却弄坏正常流程（主智能体手里有订单查询工具就自己答了，没去问物流专家要交货日期），而且这种破坏<strong>两次运行只出现一次</strong>，评估必须跑多次</li>
-      <li><strong>工具定义超 30~50 个，工具选择开始退化</strong>——用延迟加载的工具搜索压住数量</li>
-    </ol>
+    <h3>三个实测数字（LangChain）</h3>
+    <ul>
+      <li>一次性请求——技能/交接/路由器各 <span class="num">3</span> 次模型调用，子智能体 <span class="num">4</span> 次；重复请求第二轮技能与交接只要 <span class="num">2</span> 次（<strong>省 <span class="num">40</span>%</strong>），子智能体恒为 <span class="num">4</span> 次</li>
+      <li>多领域查询（比较三种语言）——子智能体 <span class="num">5</span> 次调用 / 约 <span class="num">9K</span> token，技能 <span class="num">3</span> 次 / <span class="num">15K</span> token，<strong>子智能体总 token 少 <span class="num">67</span>%</strong></li>
+      <li>企业客户对比自家多智能体框架与单智能体循环，<strong>后者快约 <span class="num">2</span> 倍</strong></li>
+    </ul>
+    <h3>四个企业级失败模式（组织问题投影成架构）</h3>
+    <p>上下文交接有损 · 子智能体泛滥（每团队一个，几百个重叠无主）· 弗兰肯提示词（各团队各加一句、规则打架）· 评估被稀释（各自过拟合自己那格）。Anthropic 原话意思：<strong>架构成了组织架构图的翻版——康威定律</strong>。</p>
+    <h3>三条操作细节</h3>
+    <ul>
+      <li><strong>按上下文划分而不是按问题类型划分</strong>——「按问题分」会变成传话游戏，每交接一次失真一次；好的切法是独立研究路径／接口清晰的组件／黑盒验证</li>
+      <li><strong>折叠要一次一个、用端到端评估对比</strong>——踩过的坑：折完延迟降了却弄坏正常流程（主智能体手里有订单查询工具就自己答了，没去问物流专家要交货日期），且这种破坏<strong>两次运行只出现一次</strong>，评估必须跑多次</li>
+      <li><strong>工具定义超 <span class="num">30~50</span> 个，工具选择开始退化</strong>（可用延迟加载的工具搜索压住）</li>
+    </ul>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>分角色的真正理由：记忆边界 ·核心</h2>
-    <p>上一节回答「组不组」，这一节回答「真要拆，按什么拆」。2026-10-26 补进的硅谷 101 那篇给了个更实用的答案。</p>
-    <p>Grok Bot 设计师郑芃的原话意思：人类团队分工是因为专业不同；Agent 团队分出一个「设计师 Bot」、一个「客户沟通 Bot」，<strong>关键不在专业能力，在记忆边界</strong>——</p>
-    <div class="memo">
-      <div class="m-card share">
-        <p class="m-t">技能插件：共享</p>
-        <p class="m-d">同一套工具、同一套技能，谁都能调，不重复装</p>
-      </div>
-      <div class="m-card">
-        <p class="m-t">记忆与偏好：各自独立</p>
-        <p class="m-d">把同一类工作的上下文封在一个 Bot 里，避免「上下文污染」——另一个项目的特例跑来干扰眼前判断</p>
-      </div>
-    </div>
-    <div class="judge">
-      判据反过来用：<b>两件事需要记的东西高度重叠，就别拆成两个 Agent；记的东西完全不相干，才值得拆。</b>角色是整理记忆的一种手段——一类工作长期交给同一个 Bot，它才攒得下经验，你也不用每次重讲背景。
-    </div>
-    <h3>同一篇给的两个反例：不是出错，是授权</h3>
-    <ul>
-      <li>Instinct 查航班条款时，直接把航班取消了，损失 <span class="num">300</span> 美元</li>
-      <li>Muse 卖键盘时，未经同意让买家上门取货，收货差评</li>
-    </ul>
-    <div class="warn">问题不在 Agent 的出错率，<b>在用户根本没意识到自己授了多少权限。</b>组队拆得越细，权限碎片越多，越需要一张「谁能动什么」的清单。</div>
-  </section>
-
-  <section id="s8b" class="reveal">
-    <h2>Super-agent：一个人同时推 N 件事</h2>
-    <p>§1 批评的 Leader-Worker 是「<strong>一队人做一个任务</strong>」；这一节解决的是「<strong>一个人同时推 N 件事</strong>」（DeepSeek 设计篇 + 苍何实践篇，2026-11-02 并入）。判据一句话：<strong>这些事交出去以后，我还得回来几次？</strong></p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>层</th><th>管什么</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Router</strong> 调度</td><td>接消息、记住哪条消息对应哪件事、分派、汇总后对外回复</td></tr>
-        <tr><td><strong>Worker</strong> 执行</td><td>每件任务一个独立会话，各自保留上下文，按需连接工具环境</td></tr>
-        <tr><td><strong>Watchdog</strong> 检查</td><td>查系统异常，<b>也查任务有没有真在往前</b>（防「看着在跑，其实没动」）</td></tr>
-      </tbody>
-    </table></div>
-    <p>三条收益：交代第二件不用等第一件跑完；补充沿订阅通道<strong>直送原 Worker</strong>；耗时操作转后台。再加一条：会话状态 / 计算 / 机器分开存，<strong>任务不跟着某台电脑开关机一起消失</strong>。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>实验（约 300 条消息，每种方案重复 5 次）</th><th>Super-agent</th><th>单会话对照</th></tr></thead>
-      <tbody>
-        <tr><td>中位完成时间</td><td><span class="num">12.4</span> 分钟</td><td>20.4 分钟</td></tr>
-        <tr><td>慢任务（95 分位）</td><td><span class="num">15.7</span> 分钟</td><td>29.5 分钟</td></tr>
-        <tr><td>缓存读取 token</td><td><span class="num">2323 万</span></td><td>605 万</td></tr>
-      </tbody>
-    </table></div>
-    <div class="warn">
-      <b>三条限制（作者自标）：</b>编码工作被换成「只消耗时间的工具」；消息间隔与工作时长缩到原设 1/4；只统计缓存读取，不能拿它算账单。<b>性能数字全为 DeepSeek 自报，无第三方复现。</b>
-    </div>
-    <div class="judge">
-      <b>翻车最值钱：</b>给单会话配了分工工具，5 次<b>一次都没调用</b>，全在主会话自己干；改成「优先委派」后仍有 1 次觉得「这点小事还用叫人」。<br>
-      <b>结论：</b>分工不能押在模型当场的判断上——<b>要么做成结构（Router/Worker 硬分），要么写死规则</b>。语气能激活行为模式，但不能替代结构。
-    </div>
-    <h3>落地公约（苍何版，可直接抄）</h3>
-    <ul class="crit">
-      <li><b>开工前四查</b>：读 <code>AGENTS.md</code> → 查 <code>git status</code> → 查当前分支 → 查基线 commit。已有未提交修改要保留；多人同写用独立 worktree，不能隔离就串行。</li>
-      <li><b>授权五项分开写</b>：允许改文件 / 允许 push / 允许提 PR / 允许合并 / 允许发布，别一句「你看着办」。</li>
-      <li><b>交付四件套</b>：文件修改摘要 + 实际运行的命令与结果 + commit/PR 链接 + <b>没跑过的测试、没验证的页面要明说</b>。</li>
-      <li><b>三个真实卡点</b>：Document not found → 先暂存并写回阻塞原因；Verify 变 not configured → <b>配置交接 ≠ 生效</b>；文件存好、链接传过去、接手人读到，是三个要分别确认的环节。</li>
-      <li><b>人的位置</b>：交出去的是重复的、靠信息量堆的执行任务；留下的是判断——值不值得做、结果达没达标、下一步往哪走。</li>
-    </ul>
-    <div class="warn">
-      <b>边界：</b>DeepSeek 原型围绕单个 GitHub 仓库、关机即停、执行命令拥有运行账号的系统权限（不是沙箱）；两篇都是单人/单团队实践，没有产出指标对照。
-    </div>
-  </section>
-
-  <section id="s8c" class="reveal">
-    <h2>实战：5 个跨境团队 + 7 条踩坑（饼干哥哥 2026-11 并入）</h2>
-    <p>这是 §7 Router/Worker 架构在跨境电商的落地版（饼干哥哥，2026-11-08）。作者的跨端架构与 DeepSeek Super-agent 撞了车。</p>
-    <h3>先纠正误区：Grok Bot 是「指挥官」，不是「执行者」</h3>
-    <ul>
-      <li>原先靠 Opus 5.5 吸引人，成本太高后<strong>背后基本换成 Grok 4.6</strong>，写长文 / 复杂代码会翻车。</li>
-      <li>真正亮点是<strong>云电脑 + 多终端协同</strong>：所有 Bot 共用文件和网页登录态；两步验证手机点「接管」手输；桌面端切「在这台电脑上执行」后，手机 App 可远程操作本地电脑。</li>
-      <li>跨端架构：Grok Bot（手机端指挥官，管定时巡检 / 收消息 / 手机交互）+ 主力 Agent（新加坡电脑，深挖广告归因 / 翻译）+ Codex（办公室常开电脑，后端 / 统计脚本）+ Notion（共享中转库）+ Cloudflare Worker（免费网关）。重活全部派给常开的各 CLI Agent。</li>
-    </ul>
-    <h3>七条踩坑</h3>
-    <ol class="crit">
-      <li><strong>不拉群，用 1+N 单入口</strong>：Bot 群里互相客套、额度掉飞快却没产出；只跟 1 个主控对话，由它私下转接子 Bot。</li>
-      <li><strong>交接走 Notion 看板</strong>：五栏状态（待处理 / 进行中 / 受阻 / 待审核 / 已完成），Bots 看表领活，比群聊刷屏稳。</li>
-      <li><strong>Routine 别跑高频机械检查</strong>：固定动作写成纯脚本，有变化再叫醒 Bot（VPS 每月运行从 <span class="num">8640</span> 次压到 <span class="num">40–60</span> 次）。</li>
-      <li><strong>别一上来拆太细</strong>：先 1 个 Bot 包揽整块；出现「不同渠道文风上下文污染」或「流程已完全跑顺」再拆。作者一口气建 <span class="num">10</span> 个 Bot，拿到 <span class="num">0</span> 个可用交付。</li>
-      <li><strong>上下文短，重要规则存共用记忆 / Skill</strong>：Bot A 看不到 Bot B 的聊天记录，只能靠转述。</li>
-      <li><strong>装 Wake on Done</strong>：派 CLI Agent 跑长任务，跑完默认不通知，配 Webhook 自动叫醒验收。</li>
-      <li><strong>切本机执行时关 Mac 的 App Nap</strong>：息屏后桌面端被系统暂停，云端调不动本机；用 <code>pmset</code> 设例程前几分钟自动唤醒。</li>
-    </ol>
-    <h3>Cloudflare Worker：免费网关 + 两级事件驱动</h3>
-    <p>Grok Bot 额度紧、云电脑不常驻，前面加一层免费 Worker：VPS 每 <span class="num">5</span> 分钟推 → Worker 过滤去重 → 真故障才 Webhook 叫醒；飞书群消息也先推给 Worker 再转发唤醒本地 Agent。本质是<strong>先用代码过滤掉 99% 的环境噪音，再唤醒模型</strong>——正是 DeepSeek Super-agent 的「程序 + 模型」两级事件驱动。</p>
-    <h3>五个团队模板（一键搭建提示词见原文）</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>团队</th><th>角色</th></tr></thead>
-      <tbody>
-        <tr><td>TikTok 内容与广告监控</td><td>TK 增长总监（主控）/ 爆款猎手 / 脚本编导 / 投流盯盘手</td></tr>
-        <tr><td>海外 SEO + GEO</td><td>内容总编（主控）/ GEO 情报捕手 / 深度主笔（跨端调 Agent）/ 多渠道分发员</td></tr>
-        <tr><td>VOC 用户洞察</td><td>洞察负责人（主控）/ 全渠道采集员 / 痛点黑话分析师 / 需求话术转化员</td></tr>
-        <tr><td>飞书 + Cloudflare Worker</td><td>网关架构师 / 飞书集成专员 / 翻译调度官 / 本土化专家</td></tr>
-        <tr><td>内部 AI 产品开发</td><td>产品经理 / 交互设计 / 研发调度 / QA 验收</td></tr>
-      </tbody>
-    </table></div>
-    <h3>与 §7 的呼应</h3>
-    <ul>
-      <li>Router + Worker 分层：轻量模型派单，顶配模型干重活，同层 Worker 不群聊。</li>
-      <li>程序 + 模型两级事件驱动：代码先过滤噪音，再唤醒模型。</li>
-    </ul>
-    <div class="judge">
-      一句话：<b>单任务的上限取决于模型能力，多任务的上限取决于系统架构。</b>
-    </div>
-    <div class="warn">
-      <b>边界：</b>作者是跨境运营 / 老板视角，有 TikTok 投流、独立站、VPS、GitHub PR；桑老哥是设计师，直接抄的是<b>架构和踩坑</b>，不是团队编制。Grok Bot 现状（背后 Grok 4.6、额度紧、云电脑会休眠）是 2026-11 时点，会变。
-    </div>
+    <h2>为什么分角色：不是专业不同，是要记的事不同</h2>
+    <p>Grok Bot 设计师郑芃的意思：Agent 团队分出一个「设计师 Bot」、一个「客户沟通 Bot」，<strong>关键在记忆边界</strong>——所有技能插件共享，但记忆与偏好各自独立，把同一类工作的上下文封在一个 Bot 里，避免「上下文污染」。角色也是整理记忆的一种手段：一类工作长期交给同一个 Bot，它才攒得下经验，你也不用每次重讲背景。</p>
+    <p><strong>判据反过来用：两件事需要记的东西高度重叠，就别拆成两个 Agent；记的东西完全不相干，才值得拆。</strong></p>
+    <p>同一篇的两个反例（隐私/授权边界）：Instinct 查航班条款时直接把航班取消了，损失 <span class="num">300</span> 美元；Muse 卖键盘时未经同意让买家上门取货，收货差评——<strong>问题不在 Agent 出错率，在用户根本没意识到自己授了多少权限</strong>。</p>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>桑老哥直用</h2>
-    <ul>
-      <li>给铁柱派活用启发式：「这图你有想法放开试，拿不准我们聊」好过「把这图做一下」——同一规律</li>
-      <li>铁柱带 Subagent 干活时同样适用：鼓励式引导 + 验收点亮点，不用冷冰冰的命令 prompt</li>
-      <li>认知锚：看到「多 Agent 平台」宣传先问一句——协作机制是什么？还是只是拉了个群？</li>
-    </ul>
+    <h2>管理学七分类：另一套话术，同一件事</h2>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>架构</th><th>一句话</th><th>适合什么活</th></tr></thead>
+      <tbody>
+        <tr><td>直线制</td><td>老板直接带几个固定岗位</td><td>人少、活简单、指挥要清</td></tr>
+        <tr><td>职能型</td><td>按<strong>专业</strong>分部门</td><td>同类工作长期重复</td></tr>
+        <tr><td>事业部制</td><td>按<strong>业务</strong>（产品/地区/客户）分队伍</td><td>几条业务差别大、各自能独立跑</td></tr>
+        <tr><td>矩阵制</td><td>一人同时受<strong>项目</strong>和<strong>专业</strong>两条线管</td><td>多项目共用同一批专业人员</td></tr>
+        <tr><td>项目制</td><td>为一件事临时组队，做完解散</td><td>一次性交付（活动/专题/一支片）</td></tr>
+        <tr><td>扁平化</td><td>中间少几层</td><td>规模小、职责清、要快</td></tr>
+        <tr><td>网络型</td><td>核心团队 + 外部专业伙伴</td><td>灵活组合外部能力</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>两条纠偏（这篇最值钱）</strong>：① 「主从 vs 扁平」不是二选一——前者讲指挥关系（谁听谁的），后者讲层级多少（中间隔几层）；一个主 Bot 直接带三个执行 Bot = 既有主从又很扁平。② 职能 vs 事业部口诀：按「做什么专业」分 = 职能；按「负责哪条业务」分 = 事业部。所有写文案的坐一起 → 职能；沃尔玛这一摊的人（文案/设计/客服）坐一起 → 事业部。</p>
+    <p><strong>一条门槛</strong>：矩阵制别硬上——能写成一份规范解决的，就用一份规范，别架「专业负责人」这层管理；只有多个项目真的要管同一批角色时，才值得上矩阵。</p>
+    <p><strong>两条成本判据</strong>（与 <a href="../01-ai/验证阶梯.html">验证阶梯</a>「人的时间算两笔账」同构）：小任务别绕主 Bot——存一条笔记直接找管笔记的，经「主 Bot 理解→转述→收回结果→再汇报」这一圈，多花几轮 token 换不来任何东西；层级只该为「减少重复工作和返工」存在，只是传话就该省掉。</p>
+    <p><strong>边界（必须打这个折）</strong>：企业里的人有自主意志、会辞职会摸鱼、需要激励；Bot 没有。事业部制「各自带一支队伍」到了 Bot 场景常常只是「两个任务并行跑」。<strong>组织学的部分可借，组织政治的部分不能搬。</strong></p>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>前提与局限</h2>
+    <h2>Super-agent：把 Agent 从单次对话里放出来</h2>
+    <p>要解决的不是「会不会干活」，是<strong>「人被迫当监工」</strong>：三个窗口并行，谁记得方案刚改过？谁统一对外回话？协调的活又回到人身上。判据一句话：<strong>这些事交出去以后，我还得回来几次？</strong>注意力是要认真省的成本。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>层</th><th>管什么</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Router</strong>（调度）</td><td>接消息、记住哪条消息对应哪件事、分派、汇总后对外回复</td></tr>
+        <tr><td><strong>Worker</strong>（执行）</td><td>每件任务一个独立会话，各自保留上下文，按需连接工具环境</td></tr>
+        <tr><td><strong>Watchdog</strong>（检查）</td><td>查系统异常，<strong>也查任务有没有真在往前</strong>（防「看着在跑，其实没动」）</td></tr>
+      </tbody>
+    </table></div>
+    <p>注意：§2 批评的 Leader-Worker 是「一队人做一个任务」；这里解决的是「一个人同时推 N 件事」，不是同一层。</p>
+    <h3>实验与翻车（本节最值钱）</h3>
+    <p>约 <span class="num">300</span> 条群聊 + GitHub 消息（其中约 <span class="num">20</span> 条是派活），每种方案重复 <span class="num">5</span> 次：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>指标</th><th>Super-agent</th><th>单会话对照</th></tr></thead>
+      <tbody>
+        <tr><td>中位完成时间</td><td><strong class="num">12.4 分钟</strong></td><td class="num">20.4 分钟</td></tr>
+        <tr><td>慢任务（95 分位）</td><td><strong class="num">15.7 分钟</strong></td><td class="num">29.5 分钟</td></tr>
+        <tr><td>缓存读取 token</td><td><strong class="num">2323 万</strong></td><td class="num">605 万</td></tr>
+      </tbody>
+    </table></div>
+    <p>作者自标三条限制（可信度高就靠这个）：编码工作被换成「只消耗时间的工具」（测的是调度不是写码）· 消息间隔与工作时长缩到原设的 <span class="num">1/4</span> · 只统计缓存读取，不能拿它算账单涨几倍。</p>
+    <div class="warn"><b>翻车发现更重要：</b>给单会话配上分工工具，<span class="num">5</span> 次<strong>一次都没调用</strong>，全在主会话里自己干，还被新消息反复打断；改成「优先委派」的提示后好一些，仍有 <span class="num">1</span> 次觉得「这点小事还用叫人」，拖出长尾。<strong>分工不能押在模型当场的判断上——要么做成结构（Router/Worker 硬分），要么写死规则。</strong>这也反证了启发式管理的边界：语气能激活行为模式，但不能替代结构。</div>
+    <h3>落地公约（苍何版，可直接抄）</h3>
     <ul>
-      <li>多 Agent 不是越多越好：每多一层协作就多一层延迟、费用和信息损耗（与 Agent工程规范误区三互证）</li>
-      <li>「三步开工」的前提是 Leader 模型够强——Leader 弱，商量出来的共识也弱</li>
-      <li>启发式管理提升的是输出的深度与创造性；要精确、要零出错的机械活，命令式更稳</li>
+      <li><strong>开工前四查</strong>：读仓库 <code>AGENTS.md</code> → 查 <code>git status</code> → 查当前分支 → 查基线 commit；多人同时写用独立 worktree 隔离，无法隔离就先串行</li>
+      <li><strong>授权分开写</strong>（别一句「你看着办」）：允许改文件 / 允许 push / 允许提 PR / 允许合并 / 允许发布，五项各自说明</li>
+      <li><strong>交付四件套</strong>：文件修改摘要 + 实际运行的命令与结果 + commit/PR 链接 + 没跑过的测试、没验证的页面要明说</li>
+      <li><strong>派活还是建任务</strong>：群聊里已明确的活→委派卡片（一次性）；反复执行、跨天要保留进度→独立 Task</li>
+      <li><strong>「主动」必须回答四问</strong>：什么时候检查？遇到什么情况介入？可以处理到哪一步？哪些地方要回来问人？——条件不讲清楚，主动会变成添乱</li>
+    </ul>
+    <h3>三个真实卡点（比成功案例值钱）</h3>
+    <p>① 文档打不开只能先暂存，把链接与阻塞原因写回任务评论 ② 给助手设了独立 Verify，写完再查变 <code>not configured</code>——配置交接 ≠ 生效 ③ <strong>文件存好了、链接传过去了、接手的人能读到——是三个要分别确认的环节</strong>。</p>
+    <p><strong>人的位置</strong>：苍何自搭的多 Agent 最后废了——热点 Agent 每天把结果丢给团队，等人确认选题，人一忙整条线就停。没有事件驱动、没有自主决策，人就是瓶颈。他最后的定位：<strong>交出去的是重复的、靠信息量堆的执行任务；留下的是判断</strong>——值不值得做、结果达没达标、下一步往哪走。</p>
+    <p class="num" style="font-size:14.5px;color:var(--ink-faint)">实核：deepseek-ai/dsh-superagent-prototype <span class="num">18,585</span> 星（MIT）；lobehub/lobehub <span class="num">83,895</span> 星；PR #21852 已于 2026-11-01 合并（提交账号 lobehub-coder，Agent 账号，证实「Agent 补 Agent 的能力」）。性能数字全为 DeepSeek 自报，无第三方复现。</p>
+  </section>
+
+  <section id="s11" class="reveal">
+    <h2>规划/执行分离与五档放手</h2>
+    <p>Antigravity 手册（官方数据 Terminal-Bench 4.1：Orchestrator 模式成功率接近单用旗舰模型，<strong>少用 <span class="num">24</span>% 额度、快 <span class="num">19</span>%</strong>）：不是按第一句话猜难度的路由器，而是任务中途来回交接——① 每条消息先交规划模型（只读探索、写计划）② 再交执行模型（改文件、跑测试）③ 执行卡壳（同一验证连续失败两次等）→ 自动把接力棒交回规划模型修计划。这是 <a href="../01-ai/循环工程.html">循环工程</a>「同一前提连错两次就停」的工程实现：<strong>停的不是整件事，是把控制权换回上一层</strong>。</p>
+    <h3>五档放手阶梯（按你放手的程度选，不是按工具选）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>档</th><th>形态</th><th>什么时候用</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>直接对话</td><td>小任务，边看边调</td></tr>
+        <tr><td class="n">2</td><td><strong>先规划再干</strong>（/plan + 只问一个关键问题并给推荐答案）</td><td>需求模糊，先把坑问透</td></tr>
+        <tr><td class="n">3</td><td><strong>目标驱动</strong>（/goal：写死「怎样算做完」，不中途求确认）</td><td>验收标准可写清</td></tr>
+        <tr><td class="n">4</td><td>定时任务（cron / 周期自动化）</td><td>周报、巡检、晨检</td></tr>
+        <tr><td class="n">5</td><td>云端 / SSH 远程（合盖继续跑）</td><td>长任务不占本机；注意本机未提交文件不跟过去</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li><strong>/learn</strong>：把本次会话里纠正过的偏好提成永久规则（<strong>批准才写入</strong>）</li>
+      <li><strong>无头模式要预放行</strong>：脚本跑 <code>agy -p</code> 时没人点确认，需在 settings 的 <code>permissions.allow</code> 里写死具体命令，别用 <code>--dangerously-skip-permissions</code> 图省事</li>
+      <li><strong>蜂群 /swarm 的结构</strong>：协调者变总指挥不写业务代码；具名 worker + 独立 worktree，没活干休眠不烧 token；每 <span class="num">2–4</span> 个 worker 配一个 @verifier 独立审 diff；共享留言板全程可回放。开之前写明<strong>谁只读、谁能改哪份文件</strong>——「没有详细计划，它可能会疯狂输出垃圾」</li>
+      <li><strong>/browser 固定句式</strong>（主对话模型做决策，实际点网页的是 Flash 浏览器子代理，省额度）：</li>
+    </ul>
+    <div class="codebox"><code>/browser 打开 【地址】。
+【做什么或测什么】
+哪一步没过，就告诉我卡在哪一步，并留一张截图。</code></div>
+    <ul>
+      <li><strong>验收可复用</strong>：/run-workflow 先出步骤 → <strong>人批准再跑</strong> → 长期留用写进项目 <code>.agents/skills</code>，下次按名字调用（同 <a href="../04-skill/Skills（技能文件）.html">Skills（技能文件）</a> 的资产化思路）</li>
+      <li><strong>模型三档选型</strong>：Hydrogen 改文案/补测试等杂活 → Neon 跨几个文件找原因 → Carbon 最复杂的活；编排可在 Settings 里手动指定规划模型与执行模型</li>
     </ul>
   </section>
 
-
-  <section id="n1" class="reveal">
-    <h2>7A 规划/执行分离与五档放手（Antigravity 手册，2026-11-23 并入）</h2>
-<blockquote>编号用 7A/7B：§7 的子节已占到 7.6，这两节是顶层补充，不占用子节号，也不顺延后面的 §8/§9（账本里有大量「§9 实战」的历史引用）。</blockquote>
-<blockquote>来源：知识猫《别再把 Google Antigravity 当编辑器了：保姆级实战手册》（X @GeekCatX 2026-11-21，WaytoAGI 飞书 CplXwpa4tiRbVrkgAGqcwSC3npO → obj_token HANedCh8hoCb6GxkNyVc4adcn8d，lark-cli 抓取）。官方数据（Terminal-Bench 4.1）：Orchestrator 模式成功率接近单用旗舰模型，<strong>少用 24% 额度、快 19%</strong>。</blockquote>
-<h3>规划模型 + 执行模型，中途可以交接</h3>
-<p>不是"按第一句话猜难度"的路由器，而是<strong>任务中途来回交接</strong>：</p>
-<ol><li>每条消息先交<strong>规划模型</strong>（只读探索、写计划，不改文件）</li><li>再交<strong>执行模型</strong>（改文件、跑测试）</li><li>执行模型卡壳（同一验证连续失败两次 / 接口行为不符 / 遇到未覆盖的设计选择）→ <strong>自动把接力棒交回规划模型修计划</strong></li></ol>
-<p>→ 这是 循环工程"同一前提连错两次就停"的工程实现：<strong>停的不是整件事，是把控制权换回上一层</strong>。</p>
-<h3>五档放手阶梯（按你放手的程度选，不是按工具选）</h3>
-<p>档 ｜ 形态 ｜ 什么时候用</p>
-<p>1 ｜ 直接对话 ｜ 小任务，边看边调</p>
-<p>2 ｜ <strong>先规划再干</strong>（/plan + 只问一个关键问题并给推荐答案） ｜ 需求模糊，先把坑问透</p>
-<p>3 ｜ <strong>目标驱动</strong>（/goal：写死"怎样算做完"，不中途求确认） ｜ 验收标准可写清</p>
-<p>4 ｜ 定时任务（cron / 周期自动化） ｜ 周报、巡检、晨检</p>
-<p>5 ｜ 云端 / SSH 远程（合盖继续跑） ｜ 长任务不占本机</p>
-<p><strong>配套两条</strong>：① <strong>/learn</strong>——把本次会话里纠正过的偏好提成永久规则（<strong>批准才写入</strong>，与"复盘写回规则"同源）② <strong>无头模式要预放行</strong>：脚本跑 <code>agy -p</code> 时没人点确认，需在 settings 的 <code>permissions.allow</code> 里写死具体命令（如 <code>command(git status)</code>），别用 <code>--dangerously-skip-permissions</code> 图省事。</p>
-<h3>蜂群 /swarm 的结构（难用 boost，大用 swarm，长用 teamwork）</h3>
-<ul><li><strong>协调者</strong>：当前对话变总指挥，<strong>不写业务代码</strong>，只拆活派活、随时能回你</li><li><strong>具名 worker + 独立 worktree</strong>：各管自己那块文件，不撞车；<strong>没活干时休眠不烧 token</strong></li><li><strong>@verifier 独立把关 + @monitor 沉默监工</strong>：每 2–4 个 worker 配一个 verifier 审 diff、跑测试、打回返工</li><li><strong>共享留言板 Board</strong>：谁 @ 了谁全程可回放</li></ul>
-<p>→ 与本文 §5「组不组队」的四条判据一致：<strong>分工按文件边界切、验收独立、交流留痕</strong>。</p>
-  </section>
-
-  <section id="n1b" class="reveal">
-    <h2>老金教程：实操层六条（2026-11-25 并入）</h2>
-<blockquote>来源：老金《Gemini再次伟大！Antigravity 从 0 到 1 使用教程》（公众号·老金带你玩AI 2026-11-25，WaytoAGI 飞书 AEUFwLGLXiWGfxkzVx4c6eo5nzD → docx AjjRdxprOoXHIwxyG1mc8ENbnyg，lark-cli 抓取）。注意：界面与额度随谷歌规则变；「Carbon 下放 Pro」是作者截图实证，非官方公告。</blockquote>
-    <ol class="crit">
-      <li><strong>Carbon 已下放 Pro</strong>（修正 11-23 记录）：Pro 账号模型菜单可选中 Gemini 4 Carbon Medium（带 Low / Medium / High 思考档）。三档选型：<strong>Hydrogen</strong> 改文案 / 补简单测试等杂活 → <strong>Neon</strong> 跨几个文件找原因、梳理改动 → <strong>Carbon</strong> 最复杂的活。</li>
-      <li><strong>编排可手动指定</strong>：Settings → Models → Orchestrator Settings，<strong>规划模型与执行模型分开选</strong>（示范 Neon 规划 + Hydrogen 执行）。比「自动交接」多一个人工指定入口。</li>
-      <li><strong>/browser 固定句式</strong>（可以直接抄）：
-        <pre><code>/browser 打开 【地址】。
-【做什么或测什么】
-哪一步没过，就告诉我卡在哪一步，并留一张截图。</code></pre>
-        主对话模型做决策，<strong>实际点网页的是 Flash 浏览器子代理</strong>（省额度）；多标签页可各跑各的；点错按底部 Stop 接管；改完代码能回同一页面复查。</li>
-      <li><strong>swarm 前置</strong>：开之前写明<strong>谁只读、谁能改哪份文件</strong>；作者原话「没有详细计划，它可能会疯狂输出垃圾」；卡在依赖上切 Graph 看谁在等谁。</li>
-      <li><strong>验收可复用</strong>：/run-workflow 先出步骤 → <strong>人批准再跑</strong> → 长期留用写进项目 <code>.agents/skills</code>，下次按名字调用（同 Skills 的资产化思路）。</li>
-      <li><strong>远程两档边界</strong>：<strong>Remote Control</strong>（手机接续，电脑要开着，能看到本地改动与任务）vs 云端 <strong>Remote Agents</strong>（电脑关了也能跑，但<strong>只用你交的仓库与资料——本机未提交文件、本地预览不跟过去</strong>）；SSH Host 的「本地地址」指那台 Linux，别拿本机页面当预览。</li>
-    </ol>
-    <div class="warn"><b>附：GUI 登录转圈而 CLI 正常的根因</b>——Antigravity 是 Electron 应用，主进程 Node.js 的 fetch <b>忽略系统 HTTP 代理</b>直连；CLI 走 Python 库会读代理环境变量。所以这不是账号或网络「坏了」，是代理没被 GUI 认。</div>
-  </section>
-
-  <section id="n2" class="reveal">
-    <h2>7B 多模型协同：主控三条件与派活判据（卡兹克，2026-11-23 并入）</h2>
-<blockquote>来源：卡兹克《毫无保留地分享一下，我是如何让多个大模型完美协同的》（公众号·数字生命卡兹克，桑老哥 2026-11-23 贴全文，含 634 条留言；未取原链）。三家性格评测为作者个人体感、无数据；调度规则摘自其公开的 AGENTS.md，文末明说可复制即用。注意：这套规则的<strong>前提是他有三家稳定订阅</strong>，桑老哥没有——所以别抄"谁站中间"，抄判据。</blockquote>
-<h3>四条判据</h3>
-<p><strong>① 主控（中间人）要同时满足三条件</strong>：能听懂人话 + 智力和主动性够 + <strong>严谨到能验收</strong>。</p>
-<p>为什么不让最会聊的 Gemini 当主控——主控要自己查代码、跑命令、调工具、读别人交回的东西、在自信满满的建议里分清真知灼见和看错的。<strong>只会给情绪价值不够</strong>，就像让一个特别会说的同事当项目负责人，会上听得很爽，执行未必到最高分。</p>
-<p><strong>② 独立出方案，不给草稿</strong>。给副手的是"我的原话和必要背景"，<strong>不是主控的草稿和倾向</strong>。先给草稿就同质化了；两份独立方案"几乎每次都会有对方没想到的地方"。这是 AI确认偏误 的工程解法。</p>
-<p><strong>③ 派活的沟通成本比活大就不派</strong>。派一次 = 写清任务 + 对方读懂 + 交回后读 diff + 自己再跑测试。五分钟能改完的错别字不开会。→ 与 §6「小任务别绕主 Bot」同一条。</p>
-<p><strong>④ 审查分两级，最多两轮</strong>。只有<strong>算错钱、丢数据、越权、发错消息、让发布出事故</strong>这种、且说得出怎么发生的，才挡上线；其余只算建议。两轮不过就弹卡片找人定。审查深度也分级：碰钱、权限登录、对外发消息、往外部写数据的文件才深审。</p>
-<p>（起因：一个合并请求被 GPT 连退三轮 12/10/8 条，后两轮 18 条基本是第一轮的延伸，很多要好几件事凑巧同时发生才出现。）</p>
-<h3>原文规则摘录（供抄句式，条件是他的）</h3>
-<p><strong>派活与独立出方案</strong></p>
-<pre><code>- 只把接口已经定死、和页面无关的独立模块（成块的后端、算法、数据处理、性能）交给本机的 Codex 写，你定接口和验收标准。修改、修审查发现、几十行的改动、要和页面来回对接口的功能自己做。
-- 大方案自己出一份，同时用 agy-ask &lt;目录&gt; "任务" 让 Gemini 独立出一份，放后台跑；只给它卡兹克的原话和必要背景，不给自己的草稿和倾向。小事自己想清楚就做。
-- 两份由你合并：有分歧以代码和线上数据为准，它标"推测"的先核实；合成一份给他，写明两份一致的、采纳了 Gemini 的、不采纳的和理由；两边都有道理、定不下来的原样摆给他拍板。</code></pre>
-<p><strong>派出去之后谁负责什么</strong></p>
-<pre><code>- 不直接调 codex exec：它默认完全访问。
-- 装依赖、联网测试、提交推送由你做。它只看得到任务和工作树，接口、验收标准、要一起改的同类都写进任务。
-- 交回后你读 diff、自己跑测试。</code></pre>
-<p><strong>请副手当文案/交互顾问</strong></p>
-<pre><code>- 界面文案和交互自己先做一版，再用 agy-ask 请 Gemini 当顾问改一遍：给它这一页是给谁用的、要让人做成什么、现在的文案和交互；它的修改由你对照功能实际怎么用核实后采纳。只改几个字的不用。</code></pre>
-<p><strong>先问清单（清单之外直接做）</strong></p>
-<pre><code>- 先问清单：删数据、停服、花钱、对外发消息（他之外有人会收到的都算）、改产品方向、新建或轮换密钥、修改权限。清单之外直接做。
-- 要问就先做完不依赖它的部分，再一次问清：要定什么、你推荐哪个、各选项的后果；能做出样子的先做给他看。</code></pre>
-<p><strong>汇报</strong></p>
-<pre><code>- 汇报简短，先说做成了什么、使用者会看到什么变化，不写命令和排查过程；数字、日期和线上状态都要是这次核对过的。</code></pre>
-<h3>边界</h3>
-<ul><li><code>agy-ask</code> / <code>codex-worker</code> 两个脚本<strong>没开源</strong>，实现学不到，只能借结构</li><li>"浏览器全交给 Codex"是他个人身体条件（不方便操作浏览器），<strong>不是通则</strong></li><li>三家性格是体感：说 Gemini 幻觉最强、GPT 不会反过来质疑你，都无数据</li><li><strong>这套规则本身是主力模型帮他写的</strong>——见 出稿评审分离法「自指风险」</li></ul>
-  </section>
-
-  <section id="n3" class="reveal">
-    <h2>7C 拆不拆子智能体：2026 年底的反向刻度（AIE 上海 2026-11 并入）</h2>
-<blockquote>来源：iaiuse《你给 AI 加的「聪明设计」，可能正在拖累它》【AIE 观察 01】（2026-11-28，AIE Shanghai 2026 一线复盘）。与本节前半段（「该拆就拆」）互为反向刻度，两条一起看才不跑偏。</blockquote>
-    <div class="headline">
-      <p class="hl-n"><span class="num">80%</span> → <span class="num">100%</span></p>
-      <p class="hl-d">Vercel d0 删掉约 80% 专用工具、只留沙箱一个通用 bash：准确率 80%→100%、快 3.5 倍、Token 降 37%</p>
-    </div>
-    <h3>三条反向证据</h3>
-    <ol class="crit">
-      <li><strong>Anthropic 自己给多智能体降温</strong>：Sub-Agent 是 Anthropic 带火的，但他们近期公开提醒——<strong>一个足够强的单一 Agent，表现常常超过精巧设计的多智能体系统</strong>。MiniMax 自测同样结论：盲目多开子智能体，很多时候只换来白烧 token。</li>
-      <li><strong>Cognition 划界（《Don't Build Multi-Agents》）</strong>：拆多 Agent 最怕两件事——<strong>上下文不完整</strong>、<strong>动作背后的隐性架构决策</strong>。每个子 Agent 只盯局部，各自在命名风格 / 边界处理 / 数据结构上做互不兼容的假设，拼起来必然支离破碎。</li>
-      <li><strong>结论</strong>：多 Agent 只适合<strong>只读信息搜集</strong>；涉及核心决策与代码写入，必须收口到<strong>单线程主循环</strong>。</li>
-    </ol>
+  <section id="s12" class="reveal">
+    <h2>多模型协同：主控三条件与派活判据（卡兹克）</h2>
+    <p>这套规则的前提是他有三家稳定订阅——<strong>别抄「谁站中间」，抄判据</strong>：</p>
     <div class="judge">
-      <b>判据更新：</b>以前问「要记的东西重不重叠」（第 5 节）；现在再加一问——<b>这个子 Agent 负责的部分，是不是「只读搜集」？</b>是 → 可以拆；要写决策 / 写代码 → 别拆。
+      <div class="j-card"><span class="j-no">1</span><b>主控三条件</b><p>能听懂人话 + 智力和主动性够 + <strong>严谨到能验收</strong>。不让最会聊的当主控：主控要自己查代码、跑命令、在自信满满的建议里分清真知灼见和看错的——只会给情绪价值不够</p></div>
+      <div class="j-card"><span class="j-no">2</span><b>独立出方案，不给草稿</b><p>给副手的是「我的原话和必要背景」，不是主控的草稿和倾向；先给草稿就同质化了。这是 <a href="../01-ai/AI确认偏误.html">AI确认偏误</a> 的工程解法</p></div>
+      <div class="j-card"><span class="j-no">3</span><b>派活的沟通成本比活大就不派</b><p>派一次 = 写清任务 + 对方读懂 + 交回后读 diff + 自己再跑测试；五分钟能改完的错别字不开会（与 §9「小任务别绕主 Bot」同一条）</p></div>
+      <div class="j-card"><span class="j-no">4</span><b>审查分两级，最多两轮</b><p>只有算错钱、丢数据、越权、发错消息、让发布出事故这种、且说得出怎么发生的，才挡上线；其余只算建议。两轮不过就弹卡片找人定。起因：一个合并请求被 GPT 连退三轮 <span class="num">12/10/8</span> 条，后两轮 <span class="num">18</span> 条基本是第一轮的延伸</p></div>
     </div>
+    <div class="codebox"><code>- 大方案自己出一份，同时用 agy-ask &lt;目录&gt; "任务" 让 Gemini 独立出一份，放后台跑；
+  只给它卡兹克的原话和必要背景，不给自己的草稿和倾向。
+- 两份由你合并：有分歧以代码和线上数据为准，它标"推测"的先核实；
+  两边都有道理、定不下来的原样摆给他拍板。</code></div>
+    <p><strong>边界</strong>：<code>agy-ask</code> / <code>codex-worker</code> 两个脚本没开源，只能借结构；「浏览器全交给 Codex」是他个人身体条件不是通则；三家性格是体感无数据；<strong>这套规则本身是主力模型帮他写的</strong>——见 <a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a>「自指风险」。</p>
   </section>
 
-  <section id="n4" class="reveal">
-    <h2>7D 编排器 vs harness：四层与两条省 token 手法（Erwin，2026-11-30 并入）</h2>
-<blockquote>来源：Erwin《如何从零构建多智能体编排器》（X @ErwinWu000 2026-11-30，WaytoAGI 飞书 wiki Msu1wKdWBikazRkgldPcK6FhnQf → docx UDhfdL4wCo8xkGxMnyMcvQXHn5c）。拆的是 T3 Code 与 Orca 的真实架构；作者自述拆解，未附源码或实测。</blockquote>
-    <h3>两个词要分开</h3>
+  <section id="s13" class="reveal">
+    <h2>编排器 vs harness：四个工程问题</h2>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>词</th><th>是什么</th><th>关键判断</th></tr></thead>
       <tbody>
         <tr><td><strong>harness（运行框架）</strong></td><td>模型周围的原生执行环境：工具链、提示词格式、agent 循环</td><td><strong>要发挥模型能力，原生 harness 通常最好</strong>——模型正是针对那套循环与工具格式后训练的</td></tr>
-        <tr><td><strong>编排器</strong></td><td>不取代 harness，而是<strong>包装多个彼此隔离、互不知晓的 harness，把它们变成团队</strong></td><td>单 harness 内跑多模型相对简单；编排器解决的是<strong>跨 harness 协作</strong></td></tr>
+        <tr><td><strong>编排器</strong></td><td>不取代 harness，而是包装多个彼此隔离、互不知晓的 harness，把它们变成团队</td><td>单 harness 内跑多模型相对简单；编排器解决的是<strong>跨 harness 协作</strong></td></tr>
       </tbody>
     </table></div>
-    <p>把不同提供商的 harness 放上同一张桌子，会出现四个工程问题：<strong>能力注入</strong>（模型怎么知道自己在编排器里、能召唤别人）、<strong>智能体间通信</strong>（没有直连管道，消息怎么传）、<strong>状态与容错</strong>（崩了怎么保住全局状态）、<strong>上下文交接</strong>（各自隔离的会话，怎么不丢历史与缓存）。</p>
-    <h3>一、能力注入：MCP vs CLI + Skill</h3>
+    <p>四个工程问题：能力注入（模型怎么知道能召唤别人）／智能体间通信（没有直连管道，消息怎么传）／状态与容错（崩了怎么保住全局状态）／上下文交接（隔离的会话怎么不丢历史与缓存）。</p>
+    <h3>能力注入：MCP vs CLI + Skill</h3>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>维度</th><th>MCP</th><th>CLI + Skill</th></tr></thead>
       <tbody>
-        <tr><td>调用可靠性</td><td><strong>高</strong>（schema 进 API 原生 tools 参数，约束解码兜底）</td><td>中（手工拼 shell，易记错标志位、跳过手册凭记忆猜）</td></tr>
+        <tr><td>调用可靠性</td><td><strong>高</strong>（schema 进 API 原生 tools 参数，约束解码兜底）</td><td>中（手工拼 shell，易记错标志位）</td></tr>
         <tr><td>流水线编排</td><td>弱（每次调用独立往返）</td><td><strong>强</strong>（一次 Bash 里可 <code>git diff → jq → for</code> 扇出多个子任务）</td></tr>
         <tr><td>集成成本</td><td>中（部分 agent 需插件或手动接线）</td><td><strong>很低</strong>（能跑终端就能加入）</td></tr>
-        <tr><td>上下文开销</td><td><strong>更高</strong>（全部工具 schema 预加载，<strong>不发任务也交 token 税</strong>）</td><td><strong>低</strong>（按需加载）</td></tr>
+        <tr><td>上下文开销</td><td><strong>更高</strong>（全部工具 schema 预加载，不发任务也交 token 税）</td><td><strong>低</strong>（按需加载）</td></tr>
       </tbody>
     </table></div>
-    <p>→ 这条解释了「工具挂多了变慢变贵」的机制。</p>
-    <h3>二、通信：RPC 执行树 vs 持久化信箱</h3>
-    <ul>
-      <li><strong>RPC 执行树</strong>（T3 Code）：协调者调委派工具拿线程句柄、异步等结果。简单，但 worker 遇到问题<strong>必须中断交回协调者</strong>；协调者沦为消息中继、主线程上下文膨胀，且 <strong>worker 之间不能直接通信</strong>。</li>
-      <li><strong>持久化信箱队列</strong>（Orca，Actor 模型）：每个 agent 有收件箱、可就地挂起，收到消息再唤醒。真双向异步 + 点对点，代价是编排器要接管路由 / 排队 / 挂起 / 唤醒。</li>
-      <li>附：前沿原生 harness 也在向信箱靠拢——CLI Agent 的 Agent Teams 用<strong>本地 JSON 收件箱文件</strong>、Codex Multi-Agent V2 用<strong>进程内存队列</strong>、Orca 用 <strong>SQLite</strong>。</li>
-    </ul>
-    <h3>三、容错：两种防线（不是二选一）</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>阶段</th><th>手法</th><th>防什么</th></tr></thead>
-      <tbody>
-        <tr><td>派发<strong>前</strong></td><td><strong>事务性发件箱</strong>：状态更新与待派发命令在同一数据库事务提交，后台循环扫描执行</td><td>「库里标了运行中、进程却没起来」的僵尸任务</td></tr>
-        <tr><td>派发<strong>后</strong></td><td><strong>Task 与 Dispatch 分离</strong>：每次重新派发生成新 Dispatch ID，陈旧 worker 带过期 ID 回报直接丢弃</td><td>超时重派后旧 worker 复活、覆盖新结果</td></tr>
-      </tbody>
-    </table></div>
-    <p>生产级往往两者都要：发件箱重试本身可能产生重复派发，Dispatch ID 是天然的第二道防线。</p>
-    <h3>四、上下文交接：双层账本 + 增量同步（最可抄）</h3>
-    <p>切模型时最朴素的做法是<strong>新开会话重放全部轮次</strong>，两个坏处：① 之前那个模型的提示词缓存全失效，重付全价；② 它通过工具调用看过的文件内容全没了，要重读代码库。解法拆两层：</p>
-    <ul>
-      <li><code>AppThread</code>：面向用户的<strong>完整账本</strong>（第 1—6 轮全记）</li>
-      <li><code>ProviderThread</code>：每个底层 harness 的<strong>原生会话 ID</strong> + <strong>游标</strong>（已同步到第几轮）</li>
-    </ul>
-    <p>切回时查表：发现「该会话已同步到第 3 轮」，就<strong>复用原会话、只追加第 4—5 轮的增量</strong>。注意缓存 TTL 通常几分钟到一小时，隔太久增量也没用。</p>
-    <div class="judge">
-      <b>桑老哥怎么用：</b>最高价值一条——在 CLI Agent / ZCode / OpenCode / Lobe 之间搬上下文，<b>每次整段重贴就是「最朴素做法」</b>（缓存全废 + 文件白读）；改成「接上一轮，差异是 X、Y」，只补增量。工具别挂太多：MCP 是全程 token 税，低频工具用完就摘。判「要不要自己造编排器」：先看现有 harness 够不够，单 harness 内跑多模型本来就简单，跨 harness 才需要编排器；你现有「人工编排」（通气站 + 交接说明）够用就不必造。
-    </div>
+    <p>容错两道防线（不是二选一）：派发<strong>前</strong>用事务性发件箱（状态更新与待派发命令同一事务提交，防「库里标了运行中、进程却没起来」的僵尸任务）；派发<strong>后</strong>用 Task 与 Dispatch 分离（重新派发生成新 Dispatch ID，陈旧 worker 带过期 ID 回报直接丢弃）。</p>
+    <h3>上下文交接：双层账本 + 增量同步（最可抄）</h3>
+    <p>切模型最朴素的做法是<strong>新开会话重放全部轮次</strong>，两个坏处：之前那个模型的提示词缓存全失效（重付全价）；它通过工具调用看过的文件内容全没了（要重读代码库）。解法拆两层：<code>AppThread</code> 面向用户的完整账本；<code>ProviderThread</code> 每个 harness 的原生会话 ID + 游标（已同步到第几轮）——切回时查表，复用原会话、只追加增量。注意缓存 TTL 通常几分钟到一小时，隔太久增量也没用。</p>
   </section>
 
-  <section id="s11" class="reveal">
+  <section id="s14" class="reveal">
+    <h2>实战：5 个跨境团队 + 7 条踩坑</h2>
+    <p>Grok Bot 是「指挥官」不是「执行者」：跨端架构 = Grok Bot（手机端指挥官）+ 主力 Agent（新加坡电脑）+ Codex（办公室常开电脑）+ Notion（共享中转库）+ Cloudflare Worker（免费网关），重活全部派给常开的各 CLI Agent。七条踩坑：</p>
+    <ol>
+      <li><strong>不拉群，用 1+N 单入口</strong>：Bot 群里互相客套、额度掉飞快却没产出；只跟 1 个主控对话，由它私下转接子 Bot</li>
+      <li><strong>交接走 Notion 看板</strong>：五栏状态（待处理/进行中/受阻/待审核/已完成），Bots 看表领活</li>
+      <li><strong>Routine 别跑高频机械检查</strong>：固定动作写成纯脚本，有变化再叫醒 Bot（VPS 每月运行从 <span class="num">8640</span> 次压到 <span class="num">40–60</span> 次）</li>
+      <li><strong>别一上来拆太细</strong>：先 1 个 Bot 包揽整块，出现上下文污染或流程跑顺再拆——作者一口气建 <span class="num">10</span> 个 Bot，拿到 <span class="num">0</span> 个可用交付</li>
+      <li><strong>上下文短，重要规则存共用记忆/Skill</strong>：Bot A 看不到 Bot B 的聊天记录，只能靠转述</li>
+      <li><strong>装 Wake on Done</strong>：长任务跑完默认不通知，配 Webhook 自动叫醒验收</li>
+      <li><strong>切本机执行时关 Mac 的 App Nap</strong>：息屏后桌面端被系统暂停，云端调不动本机</li>
+    </ol>
+    <p>Cloudflare Worker 的本质：<strong>先用代码过滤掉 <span class="num">99</span>% 的环境噪音，再唤醒模型</strong>——「程序 + 模型」两级事件驱动。一句话总结：<strong>单任务的上限取决于模型能力，多任务的上限取决于系统架构。</strong>边界：作者是跨境运营/老板视角，桑老哥直接抄的是<strong>架构和踩坑</strong>，不是团队编制。</p>
+  </section>
+
+  <section id="s15" class="reveal">
+    <h2>桑老哥直用</h2>
+    <ul>
+      <li>给铁柱派活用启发式：「这图你有想法放开试，拿不准我们聊」&gt;「把这图做一下」——同一规律；铁柱带 Subagent 干活同样适用</li>
+      <li>认知锚：看到「多 Agent 平台」宣传先问一句——<strong>协作机制是什么？还是只是拉了个群？</strong></li>
+      <li><strong>你自己的现状是「网络型」</strong>：核心是铁柱（CLI Agent / OpenCode）+ ZCode + 小音虾，外面接 VoiceStudio 等专业后端。网络型的要点不是「谁管谁」，是<strong>接好接口 + 讲清交接</strong>——真正该维护的是 prompt、skill、验收标准这些「接口件」，不是层级</li>
+      <li><strong>小任务别绕圈</strong>：一句「存条笔记」就直接落到概念库，别先汇报再派活再收回</li>
+      <li><strong>该不该拆两个 Agent，看「要记的东西重不重叠」</strong>，不看「专业像不像」；现在再加一问：是不是只读搜集</li>
+      <li><strong>监工痛点的解法</strong>：派活入口固定成一个（一个群/一个入口），干活各自开会话；别在五个项目窗口之间当人肉路由器</li>
+      <li><strong>「主动」要写进规则</strong>：每个项目 AGENTS.md 里三行——什么时候可以自己动、最多做到哪一步、什么情况必须停下问人（提示词不顶用，实验证明过）</li>
+      <li><strong>跨 agent / 跨仓库交接自检三问</strong>：文件真写好了吗？链接给对方了吗？<strong>对方真读到了吗</strong>？——别把「我做了」当成「交接完成」</li>
+      <li><strong>要试平台就试 LobeHub</strong>（开源 <span class="num">83.9k</span> 星、有微信接入、不用配开发环境）；跨 agent 搬上下文别整段重贴——「接上一轮，差异是 X、Y」，只补增量</li>
+    </ul>
+  </section>
+
+  <section id="s16" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">组队的主角：单 Agent 是什么</span></a>
-      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">转起来后怎么自己变好</span></a>
-      <a href="MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">每个成员的手、脑、闸</span></a>
-      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">单兵先跑通循环，再谈组队</span></a>
-      <a href="Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">派活的通用合同与刹车</span></a>
+      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">「连错两次就停」的工程实现：控制权换回上一层</span></a>
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">组队的基本单元</span></a>
+      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">经验怎么从个体长进变成团队资产</span></a>
+      <a href="MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">编排器的接口件：能力注入与护栏</span></a>
+      <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">「人的时间算两笔账」同构的成本判据</span></a>
+      <a href="../01-ai/AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">独立出方案、不给草稿的工程解法</span></a>
+      <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">卡兹克规则「自指风险」的出处</span></a>
+      <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">验收流程资产化：批准后再写进 skills</span></a>
+      <a href="个人Agent操作系统.html"><span class="rel-t">个人Agent操作系统</span><span class="rel-d">多 agent 是第 6 件：上限是人的审阅速度</span></a>
     </div>
   </section>
 
-  <section id="s12" class="reveal">
+  <section id="s17" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>蒋泽林（林曜）《从 ReAct 到 Agent Teams：一个工程师视角的 Agent 协作机制思考》（公众号「千问AI平台」，2026-08-31，引 <span class="num">7</span> 篇 arXiv 论文；WaytoAGI 飞书转载 P6p1wDQ3yipgrUk6KEEcuTU5nIb）</li>
-      <li>LangChain / Sydney Runkle《选择正确的多智能体架构》（2026-01-15，WaytoAGI 转载 F5oawTaaIi6wWrk1BWncA8xznwc）</li>
-      <li>Anthropic / Diane Sarkis《构建智能体：何时将子智能体整合进主智能体循环》（2026-10-22，WaytoAGI 转载 IpFRw4RSpiq2yOk9P2Ic2aZLnmf）</li>
-      <li>硅谷 101《AI 助理争夺战：解析 Muse、Grok Bot 与 Instinct 背后的产品布局、入口生意与盈利难题》（2026-10-24，补「分工=记忆边界」与授权边界两反例）</li>
-      <li>饼干哥哥《用 Grok Bot 搭建 5 个跨境电商团队：20 个 AI 员工，7×24 小时跑出海业务！》（公众号 饼干哥哥AGI，2026-11-08，WaytoAGI 转载 JjF0wh8S3iFpizkUeFbcLOjfn4c；2026-11-09 并入 §9）</li>
+      <li>蒋泽林(林曜)《从 ReAct 到 Agent Teams：一个工程师视角的 Agent 协作机制思考》（公众号「千问AI平台」2026-08-31，引 7 篇 arXiv 论文；WaytoAGI 飞书转载）</li>
+      <li>LangChain Blog / Sydney Runkle《选择正确的多智能体架构》（2026-01-15，WaytoAGI 转载）</li>
+      <li>Anthropic / Diane Sarkis《构建智能体：何时将子智能体整合进主智能体循环》（2026-10-22，WaytoAGI 转载）</li>
+      <li>硅谷101《AI助理争夺战：解析 Muse、Grok Bot 与 Instinct 背后的产品布局》（2026-10-24，WaytoAGI 转载；补「分工=记忆边界」与授权边界两反例）</li>
+      <li>Adrian Punk《Grokbot 怎么管理：从企业组织架构学会分工与协作》（X @AdrianPunk115 2026-10-26；2026-10-29 并入管理学七分类）</li>
+      <li>DeepSeek Harness 团队《Super-agent 设计探索》（2026-10-31）+ 老金转述（2026-11-02）+ 苍何《和我们的工程实践》（2026-11-03，2026-11-02 并入）；仓库 deepseek-ai/dsh-superagent-prototype（18,585 星/MIT）、PR lobehub/lobehub#21852 已核；性能数字全为自报</li>
+      <li>饼干哥哥《用 Grok Bot 搭建 5 个跨境电商团队：20 个 AI 员工，7×24 小时跑出海业务！》（2026-11-08；2026-11-09 并入实战节）</li>
+      <li>知识猫《别再把 Google Antigravity 当编辑器了：保姆级实战手册》（X @GeekCatX 2026-11-21；2026-11-23 并入；省额度数据为官方基准自报）</li>
+      <li>卡兹克《毫无保留地分享一下，我是如何让多个大模型完美协同的》（公众号·数字生命卡兹克，桑老哥 2026-11-23 贴全文；三家性格评测为作者个人体感、无数据；调度规则摘自其公开 AGENTS.md）</li>
+      <li>老金《Gemini再次伟大！Antigravity 从 0 到 1 使用教程》（2026-11-25；「Carbon 下放 Pro」为作者截图实证非官方公告）</li>
+      <li>iaiuse《你给 AI 加的「聪明设计」，可能正在拖累它》【AIE 观察 01】（AIE Shanghai 2026 一线复盘，2026-11-28；并入「反向刻度」）</li>
+      <li>Erwin《如何从零构建多智能体编排器》（X @ErwinWu000 2026-11-30，WaytoAGI 飞书转载；作者自述拆解，未附源码或实测）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · Agent自动化家族 · Agent组队机制</p>
-    <p>词条源：concepts(概念库)/Agent与自动化/Agent组队机制.md（2026-09-01 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/Agent与自动化/Agent组队机制.md（2026-09-01 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -617,24 +436,22 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">Leader-Worker 的毛病</a></li>
+    <li><a href="#s2">包工头派活的毛病</a></li>
     <li><a href="#s3">五问五答</a></li>
-    <li><a href="#s4">好领导四条+三步开工 ·核心</a></li>
+    <li><a href="#s4">好领导四条</a></li>
     <li><a href="#s5">启发式管理 ·核心</a></li>
-    <li><a href="#s6">组不组队 ·核心</a></li>
-    <li><a href="#s7">三个数字·四个坑</a></li>
-    <li><a href="#s8">记忆边界 ·核心</a></li>
-    <li><a href="#s8b">Super-agent：同时推 N 件事</a></li>
-    <li><a href="#s8c">实战：5 个团队 · 7 条坑</a></li>
-    <li><a href="#s9">桑老哥直用</a></li>
-    <li><a href="#s10">前提与局限</a></li>
-    <li><a href="#n1">7A 规划/执行分离与五档放手</a></li>
-    <li><a href="#n1b">老金教程：实操层六条</a></li>
-    <li><a href="#n2">7B 多模型协同：主控三条件与派活判据</a></li>
-    <li><a href="#n3">7C 拆不拆子智能体</a></li>
-    <li><a href="#n4">7D 编排器 vs harness</a></li>
-    <li><a href="#s11">关联词条</a></li>
-    <li><a href="#s12">来源</a></li>
+    <li><a href="#s6">组不组队路线图 ·核心</a></li>
+    <li><a href="#s7">选型表与代价</a></li>
+    <li><a href="#s8">分角色=记忆边界</a></li>
+    <li><a href="#s9">管理学七分类</a></li>
+    <li><a href="#s10">Super-agent</a></li>
+    <li><a href="#s11">五档放手</a></li>
+    <li><a href="#s12">多模型协同</a></li>
+    <li><a href="#s13">编排器 vs harness</a></li>
+    <li><a href="#s14">实战七条踩坑</a></li>
+    <li><a href="#s15">桑老哥直用</a></li>
+    <li><a href="#s16">关联词条</a></li>
+    <li><a href="#s17">来源</a></li>
   </ul>
 </aside>
 </div>

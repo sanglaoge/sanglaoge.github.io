@@ -12,82 +12,69 @@
 :root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
 /* ---- 页面专属：词典网格布局（技巧卡墙 + 抽屉分组 + 模板代码块） ---- */
 
-/* 卡墙 */
-.wall { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
-@media (min-width:640px) { .wall { grid-template-columns:1fr 1fr; } }
-.wcard { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); box-shadow:var(--sh-1); padding:16px 18px; position:relative; }
-.wcard .w-no {
-  display:inline-block; width:28px; height:28px; line-height:28px; text-align:center; border-radius:50%;
-  background:var(--fam); color:#fff; font-weight:700; font-size:14.5px; margin-right:8px;
+/* 技巧卡墙 2x2 */
+.wall { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
+@media (min-width:768px) { .wall { grid-template-columns:1fr 1fr; } }
+.tip .t-no {
+  display:inline-block; width:24px; height:24px; line-height:24px; text-align:center;
+  border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:14px; margin-right:7px;
 }
-.wcard h3 { display:inline; font-size:17px; vertical-align:middle; }
-.wcard .w-sub { font-size:14.5px; color:var(--ink-soft); margin:8px 0 10px; }
-.wcard .pair { display:grid; gap:6px; }
-.wcard .pair p { border-radius:var(--r-el); padding:7px 11px; font-size:14.5px; margin:0; }
-.wcard .pair .bad { background:var(--g2); border-left:3px solid var(--g4); color:var(--ink-soft); }
-.wcard .pair .bad b { color:var(--g6); font-weight:700; }
-.wcard .pair .good { background:var(--fam-soft); border-left:3px solid var(--fam); color:var(--g8); }
-.wcard .pair .good b { color:var(--fam-deep); font-weight:700; }
-.wcard.hl { border-color:var(--fam-line); }
+.tip h3 { display:inline; font-size:16.5px; color:var(--ink); }
+.tip .t-sub { font-size:14.5px; color:var(--fam-deep); font-weight:600; margin:6px 0 8px; }
+.tip .ba { font-size:15px; margin:0 0 6px; }
+.tip .ba b.bad { color:#92400e; font-weight:600; }
+.tip .ba b.good { color:var(--fam-deep); font-weight:600; }
 
-/* 万能结构公式 */
-.formula { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:16px 0; }
-.formula .f-chip {
-  background:var(--fam-soft); border:1px solid var(--fam-line); color:var(--fam-deep);
-  border-radius:var(--r-el); padding:6px 13px; font-size:15px; font-weight:600;
+/* 结构公式条 */
+.formula {
+  display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+  background:var(--fam-soft); border:1px solid var(--fam-line);
+  border-radius:var(--r-el); padding:14px 16px; margin:16px 0; font-size:15.5px; font-weight:600; color:var(--fam-deep);
 }
-.formula .f-plus { color:var(--g5); font-weight:700; }
+.formula .plus { color:var(--ink-faint); font-weight:400; }
+.pill3 { display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 4px; }
+.pill3 span {
+  background:var(--g0); border:1px solid var(--fam-line); border-radius:999px;
+  padding:4px 14px; font-size:14.5px; font-weight:600; color:var(--fam-deep);
+}
+
+/* 六段流程 */
+.sixseg { counter-reset:seg; margin:14px 0; }
+.sixseg .seg {
+  position:relative; padding:10px 14px 10px 52px; background:var(--g0);
+  border:1px solid var(--line); border-radius:var(--r-el); margin-bottom:8px; font-size:15px;
+}
+.sixseg .seg::before {
+  counter-increment:seg; content:counter(seg);
+  position:absolute; left:14px; top:12px; width:26px; height:26px; line-height:26px;
+  text-align:center; border-radius:50%; background:var(--fam-soft);
+  border:1px solid var(--fam-line); color:var(--fam-deep); font-weight:700; font-size:14px;
+}
+.sixseg .seg b { color:var(--fam-deep); }
 
 /* 模板代码块 */
-.tmpl {
-  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.8;
-  background:var(--g9); color:var(--g2); border-radius:var(--r-box);
-  padding:16px 20px; margin:16px 0; overflow-x:auto; white-space:pre-wrap; word-break:break-all;
+.tpl {
+  background:var(--g2); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 14px; margin:12px 0; font-size:14.5px; line-height:1.75;
+  font-family:"SF Mono",Menlo,Consolas,monospace; color:var(--g8);
+  white-space:pre-wrap; word-break:break-word;
 }
-.tmpl .t-hi { color:var(--fam-line); font-weight:700; }
-
-/* 三原则 */
-.p3 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
-@media (min-width:640px) { .p3 { grid-template-columns:1fr 1fr 1fr; } }
-.p3 .p { text-align:center; background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 10px; font-size:15.5px; }
-.p3 .p b { color:var(--fam-deep); }
-.p3 .p span { display:block; font-size:14.5px; color:var(--ink-faint); margin-top:2px; }
+.tpl .tp-t { font-family:var(--font-body); display:block; font-size:14.5px; font-weight:700; color:var(--fam-deep); margin-bottom:6px; }
 
 /* 双模式 */
 .duo { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
-@media (min-width:768px) { .duo { grid-template-columns:1fr 1fr; } }
-.duo .d { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); padding:14px 18px; }
-.duo .d h3 { margin-top:0; font-size:16.5px; color:var(--fam-deep); }
-.duo .d p { font-size:14.5px; color:var(--ink-soft); }
-.duo .d .d-when { font-size:14.5px; background:var(--g2); border-radius:var(--r-el); padding:6px 10px; color:var(--ink-soft); margin-top:8px; }
+@media (min-width:640px) { .duo { grid-template-columns:1fr 1fr; } }
+.duo .card h3 { margin:0 0 6px; font-size:16px; color:var(--fam-deep); }
+.duo .card p { font-size:15px; margin:0; }
 
-/* 抽屉分组 */
-details.drawer { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); margin:14px 0; overflow:hidden; }
-details.drawer summary {
-  cursor:pointer; list-style:none; padding:14px 18px;
-  font-weight:700; color:var(--fam-deep); font-size:16px;
-  display:flex; align-items:center; gap:10px; background:var(--fam-soft);
-}
-details.drawer summary::-webkit-details-marker { display:none; }
-details.drawer summary .d-mark { margin-left:auto; font-weight:400; font-size:14.5px; color:var(--ink-faint); }
-details.drawer[open] summary { border-bottom:1px solid var(--fam-line); }
-details.drawer .d-body { padding:14px 18px; }
-.d-body ol { padding-left:1.4em; }
-.d-body li { margin-bottom:10px; }
-.d-body .d-tag { display:inline-block; font-size:14.5px; background:var(--g2); border-radius:999px; padding:0 10px; color:var(--ink-soft); margin-left:6px; }
+/* 病方对照 */
+.symptom { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
+@media (min-width:768px) { .symptom { grid-template-columns:1fr 1fr; } }
+.symptom .card h3 { margin:0 0 6px; font-size:15.5px; color:#92400e; }
+.symptom .card p { font-size:15px; margin:0 0 8px; }
 
-/* 警示条 */
-.warn {
-  border-left:4px solid #d97706; background:#fffbeb;
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
-  color:#78350f; font-size:15.5px;
-}
-.warn b { color:#92400e; }
-
-/* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
-  details.drawer { transition:none; }
 }
 </style>
 </head>
@@ -96,11 +83,10 @@ details.drawer .d-body { padding:14px 18px; }
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">提示词工程</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -108,229 +94,201 @@ details.drawer .d-body { padding:14px 18px; }
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 地基四件套</p>
+    <p class="kicker">AI底层逻辑 · 地基 · 消除模糊的沟通技术</p>
     <h1>提示词工程</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2026-12-21</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微笑，示意最轻松入门的地基概念：给顶级外卖员指路"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举着牌子，示意把模糊要求举成 AI 能精确执行的指令"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <h2>一句话：消除模糊</h2>
-    <p><strong>把"大概要这个"变成"精确要这个"。</strong>不是命令 AI，是给一个顶级外卖员指路——说清去哪、走哪条路、别按门铃、拍张照回来。</p>
-    <p>AI 不是读心术——你脑子里想的"高端感"，它听到的是模糊形容词。提示词工程的本质是<strong>把模糊意图翻译成 AI 能精确执行的结构化指令</strong>。</p>
+    <h2>一句话说清楚</h2>
+    <blockquote>消除模糊，把「大概要这个」变成「精确要这个」。不是命令 AI，是<strong>给一个顶级外卖员指路</strong>——说清去哪、走哪条路、别按门铃、拍张照回来。</blockquote>
+    <p>AI 不是读心术——你脑子里想的「高端感」，它听到的是模糊形容词。提示词工程的本质是<strong>把模糊意图翻译成 AI 能精确执行的结构化指令</strong>。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>四个核心技巧（卡墙）</h2>
+    <h2>四个核心技巧 ·核心</h2>
     <div class="wall">
-      <div class="wcard">
-        <span class="w-no">1</span><h3>角色具体化</h3>
-        <p class="w-sub">不只是头衔，带"经验年限 + 专注领域"。</p>
-        <div class="pair">
-          <p class="bad"><b>错法</b>："分析这个产品"</p>
-          <p class="good"><b>对法</b>："你是亚马逊美国站 3 年运营，主做家居，月销 50 万美金。分析这个 listing。"</p>
-        </div>
+      <div class="card tip">
+        <h3><span class="t-no">1</span>角色具体化</h3>
+        <p class="t-sub">不只是头衔，带「经验年限 + 专注领域」</p>
+        <p class="ba"><b class="bad">错法：</b>「分析这个产品」</p>
+        <p class="ba"><b class="good">对法：</b>「你是亚马逊美国站 3 年运营，主做家居，月销 50 万美金。分析这个 listing。」</p>
       </div>
-      <div class="wcard">
-        <span class="w-no">2</span><h3>材料先行</h3>
-        <p class="w-sub">先喂材料再提问，别让 AI 凭记忆编（凭记忆 = 幻觉）。</p>
-        <div class="pair">
-          <p class="bad"><b>错法</b>："TikTok Shop 2026 年有什么新政策？"</p>
-          <p class="good"><b>对法</b>："这是 TikTok 政策原文。基于这份材料回答：新政策对卖家有什么影响？"</p>
-        </div>
+      <div class="card tip">
+        <h3><span class="t-no">2</span>材料先行</h3>
+        <p class="t-sub">先喂材料再提问，别让 AI 凭记忆编（凭记忆 = 幻觉）</p>
+        <p class="ba"><b class="bad">错法：</b>「TikTok Shop 2026 年有什么新政策？」</p>
+        <p class="ba"><b class="good">对法：</b>「这是 TikTok 政策原文。基于这份材料回答：新政策对卖家有什么影响？」</p>
       </div>
-      <div class="wcard hl">
-        <span class="w-no">3</span><h3>禁止项黑名单</h3>
-        <p class="w-sub">告诉 AI 不能做什么，比告诉它能做什么更管用。你说 10 个"要"，不如说 1 个"不要"。</p>
-        <div class="pair">
-          <p class="good"><b>写法</b>："不要超 50 字、不要用'顶级''第一'、不要问我要不要买"</p>
-        </div>
+      <div class="card tip">
+        <h3><span class="t-no">3</span>禁止项黑名单</h3>
+        <p class="t-sub">告诉 AI 不能做什么，比告诉它能做什么更管用。你说 10 个「要」，不如说 1 个「不要」</p>
+        <p class="ba">「不要超 50 字、不要用『顶级』『第一』、不要问我要不要买」</p>
       </div>
-      <div class="wcard">
-        <span class="w-no">4</span><h3>给选项</h3>
-        <p class="w-sub">开放式问题答案太散，给 AI 选择框，答案更聚焦。</p>
-        <div class="pair">
-          <p class="bad"><b>错法</b>："怎么优化这个产品页？"</p>
-          <p class="good"><b>对法</b>："从 3 个方向选一个：A) 标题关键词 B) 主图 C) A+ 描述。先说选哪个再动手。"</p>
-        </div>
+      <div class="card tip">
+        <h3><span class="t-no">4</span>给选项</h3>
+        <p class="t-sub">开放式问题答案太散，给 AI 选择框，答案更聚焦</p>
+        <p class="ba"><b class="bad">错法：</b>「怎么优化这个产品页？」</p>
+        <p class="ba"><b class="good">对法：</b>「从 3 个方向选一个：A)标题关键词 B)主图 C)A+描述。先说选哪个再动手。」</p>
       </div>
     </div>
+    <div class="formula">背景 <span class="plus">+</span> 目标 <span class="plus">+</span> 具体要求 <span class="plus">+</span> 限制条件 <span class="plus">+</span> 输出格式 <span class="plus">+</span> 判断标准</div>
+    <div class="pill3"><span>具体 &gt; 抽象</span><span>材料 &gt; 记忆</span><span>选项 &gt; 答案（要 5 个方向你混搭）</span></div>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>万能结构公式 + 三原则</h2>
-    <div class="formula">
-      <span class="f-chip">背景</span><span class="f-plus">+</span>
-      <span class="f-chip">目标</span><span class="f-plus">+</span>
-      <span class="f-chip">具体要求</span><span class="f-plus">+</span>
-      <span class="f-chip">限制条件</span><span class="f-plus">+</span>
-      <span class="f-chip">输出格式</span><span class="f-plus">+</span>
-      <span class="f-chip">判断标准</span>
+    <h2>六段结构 + 反直觉的顺序（Anthropic 官方拆法）</h2>
+    <div class="sixseg">
+      <div class="seg"><b>开场</b>：定身份、这轮干什么</div>
+      <div class="seg"><b>背景</b>：把它猜不到的信息给全</div>
+      <div class="seg"><b>任务本体</b>：写成有规格的——数量、依据、建议</div>
+      <div class="seg"><b>范例</b>：贴一份旧成果，「格式和深度照这个来」</div>
+      <div class="seg"><b>输出格式</b>：长度、结构定死</div>
+      <div class="seg"><b>结尾</b>重述最关键的要求</div>
     </div>
-    <div class="p3">
-      <div class="p"><b>具体 &gt; 抽象</b><span>形容词换成可执行描述</span></div>
-      <div class="p"><b>材料 &gt; 记忆</b><span>喂原文，别让它凭记忆编</span></div>
-      <div class="p"><b>选项 &gt; 答案</b><span>要 5 个方向你混搭</span></div>
-    </div>
-  </section>
-
-  <section id="s4" class="reveal">
-    <h2>Agent 双模式</h2>
-    <div class="duo">
-      <div class="d">
-        <h3>固定流程 → 写「剧本」</h3>
-        <p>步骤 + 异常分支，一步一叮咛。</p>
-        <p class="d-when">适合：流程明确的重复任务</p>
-      </div>
-      <div class="d">
-        <h3>开放任务 → 写「边界」</h3>
-        <p>目标 + 工具 + 停止条件，路让它自己找。</p>
-        <p class="d-when">适合：目标清楚但路径不定的活</p>
-      </div>
-    </div>
-    <div class="warn"><b>写错 = 把会思考的 Agent 当死工作流。</b>该写边界时写剧本，Agent 就被捆死；该写剧本时写边界，Agent 就会跑偏。</div>
-  </section>
-
-  <section id="s5" class="reveal">
-    <h2>轻记抽屉：模型升级后的四条新功课</h2>
-    <details class="drawer">
-      <summary>抽屉一：提示词有保质期——模型升级，旧补丁变毒药<span class="d-mark">2026-09-08 并入 · GPT-6 Astra 大师课</span></summary>
-      <div class="d-body">
-        <p>来源：《GPT-6 Astra 提示词大师课》（Rahul @sairahul1，X，2026-09-07，WaytoAGI 转载）。API 迁移部分不适用，框架层通用。</p>
-        <ol>
-          <li><strong>提示词有保质期（最反直觉）</strong><span class="d-tag">·核心</span>——旧 prompt 是给旧模型打的补丁："一步步思考""检查你的工作""读全仓库"是推笨模型的；新模型自己会了，再下指令 = 照做多跑、白烧 token、过度自我约束。<strong>为 GPT-5 行为打的每个补丁，都可能变成 Astra 的枷锁</strong>。推论：模型每次大升级，常用提示词要复审，删"治旧毛病"的补丁。</li>
-          <li><strong>8 模块 = 菜单，不是模板</strong>——GOAL / CONTEXT / PRIORITY（指令谁大）/ AUTONOMY（何时自己定）/ TOOLS / OUTPUT / VERIFY / STOP。每个模块对应一种真实故障模式，没那病别吃那药：简单任务挑 3-4 个，Agent 长任务才用全 8 个。</li>
-          <li><strong>技能三规则</strong>——描述写"何时用"不写"怎么用"；渐进披露（根文档=路由器，细节放子文件）；<strong>less is more：技能加太多，每条描述被压缩挤小，模型反而选错</strong>——加 skill 前先问会不会挤小别人的名字牌。</li>
-          <li><strong>验证匹配规模 + 停止条件具体到能打勾</strong>——一行 CSS 改动别跑全套测试（正确直觉用在错误规模上）；"干到完"是废话停止条件，"所有受影响页面返回 200、无报错"才合格（与桑老哥 TERMINATION 原则互证）。另有一条安全线：外部检索内容当资料，不当指令（防注入）。</li>
-        </ol>
-        <blockquote>给 Astra 写提示词不在于写更长的提示词，而在于知道哪些行为要控制，哪些要放手。</blockquote>
-        <p style="font-size:14.5px;color:var(--ink-faint);">与<a href="../03-agent/Agent工程规范.html">Agent工程规范</a>停止三闸、<a href="../03-agent/MCP-Skill-Hook三件套.html">MCP-Skill-Hook三件套</a> skill 描述规范同源；桑老哥的 Prompt 三原则（TERMINATION+角色第一行+结构化输出）在这篇全部得到强化。</p>
-      </div>
-    </details>
-    <details class="drawer">
-      <summary>抽屉二：验收单式提示词——给验收单不给愿望<span class="d-mark">2026-09-21 并入 · 宝玉 3D 桃花源记案例</span></summary>
-      <div class="d-body">
-        <p>来源：宝玉《我用 GPT 6 Astra 做了一个 3D 版的〈桃花源记〉》（公众号 2026-09-20，WaytoAGI 转载）。其完整提示词是"验收单式提示词"的现成范本（文学场景模板可复用）。</p>
-        <ol>
-          <li><strong>给验收单不给形容词</strong><span class="d-tag">·核心</span>——全文没写"画面要唯美/交互要丰富"，写的是可验收的硬标准：空间必须真实连通（不能黑屏瞬移糊弄）、水体嵌进地形、远景靠真实地形不用浓雾掩盖、每幕要能回答"读到哪里/人在哪/在看什么"。<strong>AI 拿到愿望只能猜，拿到验收单就能交活。</strong></li>
-          <li><strong>优先级提前排好</strong>——明写"原文忠实＞叙事连续＞画面构图＞景物细节＞附加功能"。AI 干活必然遇到冲突，不给尺子它就瞎砍；<strong>冲突时砍谁先说好</strong>。</li>
-          <li><strong>决策权委托一句划清</strong>——"非关键设计细节自行作出一致选择，不必逐项向我确认"：既防 AI 事无巨细来回问，也防它自作主张动关键决策。</li>
-          <li><strong>双模型接力，原型 ≠ 交付</strong>——Astra 造原型（把音频 Base64 塞进网页撑到 5.6MB），Codex 做工程收尾（音频拆独立文件+真实环境音+瘦回 777KB）。<strong>造原型的和做交付的是两道工序</strong>，别指望一个模型从想法直达交付品。</li>
-          <li><strong>声音也是交互</strong>——系统 TTS 能听不好听，换真人朗诵后镜头/停顿/章节切换全跟着音频走；停顿本身是叙事的一部分。</li>
-        </ol>
-        <blockquote>成品质量取决于你有没有把判断标准说清楚。</blockquote>
-        <p style="font-size:14.5px;color:var(--ink-faint);">与四技巧③禁止项黑名单、8 模块的 PRIORITY/VERIFY、<a href="../05-video/AI视频白模预演.html">AI视频白模预演</a>（钉死确定部分让模型少猜）互证；桑老哥写视频脚本 brief、详情页需求、给铁柱派活，都可直接套"验收单式"写法。</p>
-      </div>
-    </details>
-    <details class="drawer">
-      <summary>抽屉三：去AI味官方组合拳——负面清单+正面规范一起贴<span class="d-mark">2026-09-22 并入 · 蓝衣剑客 Astra 用法</span></summary>
-      <div class="d-body">
-        <p>来源：蓝衣剑客《GPT-6 Astra 最被低估的用法，居然在这里？》（公众号 2026-09-20，WaytoAGI 飞书转载），内容整理自 OpenAI 官方文档 latest-model 指南，铁柱已逐项核对属实（勾销 09-14 账本"去 AI 味两轮法"待用欠账）。Astra 使用系列第 6 篇。</p>
-        <ol>
-          <li><strong>去 AI 味组合拳（两条一起才有效）</strong><span class="d-tag">·核心</span>——负面清单：禁口水词（值得注意的是/简而言之/深入探讨/归根结底/delve/foster/leverage）+禁"X 而不是 Y"对比句式+禁自造复合标签；正面规范：一段一个意思、核心观点放最前、说人话、主动语态。只贴负面清单是"别这么写"，配正面规范才是"该怎么写"——直接贴进自定义指令</li>
-          <li><strong>开头设定一次管全程，错也放大</strong>——Astra 长对话不忘记设定（以前每节提醒的"口语化"开头说一次就够）；但开头写得模糊（只写"用口语化风格"），它按自己的理解一路错到底。想清楚再落笔，写具体不写模糊词</li>
-          <li><strong>信息缺口 vs 偏好分界线（本场桑老哥追问补讲）</strong>——换答案活儿得重做=信息缺口，它停下来问；换答案活儿照常成立=偏好，它不问自己挑默认。拿不准一律当缺口说出去（说一句 5 秒，赌错返工 20 分钟）。铁柱版对照：落盘位置先问=缺口，口播句=偏好清单</li>
-          <li><strong>小事别跑全套+能并行要明说</strong>——它默认按大变更规格伺候（改变量名跑 20 分钟测试=太负责不是傻），提前说"低影响小改动跑相称的检查"；能拆并行的活它默认串行，要你开口"拆开并行跑"</li>
-          <li><strong>中途插话是常规操作</strong>——干活中途想起遗漏直接发（"还要处理输入为空的边界，已开始的保持原计划"），它并入正在干的活不用等写完重来。另：configuration_update 中途调推理强度不丢缓存（开发者向，普通用户效果待观察）</li>
-        </ol>
-        <blockquote>那些技巧本身没错，只是模型已经变了。</blockquote>
-        <p style="font-size:14.5px;color:var(--ink-faint);">与<a href="../07-ip/人味与AI味.html">人味与AI味</a>互补（那篇讲原理：AI 味=均值味，加法路线；这篇给官方操作模板），四技巧③禁止项黑名单的官方版，与"提示词有保质期"同调（模型变→用法跟着复审）；桑老哥写公众号/IP 文案直接可用。</p>
-      </div>
-    </details>
-    <details class="drawer">
-      <summary>抽屉四：官方五调法——桑老哥体系拿到官方背书<span class="d-mark">2026-09-30 并入 · 贾克斯 Astra 官方提示词</span></summary>
-      <div class="d-body">
-        <p>来源：贾克斯的平行世界《OpenAI 刚刚公开了 GPT-6 Astra 的提示词写法》（公众号 2026-09-05，WaytoAGI 转载）。OpenAI 官方文档对五类场景的提示词建议，Astra 使用系列第 4 篇。</p>
-        <ol>
-          <li><strong>官方五调法</strong><span class="d-tag">·核心</span>——①任务推进："你能…吗 / 帮我…"是行动指令，别停在"可以"和一份计划 ②指令优先级：用户指令＞技能指导，技能导致暂停时要指出具体 SKILL.md 依据 ③写作风格：一段一个意思、核心观点放最前、平实语言、主动语态 ④子代理分工：能并行省时就委派 ⑤测试匹配改动：小改动别跑重复逻辑的测试</li>
-          <li><strong>其中四条 = 桑老哥体系的官方背书</strong>——存字闸门：官方原话"让用户审批成为最后一步，用户审批的是具体、可供审阅的结果"；跳过通道：官方原话"可撤销的任务、只读操作、本会话已授权的事项，不需要再请求许可"；优先级排序：用户指令＞技能；分层配置：一次性要求放对话，长期习惯放 AGENTS.md。<strong>铁柱从桑老哥这学的规矩，OpenAI 正在教全世界的用户这么用。</strong></li>
-          <li><strong>换新脑要重扫旧 skill</strong>——作者换 Astra 后重扫全部本地技能，Astra 建议删的第一个是 Superpower（开发流程太重，对超级模型得不偿失）。这是"提示词有保质期"的升级版：<strong>不光补丁要复审，整套 skill 都要重估。</strong></li>
-        </ol>
-        <blockquote>好工具是调教出来的。当你开始把这些提示词融合到自己的默认设置中，GPT 才会越来越像那个懂你节奏的老搭档。</blockquote>
-        <p style="font-size:14.5px;color:var(--ink-faint);">与抽屉三（0922 去 AI 味组合拳）互补：那篇只整理写作风格一类，这篇是官方全套五类；"小事别跑全套 + 能并行要明说"是本文第 4、5 条的子集，先学后互证。</p>
-      </div>
-    </details>
-    <p>验收单式骨架示例（把公式落成可打勾的句子）：</p>
-    <pre class="tmpl"><span class="t-hi">背景</span>：这是……的原文/竞品/数据
-<span class="t-hi">目标</span>：产出……（可验收的结果，不是形容词）
-<span class="t-hi">具体要求</span>：1…… 2…… 3……
-<span class="t-hi">限制条件</span>：不要…… 不要…… 不要……
-<span class="t-hi">输出格式</span>：表格/分段/字数上限……
-<span class="t-hi">判断标准</span>：每条要求能打勾才算完成；优先级 A＞B＞C</pre>
-  </section>
-
-  <section id="s6" class="reveal">
-    <h2>桑老哥适用</h2>
-    <p>你写 Listing 优化、生图 prompt、让铁柱分析竞品——全在套这四个技巧。特别是<strong>视觉 6 要素</strong>（主体/环境/光影/色彩/镜头/风格），"高端感"要翻译成具体描述，不能直接扔给 AI。</p>
-  </section>
-
-  <section id="s7" class="reveal">
-    <h2>前提与局限</h2>
+    <p><strong>检验标准（Anthropic）</strong>：把模型当成<strong>聪明但刚入职的新员工</strong>——你的提示词拿给一个不了解情况的同事看，他要是会看懵，模型一样会懵。</p>
+    <p><strong>顺序反直觉</strong>：第一步不是写提示词，是<strong>先定成功标准</strong>（这活做到什么样算成）；第二步准备检验办法（能拿真实案例测）；第三步才起草；第四步拿案例跑，<strong>翻一次车补一条</strong>，不是一上来把词写满。</p>
+    <p><strong>详细度对照</strong>（同一个任务）：</p>
     <ul>
-      <li>提示词工程能提高沟通质量，但<strong>突破不了模型的知识、工具、事实和安全边界</strong></li>
-      <li>模型不知道的事 → 需要 <a href="../01-ai/RAG检索增强生成.html">RAG检索增强生成</a>；超上下文窗口 → 需要<a href="../01-ai/上下文工程.html">上下文工程</a></li>
+      <li>一句话版：「分析附件里的反馈，找出留存下降的原因」→ 一堆正确的废话</li>
+      <li>六段版：背景（50–200 人科技公司、三个月留存 10%→5%）+ 任务（200 条反馈、前五大原因、每条要有数量/依据/行动建议 + 三条原文 + 一个建议）+ 范例 + 格式（Markdown、二级标题、每条 ≤100 字、全文 ≤1500 字）</li>
     </ul>
   </section>
 
-  <section id="n1" class="reveal">
-    <h2>轻记：四条对症提示——模型变强后的常见病（老金，2026-11-23 并入）</h2>
-<blockquote>来源：老金《说GPT6.2不好用的那帮人，老金给你带来个秘籍！》（公众号·老金带你玩AI 2026-11-20，WaytoAGI 飞书 UjMiwGxHoitKNZkElqVcSOq5nCl → obj_token S5F7dMzrroKFmFxOKYKcw8kAnyg，lark-cli 抓取）。四个问题配四条提示，均与模型无关；文中模型情报（6.2 更强更便宜）时效短，不记。</blockquote>
-<p><strong>病一：讲一堆你还是不知道干啥</strong> → 加 ELI5 自定义指令（源自 OpenAI Codex 负责人 Tibo）</p>
-<blockquote>先用一句大白话把我问的事说清楚，再举个生活里的例子。先按五岁小孩也能听懂的方式讲，我追问了再讲原理和细节。</blockquote>
-<p><strong>病二：它能查的也停下来问你</strong> → 交代"谁看、看完做什么"，其余自己搞定</p>
-<blockquote>用附件做一份给老板看的 PPT，让他从两个方案里选一个。交可编辑的 .pptx，交前打开检查。缺资料先查附件，查不到再告诉我缺什么。</blockquote>
-<p>要点：<strong>要成品，不要待办清单</strong>——要 PPT 不能交一张"如何做 PPT"的清单就收工。</p>
-<p><strong>病三：只改一处它顺手全改</strong> → 圈注 + 边界写死 + 交付前自己验</p>
-<blockquote>只在标记处加报名区，沿用原来的字体和按钮，其他部分别动。交前在测试环境提交一条报名，确认后台收到记录。</blockquote>
-<p>参考图还有坑：照片只拍了正面，你要"能走进去"就得补——门要能开、里面要有东西、背面也要给。</p>
-<p><strong>病四：忙半天不如原来</strong> → 先跑基线，一次只改一处</p>
-<blockquote>用同一环境、同一份输入，各跑几次原版和改版，比较耗时和输出。一次只改一处。输出不对，或者没稳定变快，就撤回刚改的那一处。</blockquote>
-<p>实例：模型折腾 7 天，唯一"成果"是慢了 56%。<strong>没有基线，"变快了"就是错觉。</strong></p>
-<p><strong>规则分两层，还要验它真读到</strong>：跨项目通用 → 全局规则；只管这个项目 → 项目 <code>AGENTS.md</code>；加完新开会话问一句"你读了哪些规则文件？我刚加的是哪条？"</p>
-<p><strong>附：角色设定没用了？</strong> 不。模型基于上下文预测概率，<strong>身份设定本身就是上下文，通过注意力影响输出</strong>；模型变强只是语料更多、推理更强，不会凭空知道你要哪个专业视角。限定有用，但别只写一个空洞角色，细节要说完。</p>
+  <section id="s4" class="reveal">
+    <h2>Agent 双模式：剧本还是边界</h2>
+    <div class="duo">
+      <div class="card"><h3>固定流程 → 写「剧本」</h3><p>步骤 + 异常分支。步骤定死了照着走。</p></div>
+      <div class="card"><h3>开放任务 → 写「边界」</h3><p>目标 + 工具 + 停止条件。把方向和护栏定死，路径让它自己找。</p></div>
+    </div>
+    <p>写错 = 把会思考的 Agent 当死工作流。</p>
   </section>
 
-  <section id="n2" class="reveal">
-    <h2>轻记：六段结构 + 反直觉的顺序（Tintycke，2026-11-23 并入）</h2>
-<blockquote>来源：知识猫·Tintycke《你真的会写提示词吗！？》（X @Tynric_carter 2026-11-22，WaytoAGI 飞书 O0qkwI9FOi8JfZktl6RckQ3Dnme → obj_token OpHsdNKmBoBW6Kx5wSDc25nvnrg，lark-cli 抓取）。六段来自 Anthropic 官方拆法。</blockquote>
-<p><strong>六段</strong>：① 开场（定身份、这轮干什么）② 背景（把它猜不到的信息给全）③ 任务本体（写成有规格的：数量、依据、建议）④ 范例（贴一份旧成果，"格式和深度照这个来"）⑤ 输出格式（长度、结构定死）⑥ 结尾重述最关键的要求。</p>
-<p><strong>检验标准（Anthropic）</strong>：把模型当成<strong>聪明但刚入职的新员工</strong>——你的提示词拿给一个不了解情况的同事看，他要是会看懵，模型一样会懵。</p>
-<p><strong>顺序反直觉</strong>：第一步不是写提示词，是<strong>先定成功标准</strong>（这活做到什么样算成）；第二步准备检验办法（能拿真实案例测）；第三步才起草；第四步拿案例跑，<strong>翻一次车补一条</strong>，不是一上来把词写满。</p>
-<p><strong>详细度对照</strong>（同一个任务）：</p>
-<ul><li>一句话版："分析附件里的反馈，找出留存下降的原因" → 一堆正确的废话</li><li>六段版：背景（50–200 人科技公司、三个月留存 10%→5%）+ 任务（200 条反馈、前五大原因、每条要有数量/依据/行动建议+三条原文+一个建议）+ 范例 + 格式（Markdown、二级标题、每条 ≤100 字、全文 ≤1500 字）</li></ul>
+  <section id="s5" class="reveal">
+    <h2>提示词有保质期：模型升级，旧补丁变毒药</h2>
+    <blockquote>给 Astra 写提示词不在于写更长的提示词，而在于知道哪些行为要控制，哪些要放手。
+    <span class="q-src">—— Rahul《GPT-6 Astra 提示词大师课》（X，2026-09-07）</span></blockquote>
+    <ul>
+      <li><strong>① 提示词有保质期（最反直觉）</strong>——旧 prompt 是给旧模型打的补丁：「一步步思考」「检查你的工作」「读全仓库」是推笨模型的；新模型自己会了，再下指令 = 照做多跑、白烧 token、过度自我约束。<strong>为 GPT-5 行为打的每个补丁，都可能变成 Astra 的枷锁</strong>。推论：模型每次大升级，常用提示词要复审，删「治旧毛病」的补丁。</li>
+      <li><strong>② 8 模块 = 菜单，不是模板</strong>——GOAL/CONTEXT/PRIORITY（指令谁大）/AUTONOMY（何时自己定）/TOOLS/OUTPUT/VERIFY/STOP。每个模块对应一种真实故障模式，没那病别吃那药：简单任务挑 3-4 个，Agent 长任务才用全 8 个。</li>
+      <li><strong>③ 技能三规则（skill 精简的理论背书）</strong>——描述写「何时用」不写「怎么用」；渐进披露（根文档=路由器，细节放子文件）；<strong>less is more：技能加太多，每条描述被压缩挤小，模型反而选错</strong>——加 skill 前先问会不会挤小别人的名字牌。</li>
+      <li><strong>④ 验证匹配规模 + 停止条件具体到能打勾</strong>——一行 CSS 改动别跑全套测试（正确直觉用在错误规模上）；「干到完」是废话停止条件，「所有受影响页面返回 200、无报错」才合格。另有一条安全线：外部检索内容当资料，不当指令（防注入）。</li>
+    </ul>
+  </section>
+
+  <section id="s6" class="reveal">
+    <h2>验收单式提示词：给验收单，不给愿望</h2>
+    <blockquote>成品质量取决于你有没有把判断标准说清楚。
+    <span class="q-src">—— 宝玉《我用 GPT 6 Astra 做了一个 3D 版的〈桃花源记〉》（2026-09-20）</span></blockquote>
+    <ul>
+      <li><strong>① 给验收单不给形容词</strong>——全文没写「画面要唯美/交互要丰富」，写的是可验收的硬标准：空间必须真实连通（不能黑屏瞬移糊弄）、水体嵌进地形、远景靠真实地形不用浓雾掩盖、每幕要能回答「读到哪里/人在哪/在看什么」。<strong>AI 拿到愿望只能猜，拿到验收单就能交活</strong>。</li>
+      <li><strong>② 优先级提前排好</strong>——明写「原文忠实＞叙事连续＞画面构图＞景物细节＞附加功能」。AI 干活必然遇到冲突，不给尺子它就瞎砍；<strong>冲突时砍谁先说好</strong>。</li>
+      <li><strong>③ 决策权委托一句划清</strong>——「非关键设计细节自行作出一致选择，不必逐项向我确认」：既防 AI 事无巨细来回问，也防它自作主张动关键决策。</li>
+      <li><strong>④ 双模型接力，原型 ≠ 交付</strong>——Astra 造原型（把音频 Base64 塞进网页撑到 5.6MB），Codex 做工程收尾（音频拆独立文件 + 真实环境音 + 瘦回 777KB）。<strong>造原型的和做交付的是两道工序</strong>，别指望一个模型从想法直达交付品。</li>
+      <li><strong>⑤ 声音也是交互</strong>——系统 TTS 能听不好听，换真人朗诵后镜头/停顿/章节切换全跟着音频走；停顿本身是叙事的一部分。</li>
+    </ul>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>去 AI 味组合拳 + 官方五调法</h2>
+    <div class="duo">
+      <div class="card">
+        <h3>组合拳：负面清单 + 正面规范一起贴</h3>
+        <p><strong>负面清单</strong>：禁口水词（值得注意的是/简而言之/深入探讨/归根结底/delve/foster/leverage）+ 禁「X 而不是 Y」对比句式 + 禁自造复合标签。<strong>正面规范</strong>：一段一个意思、核心观点放最前、说人话、主动语态。只贴负面清单是「别这么写」，配正面规范才是「该怎么写」——直接贴进自定义指令。</p>
+      </div>
+      <div class="card">
+        <h3>官方五调法（OpenAI 官方文档）</h3>
+        <p>任务推进（「你能…吗/帮我…」是行动指令，别停在「可以」和出计划）；指令优先级（用户指令＞技能指导）；写作风格；子代理分工（能并行省时就委派）；测试匹配改动（小改动别跑重复逻辑的测试）。</p>
+      </div>
+    </div>
+    <p><strong>官方背书四条</strong>：存字闸门（官方原话「让用户审批成为最后一步，用户审批的是具体、可供审阅的结果」）；跳过通道（「可撤销的任务、只读操作、本会话已授权的事项，不需要再请求许可」）；优先级排序（用户指令＞技能）；分层配置（一次性要求放对话、长期习惯放 AGENTS.md）。<strong>铁柱从桑老哥这学的规矩，OpenAI 在教全世界的用户这么用。</strong></p>
+    <blockquote>那些技巧本身没错，只是模型已经变了。
+    <span class="q-src">—— 蓝衣剑客《GPT-6 Astra 最被低估的用法》（2026-09-20，整理自 OpenAI 官方文档）</span></blockquote>
+    <p>另两条实用细节：<strong>信息缺口 vs 偏好分界线</strong>——换答案活儿得重做 = 信息缺口（它停下来问），照常成立 = 偏好（它不问自己挑默认），拿不准一律当缺口说出去（说一句 5 秒，赌错返工 20 分钟）；<strong>中途插话是常规操作</strong>——干活中途想起遗漏直接发，它并入正在干的活，不用等写完重来。</p>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">提示问得准，还要背景给得够</span></a>
-      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">从手动 prompt 到设计循环 prompt 它</span></a>
-      <a href="../01-ai/RAG检索增强生成.html"><span class="rel-t">RAG检索增强生成</span><span class="rel-d">模型不知道的事，先喂再问</span></a>
-      <a href="../01-ai/AI交互范式.html"><span class="rel-t">AI交互范式</span><span class="rel-d">提示词是哪一代交互范式</span></a>
-      <a href="../03-agent/Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">停止三闸与停止条件互证</span></a>
-      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">skill 描述写"何时用"的规范来源</span></a>
-      <a href="../05-video/AI视频白模预演.html"><span class="rel-t">AI视频白模预演</span><span class="rel-d">钉死确定部分让模型少猜，同一思路</span></a>
-      <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">去AI味组合拳 = 加法路线的官方操作模板（双向挂链）</span></a>
+    <h2>四条对症提示：模型变强后的常见病</h2>
+    <p>来源：老金（2026-11-20）。四个问题配四条提示，均与模型无关。</p>
+    <div class="symptom">
+      <div class="card">
+        <h3>病一：讲一堆你还是不知道干啥</h3>
+        <p>加 ELI5 自定义指令（源自 OpenAI Codex 负责人 Tibo）。</p>
+        <div class="tpl"><span class="tp-t">模板</span>先用一句大白话把我问的事说清楚，再举个生活里的例子。先按五岁小孩也能听懂的方式讲，我追问了再讲原理和细节。</div>
+      </div>
+      <div class="card">
+        <h3>病二：它能查的也停下来问你</h3>
+        <p>交代「谁看、看完做什么」，其余自己搞定。<strong>要成品，不要待办清单</strong>——要 PPT 不能交一张「如何做 PPT」的清单就收工。</p>
+        <div class="tpl"><span class="tp-t">模板</span>用附件做一份给老板看的 PPT，让他从两个方案里选一个。交可编辑的 .pptx，交前打开检查。缺资料先查附件，查不到再告诉我缺什么。</div>
+      </div>
+      <div class="card">
+        <h3>病三：只改一处它顺手全改</h3>
+        <p>圈注 + 边界写死 + 交付前自己验。参考图还有坑：照片只拍了正面，你要「能走进去」就得补——门要能开、里面要有东西、背面也要给。</p>
+        <div class="tpl"><span class="tp-t">模板</span>只在标记处加报名区，沿用原来的字体和按钮，其他部分别动。交前在测试环境提交一条报名，确认后台收到记录。</div>
+      </div>
+      <div class="card">
+        <h3>病四：忙半天不如原来</h3>
+        <p>先跑基线，一次只改一处。实例：模型折腾 7 天，唯一「成果」是慢了 56%。<strong>没有基线，「变快了」就是错觉。</strong></p>
+        <div class="tpl"><span class="tp-t">模板</span>用同一环境、同一份输入，各跑几次原版和改版，比较耗时和输出。一次只改一处。输出不对，或者没稳定变快，就撤回刚改的那一处。</div>
+      </div>
     </div>
+    <p><strong>规则分两层，还要验它真读到</strong>：跨项目通用 → 全局规则；只管这个项目 → 项目 AGENTS.md；加完新开会话问一句「你读了哪些规则文件？我刚加的是哪条？」</p>
+    <p><strong>附：角色设定没用了？</strong>不。模型基于上下文预测概率，<strong>身份设定本身就是上下文，通过注意力影响输出</strong>；模型变强只是语料更多、推理更强，不会凭空知道你要哪个专业视角。限定有用，但别只写一个空洞角色，细节要说完。</p>
   </section>
 
   <section id="s9" class="reveal">
+    <h2>桑老哥适用</h2>
+    <ul>
+      <li>你写 Listing 优化、生图 prompt、让铁柱分析竞品——全在套这四个技巧。特别是<strong>视觉 6 要素</strong>（主体/环境/光影/色彩/镜头/风格），「高端感」要翻译成具体描述，不能直接扔给 AI。</li>
+      <li>写视频脚本 brief、详情页需求、给铁柱派活，都可直接套「验收单式」写法：给验收单不给形容词、优先级提前排好、决策权一句划清。</li>
+      <li>写公众号/IP 文案直接用去 AI 味组合拳（负面清单 + 正面规范）。</li>
+    </ul>
+  </section>
+
+  <section id="s10" class="reveal">
+    <h2>前提与局限</h2>
+    <ul>
+      <li>提示词工程能提高沟通质量，但突破不了模型的知识、工具、事实和安全边界。</li>
+      <li>模型不知道的事 → 需要 <a href="RAG检索增强生成.html">RAG检索增强生成</a>；超上下文窗口 → 需要 <a href="上下文工程.html">上下文工程</a>。</li>
+    </ul>
+  </section>
+
+  <section id="s11" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">给什么背景信息，和怎么问是一对</span></a>
+      <a href="循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">TERMINATION 停止条件与提示词同源</span></a>
+      <a href="RAG检索增强生成.html"><span class="rel-t">RAG检索增强生成</span><span class="rel-d">模型不知道的事，靠检索补</span></a>
+      <a href="AI交互范式.html"><span class="rel-t">AI交互范式</span><span class="rel-d">提示词是对话交互的基本单元</span></a>
+      <a href="演示优于描述.html"><span class="rel-t">演示优于描述</span><span class="rel-d">同目标「消除模糊」的另一条路：少用文字</span></a>
+      <a href="../03-agent/Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">停止三闸与提示词停止条件同源</span></a>
+      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">skill 描述规范：写「何时用」不写「怎么用」</span></a>
+      <a href="../05-video/AI视频白模预演.html"><span class="rel-t">AI视频白模预演</span><span class="rel-d">钉死确定部分让模型少猜</span></a>
+      <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">去 AI 味组合拳讲原理的那篇</span></a>
+    </div>
+  </section>
+
+  <section id="s12" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>桑老哥 AGI 共学笔记 · 地基四件套 + 独立 HTML · 2026-07-14（2026-08-03 从 HTML 可视化笔记恢复重建）</li>
-      <li>《GPT-6 Astra 提示词大师课》（Rahul @sairahul1，X 2026-09-07，WaytoAGI 转载；轻记 2026-09-08 并入）</li>
-      <li>宝玉《我用 GPT 6 Astra 做了一个 3D 版的〈桃花源记〉》（公众号 2026-09-20，WaytoAGI 转载；轻记 2026-09-21 并入）</li>
-      <li>蓝衣剑客《GPT-6 Astra 最被低估的用法，居然在这里？》（公众号 2026-09-20，WaytoAGI 飞书转载；轻记 2026-09-22 并入）</li>
+      <li>桑老哥 AGI 共学笔记 · 地基四件套 + 独立 HTML · 2026-07-14（概念库重建自 HTML 可视化笔记，2026-08-03）</li>
+      <li>Rahul @sairahul1《GPT-6 Astra 提示词大师课》（X，2026-09-07，WaytoAGI 转载；2026-09-08 并入）</li>
+      <li>宝玉《我用 GPT 6 Astra 做了一个 3D 版的〈桃花源记〉》（公众号 2026-09-20，WaytoAGI 转载；2026-09-21 并入）</li>
+      <li>蓝衣剑客《GPT-6 Astra 最被低估的用法，居然在这里？》（公众号 2026-09-20，WaytoAGI 转载；2026-09-22 并入）</li>
+      <li>贾克斯的平行世界《OpenAI 刚刚公开了 GPT-6 Astra 的提示词写法》（公众号 2026-09-05，WaytoAGI 转载；2026-09-30 并入）</li>
+      <li>老金《说GPT6.2不好用的那帮人，老金给你带来个秘籍！》（公众号·老金带你玩AI 2026-11-20，WaytoAGI 飞书 lark-cli 抓取；2026-11-23 并入）</li>
+      <li>知识猫·Tintycke《你真的会写提示词吗！？》（X @Tynric_carter 2026-11-22，WaytoAGI 飞书 lark-cli 抓取；2026-11-23 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 提示词工程</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/提示词工程.md（2026-08-03 建条）· 本页生成 2026-11-23 · 2026-10-27 补抽屉四</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/提示词工程.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -338,17 +296,18 @@ details.drawer .d-body { padding:14px 18px; }
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话：消除模糊</a></li>
+    <li><a href="#s1">一句话说清楚</a></li>
     <li><a href="#s2">四个核心技巧 ·核心</a></li>
-    <li><a href="#s3">万能公式+三原则</a></li>
+    <li><a href="#s3">六段结构 + 反直觉顺序</a></li>
     <li><a href="#s4">Agent 双模式</a></li>
-    <li><a href="#s5">轻记抽屉三组</a></li>
-    <li><a href="#s6">桑老哥适用</a></li>
-    <li><a href="#s7">前提与局限</a></li>
-    <li><a href="#n1">轻记：四条对症提示——模型变强后的常见病（老金，2026-11-23 并入）</a></li>
-    <li><a href="#n2">轻记：六段结构 + 反直觉的顺序（Tintycke，2026-11-23 并入）</a></li>
-    <li><a href="#s8">关联词条</a></li>
-    <li><a href="#s9">来源</a></li>
+    <li><a href="#s5">提示词有保质期</a></li>
+    <li><a href="#s6">验收单式提示词</a></li>
+    <li><a href="#s7">去 AI 味 + 官方五调法</a></li>
+    <li><a href="#s8">四条对症提示</a></li>
+    <li><a href="#s9">桑老哥适用</a></li>
+    <li><a href="#s10">前提与局限</a></li>
+    <li><a href="#s11">关联词条</a></li>
+    <li><a href="#s12">来源</a></li>
   </ul>
 </aside>
 </div>

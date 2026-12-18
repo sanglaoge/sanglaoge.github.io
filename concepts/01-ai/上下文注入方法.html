@@ -8,81 +8,61 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（冷静·可靠·结构性） ---- */
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
 :root {
   --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-/* ---- 页面专属：阶梯布局（7 层台阶 + 四条管道图） ---- */
+/* ---- 页面专属：阶梯布局（7 层台阶 + 台阶卡逐级抬升） ---- */
 
-.heroq {
-  font-family:var(--font-head); font-size:clamp(20px,3.4vw,28px);
-  line-height:1.65; color:var(--ink); font-weight:700;
-}
-.heroq em { font-style:normal; color:var(--fam-deep); }
+/* SVG 上色全走 class→var */
+.st-fill { fill:var(--fam-soft); stroke:var(--fam); }
+.st-fill-top { fill:var(--fam); }
+.st-text { fill:var(--g8); }
+.st-text-deep { fill:var(--fam-deep); }
+.st-text-faint { fill:var(--g6); }
+.st-arrow { stroke:var(--fam); fill:none; }
+.st-dash { stroke:var(--fam-line); fill:none; }
 
-/* 7 层台阶：往下走越轻、越按需 */
-.stairs { display:grid; gap:10px; margin:18px 0; }
-.stair {
-  background:var(--g0); border:1px solid var(--line); border-left:4px solid var(--fam);
-  border-radius:var(--r-box); padding:12px 16px 13px; box-shadow:var(--sh-1);
-  margin-left:calc(var(--i) * 4%);
+/* 台阶卡：从上到下逐级右移，成一道下行阶梯（最重在上） */
+.stairs { margin:18px 0; }
+.step {
+  display:flex; align-items:flex-start; gap:12px;
+  background:var(--g0); border:1px solid var(--line); border-left:4px solid var(--fam-line);
+  border-radius:var(--r-el); padding:12px 16px; margin-bottom:10px;
 }
-@media (max-width:600px) { .stair { margin-left:calc(var(--i) * 2.4%); } }
-.stair .st-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.stair .st-no {
-  display:inline-block; width:26px; height:26px; line-height:26px; text-align:center;
-  border-radius:50%; background:var(--fam); color:#ffffff;
-  font-weight:700; font-size:14.5px; flex:none;
+@media (min-width:768px) {
+  .step { margin-left:calc((var(--lv) - 1) * 30px); }
 }
-.stair .st-way { font-weight:700; font-size:18px; color:var(--fam-deep); }
-.stair .st-chip {
-  display:inline-block; padding:0 10px; border-radius:999px;
-  background:var(--fam-soft); border:1px solid var(--fam-line); color:var(--fam-deep);
-  font-size:14.5px; font-weight:600;
+.step .lv {
+  flex:none; width:30px; height:30px; line-height:30px; text-align:center;
+  border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:15px;
+  font-variant-numeric:tabular-nums;
 }
-.stair p { margin:7px 0 0; font-size:15.5px; color:var(--g8); }
-.stair .st-bar {
-  height:6px; border-radius:3px; background:var(--fam);
-  width:calc(86% - var(--i) * 10.5%); margin-top:9px;
-}
-.stair .st-cap { font-size:14.5px; color:var(--ink-faint); margin-top:4px; }
-.stair-lab { font-size:14.5px; color:var(--ink-faint); margin-bottom:6px; }
-.stair-lab b { color:var(--ink-soft); }
+.step .s-body { flex:1; }
+.step .s-name { font-weight:700; color:var(--ink); font-size:16px; }
+.step .s-use { font-size:15px; color:var(--g7); margin-top:2px; }
+.step.key { border-left-color:var(--fam); background:var(--fam-soft); }
+.step.key .s-name { color:var(--fam-deep); }
 
-/* 四条管道图：颜色全走 var(--fam) 系；窄屏横向滚动，避免字被压小 */
-.pipes-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:16px 0 4px; }
-.pipes { width:100%; height:auto; display:block; }
-@media (max-width:700px) { .pipes { min-width:620px; } }
-.pipes .box { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.5; }
-.pipes .flow { stroke:var(--fam); stroke-width:1.8; fill:none; }
-.pipes .head { fill:var(--fam); }
-.pipes .t-type { fill:var(--ink); font-size:19px; font-weight:700; }
-.pipes .t-pipe { fill:var(--fam-deep); font-size:18px; font-weight:700; }
-.pipes .t-eg { fill:var(--ink-faint); font-size:17px; }
+/* 四件套记忆法 */
+.mem4 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:640px) { .mem4 { grid-template-columns:1fr 1fr; } }
+.mem4 .card h4 { font-size:15.5px; color:var(--fam-deep); margin-bottom:4px; }
+.mem4 .card p { font-size:15px; margin-bottom:0; }
 
-/* 记忆口诀 */
+/* 口诀 */
 .motto {
-  font-family:var(--font-head); font-size:clamp(17px,2.7vw,20px); line-height:1.85;
-  color:var(--ink); padding:14px 18px; margin:14px 0;
-  background:var(--fam-soft); border-left:4px solid var(--fam);
-  border-radius:0 var(--r-el) var(--r-el) 0;
+  font-family:var(--font-head); font-size:clamp(17px,2.6vw,21px); font-weight:700;
+  color:var(--fam-deep); background:var(--fam-soft);
+  border:1px solid var(--fam-line); border-radius:var(--r-el);
+  padding:14px 18px; margin:14px 0; line-height:1.7; text-align:center;
 }
-.motto b { color:var(--fam-deep); }
 
-/* 软约束 / 硬约束 两栏 */
-.cgrid { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:700px) { .cgrid { grid-template-columns:1fr 1fr; } }
-.cg {
-  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
-  padding:14px 16px; box-shadow:var(--sh-1);
-}
-.cg h3 { margin:0 0 6px; font-size:18px; color:var(--fam-deep); }
-.cg p { font-size:15.5px; margin:0; color:var(--g8); }
-.cg .arrow { display:block; margin-top:9px; font-size:14.5px; color:var(--ink-faint); }
-.cg .arrow b { color:var(--ink); font-weight:700; }
-.cg.soft { border-color:var(--fam-line); background:var(--fam-soft); }
-.cg.hard { border-color:#fde68a; background:#fffbeb; }
-.cg.hard h3 { color:#92400e; }
+/* 软硬约束双卡 */
+.soft2 { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
+@media (min-width:768px) { .soft2 { grid-template-columns:1fr 1fr; } }
+.soft2 .card h4 { font-size:15.5px; margin-bottom:4px; }
+.soft2 .card p { font-size:15px; margin-bottom:0; }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -95,11 +75,10 @@
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">上下文注入方法</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -107,177 +86,145 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 上下文家族 · 规则怎么送达</p>
+    <p class="kicker">AI底层逻辑 · 地基四件套 · 规则送达管道</p>
     <h1>上下文注入方法</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2027-11-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象轻松微笑，示意这套注入方法桑老哥日常已经在用，不是新理论"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌，示意把规则举到 AI 眼前——每次自动送达"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <p class="heroq">7 层控制法，从最重到最轻——把规则和知识「注入」AI，让它<em>每次自动遵守</em>。</p>
-    <p>它和家族里另外两条是一组，一句话分工：<strong>上下文工程决定放什么，组织原则决定怎么排，注入方法决定从哪条管道进来</strong>。</p>
-    <p>前两条管「手里有什么料、按什么次序摆」，本条管「料什么时候、以什么方式出现在它眼前」——三者少一环，规则就落不了地。</p>
+    <blockquote>
+      7 层控制法，从最重到最轻——把规则和知识「注入」AI，让它每次自动遵守。
+    </blockquote>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>来龙去脉：写了，不等于它看见了</h2>
-    <p>你写了很多规则，但 AI 不是每次都能「看到」它们。<strong>写进文档 ≠ 进了上下文</strong>——没被注入的规则，等于不存在。</p>
-    <p>注入方法解决的正是这一层：<strong>「怎么让规则在需要的时候自动出现」</strong>，而不是靠你每次手动粘贴。</p>
-    <p>手上常见的三种失败写法，都卡在这里：</p>
-    <ul>
-      <li><strong>贴在对话里</strong>——说的时候它应了，窗口一滑就没了，下一轮又要重讲。</li>
-      <li><strong>塞进一条超长提示词</strong>——每次都占满窗口，真正紧要的三行被淹在中间。</li>
-      <li><strong>指望它记住</strong>——会话一关上下文清零，你的规矩跟着清零。</li>
-    </ul>
+    <h2>来龙去脉：规则为什么「看不到」</h2>
+    <p>你写了很多规则，但 AI 不是每次都能「看到」它们。注入方法解决的是<strong>「怎么让规则在需要的时候自动出现」</strong>——不是靠你每次手动粘贴。</p>
+    <p>它和前两篇是一组：上下文工程决定<strong>放什么</strong>，组织原则决定<strong>怎么排</strong>，注入方法决定<strong>从哪条管道进来</strong>。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>7 层漏斗（从重到轻的台阶）</h2>
-    <p class="stair-lab">台阶越往下越轻：上面的每次都进上下文，下面的按需才进。<b>横条越长＝注入越重、越常驻。</b></p>
+    <h2>7 层漏斗 ·核心（从重到轻）</h2>
+    <svg viewBox="0 0 680 270" width="100%" role="img" aria-label="七层阶梯图：从 AGENTS.md 全局常驻到动态工作流按需编排，由重到轻">
+      <path d="M30 60 L610 60" class="st-arrow" stroke-width="2" marker-end="url(#arr3)"/>
+      <defs>
+        <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="st-fill-top"/>
+        </marker>
+      </defs>
+      <text x="30" y="50" font-size="14.5" font-weight="700" class="st-text-deep">最重：全局常驻，每次都注入</text>
+      <text x="610" y="50" text-anchor="end" font-size="14.5" font-weight="700" class="st-text-deep">最轻：按需编排</text>
+      <g>
+        <rect x="20"   y="216" width="84" height="34" rx="6" class="st-fill"/><text x="62"   y="238" text-anchor="middle" font-size="14.5" class="st-text-deep">AGENTS.md</text>
+        <rect x="112"  y="192" width="84" height="58" rx="6" class="st-fill"/><text x="154"  y="226" text-anchor="middle" font-size="14.5" class="st-text-deep">子目录</text>
+        <rect x="204"  y="168" width="84" height="82" rx="6" class="st-fill"/><text x="246"  y="214" text-anchor="middle" font-size="14.5" class="st-text-deep">Rules</text>
+        <rect x="296"  y="144" width="84" height="106" rx="6" class="st-fill"/><text x="338" y="202" text-anchor="middle" font-size="14.5" class="st-text-deep">Skills</text>
+        <rect x="388"  y="120" width="84" height="130" rx="6" class="st-fill"/><text x="430" y="190" text-anchor="middle" font-size="14.5" class="st-text-deep">Subagent</text>
+        <rect x="480"  y="96" width="84" height="154" rx="6" class="st-fill"/><text x="522"  y="178" text-anchor="middle" font-size="14.5" class="st-text-deep">Hook</text>
+        <rect x="572"  y="72" width="88" height="178" rx="6" class="st-fill"/><text x="616"  y="166" text-anchor="middle" font-size="14.5" class="st-text-deep">动态工作流</text>
+      </g>
+      <g font-size="15" font-weight="700" class="st-text">
+        <text x="62" y="264" text-anchor="middle">①</text>
+        <text x="154" y="264" text-anchor="middle">②</text>
+        <text x="246" y="264" text-anchor="middle">③</text>
+        <text x="338" y="264" text-anchor="middle">④</text>
+        <text x="430" y="264" text-anchor="middle">⑤</text>
+        <text x="522" y="264" text-anchor="middle">⑥</text>
+        <text x="616" y="264" text-anchor="middle">⑦</text>
+      </g>
+    </svg>
+
     <div class="stairs">
-      <div class="stair" style="--i:0">
-        <div class="st-row"><span class="st-no">1</span><span class="st-way">AGENTS.md</span><span class="st-chip">常驻</span></div>
-        <p>全局身份＋基本原则，每次开场全量注入。</p>
-        <div class="st-bar"></div><p class="st-cap">最重：一开场就在桌面上</p>
+      <div class="step" style="--lv:1">
+        <span class="lv">1</span>
+        <div class="s-body"><p class="s-name">AGENTS.md</p><p class="s-use">全局身份 + 基本原则（每次都注入）</p></div>
       </div>
-      <div class="stair" style="--i:1">
-        <div class="st-row"><span class="st-no">2</span><span class="st-way">子目录 AGENTS.md</span><span class="st-chip">项目级</span></div>
-        <p>这个目录下的规矩，走进来才生效。</p>
-        <div class="st-bar"></div><p class="st-cap">重：跟着项目走</p>
+      <div class="step" style="--lv:2">
+        <span class="lv">2</span>
+        <div class="s-body"><p class="s-name">子目录 AGENTS.md</p><p class="s-use">项目级规则（进项目时注入）</p></div>
       </div>
-      <div class="stair" style="--i:2">
-        <div class="st-row"><span class="st-no">3</span><span class="st-way">Rules</span><span class="st-chip">特定场景</span></div>
-        <p>碰到某类任务才亮出来的规则条。</p>
-        <div class="st-bar"></div><p class="st-cap">中：场景触发</p>
+      <div class="step" style="--lv:3">
+        <span class="lv">3</span>
+        <div class="s-body"><p class="s-name">Rules</p><p class="s-use">特定场景规则</p></div>
       </div>
-      <div class="stair" style="--i:3">
-        <div class="st-row"><span class="st-no">4</span><span class="st-way">Skills</span><span class="st-chip">触发式加载</span></div>
-        <p>描述先在场、正文按需读——说关键词才展开，这是最省窗口的一层。</p>
-        <div class="st-bar"></div><p class="st-cap">中：不叫不动</p>
+      <div class="step" style="--lv:4">
+        <span class="lv">4</span>
+        <div class="s-body"><p class="s-name">Skills</p><p class="s-use">触发式加载（说关键词才加载）</p></div>
       </div>
-      <div class="stair" style="--i:4">
-        <div class="st-row"><span class="st-no">5</span><span class="st-way">Subagent</span><span class="st-chip">隔离</span></div>
-        <p>独立上下文干脏活，只把结论带回主对话——脏活不弄脏主线程。</p>
-        <div class="st-bar"></div><p class="st-cap">轻：只在分身里活</p>
+      <div class="step" style="--lv:5">
+        <span class="lv">5</span>
+        <div class="s-body"><p class="s-name">Subagent</p><p class="s-use">隔离任务，独立上下文</p></div>
       </div>
-      <div class="stair" style="--i:5">
-        <div class="st-row"><span class="st-no">6</span><span class="st-way">Hook</span><span class="st-chip">事件驱动</span></div>
-        <p>事件一到就执行——「每次 X 必须做 Y」，代码级强制。</p>
-        <div class="st-bar"></div><p class="st-cap">轻而硬：不进上下文，直接拦动作</p>
+      <div class="step key" style="--lv:6">
+        <span class="lv">6</span>
+        <div class="s-body"><p class="s-name">Hook（·关键）</p><p class="s-use">自动触发（「每次 X 必须做 Y」）</p></div>
       </div>
-      <div class="stair" style="--i:6">
-        <div class="st-row"><span class="st-no">7</span><span class="st-way">动态工作流</span><span class="st-chip">按需编排</span></div>
-        <p>现搭现用的流程，事毕即散。</p>
-        <div class="st-bar"></div><p class="st-cap">最轻：用时才存在</p>
+      <div class="step" style="--lv:7">
+        <span class="lv">7</span>
+        <div class="s-body"><p class="s-name">动态工作流</p><p class="s-use">按需编排</p></div>
       </div>
     </div>
-    <p>一条分界线好记：<strong>前四层改的是「它读到什么」，后三层改的是「它在什么条件下干」</strong>——分身隔离、事件强制、临时编排。</p>
   </section>
 
   <section id="s4" class="reveal">
     <h2>记忆法：四件套怎么分</h2>
-    <p>七层太多记不住，压成四句：什么形状的信息，走哪根管子。</p>
-    <div class="pipes-wrap">
-    <svg class="pipes" viewBox="0 0 680 300" role="img" aria-label="四类信息各走哪根管道：事实进 AGENTS.md，流程进 Skill，护栏进 Hook，脏活进 Subagent">
-      <defs>
-        <marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-          <path class="head" d="M0,0 L10,5 L0,10 z"/>
-        </marker>
-      </defs>
-      <rect class="box" x="0" y="8" width="130" height="52" rx="10"/>
-      <text class="t-type" x="65" y="41" text-anchor="middle">事实</text>
-      <line class="flow" x1="140" y1="34" x2="232" y2="34" marker-end="url(#pa)"/>
-      <rect class="box" x="244" y="8" width="150" height="52" rx="10"/>
-      <text class="t-pipe" x="319" y="41" text-anchor="middle">AGENTS.md</text>
-      <text class="t-eg" x="404" y="41">中文偏好、工具路径</text>
-
-      <rect class="box" x="0" y="84" width="130" height="52" rx="10"/>
-      <text class="t-type" x="65" y="117" text-anchor="middle">流程</text>
-      <line class="flow" x1="140" y1="110" x2="232" y2="110" marker-end="url(#pa)"/>
-      <rect class="box" x="244" y="84" width="150" height="52" rx="10"/>
-      <text class="t-pipe" x="319" y="117" text-anchor="middle">Skill</text>
-      <text class="t-eg" x="404" y="117">怎么生成 HTML、怎么查资料</text>
-
-      <rect class="box" x="0" y="160" width="130" height="52" rx="10"/>
-      <text class="t-type" x="65" y="193" text-anchor="middle">护栏</text>
-      <line class="flow" x1="140" y1="186" x2="232" y2="186" marker-end="url(#pa)"/>
-      <rect class="box" x="244" y="160" width="150" height="52" rx="10"/>
-      <text class="t-pipe" x="319" y="193" text-anchor="middle">Hook</text>
-      <text class="t-eg" x="404" y="193">删文件前备份、发布前体检</text>
-
-      <rect class="box" x="0" y="236" width="130" height="52" rx="10"/>
-      <text class="t-type" x="65" y="269" text-anchor="middle">脏活</text>
-      <line class="flow" x1="140" y1="262" x2="232" y2="262" marker-end="url(#pa)"/>
-      <rect class="box" x="244" y="236" width="150" height="52" rx="10"/>
-      <text class="t-pipe" x="319" y="269" text-anchor="middle">Subagent</text>
-      <text class="t-eg" x="404" y="269">批量抓取、只要结论</text>
-    </svg>
+    <div class="mem4">
+      <div class="card"><h4>事实 → 放 AGENTS.md</h4><p>你喜欢中文、工具路径这类固定事实</p></div>
+      <div class="card"><h4>流程 → 放 Skill</h4><p>怎么生成 HTML、怎么查资料</p></div>
+      <div class="card"><h4>护栏 → 放 Hook</h4><p>删文件前备份</p></div>
+      <div class="card"><h4>隔离任务 → 给 Subagent</h4><p>不弄脏主对话</p></div>
     </div>
-    <div class="motto">事实放全局，流程进 <b>Skill</b>，护栏交给 <b>Hook</b>，脏活开 <b>Subagent</b>。</div>
-    <p>记不住七层就记这四句。分层的口径也不是「重不重要」，而是<strong>「它是什么形状」</strong>——一句话偏好、一串步骤、一道拦网、一摊脏活。</p>
+    <p class="motto">事实放全局，流程进 Skill，护栏交给 Hook，脏活开 Subagent</p>
   </section>
 
   <section id="s5" class="reveal">
     <h2>软约束 vs 硬约束</h2>
-    <div class="cgrid">
-      <div class="cg soft">
-        <h3>软约束：先问我</h3>
-        <p>「先问我」这类提醒——AI 会看，但可能忘；忘了也不至于出事。</p>
-        <span class="arrow">AGENTS.md 就够</span>
+    <div class="soft2">
+      <div class="card">
+        <h4>「先问我」→ AGENTS.md 就够</h4>
+        <p>软约束，AI 会看但可能忘</p>
       </div>
-      <div class="cg hard">
-        <h3>硬约束：绝对不能、连问都省</h3>
-        <p>删库、花钱、对外发布这类一步都不能错的动作——不能指望它自觉。</p>
-        <span class="arrow">Hook 代码级别强制执行</span>
+      <div class="card" style="border-color:var(--fam-line);background:var(--fam-soft)">
+        <h4 style="color:var(--fam-deep)">「绝对不能、连问都省」→ Hook</h4>
+        <p>硬约束，代码级别强制执行</p>
       </div>
     </div>
-    <p>判断口径只有一句：<strong>这一步错了，能撤回吗？</strong>能撤回的写进文档，撤回不了的写进 Hook。</p>
   </section>
 
   <section id="s6" class="reveal">
     <h2>配置坑</h2>
     <ul>
-      <li><strong>30 行流程塞进 AGENTS.md</strong>——每次开场白先占两千字，真正要紧的三行被淹。→ 放 Skill，要时才读。</li>
-      <li><strong>「每次 X 必须做 Y」写进提示词</strong>——它看到了，也可能忘；写在提示词里就等于指望它自觉。→ 用 Hook 自动跑。</li>
-      <li><strong>把稳定事实塞进 Hook</strong>——改一句偏好要动代码，改完还得测。→ 事实本来该放 AGENTS.md。</li>
+      <li><span class="num">30</span> 行流程别塞 AGENTS.md → 放 Skill</li>
+      <li>「每次 X 必须做 Y」→ 用 hook 自动跑，别写提示词里</li>
     </ul>
   </section>
 
   <section id="s7" class="reveal">
     <h2>桑老哥适用</h2>
-    <p>你已经在用这套了，只是没按层命名过：</p>
-    <ul>
-      <li><strong>① 全局 AGENTS.md</strong>——身份、语言偏好、路径习惯、全局红线。</li>
-      <li><strong>② 项目 AGENTS.md</strong>——共学笔记的存字闸门、季度大裁定规则。</li>
-      <li><strong>④ Skills</strong>——生图、HTML 可视化、概念馆批量生产规范这类「一套流程」。</li>
-      <li><strong>⑥ Hook</strong>——日记、PAI、写文件前的校验，这些都是事件驱动，不占对话。</li>
-      <li><strong>⑤ Subagent</strong>——批量审 77 条词条这种脏活，交给分身，只收结论。</li>
-    </ul>
-    <blockquote>这 7 层不是理论——是你日常铁柱的工作方式。</blockquote>
+    <p>你已经在用这套了：AGENTS.md 管全局、项目级 AGENTS.md 管共学笔记、Skills 管特定能力（生图/HTML）、Hook 管自动化（日记/PAI）。<strong>这 7 层不是理论——是你日常铁柱的工作方式。</strong></p>
   </section>
 
   <section id="s8" class="reveal">
     <h2>前提与局限</h2>
     <ul>
-      <li><strong>层级越多越复杂</strong>——非必要不加层。每加一层都是一份要维护的配置，也是它每次要多读的一段。</li>
-      <li><strong>Hook 是硬约束，改错影响大</strong>——配置完必须当场测一遍，别等出事才发现它压根没跑。</li>
-      <li><strong>注入 ≠ 理解</strong>——七层能保证「它读到了」，不能保证「它读懂了」。读到和做到之间，还差一道验收闸门。</li>
+      <li>层级越多越复杂——非必要不加层</li>
+      <li>Hook 是硬约束，改错影响大，配置完要测</li>
     </ul>
   </section>
 
   <section id="s9" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">家族门厅：决定放什么</span></a>
-      <a href="../01-ai/上下文组织原则.html"><span class="rel-t">上下文组织原则</span><span class="rel-d">决定怎么排，本条的上一条</span></a>
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">这七层挂在哪张跑道上</span></a>
-      <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">第④层触发式加载的专条</span></a>
-      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">第⑥层 Hook 的工程化拆解</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">家族：决定放什么</span></a>
+      <a href="../01-ai/上下文组织原则.html"><span class="rel-t">上下文组织原则</span><span class="rel-d">家族：决定怎么排</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">安全可控的运行环境，注入的地基</span></a>
+      <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">第④层：触发式加载的载体</span></a>
     </div>
   </section>
 
@@ -285,13 +232,12 @@
     <h2>来源</h2>
     <ul class="src-list">
       <li>桑老哥 AGI 共学笔记 · 地基四件套 · 2026-07-14</li>
-      <li>2026-10-29 回填：记忆口诀与三层定位句，自第一代概念馆页面恢复</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 上下文注入方法</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/上下文注入方法.md（更新 2026-10-29）</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/上下文注入方法.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -302,7 +248,7 @@
     <li><a href="#s1">一句话说清楚</a></li>
     <li><a href="#s2">来龙去脉</a></li>
     <li><a href="#s3">7 层漏斗 ·核心</a></li>
-    <li><a href="#s4">四件套怎么分</a></li>
+    <li><a href="#s4">记忆法四件套</a></li>
     <li><a href="#s5">软约束 vs 硬约束</a></li>
     <li><a href="#s6">配置坑</a></li>
     <li><a href="#s7">桑老哥适用</a></li>

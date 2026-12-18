@@ -9,128 +9,53 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* ---- 家族皮肤：思维模型 · 赭墨棕（书卷气·大留白·低密度） ---- */
-:root { --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0; }
-/* ---- 页面专属：叙事布局（四层纵深时间线 + 故事卡） ---- */
-
+:root {
+  --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0;
+}
+/* ---- 页面专属：流程布局（四层纵深图 + 映射表 + 案例卡墙） ---- */
+.main-col { font-variant-numeric:tabular-nums; }
 .main-col > section { margin-bottom:52px; }
+.entry-head blockquote, .creed { font-family:var(--font-head); }
 .creed {
-  font-family:var(--font-head);
   font-size:clamp(19px,3vw,24px); line-height:1.8; color:var(--g9);
-  padding:22px 8px 4px; max-width:38em;
+  padding:26px 8px 6px; max-width:36em;
 }
 .creed .mark { color:var(--fam); font-weight:700; }
 
-/* 四层堆叠总览图 */
-.stack { margin:20px 0 6px; }
-.stack .s-band {
-  display:flex; align-items:center; gap:14px;
-  border:1px solid var(--fam-line); border-left:6px solid var(--fam);
-  background:var(--g0); border-radius:var(--r-el);
-  padding:12px 18px; margin-bottom:8px;
-}
-.stack .s-band.base {
-  background:var(--fam-deep); border-color:var(--fam-deep); color:#ffffff;
-}
-.stack .s-no {
-  font-family:var(--font-head); font-weight:700; font-size:22px;
-  color:var(--fam); flex:none; width:2.6em; line-height:1.3;
-}
-.stack .s-band.base .s-no { color:#ffffff; }
-.stack .s-bd { flex:1; }
-.stack .s-t { font-weight:700; font-size:16.5px; }
-.stack .s-q { font-size:14.5px; color:var(--ink-soft); }
-.stack .s-band.base .s-q { color:var(--fam-soft); }
-.stack .s-role {
-  flex:none; font-size:14.5px; font-weight:700; color:var(--fam-deep);
-  background:var(--fam-soft); border:1px solid var(--fam-line);
-  border-radius:999px; padding:2px 12px; white-space:nowrap;
-}
-.stack .s-band.base .s-role { background:rgba(255,255,255,.14); border-color:rgba(255,255,255,.4); color:#ffffff; }
-.stack-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:10px; }
+/* 四层总览图 */
+.strata { margin:22px 0 10px; }
+.strata svg { width:100%; height:auto; display:block; }
+.strata .fl { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.6; }
+.strata .fl-hl { fill:#ffffff; stroke:var(--fam); stroke-width:1.8; }
+.strata .ln { stroke:var(--fam); stroke-width:2; fill:none; }
+.strata .bk { stroke:var(--fam-line); stroke-width:1.6; fill:none; stroke-dasharray:5 5; }
+.strata .mk { fill:var(--fam); }
+.strata .bk-tx { fill:var(--fam-deep); }
+.strata .tx { fill:var(--fam-deep); }
+.strata .tx-s { fill:var(--ink-faint); }
+.strata .tag { fill:var(--fam); font-weight:700; }
+.strata-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
 
-/* 纵深时间线 */
-.tl { position:relative; padding-left:34px; margin-top:18px; }
-.tl::before {
-  content:""; position:absolute; left:9px; top:8px; bottom:8px;
-  width:2px; background:var(--fam-line);
+/* 案例卡墙 */
+.case-grid { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
+@media (min-width:820px) { .case-grid { grid-template-columns:1fr 1fr; } }
+.case {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  box-shadow:var(--sh-1); padding:16px 18px 12px;
 }
-.tl-node { position:relative; margin-bottom:18px; }
-.tl-node::before {
-  content:""; position:absolute; left:-31px; top:14px;
-  width:14px; height:14px; border-radius:50%;
-  background:var(--fam); border:3px solid var(--fam-soft);
-}
-.tl-node .tl-t {
-  font-family:var(--font-head); font-weight:700;
-  font-size:18.5px; color:var(--fam-deep); margin-bottom:8px;
-}
-.tl-node .tl-t small { font-size:14.5px; color:var(--ink-faint); font-weight:400; margin-left:8px; }
+.case h3 { margin:0 0 8px; font-size:16.5px; color:var(--fam-deep); }
+.case .src-tag { font-size:14.5px; color:var(--ink-faint); font-weight:400; }
+.case ul { margin-bottom:6px; }
+.case li { margin-bottom:5px; font-size:15.5px; }
 
-/* 故事卡：实战落地 */
-.story {
-  background:var(--fam-soft); border:1px solid var(--fam-line);
-  border-radius:var(--r-box); padding:16px 20px; margin:16px 0;
+/* 提示块 */
+.warn-box {
+  border:1.5px dashed var(--fam-line); background:var(--fam-soft);
+  border-radius:var(--r-box); padding:14px 18px; margin:18px 0;
+  color:var(--g8); font-size:15.5px;
 }
-.story .st-tag {
-  display:inline-block; font-size:14.5px; font-weight:700; color:var(--fam-deep);
-  border-bottom:2px solid var(--fam); padding-bottom:2px; margin-bottom:8px;
-}
-.story p, .story li { font-size:15.5px; color:var(--g8); }
-.story .s-quote {
-  font-family:var(--font-head); font-size:16.5px; color:var(--g9);
-  border-left:3px solid var(--fam); padding:2px 0 2px 12px; margin:10px 0;
-}
+.warn-box b { color:var(--fam-deep); }
 
-/* 机会窗口数据卡 */
-.stats { display:grid; grid-template-columns:1fr; gap:10px; margin:18px 0; }
-@media (min-width:640px) { .stats { grid-template-columns:1fr 1fr 1fr; } }
-.stat-card {
-  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
-  padding:14px 16px; text-align:center;
-}
-.stat-card .n {
-  font-family:var(--font-head); font-weight:700;
-  font-size:clamp(24px,4vw,32px); color:var(--fam);
-  font-variant-numeric:tabular-nums; line-height:1.3;
-}
-.stat-card .d { font-size:14.5px; color:var(--ink-soft); }
-
-/* 因果链 */
-.chain {
-  font-size:15.5px; color:var(--g8);
-  background:var(--g0); border:1px dashed var(--fam-line);
-  border-radius:var(--r-el); padding:10px 16px; margin:12px 0;
-  font-variant-numeric:tabular-nums;
-}
-.chain b { color:var(--fam-deep); }
-
-/* 四层依赖图 */
-.dep { margin:18px 0 6px; }
-.dep svg { width:100%; height:auto; display:block; }
-.dep .bx { fill:var(--g0); stroke:var(--fam-line); stroke-width:1.6; }
-.dep .bx-base { fill:var(--fam-deep); stroke:var(--fam-deep); }
-.dep .ar { stroke:var(--fam); stroke-width:2; fill:none; }
-.dep .arb { stroke:var(--fam-line); stroke-width:1.8; fill:none; }
-.dep .mk { fill:var(--fam); }
-.dep .mk2 { fill:var(--fam-line); }
-.dep .t { fill:var(--g9); font-size:15px; font-weight:700; font-family:var(--font-body); }
-.dep .t-b { fill:#ffffff; }
-.dep .s { fill:var(--ink-faint); font-size:14.5px; font-family:var(--font-body); }
-.dep .s-b { fill:var(--fam-soft); }
-
-/* 一手实证条目 */
-.evid { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:768px) { .evid { grid-template-columns:1fr 1fr; } }
-.ev {
-  background:var(--g0); border:1px solid var(--line); border-left:3px solid var(--fam-line);
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:11px 16px;
-}
-.ev.key { border-left-color:var(--fam); background:var(--fam-soft); }
-.ev .ev-t { font-weight:700; font-size:15.5px; color:var(--ink); }
-.ev .ev-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; line-height:1.65; }
-.ev .ev-d b { color:var(--fam-deep); }
-
-/* 动效兜底 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -142,7 +67,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">思维模型</span><span class="sep">›</span>
     <span class="here">AI-native创业公司的完整图景</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -153,426 +78,241 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">思维模型 · 创业系统全景图</p>
+    <p class="kicker">思维模型 · AI-native 公司的四层全景</p>
     <h1>AI-native创业公司的完整图景</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-06-23</span>
       <span>下次复核 2027-01-07</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象贴墙探头张望，示意站在AI-native创业的入口先把全景看清楚"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意把 AI-native 公司的全景从方向到落地看个完整"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <p class="creed">AI-native 创业公司不是"装了 AI 的传统公司"，而是一个<span class="mark">四层叠加的系统</span>：方向由 Sam Altman Test 筛选，组织形态由 AI Loop 重塑，技术由循环工程驱动，第一步是隐性知识显式化。</p>
+    <p class="creed">AI-native 公司不是<span class="mark">"装了 AI 的传统公司"</span>，而是一个四层叠加的系统：方向由 Sam Altman Test 筛选，组织由 AI Loop 闭环重塑，技术靠循环工程驱动，第一步是隐性知识显式化。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>四层模型总览</h2>
-    <div class="stack">
-      <div class="s-band">
-        <span class="s-no">一层</span>
-        <span class="s-bd"><span class="s-t">做什么方向？——Sam Altman Test（AI-native 三法则）</span><br>
-        <span class="s-q">"模型更强时，你的服务是变强还是被商品化？"</span></span>
-        <span class="s-role">过滤器</span>
-      </div>
-      <div class="s-band">
-        <span class="s-no">二层</span>
-        <span class="s-bd"><span class="s-t">公司长什么样？——Tom Blomfield 的 AI Loop 五层架构</span><br>
-        <span class="s-q">传感器→规则→工具→质检→学习，业务自动闭环</span></span>
-        <span class="s-role">组织形态</span>
-      </div>
-      <div class="s-band">
-        <span class="s-no">三层</span>
-        <span class="s-bd"><span class="s-t">技术怎么实现？——循环工程</span><br>
-        <span class="s-q">触发器+隔离+上下文+工具+验证器+磁盘状态</span></span>
-        <span class="s-role">引擎</span>
-      </div>
-      <div class="s-band base">
-        <span class="s-no">四层</span>
-        <span class="s-bd"><span class="s-t">第一步干什么？——隐性知识显式化</span><br>
-        <span class="s-q">"没有被记录的业务，就没有发生在你的 AI 里"</span></span>
-        <span class="s-role">燃料</span>
-      </div>
+    <h2>四层模型总览 ·核心</h2>
+    <div class="strata">
+      <svg viewBox="0 0 680 430" role="img" aria-label="四层模型：方向、组织、技术、第一步，第四层反向喂养第二三层">
+        <defs>
+          <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
+          </marker>
+        </defs>
+        <rect x="150" y="14" width="380" height="64" rx="14" class="fl"/>
+        <text x="340" y="42" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">第一层 · 做什么方向？—— Sam Altman Test</text>
+        <text x="340" y="64" text-anchor="middle" font-size="13" class="tx-s">三法则过滤：模型更强时，你的服务变强还是被商品化？</text>
+        <text x="130" y="52" text-anchor="end" font-size="13.5" class="tag">过滤方向</text>
+        <line x1="340" y1="78" x2="340" y2="112" class="ln" marker-end="url(#am)"/>
+        <rect x="150" y="114" width="380" height="64" rx="14" class="fl"/>
+        <text x="340" y="142" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">第二层 · 公司长什么样？—— AI Loop 五层</text>
+        <text x="340" y="164" text-anchor="middle" font-size="13" class="tx-s">传感器→规则→工具→质检→学习，业务自动闭环</text>
+        <text x="130" y="152" text-anchor="end" font-size="13.5" class="tag">组织形态</text>
+        <line x1="340" y1="178" x2="340" y2="212" class="ln" marker-end="url(#am)"/>
+        <rect x="150" y="214" width="380" height="64" rx="14" class="fl"/>
+        <text x="340" y="242" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">第三层 · 技术怎么实现？—— 循环工程</text>
+        <text x="340" y="264" text-anchor="middle" font-size="13" class="tx-s">触发器＋隔离＋上下文＋工具＋验证器＋磁盘状态</text>
+        <text x="130" y="252" text-anchor="end" font-size="13.5" class="tag">工程实现</text>
+        <line x1="340" y1="278" x2="340" y2="312" class="ln" marker-end="url(#am)"/>
+        <rect x="150" y="314" width="380" height="64" rx="14" class="fl-hl"/>
+        <text x="340" y="342" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c1917">第四层 · 第一步干什么？—— 隐性知识显式化</text>
+        <text x="340" y="364" text-anchor="middle" font-size="13" class="tx-s">"没有被记录的业务，就没有发生在你的AI里"</text>
+        <text x="130" y="352" text-anchor="end" font-size="13.5" class="tag">燃料</text>
+        <path d="M530 346 C 620 346 620 240 534 240" class="bk" marker-end="url(#am)"/>
+        <path d="M530 364 C 650 364 650 146 534 146" class="bk" marker-end="url(#am)"/>
+        <text x="588" y="300" font-size="13" class="bk-tx">skills 写入</text>
+        <text x="622" y="200" font-size="13" class="bk-tx">知识喂回去</text>
+      </svg>
+      <p class="strata-cap">一至四层自上而下依赖，第四层的结果反向喂养第二、三层</p>
     </div>
-    <p class="stack-cap">四层自上而下是过滤→塑形→实现→供养；第四层的结果反向喂养第二、三层——没有它，Loop 没东西可转</p>
+    <ul>
+      <li><strong>第一层过滤方向</strong>：不做什么比做什么更重要</li>
+      <li><strong>第二层定义形态</strong>：AI-native 公司的组织 DNA</li>
+      <li><strong>第三层提供实现</strong>：循环工程把五层 Loop 落地</li>
+      <li><strong>第四层提供燃料</strong>：没有隐性知识显式化，Loop 没东西可以转</li>
+    </ul>
   </section>
 
   <section id="s3" class="reveal">
     <h2>第一层：做什么方向（Sam Altman Test）</h2>
-    <div class="tl">
-      <div class="tl-node">
-        <p class="tl-t">核心问题<small>模型越强，你越强还是被商品化？</small></p>
-        <p>三个法则回答创业公司的"做什么 / 不做什么 / 怎么赚钱"（详细框架见灰字条目 <span style="color:var(--ink-faint)">AI-native服务公司三法则</span>，未建页面）：</p>
-        <div class="tbl-scroll"><table class="tbl">
-          <thead><tr><th>法则</th><th>回答的问题</th><th>大白话</th></tr></thead>
-          <tbody>
-            <tr><td>Sam Altman Test</td><td>做什么</td><td>模型越强你越强，不是"也会用 AI"就安全</td></tr>
-            <tr><td>Early Demand Trap</td><td>不做什么</td><td>别过早签太多定制客户，否则变成"有 AI 的外包"</td></tr>
-            <tr><td>AI Operating Leverage</td><td>怎么赚钱</td><td>产品越建成本越低，不靠加人扩大产能</td></tr>
-          </tbody>
-        </table></div>
-        <p>这一层给你的是一个<strong>过滤器</strong>——拿一个新业务 idea 过来，三秒钟判断"这个方向值不值得做 AI-native"。不做什么，比做什么更重要。</p>
-      </div>
-    </div>
+    <blockquote>"如果模型变得更强，你的服务是变得更强，还是被商品化？"<span class="q-src">AI-native 服务公司三法则（Sam Altman/YC，原文未存档，要点已并入本词条）</span></blockquote>
+    <p>三个法则回答创业公司的"做什么 / 不做什么 / 怎么赚钱"：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>法则</th><th>回答的问题</th><th>大白话</th></tr>
+      <tr><td>Sam Altman Test</td><td>做什么</td><td>模型越强你越强，不是"也会用 AI"就被替代</td></tr>
+      <tr><td>Early Demand Trap</td><td>不做什么</td><td>别过早签太多定制客户，否则变成"有 AI 的外包"</td></tr>
+      <tr><td>AI Operating Leverage</td><td>怎么赚钱</td><td>产品越建成本越低，不是靠加人扩大产能</td></tr>
+    </table></div>
+    <p>这一层给你的是一个<strong>过滤器</strong>——拿一个新业务 idea 过来，三秒钟就能判断"这个方向值不值得做 AI-native"。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>第二层：公司长什么样（AI Loop 五层架构）</h2>
-    <div class="tl">
-      <div class="tl-node">
-        <p class="tl-t">Tom Blomfield（YC General Partner）</p>
-        <blockquote>"烧 token，不要烧 headcount。中层管理结束了。"<span class="q-src">YC Batch Talk：How to Build a Self-Improving Company with AI</span></blockquote>
-        <p>把一个能自我闭环的业务循环拆成五层：</p>
-        <div class="tbl-scroll"><table class="tbl">
-          <thead><tr><th>层</th><th>名称</th><th>干什么</th><th>举例</th></tr></thead>
-          <tbody>
-            <tr><td class="n">1</td><td>传感器 Sensor</td><td>让系统看见输入</td><td>客户邮件、投诉工单、退订数据、产品埋点</td></tr>
-            <tr><td class="n">2</td><td>规则 Policy</td><td>定边界</td><td>哪些 AI 自动做、哪些须人批准、哪些必须记录</td></tr>
-            <tr><td class="n">3</td><td>工具 Tool</td><td>让 AI 能动手</td><td>查 DB、调 API、读日历、写代码</td></tr>
-            <tr><td class="n">4</td><td>质检 Quality Gate</td><td>把关</td><td>eval 检查、规则校验、安全过滤、高风险人工审核</td></tr>
-            <tr><td class="n">5</td><td>学习 Learning</td><td>失败写回</td><td>把失败案例喂回规则库，系统越跑越聪明</td></tr>
-          </tbody>
-        </table></div>
-        <p>三个关键洞察：</p>
-        <ul>
-          <li><strong>烧 token 不烧 headcount</strong>：YC 最新 Demo Day 公司，每人产出收入比 18 个月前高约 5 倍。扩张的瓶颈不是招不到人，是 token 用量（<a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a> 的公司经营层面）</li>
-          <li><strong>中层管理终结</strong>：信息收集、状态同步、任务拆解这些"人肉传声筒"工作正被 AI Loop 接管；留下的不是"盯人"，是"设计系统边界"</li>
-          <li><strong>软件变轻，上下文变重</strong>：内部仪表盘变成可抛弃品（Codex 能 one-shot 生成），真正的资产是业务上下文和 skills（<a href="../01-ai/上下文工程.html">上下文工程</a>）</li>
-        </ul>
-        <div class="story">
-          <span class="st-tag">实战故事 · Laurel 的公司 OS 落地</span>
-          <p>Laurel CPO Jiaona Zhang（前 Airbnb / Dropbox / Webflow PM）用 CLI Agent 把五层架构落地成"公司 OS"：公司 OS 不一定一开始就是 OS，它从第一个自动化的小工作流开始。</p>
-          <div class="tbl-scroll"><table class="tbl">
-            <thead><tr><th>Tom 的理论层</th><th>Laurel 的实战落地</th></tr></thead>
-            <tbody>
-              <tr><td>工作地图化</td><td>公司工作按职能拆成 GitHub 目录，每个文件夹是可被 Agent 调用的 skill</td></tr>
-              <tr><td>从小自动化开始</td><td>先解决一个天天重复的烦人动作（如 Slack 里反复问产品需求背景）</td></tr>
-              <tr><td>Playbook 拆成 skill</td><td>50 页 GTM playbook 把可重复部分拆成 agent，需要判断和客户关系的步骤留给人</td></tr>
-              <tr><td>入口在 Slack / 邮箱</td><td>摩擦会杀死习惯：销售在 Slack 接活，按钮就在 Slack</td></tr>
-              <tr><td>AI Ops 要全职</td><td>"每个人的责任"就是"没人的责任"，要配全职岗位写进 charter</td></tr>
-              <tr><td>Captain model</td><td>谁能解决最难部分谁 captain，不按职能分</td></tr>
-            </tbody>
-          </table></div>
-          <p class="s-quote">"很多时候，当你说它是每个人的责任，它最后就成了没有人的责任。"</p>
-        </div>
-      </div>
-    </div>
+    <h2>第二层：公司长什么样（AI Loop 五层）</h2>
+    <blockquote>"烧token，不要烧headcount。中层管理结束了。"<span class="q-src">Tom Blomfield（YC General Partner）"How to Build a Self-Improving Company with AI"</span></blockquote>
+    <p>Tom 把一个能自我闭环的业务循环拆成五层：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>层</th><th>名称</th><th>干什么</th><th>举例</th></tr>
+      <tr><td>1</td><td>传感器（Sensor）</td><td>让系统看见输入</td><td>客户邮件、投诉工单、退订数据、产品埋点</td></tr>
+      <tr><td>2</td><td>规则（Policy）</td><td>定边界</td><td>哪些事 AI 自动做、哪些须人批准、哪些必须记录</td></tr>
+      <tr><td>3</td><td>工具（Tool）</td><td>让 AI 能动手</td><td>查 DB、调 API、读日历、写代码</td></tr>
+      <tr><td>4</td><td>质检（Quality Gate）</td><td>把关</td><td>eval 检查、规则校验、安全过滤、高风险人工审核</td></tr>
+      <tr><td>5</td><td>学习（Learning）</td><td>失败写回</td><td>把失败案例喂回规则库，系统越跑越聪明</td></tr>
+    </table></div>
+    <p><strong>判断标准</strong>：不看它装了多少聊天框，看它有多少业务环节跑通了这种闭环。三条关键洞察：</p>
+    <ul>
+      <li><strong>烧 token 不烧 headcount</strong>：YC 最新 Demo Day 公司，每人产出收入比 18 个月前高 5 倍；未来扩张的瓶颈不是招不到人，是 token 用量</li>
+      <li><strong>中层管理终结</strong>：信息收集、状态同步、任务拆解、跨团队跟进这些"人肉传声筒"工作正被 AI Loop 接管；留下来的人不是"盯人"，是"设计系统边界"</li>
+      <li><strong>软件变轻，上下文变重</strong>：内部仪表盘和工具变成可抛弃品（Codex 能 one-shot 生成），真正的资产是业务上下文和 skills</li>
+    </ul>
   </section>
 
   <section id="s5" class="reveal">
     <h2>第三层：技术怎么实现（循环工程）</h2>
-    <div class="tl">
-      <div class="tl-node">
-        <p class="tl-t">核心逻辑<small>别手动写提示词，写一个会自动循环的程序</small></p>
-        <p>Tom 的五层 AI Loop 是<strong>业务架构</strong>，<a href="../01-ai/循环工程.html">循环工程</a>是<strong>工程实现</strong>，两者是上下游关系：</p>
-        <div class="tbl-scroll"><table class="tbl">
-          <thead><tr><th>Tom 的业务层</th><th>循环工程的工程实现</th></tr></thead>
-          <tbody>
-            <tr><td>传感器</td><td>触发器（webhook / 定时任务 / 文件变更）</td></tr>
-            <tr><td>规则</td><td>写下来的上下文（AGENTS.md / Skills / Memory）</td></tr>
-            <tr><td>工具</td><td>接入工具（MCP / API / Skill）</td></tr>
-            <tr><td>质检</td><td>独立验证器（第二个 AI 检查，不能自己给自己打分）</td></tr>
-            <tr><td>学习</td><td>磁盘状态（记录进度、规则库更新）</td></tr>
-          </tbody>
-        </table></div>
-        <div class="chain"><b>成本认知翻转：</b>成本不是"哪个模型 × 多少 token"，而是"循环转了几圈"。便宜模型循环翻倍反而更贵——先收紧验证器，弱验证器是最贵的 bug。</div>
-      </div>
-    </div>
+    <p>别再手动给 AI 写提示词了——写一个"会自动提示 AI、自动检查结果、自动循环直到完成"的程序。Tom 的五层是<strong>业务架构</strong>，循环工程是<strong>工程实现</strong>，两者是上下游关系：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>Tom 的业务层</th><th>循环工程的工程实现</th></tr>
+      <tr><td>传感器</td><td>触发器（webhook / 定时任务 / 文件变更）</td></tr>
+      <tr><td>规则</td><td>写下来的上下文（AGENTS.md / Skills / Memory）</td></tr>
+      <tr><td>工具</td><td>接入工具（MCP / API / Skill）</td></tr>
+      <tr><td>质检</td><td>独立验证器（第二个 AI 检查，不能自己给自己打分）</td></tr>
+      <tr><td>学习</td><td>磁盘状态（记录进度、规则库更新）</td></tr>
+    </table></div>
+    <p><strong>成本认知翻转</strong>：成本不是"哪个模型 × 多少 token"，而是"循环转了几圈"——便宜模型循环翻倍反而更贵；先收紧验证器，<strong>弱验证器是最贵的 bug</strong>。</p>
   </section>
 
   <section id="s6" class="reveal">
     <h2>第四层：第一步干什么（隐性知识显式化）</h2>
-    <div class="tl">
-      <div class="tl-node">
-        <p class="tl-t">核心行动<small>"如果没有被记录，就没有发生在你的智能里"——Tom Blomfield</small></p>
-        <div class="chain">没有记录 → 没有上下文 → AI 读不懂 → Loop 转不起来</div>
-        <p>理论基础见 <a href="../02-think/隐性知识.html">隐性知识</a>。公司级别的提取路径四步走：</p>
-        <div class="tbl-scroll"><table class="tbl">
-          <thead><tr><th>步骤</th><th>做什么</th><th>效果</th></tr></thead>
-          <tbody>
-            <tr><td class="n">1</td><td>记录一切：邮件、Slack、会议录音、客服记录全部入库</td><td>AI 有东西可以读</td></tr>
-            <tr><td class="n">2</td><td>结构化：diarize → 聚合 → 压缩 → 分类</td><td>把噪音变成可追踪的面包屑</td></tr>
-            <tr><td class="n">3</td><td>写成上下文：业务规则变成 Skills、规则文件、工具说明</td><td>AI 能执行，不只是查询</td></tr>
-            <tr><td class="n">4</td><td>接入 Loop：上下文+工具+质检+学习机制连起来</td><td>系统开始自我改进</td></tr>
-          </tbody>
-        </table></div>
-        <div class="story">
-          <span class="st-tag">实战故事 · YC 的活手册</span>
-          <p>Harj 用 3 个月约 2000 小时 office hour 录音，重新生成一份 150 页 YC 用户手册——旧手册写于 5-10 年前早已过时。新手册每月更新，公司知识变成"活的大脑"。个人层面用 tacit-mining 技能提取隐性判断，公司层面走上面四步；具体工具见 <a href="../02-think/隐性知识.html">隐性知识</a>。</p>
-        </div>
-      </div>
-    </div>
+    <blockquote>"如果没有被记录，就没有发生在你的智能里。"<span class="q-src">Tom Blomfield</span></blockquote>
+    <p>为什么这是第一步？<strong>没有记录 → 没有上下文 → AI 读不懂 → Loop 转不起来</strong>。公司级提取路径四步走：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>步骤</th><th>做</th><th>效果</th></tr>
+      <tr><td>1. 记录一切</td><td>邮件、Slack、会议录音、客服记录全部入库</td><td>AI 有东西可以读</td></tr>
+      <tr><td>2. 结构化</td><td>diarize → 聚合 → 压缩 → 分类</td><td>把噪音变成可追踪的面包屑</td></tr>
+      <tr><td>3. 写成上下文</td><td>业务规则变成 Skills、规则文件、工具说明</td><td>AI 能执行，不只是查询</td></tr>
+      <tr><td>4. 接入 Loop</td><td>上下文＋工具＋质检＋学习机制连起来</td><td>系统开始自我改进</td></tr>
+    </table></div>
+    <p>个人层面用 tacit-mining 技能提取隐性判断（见<a href="../02-think/隐性知识.html">隐性知识</a>），公司层面按"记录一切→结构化→写 Skills→接入 Loop"四步走。YC 的实践：Harj 用 3 个月约 2000 小时 office hour 录音，重新生成了一份 150 页 YC 用户手册——旧手册写于 5-10 年前已过时；新手册每月更新，公司知识变成"活的大脑"。</p>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>四层的依赖关系</h2>
-    <p>四层不是并列清单，是一条有方向的链——而且最底层会反向喂养上面两层：</p>
-    <div class="dep">
-      <svg viewBox="0 0 680 300" role="img" aria-label="四层依赖图：第一层方向向下到第二层组织、第三层技术、第四层隐性知识；第四层反向喂养第二层与第三层">
-        <defs>
-          <marker id="da" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
-          </marker>
-          <marker id="db" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="mk2"/>
-          </marker>
-        </defs>
-
-        <rect class="bx" x="110" y="8" width="380" height="52" rx="9"/>
-        <text class="t" x="300" y="32" text-anchor="middle">第一层 · 做什么方向</text>
-        <text class="s" x="300" y="50" text-anchor="middle">Sam Altman Test</text>
-
-        <rect class="bx" x="110" y="76" width="380" height="52" rx="9"/>
-        <text class="t" x="300" y="100" text-anchor="middle">第二层 · 公司长什么样</text>
-        <text class="s" x="300" y="118" text-anchor="middle">AI Loop 五层架构</text>
-
-        <rect class="bx" x="110" y="144" width="380" height="52" rx="9"/>
-        <text class="t" x="300" y="168" text-anchor="middle">第三层 · 技术怎么实现</text>
-        <text class="s" x="300" y="186" text-anchor="middle">循环工程</text>
-
-        <rect class="bx-base" x="110" y="212" width="380" height="52" rx="9"/>
-        <text class="t t-b" x="300" y="236" text-anchor="middle">第四层 · 第一步干什么</text>
-        <text class="s s-b" x="300" y="254" text-anchor="middle">隐性知识显式化（燃料）</text>
-
-        <line class="ar" x1="300" y1="60" x2="300" y2="74" marker-end="url(#da)"/>
-        <line class="ar" x1="300" y1="128" x2="300" y2="142" marker-end="url(#da)"/>
-        <line class="ar" x1="300" y1="196" x2="300" y2="210" marker-end="url(#da)"/>
-
-        <path class="arb" d="M 490 224 C 640 224, 640 102, 496 102" stroke-dasharray="6 5" marker-end="url(#db)"/>
-        <path class="arb" d="M 110 240 C 24 240, 24 170, 104 170" stroke-dasharray="6 5" marker-end="url(#db)"/>
-      </svg>
+    <h2>一手实证：四张案例卡</h2>
+    <div class="case-grid">
+      <div class="case">
+        <h3>卡兹克：5 天 AI 化改造 <span class="src-tag">· 30 人公司，2026-10-10</span></h3>
+        <ul>
+          <li><strong>平台 MCP 化（最值钱一招）</strong>：中台开两扇门——浏览器门给人、MCP 门给 Agent；部署 / 权限 / 分发三大难塌缩成"跟 Agent 说一句话"</li>
+          <li><strong>顺序实证</strong>：先清屎山再上 AI——多维表格多年人工错误 → Agent 推演规则出异常清单 → 团队统一口径一次清完，之后数据全 Agent 维护</li>
+          <li><strong>迭代节奏</strong>：1 小时开发 → 15 分钟吐槽会（飞书录音转文字）→ 扔回 AI → 30 分钟修完上线</li>
+          <li><strong>冷水两瓢</strong>：维护债（做应用的人走了谁管）；一把手工程（30 人全员会 Vibe Coding 是前提，"除了创始人没人短期推得动"）</li>
+        </ul>
+      </div>
+      <div class="case">
+        <h3>快手：企业级实证 <span class="src-tag">· 几万人组织，沙龙转述，数据为快手自报</span></h3>
+        <ul>
+          <li><strong>四阶段路径</strong>：AI 先进研发环节 → 扩展到更多员工 → 从个人走向团队 → 组织 AI（刚开启探索）</li>
+          <li><strong>两个失败模式</strong>：孤岛区（少数高手攒了 Skill 别人复用不了）；空转区（Agent 数量多 ≠ 效率高，协调成本高过收益）</li>
+          <li><strong>先蒸馏，再折叠（顺序不能反）</strong>：先把经验做成团队可调用的 Skill / 知识库，之后才重新设计分工——不是先要求产品学前端，更不是先取消岗位</li>
+          <li><strong>阿姆达尔定律</strong>：编码只占交付流程约 20%，快 10 倍整体只快约 22%；臭鼬工厂自报吞吐 +130%、交付周期 −80%</li>
+          <li><strong>防自欺两前提</strong>：标准评测集做真值回归；开发与测试用不同模型，高风险上线仍由人拍板</li>
+        </ul>
+      </div>
+      <div class="case">
+        <h3>BaiFu：复刻潮与壁垒 <span class="src-tag">· Auday 开发者一手体验，2026-11-29</span></h3>
+        <ul>
+          <li>Apple Watch 应用上架不到两个月冒出<strong>近 100 个同款</strong>，平均每天醒来多两个；把 Demo 塞进多模态上下文"拉片"，四天到八天就能出八分像的壳</li>
+          <li><strong>PMF 不再是安全上岸，跑通 PMF 的那一秒就是发令枪</strong>（工程时间差坍塌）</li>
+          <li><strong>四条拆不走的壁垒</strong>：迫使后来者重走一遍的苦活；时间与个人语境（沉淀每个用户 30/60 天的专属基线）；配得上"放下心扉"的干净信任；方向不跟牌</li>
+          <li>终局只有两头站稳：握死算力与入口的超级巨头，和带鲜明脾性与深度信任的小而美作品——路径不是打败 99 个对手，是把自己做成一种独特选择，走长坡薄雪</li>
+        </ul>
+      </div>
+      <div class="case">
+        <h3>Muji：build 越快，债务越快 <span class="src-tag">· Seede AI 创业第一年复盘</span></h3>
+        <ul>
+          <li><strong>AI coding 解决 one-time building，没解决 keep it running</strong></li>
+          <li>支付：demo 跑通微信支付 → 产品阶段是付费墙、续费、退款、税务、渠道结算、异常补偿</li>
+          <li>客服：创始人手动回复 → 文档、工单、错误日志、排查路径、30+ 群头；埋点：接 GA 看大概 → 命名不统一、新老数据对不上、查询把 DB 搞崩</li>
+          <li>护城河不在"生成更多东西"，在<strong>把生成的东西安全、稳定、长期地变成业务资产</strong>；产品能力完全因模型牛逼而牛逼，那就是模型的功劳</li>
+        </ul>
+      </div>
     </div>
-    <p class="stack-cap">实线 = 逐层依赖往下；虚线 = 第四层的产出反向喂养：知识喂回第二层、skills 写入第三层</p>
-    <ul>
-      <li><strong>第一层过滤方向</strong>：不做什么，比做什么更重要</li>
-      <li><strong>第二层定义形态</strong>：AI-native 公司的组织 DNA</li>
-      <li><strong>第三层提供实现</strong>：循环工程把五层 Loop 落地</li>
-      <li><strong>第四层提供燃料</strong>：没有隐性知识显式化，Loop 没东西可以转</li>
-      <li>第四层的结果<strong>反向喂养</strong>第二层与第三层——这也是为什么它是"第一次动手该做的事"，而不是收尾工作</li>
-    </ul>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>机会窗口（2026-09-15 Stripe×Replit 对谈并入）</h2>
-    <p>Stripe 平台一手观察：AI 把"做出来"的门槛打掉了，难的部分换成获客与经营。</p>
-    <div class="stats">
-      <div class="stat-card"><p class="n">约2倍</p><p class="d">新企业创建速度（Stripe 平台观察）</p></div>
-      <div class="stat-card"><p class="n">8%→20%</p><p class="d">30 天内向首批客户收费的初创占比（2020 至今）</p></div>
-      <div class="stat-card"><p class="n">约减半</p><p class="d">达到收入里程碑所需时间</p></div>
-    </div>
-    <p>找机会两条线索（Patrick Collison）：一是<strong>软件没服务好的旧行业</strong>——一人做溜冰场管理软件奔数百万美元，教师工具 MagicSchool 几个月约 1000 万美元 ARR；二是"<strong>什么东西在年轻人中很流行，却不被看重</strong>"。</p>
-    <div class="chain"><b>清醒话：</b>价值不会自动全归模型公司——"价格和价值会流向稀缺的东西"，模型不稀缺，懂行+信任才稀缺；代码可复制，客户网络复制不走。"一个需求不够大到让全球平台下场，并不妨碍它成为一个人的真实生意。"桑老哥起手式：设计重复活 → 小工具 → 真实用户付费验证。</div>
+    <h2>机会与复盘（2026）</h2>
+    <h3>机会窗口与找机会线索（Stripe×Replit 对谈）</h3>
+    <p>时间窗口数据（Stripe 平台一手观察）：新企业创建速度<strong>约翻倍</strong>；30 天内向首批客户收费的初创占比 <strong>8%（2020）→ 20%</strong>；达收入里程碑时间<strong>约减半</strong>——AI 把"做出来"的门槛打掉了，难的部分换成获客与经营。</p>
+    <ul>
+      <li>找机会两条线索（Patrick Collison）：① 软件没服务好的旧行业——一人做溜冰场管理软件奔数百万美元，教师工具 MagicSchool 几个月约 1000 万美元 ARR；② "什么东西在年轻人中很流行，却不被看重"</li>
+      <li>清醒话："价格和价值会流向稀缺的东西"——模型不稀缺，<strong>懂行＋信任才稀缺</strong>；代码可复制、客户网络复制不走</li>
+    </ul>
+    <blockquote>"一个需求不够大到让全球平台下场，并不妨碍它成为一个人的真实生意。" 桑老哥起手式：设计重复活 → 小工具 → 真实用户付费验证。</blockquote>
+    <h3>C 端 vs B 端 Agent 复盘（42章经对谈）</h3>
+    <ul>
+      <li><strong>C 端规模效应被削弱</strong>：模型智能才是最大决定因素；仍是平台型机会但极卷，活下来的可能拼的是产品外的东西（搞定外卖、差旅平台，真让用户省钱）</li>
+      <li><strong>B 端才可能有持续学习与规模效应</strong>：公司里事情大量重复，agent 之间、人和 agent 能相互学习；要权限时一号位乐意——他也想知道 token 花哪了、怎么让 AI 拿到更多 context</li>
+      <li><strong>最值钱的反例：人均配 AI 反而更慢</strong>——PM 让 AI 把需求写成 300 页 PRD，工程师让 AI 总结成一句话再写代码；被放大的大概率是噪声不是信号。提效不只看"个人快了几倍"，要看系统交互产生多少信息浪费</li>
+      <li><strong>两个趋势</strong>：AI 端到端交付变强后，人去适应 AI（不写代码的人也面向同一仓库）；skill / 工作流这类外挂正被快速淘汰——换更聪明的模型或更好的 harness，第一件事可能就是卸载旧 skill、删掉 system prompt</li>
+      <li><strong>per-seat vs 共享</strong>：给 100 人各配一个 agent，互不协作、同一份代码读 100 遍；所有人配同一个高并发 agent，一个同事读过其他人吃缓存，还能端到端看到谁做得好、卡在哪</li>
+    </ul>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>build 越快，债务越快（实战验证）</h2>
-    <p>AI 加速 building，但没让维护成本消失。Muji（Seede AI co-founder）《AI 创业第一年复盘》的血泪账：</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>领域</th><th>demo 阶段</th><th>产品阶段（真实债务）</th></tr></thead>
-      <tbody>
-        <tr><td>支付</td><td>微信支付跑通</td><td>付费墙、续费、退款、税务、渠道结算、异常补偿</td></tr>
-        <tr><td>数据</td><td>看到点击/注册/付费</td><td>转化率、流失原因、渠道对比、口径一致性</td></tr>
-        <tr><td>客服</td><td>创始人手动回复</td><td>文档、工单、错误日志、排查路径、30+ 群头</td></tr>
-        <tr><td>文档</td><td>写一篇 quickstart</td><td>功能更新跟不上、API 变了、AI 答案不准</td></tr>
-        <tr><td>埋点</td><td>接 GA 看大概</td><td>命名不统一、新老数据对不上、查询把 DB 搞崩</td></tr>
-      </tbody>
-    </table></div>
-    <div class="chain"><b>核心洞察：</b>AI coding 解决 one-time building，没解决 keep it running。护城河不在"生成更多东西"，而在"把生成的东西安全、稳定、长期地变成业务资产"。如果产品能力完全因为模型牛逼而牛逼，那就是模型的功劳。</div>
-  </section>
-
-  <section id="s10" class="reveal">
-    <h2>组织层一手实证：卡兹克 5 天 AI 化改造</h2>
-    <p>上面第二层是推演，这里是一手样本：30 人 AI 媒介 / MCN 公司（虚实传媒）国庆 5 天的实操记录。它的起点很典型——<strong>全员早已 Vibe Coding</strong>（财务给商务做开票助手，打通项目表 + 飞书机器人通知），却卡在<strong>应用部署、权限、分发</strong>三件事上。创始人的解法是租一台服务器，自建「以 Agent 操作为原生、飞书数据为基建」的企业中台。</p>
-    <div class="evid">
-      <div class="ev key">
-        <p class="ev-t">平台 MCP 化（最值钱一招）</p>
-        <p class="ev-d">中台开两扇门：<b>浏览器门给人，MCP 门给 Agent</b>。发段 Prompt 给自己的 AI / Codex 就装上了中台 MCP（飞书登录 = 权限，本质是 Agent 往自己配置里写一行），再一句话完成隔离部署 + 自动子域名 + 权限范围问答。部署 / 权限 / 分发三大难，塌缩成「跟 Agent 说一句话」。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">Agent 原生是双刃</p>
-        <p class="ev-d">首页千人千面，但全无人工配置界面——只能让 Agent 按品牌 VI + 组件规范去改；<b>不用 Agent 的人寸步难行</b>（作者自认）。系统默认「人人带 Agent 上班」，这既是形态的前提，也是排斥力。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">三层复用飞书</p>
-        <p class="ev-d">身份 / 数据 / 权限全复用、不重造，自建只做最外层壳。冷知识：飞书工作台可整体指向自家网址（铁柱已核：官方「定制工作台」/ 网页应用路径，效果成立，「整个替换」的说法略美化）。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">顺序实证：先清屎山，再上 AI</p>
-        <p class="ev-d">多维表格里多年的人工错误，让 Agent 暴力推演规则 → 出异常项清单 → 团队统一口径 → 一次清完；之后数据全由 Agent 维护。（与同日栗子智培篇互证：业务版 + 组织版一天双证）</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">迭代节奏</p>
-        <p class="ev-d">1 小时开发 → 15 分钟吐槽会（飞书录音转文字）→ 扔回 AI → 30 分钟修完上线。「事务性且机械的工作，能不让人做就不让人做。」</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">冷水两瓢（评论区）</p>
-        <p class="ev-d"><b>维护债</b>：做应用的人走了谁管、人人重造用谁的；<b>一把手工程</b>：30 人全员会 Vibe Coding 是前提，作者自认「除了创始人没人短期推得动」，大公司读者集体吐槽「数据出不来 / 没 token 复刻不了」。</p>
-      </div>
-    </div>
-    <div class="story">
-      <span class="st-tag">桑老哥部门对照（2026-10-10 追问补讲）</span>
-      <p>部门 6-7 人基本不用 AI，所以只取「复用飞书」这一条思路：①定制工作台收拢部门入口（管理员权限已有）②做一个零 AI 门槛的小工具——「一人做、大家用」是不用 AI 团队唯一可行的路线 ③动手前先理乱麻。服务器与 MCP 门不碰：同事不用 AI，门开了没人走，维护债全压在一个人身上。</p>
-      <p>0 到 1 教程五步（万涂幻象《卡兹克的飞书工作台是怎么搭的？》，WaytoAGI wiki 2026-10-12 轻记）：后台建工作台（先圈自己）→ 15 模板起步 → 编辑器加小组件 / 拖布局 → 预览 → 发布启用，跑顺再扩可见范围。</p>
-    </div>
-  </section>
-
-  <section id="s10b" class="reveal">
-    <h2>企业级实证：快手四阶段 + 先蒸馏再折叠</h2>
-    <p>上一节是 30 人公司，这里是几万人的组织（快手企业 AI 生产力沙龙，阿颖转述 2026-11-03）。<b>二手转述 + 数据全为快手自报</b>，且作者注明「只在所属大部门用，还没推广到整个快手」。</p>
-    <div class="evid">
-      <div class="ev key">
-        <p class="ev-t">四阶段路径</p>
-        <p class="ev-d">AI 先进研发（工程师提效）→ 扩到更多员工 → 从个人走向团队（经验沉淀为共享能力）→ <b>组织 AI（刚开启探索）</b>。范围变大，问题从「一个人怎么用好工具」变成「一个组织怎么重新设计运行方式」。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">失败模式一：孤岛区</p>
-        <p class="ev-d">少数 AI 高手攒了 Skill 和方法，<b>别人复用不了</b>——少数人变强，团队工作方式没变。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">失败模式二：空转区</p>
-        <p class="ev-d">部署一堆 Agent，<b>协调与上下文交换的成本高过收益</b>，不如一个通用 Agent 调 Skill。Agent 数量多 ≠ 效率高。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">方法：先蒸馏，再折叠</p>
-        <p class="ev-d">顺序不能反。蒸馏 = 把经验/判断标准/工作方法做成团队可调用的 Skill、知识库、工作流；折叠 = <b>之后</b>才重新设计分工。不是先要求产品学前端，更不是先取消岗位。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">阿姆达尔定律</p>
-        <p class="ev-d">编码只占交付流程约 20%，AI 让编码快 10 倍 → <b>整体只快约 22%</b>；剩下 80%（排期、评审、测试、沟通）没变。解法是臭鼬工厂/双披萨团队：围绕一个目标打散产品/研发/算法/测试，自报吞吐 +130%、交付周期 −80%。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-t">质量成为新瓶颈</p>
-        <p class="ev-d">按风险三档测（高=人工主导 / 中=协同 / 低=AI 自测+人工抽检，低风险约占 60%）。两个防自欺前提：<b>标准评测集</b>（专家先标真值，换模型/改提示词都回归）；<b>不同模型出题与判卷</b>，高风险上线仍由人拍板。</p>
-      </div>
-    </div>
-    <div class="chain"><b>最大的类比：公司也需要 Harness。</b>企业级 Harness = 统一的模型与工具 / 知识与 Skill / 权限与安全 / 预算与成本。配套：Agent 积分制（预算→积分，员工可见 token 消耗）；自下而上验证、自上而下沉淀（先让先锋团队试，要跨团队复用、要管权限与成本时才需要公司级统筹）。</div>
-    <div class="story">
-      <span class="st-tag">桑老哥对照</span>
-      <p>你只有一个人加几个 Agent，「组织」就是你自己：<b>孤岛区</b> = 好用的做法只留在某次对话里没沉淀成 Skill/规则；<b>空转区</b> = 同时开太多项目的会话，协调成本高过产出。用法：<b>先把重复的经验固化成 Skill/AGENTS.md，再决定要不要加新项目</b>，顺序一样不能反。</p>
-    </div>
-  </section>
-
-  <section id="s11" class="reveal">
     <h2>前提与局限</h2>
     <ul>
-      <li>面向 AI 创业 / 技术团队；"业务上下文变重"的思路对个人同样通用</li>
+      <li>面向 AI 创业 / 技术团队，"业务上下文变重"思路通用</li>
       <li>"中层管理终结"消失的是信息搬运层，决策判断仍需人（适用于 50 人+）</li>
-      <li>"记录一切"有隐私红线——客户、员工、情绪场景不能粗暴进数据湖</li>
-      <li>烧 token 的前提是业务可 AI 化：知识还在人脑里，Loop 就转不起来</li>
+      <li>"记录一切"有隐私红线（客户 / 员工 / 情绪场景不能粗暴进数据湖）</li>
+      <li>烧 token 的前提是业务可 AI 化，知识还在人脑里就 Loop 不起来</li>
       <li>四层是理想态，实际可从任一层切入，但长期需补齐才有护城河</li>
     </ul>
   </section>
 
-  <section id="s12" class="reveal">
-    <h2>桑老哥适用：四条业务线对号</h2>
+  <section id="s10" class="reveal">
+    <h2>桑老哥适用场景</h2>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>业务线</th><th>四层模型怎么用</th></tr></thead>
-      <tbody>
-        <tr><td>选品</td><td>方向：AI 越强你的判断越独特？基础：选品标准用 tacit-mining 提取</td></tr>
-        <tr><td>运营学习</td><td>组织：运营 SOP 能不能 AI Loop？技术：写成 Skills 让 AI 跑循环</td></tr>
-        <tr><td>AI共学</td><td>你现在就在做第四层——把知识显式化、结构化、存成词条</td></tr>
-        <tr><td>个人IP</td><td>方向：AI 能模仿你的风格吗？如果能，信任关系才是壁垒</td></tr>
-      </tbody>
+      <tr><th>你的业务线</th><th>四层模型怎么用</th></tr>
+      <tr><td>选品</td><td>方向：AI 越强你的判断越独特？基础：选品标准用 tacit-mining 提取</td></tr>
+      <tr><td>运营学习</td><td>组织：运营 SOP 能不能 AI Loop？技术：写成 Skills 让 AI 跑循环</td></tr>
+      <tr><td>AI 共学</td><td>你现在就在做第四层——把知识显式化、结构化、存成词条</td></tr>
+      <tr><td>个人 IP</td><td>方向：AI 能模仿你的风格吗？如果能，信任关系才是壁垒</td></tr>
     </table></div>
+    <p>部门对照（2026-10-10 追问补讲）：部门 6-7 人基本不用 AI——只取"复用飞书"思路：① 定制工作台收拢部门入口（管理员权限已有）；② 做一个零 AI 门槛小工具，"一人做大家用"是不用 AI 团队唯一可行路线；③ 动手前先理乱麻。服务器与 MCP 门不碰：同事不用 AI，门开了没人走，维护债全压一人。</p>
   </section>
 
-  <section id="n1" class="reveal">
-    <h2>2026 复盘：C 端 vs B 端 Agent（42章经对谈，2026-11-23 并入）</h2>
-<blockquote>来源：曲凯（42章经）《复盘 2C 和 2B Agent 发展脉络》（对谈 Afk.surf 创始人嘉琛，2026-11-22，WaytoAGI 飞书 QFYxwnuU9ibp81kUHbZchLU2nZe → obj_token Pgu3dWz3aoOwPHxA57ZcCW2fnlh，lark-cli 抓取；原文 1.5 万字整理为 3400 字，嘉宾有自家产品立场）。</blockquote>
-    <p><strong>产品逻辑：C 端的规模效应被削弱了。</strong>以前用户越多、数据越多、产品越好；这件事在 C 端 AI 上不太成立，因为<strong>模型智能才是最大决定因素</strong>。C 端仍是平台型机会，但极卷——活下来可能拼的是产品外的东西（能不能搞定外卖、差旅平台，真让用户省钱）；B 端公司里事情大量重复、沟通有信息损耗，<strong>agent 之间、人和 agent 能相互学习</strong>，才可能形成持续学习与规模效应。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>商业逻辑</th><th>C 端</th><th>B 端</th></tr></thead>
-      <tbody>
-        <tr><td>要权限时的处境</td><td>要手机全部权限、看所有记录照片，听起来很吓人 → <strong>对抗</strong></td><td><strong>一号位乐意</strong>：他也想知道 token 花哪了、怎么让 AI 拿到更多 context</td></tr>
-        <tr><td>价值主张</td><td>靠补贴与平台整合</td><td>直接降本增效</td></tr>
-      </tbody>
-    </table></div>
-    <div class="evid">
-      <div class="ev key"><p class="ev-t">最值钱的反例：人均配 AI 反而更慢</p><p class="ev-d">PM 让 AI 把需求写成 <b>300 页 PRD</b> → 工程师让 AI 总结成一句话再写代码。<b>被放大的大概率是噪声，不是信号</b>——人对齐的环节被绕过去了。很多 tokenmaxxing 的公司，效率反倒降低了。提效要看<b>系统交互产生多少信息浪费</b>，不只看个人快了几倍。</p></div>
-      <div class="ev"><p class="ev-t">趋势一：人去适应 AI</p><p class="ev-d">AI 端到端交付变强后，应该反过来——以前代码库只面向工程师，现在不写代码的人也该面向同一仓库，用 artifact 实时构建预览。</p></div>
-      <div class="ev"><p class="ev-t">趋势二：外挂被快速淘汰</p><p class="ev-d">skill / 工作流这类外挂，换个更聪明的模型或更好的 harness，第一件事可能就是卸载旧 skill、删掉 system prompt，否则有副作用；确定性优势也在被 KV cache / prompt cache 在 infra 层内化。</p></div>
-      <div class="ev"><p class="ev-t">per-seat vs 共享</p><p class="ev-d"><b>per-seat</b>（给 100 人各配一个 agent）：互不协作，同一份代码读 100 遍；<b>共享</b>（所有人配同一个高并发 agent）：一个同事读过，其他人吃缓存，还能端到端看到谁做得好、卡在哪。</p></div>
-    </div>
-  </section>
-
-  <section id="n2" class="reveal">
-    <h2>复刻潮与四条拆不走的壁垒（BaiFu，2026-11-29 并入）</h2>
-<blockquote>来源：BaiFu（@whoisbaifu，Auday 开发者）《每天醒来多两个同款，在后 AI 时代重新理解 AI 应用的壁垒》（X 2026-11-29）。一手体验（自己产品被复刻），非第三方观察；文中他人产品数据（StressWatch 400 万用户 / 170 多国推荐、Grow 300+ 徽章手绘）为作者引述，未独立核。</blockquote>
-    <p>Auday（Apple Watch 全天录音 × 心率/HRV/压力/睡眠）上架不到两个月，市面上冒出<strong>近 100 个同款</strong>——平均每天醒来多两个。68 元的产品有人拉朋友用 AI 四天搓一个；代码没写完先剪模拟动画占坑；口号、文案、宣传片成段照搬。</p>
-    <div class="stats">
-      <div class="stat-card"><p class="n">近100个</p><p class="d">两个月内冒出的同款</p></div>
-      <div class="stat-card"><p class="n">4–8天</p><p class="d">复刻出八分像的壳（快的半天）</p></div>
-      <div class="stat-card"><p class="n">3–6个月</p><p class="d">前 AI 时代的工程时间差护城河——已坍塌</p></div>
-    </div>
-    <div class="chain"><b>根因是工程时间差坍塌：</b>前 AI 时代，看穿逻辑后仍要 3—6 个月搭架构调算法，这半年是先行者回本的护城河；后 AI 时代，把 Demo 或宣传片塞进多模态上下文「拉片」，四天到八天、快的一个下午就能出八分像的壳。<b>PMF 不再是安全上岸，跑通 PMF 的那一秒就是发令枪。</b></div>
-    <h3>四拨入局者：先判断对手是谁，再决定怎么应对</h3>
-    <ul>
-      <li><strong>技术极客</strong>：周末自用，注明灵感出处，健康新陈代谢</li>
-      <li><strong>转型老兵</strong>：连夜加开关换旗号</li>
-      <li><strong>学院派</strong>：论文式体面竞赛，最容易受伤</li>
-      <li><strong>流量老手</strong>：产品只是漏斗——68 元就定 28、1 元、免费截流</li>
-    </ul>
-    <h3>最冷的不是复刻，是被竖成「假想敌」</h3>
-    <p>复刻本身不可怕，可怕的是后来者靠踩一捧一借势——拉原版对照、测评里踩一捧一、公开挑衅等你下场对骂分走一半声量。作者点出这层心理：<strong>「投射错觉」</strong>——你以为对方也打算死磕十年，其实套利者眼里只有眼前快钱，水一深骨头一硬他跑得最快。</p>
-    <h3>三条商业防身术（比技术更重要）</h3>
-    <ol>
-      <li><strong>戒掉不设防的极客天真</strong>——别在公域晒战报、标题写「独立开发几个月」、敞开贴群码；算法会把「开发历程」推给全网正拿 AI 找猎物的同行。「可以分享产品和数据，但千万别让同行知道你赚钱了；离同行远一点，离用户近一点」</li>
-      <li><strong>不下场对线</strong>——顺着剧本喊冤，路人眼里你就从做产品的人降格成护食的狭隘者（熊猫吃短信作者被抄几百次从未提过：竞争杀不死产品，提起来反而自己挨批）</li>
-      <li><strong>不跟着竞品的对比表堆功能</strong>——后 AI 时代堆功能太便宜（过去两个月工期，现在两三天），一旦跟牌，产品死于自己的焦虑而非对手。flomo 前车之鉴：堆了一堆新模块，第二年续费数据才发现大量付费用户根本不知道新模块存在，反而把最初的「无压感」冲淡了，最后退回「修旧如旧」</li>
-    </ol>
-    <h3>四条拆不走的壁垒（本篇真正可复用的部分）</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>壁垒</th><th>是什么</th><th>为什么拆不走</th></tr></thead>
-      <tbody>
-        <tr><td><strong>迫使后来者重走一遍的苦活</strong></td><td>手表一点点电池和严格调度下压发热掉电、被电话闹钟打断后续上、进出电梯地库断连不丢音频</td><td>不是黑科技，是「改好十处又冒三处、短期算不平投入产出」的烂摊子；冲快钱的撑不过三个月</td></tr>
-        <tr><td><strong>时间与个人语境</strong></td><td>沉淀每个用户 30/60 天的专属基线（表达习惯、欲言又止的软肋、低谷前的生理前兆）</td><td>「再多免费同款可以一夜复刻所有按钮，却没法替一个人重新活过那六十天」</td></tr>
-        <tr><td><strong>配得上「放下心扉」的干净信任</strong></td><td>不弹天价周订阅、不索取不安的云端权限、不搬运宣传片、不在评论区拉踩</td><td>走情感 / 隐私类产品时，信任是唯一通行证；赚快钱的动作直接把用户推回原版</td></tr>
-        <tr><td><strong>方向不跟牌</strong></td><td>尺子只有一把：能否让核心体验更细腻；花哨开关即便半天能写完也不碰</td><td>跟牌 = 替对手完成同质化归零</td></tr>
-      </tbody>
-    </table></div>
-    <div class="story">
-      <span class="st-tag">给桑老哥的映射</span>
-      <div class="tbl-scroll"><table class="tbl">
-        <thead><tr><th>四条壁垒</th><th>落到你的项目上</th></tr></thead>
-        <tbody>
-          <tr><td>苦活</td><td>概念馆近百页的对账 / 周更、词条双向挂链、体检脚本——没人愿意接手干的维护活</td></tr>
-          <tr><td>时间与语境</td><td>你的选品手感、家纺工艺积累、跟供应商与老客的关系，这些没法四天速成</td></tr>
-          <tr><td>干净信任</td><td>内容不注水、不搬运、连载不烂尾；比任何「效率口号」都硬</td></tr>
-          <tr><td>方向不跟牌</td><td>别人做「AI 效率神器」，你做「能看懂的笔记」；不因为同行加功能就跟着加</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-    <div class="chain"><b>终局结构：</b>代码与分发成本归零后，卡在中间拼通用功能的平庸软件成片消亡，能站稳的只有两头——握死算力与入口的超级巨头，和带鲜明脾性与深度信任的小而美作品。所以路径不是「打败 99 个对手」，是「把自己做成一种独特选择，走长坡薄雪」。</div>
-  </section>
-
-  <section id="s13" class="reveal">
+  <section id="s11" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
       <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">第三层"技术怎么实现"的详细框架</span></a>
       <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">第四层"第一步干什么"的理论基础</span></a>
       <a href="../01-ai/Tokenmaxxing.html"><span class="rel-t">Tokenmaxxing</span><span class="rel-d">"烧 token 不烧 headcount"的个人使用层面</span></a>
       <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">"软件变轻，上下文变重"的详细方法论</span></a>
-      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">把专家经验打包成 Skills 的实操路径</span></a>
-      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">提取隐性知识的具体工具</span></a>
+      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">平台 MCP 化＝"MCP 给能力"的组织级实证</span></a>
+      <a href="../04-skill/Skill工程实践.html"><span class="rel-t">Skill工程实践</span><span class="rel-d">把专家经验打包成 Skills，隐性知识显式化的实操路径</span></a>
+      <a href="../08-ecomm/AI对跨境电商设计师的价值边界.html"><span class="rel-t">AI对跨境电商设计师的价值边界</span><span class="rel-d">边界在移动（为什么变便宜），壁垒在哪儿（什么搬不走），两篇互为因果</span></a>
     </div>
+    <p style="margin-top:10px;font-size:14.5px;color:var(--ink-faint)">另有 <span style="color:var(--ink-faint)">知识自动沉淀</span>（爱马仕时代讨论，SOP 已记学习账本，词条 2026-09-20 已删，不再建链）。</p>
   </section>
 
-  <section id="s14" class="reveal">
+  <section id="s12" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>AI-native 服务公司三法则（Sam Altman / YC 相关，2026-06 共学）</li>
-      <li>Tom Blomfield YC Batch Talk：How to Build a Self-Improving Company with AI</li>
-      <li>Jiaona Zhang（Laurel CPO）× Aakash Gupta：How to Build a Company OS in CLI Agent（YouTube）</li>
-      <li>Stripe CEO Patrick Collison × Replit 创始人 Amjad Masad 对谈（2026-09-15 讲解并入）</li>
+      <li>AI-native 服务公司三法则（Sam Altman/YC，原文未存档）</li>
+      <li>Tom Blomfield，YC Batch Talk "How to Build a Self-Improving Company with AI"</li>
+      <li>Stripe CEO × Replit 创始人对谈（2026-09-15 讲解并入）</li>
+      <li>Jiaona Zhang（Laurel CPO）"How to Build a Company OS in CLI Agent"（Aakash Gupta × JZ，YouTube）</li>
       <li>Muji（Seede AI co-founder）《AI 创业第一年复盘》</li>
-      <li>整合自共学内容：<a href="../01-ai/循环工程.html">循环工程</a>、<a href="../02-think/隐性知识.html">隐性知识</a>、<a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a>、<a href="../01-ai/上下文工程.html">上下文工程</a> 四篇</li>
+      <li>卡兹克《我花了5天时间，对公司进行了一场AI化改造》（公众号·数字生命卡兹克，2026-10-10）</li>
+      <li>曲凯（42章经）《复盘 2C 和 2B Agent 发展脉络》（对谈 Afk.surf 创始人嘉琛，2026-11-22，2026-11-23 并入；嘉宾有自家产品立场）</li>
+      <li>阿颖《今年听过最好的 AI Native 思考》（公众号·AI产品阿颖 2026-11-03，WaytoAGI 转载，转述快手企业 AI 生产力沙龙；数据为快手自报）</li>
+      <li>BaiFu《每天醒来多两个同款，在后 AI 时代重新理解 AI 应用的壁垒》（X @whoisbaifu 2026-11-29，WaytoAGI 飞书 wiki；他人产品数据为作者引述未核）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 思维模型家族 · AI-native创业公司的完整图景</p>
-    <p>词条源：concepts(概念库)/思维模型/AI-native创业公司的完整图景.md（2026-06-23 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/思维模型/AI-native创业公司的完整图景.md（2026-06-23 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -580,23 +320,18 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话</a></li>
-    <li><a href="#s2">四层总览</a></li>
-    <li><a href="#s3">一 · 做什么方向</a></li>
-    <li><a href="#s4">二 · 公司长什么样</a></li>
-    <li><a href="#s5">三 · 技术怎么实现</a></li>
-    <li><a href="#s6">四 · 第一步干什么</a></li>
-    <li><a href="#s7">四层的依赖关系</a></li>
-    <li><a href="#s8">机会窗口</a></li>
-    <li><a href="#s9">build 快，债务快</a></li>
-    <li><a href="#s10">实证：卡兹克 5 天</a></li>
-    <li><a href="#s10b">企业级：快手四阶段</a></li>
-    <li><a href="#s11">前提与局限</a></li>
-    <li><a href="#s12">桑老哥适用</a></li>
-    <li><a href="#n1">2026 复盘：C 端 vs B 端 Agent</a></li>
-    <li><a href="#n2">复刻潮与四条壁垒（BaiFu）</a></li>
-    <li><a href="#s13">关联词条</a></li>
-    <li><a href="#s14">来源</a></li>
+    <li><a href="#s1">核心洞见</a></li>
+    <li><a href="#s2">四层总览 ·核心</a></li>
+    <li><a href="#s3">第一层 方向</a></li>
+    <li><a href="#s4">第二层 组织</a></li>
+    <li><a href="#s5">第三层 技术</a></li>
+    <li><a href="#s6">第四层 第一步</a></li>
+    <li><a href="#s7">一手实证</a></li>
+    <li><a href="#s8">机会与复盘</a></li>
+    <li><a href="#s9">前提与局限</a></li>
+    <li><a href="#s10">桑老哥适用</a></li>
+    <li><a href="#s11">关联词条</a></li>
+    <li><a href="#s12">来源</a></li>
   </ul>
 </aside>
 </div>

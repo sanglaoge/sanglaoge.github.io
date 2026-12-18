@@ -3,40 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harness（AI脚手架） · 概念馆</title>
+<title>Harness · 概念馆</title>
 <link rel="icon" type="image/webp" href="../assets/ip/01-微笑.webp">
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（可控与可验） ---- */
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
 :root {
   --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-/* ---- 页面专属：判断路线布局 ---- */
-.six { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:760px){ .six { grid-template-columns:1fr 1fr 1fr; } }
-.six .k {
-  border:1px solid var(--line); border-radius:var(--r-el);
-  padding:12px 14px; background:var(--g0);
-}
-.six .k .kt { font-weight:700; color:var(--fam-deep); font-size:15.5px; }
-.six .k .kd { font-size:14.2px; color:var(--ink-soft); margin-top:4px; line-height:1.55; }
+/* ---- 页面专属：判断路线（衬线金句+SVG 路线图+打分卡） ---- */
 
-.layer { display:grid; gap:8px; margin:14px 0; }
-.layer .l-row {
-  display:grid; grid-template-columns:110px 1fr; gap:10px;
-  border-bottom:1px solid var(--line); padding:9px 0; font-size:15px;
+/* 衬线金句 */
+.bigq {
+  font-family:var(--font-head); font-size:19px; line-height:1.7; color:var(--fam-deep);
+  background:var(--fam-soft); border-left:4px solid var(--fam);
+  padding:16px 20px; border-radius:0 var(--r-el) var(--r-el) 0; margin:16px 0;
 }
-.layer .l-row:last-child { border-bottom:none; }
-.layer .l-name { font-weight:700; color:var(--ink); }
-.layer .l-dead { color:var(--ink-faint); }
+.bigq small { display:block; margin-top:8px; font-family:var(--font-body); font-size:14.5px; font-weight:400; color:var(--ink-faint); }
 
-.quote-card {
-  border-left:4px solid var(--fam); background:var(--fam-soft);
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:14px 16px; margin:16px 0;
-  color:var(--fam-deep); font-size:16px; font-weight:600;
+/* 等式条 */
+.equation {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:center;
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  padding:14px 18px; margin:16px 0; font-size:17px;
 }
+.equation b { color:var(--fam-deep); }
+.equation .op { color:var(--ink-faint); font-weight:700; }
 
+/* 六可卡墙 */
+.six6 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:640px) { .six6 { grid-template-columns:1fr 1fr 1fr; } }
+.six6 .card h3 { margin-top:0; font-size:16px; color:var(--fam-deep); }
+.six6 .card p { font-size:14.5px; margin-bottom:0; }
+
+/* 四问诊断路线图配色（class→var） */
+.route svg { width:100%; height:auto; display:block; margin:14px 0; }
+.rt-path { stroke:var(--fam-line); stroke-width:3; fill:none; stroke-dasharray:7 6; }
+.rt-node { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.4; }
+.rt-node.end { fill:var(--fam); }
+.rt-t { font-size:14.5px; font-weight:700; fill:var(--fam-deep); }
+.rt-s { font-size:12.5px; fill:var(--ink-soft); }
+.rt-en { font-size:12.5px; font-weight:700; fill:var(--fam-deep); letter-spacing:.06em; }
+
+/* 打分卡（四问） */
+.q4 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:768px) { .q4 { grid-template-columns:1fr 1fr; } }
+.q4 .qcard { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 14px; }
+.q4 .qcard .q-no {
+  display:inline-block; width:24px; height:24px; line-height:24px; text-align:center;
+  border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:14.5px; margin-right:8px;
+}
+.q4 .qcard .q-t { font-weight:700; color:var(--ink); }
+.q4 .qcard.key { border-color:var(--fam-line); background:var(--fam-soft); }
+.q4 .qcard .q-key { font-size:12.5px; color:var(--fam-deep); font-weight:700; margin-left:6px; }
+.q4 .qcard p { font-size:15px; margin-bottom:0; }
+
+/* 长程规律条 */
+.gains { display:flex; gap:0; margin:18px 0 6px; overflow-x:auto; }
+.gains .g {
+  flex:1 1 0; min-width:96px; padding:10px 12px; text-align:center;
+  border-left:1px solid var(--line); background:var(--g0);
+}
+.gains .g:first-child { border-left:none; }
+.gains .g .g-len { font-size:13px; color:var(--ink-faint); }
+.gains .g .g-val { font-size:21px; font-weight:700; color:var(--fam-deep); font-variant-numeric:tabular-nums; }
+.gains .g.max { background:var(--fam-soft); }
+
+/* 警示条 */
 .warn {
   border-left:4px solid #d97706; background:#fffbeb;
   border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
@@ -44,6 +78,7 @@
 }
 .warn b { color:#92400e; }
 
+/* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -55,10 +90,10 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
-    <span class="here">Harness（AI脚手架）</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><span class="sep">·</span><a href="/html/">文稿室</a><span class="sep">·</span><a href="/#about">关于</a></span></nav>
+    <span class="here">Harness</span>
+  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
 </header>
 
 <div class="wrap">
@@ -66,177 +101,220 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 第②段 AI自己干活</p>
-    <h1>Harness（AI脚手架）</h1>
+    <p class="kicker">AI底层逻辑 · L7 工具执行层核心概念（导航图缺口已补）</p>
+    <h1>Harness</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
+      <span>别名 AI 脚手架</span>
       <span>建条 2026-08-11</span>
-      <span>更新 2026-12-03</span>
       <span>下次复核 2027-03-28</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探墙张望，示意模型之外那套看不见的工程层"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意 Harness 的可观测：看得见 AI 在干啥、干得怎么样"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>
-      Model + Harness = Agent。模型只是大脑，Harness 是大脑之外让 AI 真正把事干成的所有工程。
-    </blockquote>
-    <p>循环怎么收敛、工具返回什么、状态存哪、跑偏怎么拽回来——AI 长任务跑偏，多半不是模型笨，是 Harness 不够。</p>
-    <p><strong>词源直觉：</strong>英语里 harness 是马具、安全带，动词指"控制并利用某种力量"。马有力量但不可控，套上马具力量才能被人用。这个比喻比"脚手架"更准：Harness 不是给模型加能力，是让模型已有的能力变得可控可用。</p>
-    <p><strong>第二比喻·轮班工程师：</strong>长任务是一个由轮班工程师组成的软件项目，每个新工程师到达时都没有上一班的记忆。Harness 干的就是让接力能进行：留交接班记录、留验收清单、每班开工先定位再动手。马具讲"为什么力量可控"，轮班讲"为什么需要交接"。</p>
+    <div class="equation"><b>Model</b><span class="op">+</span><b>Harness</b><span class="op">=</span><b>Agent</b></div>
+    <p>模型只是大脑，Harness 是大脑之外让 AI 真正把事干成的所有工程——循环怎么收敛、工具返回什么、状态存哪、跑偏怎么拽回来。<strong>AI 长任务跑偏多半不是模型笨，是 Harness 不够。</strong></p>
+    <p><strong>词源直觉</strong>：英语里 harness 是马具、安全带，动词指"控制并利用某种力量"。马有力量但不可控，套上马具力量才能被人用——模型有推理和生成能力，但光有模型不能稳定干活，套上 harness 才能可控地完成任务。这个比喻比"脚手架"更准：<strong>Harness 不是给模型加能力，是让模型已有的能力变得可控可用。</strong></p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>六个"可"：Harness 的功能定义</h2>
-    <p>目的是把能力强但不能稳定完成任务的大模型，转化为六种属性齐全的系统能力。这六个"可"不是并列功能，是缺一不可的六个维度：</p>
-    <div class="six">
-      <div class="k"><div class="kt">可连接</div><div class="kd">模型能连外部世界（文件 / 接口 / 数据）——MCP 协议。</div></div>
-      <div class="k"><div class="kt">可执行</div><div class="kd">能调工具、做动作、产生真实影响——MCP / Skill / Hook 三件套。</div></div>
-      <div class="k"><div class="kt">可约束</div><div class="kd">守规矩、高风险不乱来——红黄绿灯 + 闸门 + AGENTS.md。</div></div>
-      <div class="k"><div class="kt">可观测</div><div class="kd">知道 AI 在干啥、干得怎么样——评测监控同源。</div></div>
-      <div class="k"><div class="kt">可恢复</div><div class="kd">挂了能续上、能回滚到检查点——工作日记 hook + 跨会话恢复。</div></div>
-      <div class="k"><div class="kt">可验证</div><div class="kd">产出能被独立验收、不被自评骗——图谱工程的验证器。</div></div>
-    </div>
-    <p>缺任何一个，"强模型"就变不成"稳定干活的系统"。这六个"可"正好把 AI 底层逻辑的多个已学概念串成一张网。</p>
+    <h2>两个比喻：马具讲可控，轮班讲交接</h2>
+    <p><strong>第二比喻·轮班工程师</strong>（2026-08-21 补，《2026 Agent工程师12步路线图》@0xCodez；Anthropic 的说法）：长任务是一个由轮班工作的工程师组成的软件项目，每个新工程师到达时都没有上一班的记忆。Harness 干的就是让接力能进行：</p>
+    <ul>
+      <li>留<strong>交接班记录</strong>（进度文件 + git log）</li>
+      <li>留<strong>验收清单</strong>（JSON 功能列表全部标失败，干完一条翻一条）</li>
+      <li>每班开工<strong>先定位再动手</strong></li>
+    </ul>
+    <p>两个比喻分工：马具讲"为什么力量可控"，轮班讲"为什么需要交接"——<strong>压缩会吃掉记忆，跨会话续命靠的是 Harness 不是模型。</strong></p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>来龙去脉：第一次给 Harness 量出分</h2>
-    <p>行业等式 Model + Harness = Agent 里，左半边（模型）每次发布都有榜单，右半边（Harness）长期没有尺子。</p>
-    <p>2026-08，AOE Tech Labs（Floatboat）用最便宜的 DeepSeek-V4-Flash 做底座，跑自家 Harness，五项第三方基准全胜贵 57.1 倍的 Opus 4.8。关键实验：同一个模型，接原厂 Harness 输，接 Floatboat Harness 赢——<strong>模型不变，变量只有 Harness</strong>。</p>
-    <h3>长程规律：为什么越长越值钱</h3>
-    <p>Harness 增益按任务程长排列：<span class="num">1.9% → 9.6% → 12.6% → 19.9% → 23.6%</span>，单调递增没例外。</p>
-    <ul>
-      <li>短任务（一次问答）考模型单次输出；</li>
-      <li>长任务（跨 20 步改文件）考整个执行系统；</li>
-      <li>比喻：短跑靠腿，马拉松靠配速 / 补给 / 节奏整套系统。</li>
-    </ul>
+    <h2>六个"可"（功能定义）</h2>
+    <p>目的是把能力强但不能稳定完成任务的大模型，转化为六种属性齐全的系统能力。六个"可"不是并列功能，是缺一不可的六个维度：</p>
+    <div class="six6">
+      <div class="card"><h3>可连接</h3><p>模型能连外部世界（文件 / 接口 / 数据）——MCP 协议</p></div>
+      <div class="card"><h3>可执行</h3><p>能调工具、做动作、产生真实影响——<a href="../03-agent/MCP-Skill-Hook三件套.html">MCP-Skill-Hook三件套</a></p></div>
+      <div class="card"><h3>可约束</h3><p>守规矩、高风险不乱来——红黄绿灯 + 闸门 + AGENTS.md</p></div>
+      <div class="card"><h3>可观测</h3><p>知道 AI 在干啥、干得怎么样——自改进循环的"评测监控同源"</p></div>
+      <div class="card"><h3>可恢复</h3><p>挂了能续上、能回滚到检查点——工作日记 hook + 跨会话恢复</p></div>
+      <div class="card"><h3>可验证</h3><p>产出能被独立验收、不被自评骗——<a href="../01-ai/图谱工程.html">图谱工程</a> 验证器</p></div>
+    </div>
+    <p>一句话：Harness 不是单个功能，是这六件事的总称——缺任何一个，"强模型"就变不成"稳定干活的系统"。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>长任务为什么跑偏（两个病根）</h2>
-    <p>不是某步答错，是循环没收敛——越跑离交付标准越远：</p>
-    <ol>
-      <li><strong>交付标准一开始没说清。</strong>真实工作的标准随中间产物才清晰——"语气对不对""能不能直接交付"这些在第一句话里根本不存在。</li>
-      <li><strong>误差累积。</strong>模型每轮有微小偏差，下一轮把偏差当前提，20 步后累积成方向性错误。每步都合理，合起来不是你要的。</li>
-    </ol>
-    <p>这正好是「循环工程」讲的"循环不收敛"。Harness 的活就是按住它。</p>
+    <h2>来龙去脉与长程规律</h2>
+    <p>行业等式 Model + Harness = Agent 里，左半边（模型）每次发布都有榜单，右半边（Harness）长期没有尺子。2026-08，AOE Tech Labs（Floatboat）用最便宜的 DeepSeek-V4-Flash 做底座，跑自家 Harness，<strong>五项第三方基准全胜贵 57.1 倍的 Opus 4.8</strong>。关键实验：同一个模型，接原厂 Harness 输，接 Floatboat Harness 赢——模型不变，变量只有 Harness。第一次给 Harness 量出了分。</p>
+    <h3>长程规律：为什么越长越值钱</h3>
+    <p>Harness 增益按任务程长排列，单调递增没例外：</p>
+    <div class="gains" aria-label="Harness 增益按任务程长单调递增">
+      <div class="g"><div class="g-len">最短程</div><div class="g-val">1.9%</div></div>
+      <div class="g"><div class="g-len">↑</div><div class="g-val">9.6%</div></div>
+      <div class="g"><div class="g-len">↑</div><div class="g-val">12.6%</div></div>
+      <div class="g"><div class="g-len">↑</div><div class="g-val">19.9%</div></div>
+      <div class="g max"><div class="g-len">最长程</div><div class="g-val">23.6%</div></div>
+    </div>
+    <p>短任务（一次问答）考模型单次输出；长任务（跨 20 步改文件）考整个执行系统。比喻：<strong>短跑靠腿，马拉松靠配速 / 补给 / 节奏整套系统。</strong></p>
+    <h3>长任务为什么跑偏（两个病根）</h3>
+    <p>不是某步答错，是循环没收敛——越跑离交付标准越远：① <strong>交付标准一开始没说清</strong>——真实工作的标准随中间产物才清晰，"语气对不对""能不能直接交付"这些在第一句话里根本不存在；② <strong>模型每轮有微小偏差，下一轮把偏差当前提</strong>，20 步后累积成方向性错误。每步都合理，合起来不是你要的。这正好是 <a href="../01-ai/循环工程.html">循环工程</a> 讲的"循环不收敛"，Harness 的活就是按住它。</p>
+    <h3>Harness 四层（对应长程任务四种死法）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>层</th><th>解决什么</th><th>对应死法</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Runtime 运行时</strong></td><td>AI 能碰到什么（文件 / 权限 / 沙盒）</td><td>任务要改 7 个文件却没读写权</td></tr>
+        <tr><td><strong>Agent Loop 循环</strong></td><td>长程能否收敛（= <a href="../01-ai/循环工程.html">循环工程</a>）</td><td>跑着跑着忘了最初目标</td></tr>
+        <tr><td><strong>Tools 工具</strong></td><td>返回结构清不清楚</td><td>工具把失败报成空字符串，AI 自信做错决定</td></tr>
+        <tr><td><strong>Infra 基础设施</strong></td><td>失败能不能被发现</td><td>状态没存好，哪步坏了都不知道</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>关键：四层有一层是别人的（套壳），上限就是别人的上限。</strong>自研 vs 套壳不是"修得好不好"，是"能不能修"。</p>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>Harness 四层（对应长程任务四种死法）</h2>
-    <div class="layer">
-      <div class="l-row"><div class="l-name">Runtime 运行时</div><div>AI 能碰到什么（文件 / 权限 / 沙盒）<span class="l-dead"> ｜死法：任务要改 7 个文件却没读写权</span></div></div>
-      <div class="l-row"><div class="l-name">Agent Loop 循环</div><div>长程能否收敛（= 循环工程）<span class="l-dead"> ｜死法：跑着跑着忘了最初目标</span></div></div>
-      <div class="l-row"><div class="l-name">Tools 工具</div><div>返回结构清不清楚<span class="l-dead"> ｜死法：工具把失败报成空字符串，AI 自信做错决定</span></div></div>
-      <div class="l-row"><div class="l-name">Infra 基础设施</div><div>失败能不能被发现<span class="l-dead"> ｜死法：状态没存好，哪步坏了都不知道</span></div></div>
-    </div>
-    <p><strong>关键：</strong>四层有一层是别人的（套壳），上限就是别人的上限。自研 vs 套壳不是"修得好不好"，是"能不能修"。</p>
+    <h2>HLR 杠杆率与真正的 Proactive</h2>
+    <p><strong>HLR = 换 Harness 的收益 ÷ 换模型的收益</strong>。HLR &gt; 1：不换模型、只换 Harness 拿到的增量，超过升级到贵 N 倍旗舰模型的公开性能跨度——同一笔预算，花在执行系统上比花在升级模型上更值。</p>
+    <p><strong>真正的 Proactive（颠覆认知）</strong>：多数人以为"主动 Agent"= 定时自动干活（触发器主动），这篇说那不是真主动。<strong>真主动</strong>：你说个模糊目标（自己都没想清要啥），Agent 在长程任务里不断探索 / 观察 / 修正，主动帮你发现"自己真正要什么"，并把它做到。</p>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>HLR 杠杆率：给 Harness 装尺子</h2>
-    <div class="quote-card">HLR = 换 Harness 的收益 ÷ 换模型的收益</div>
-    <p>HLR &gt; 1：不换模型、只换 Harness 拿到的增量，超过升级到贵 N 倍旗舰模型的公开性能跨度。意思：<strong>同一笔预算，花在执行系统上比花在升级模型上更值。</strong></p>
-    <p>真正的 Proactive 也不是"定时自动干活"（那只是触发器主动）。真主动：你说个模糊目标，Agent 在长程任务里不断探索 / 观察 / 修正，主动帮你发现"自己真正要什么"，并把它做到。</p>
+    <h2>四问诊断框架（贾克斯，2026-09-14 并入）</h2>
+    <p>来源：上海 AI Maker Summit 演讲（2026-09-13）。同模型换壳能赢贵 57 倍旗舰（上文 Floatboat）的企业版实证：<strong>模型人人买得到，护城河在壳子。</strong>AI 没干好，先查四问缺了哪问，别急着骂模型——这是"六个可"的口语版诊断入口：</p>
+    <div class="route">
+      <svg viewBox="0 0 680 240" role="img" aria-label="四问诊断路线图：它知道吗，它做得到吗，它看得见结果吗，它知道啥时候算完吗，沿路线依次排查">
+        <path d="M60 96 C160 40 260 150 360 96 S560 40 620 96" class="rt-path"/>
+        <circle cx="80" cy="90" r="34" class="rt-node"/>
+        <text x="80" y="86" text-anchor="middle" class="rt-t">它知道吗</text>
+        <text x="80" y="104" text-anchor="middle" class="rt-en">CONTEXT</text>
+        <circle cx="253" cy="95" r="34" class="rt-node"/>
+        <text x="253" y="91" text-anchor="middle" class="rt-t">它做得到吗</text>
+        <text x="253" y="109" text-anchor="middle" class="rt-en">CAPABILITY</text>
+        <circle cx="426" cy="95" r="34" class="rt-node"/>
+        <text x="426" y="85" text-anchor="middle" class="rt-t">它看得见</text>
+        <text x="426" y="103" text-anchor="middle" class="rt-t">结果吗</text>
+        <text x="426" y="121" text-anchor="middle" class="rt-en">EVIDENCE</text>
+        <circle cx="600" cy="92" r="38" class="rt-node end"/>
+        <text x="600" y="86" text-anchor="middle" class="rt-t" style="fill:#ffffff">它知道啥</text>
+        <text x="600" y="104" text-anchor="middle" class="rt-t" style="fill:#ffffff">时候算完吗</text>
+        <text x="600" y="140" text-anchor="middle" class="rt-en" style="fill:#ffffff">GATES</text>
+        <text x="80" y="168" text-anchor="middle" class="rt-s">材料给够没</text>
+        <text x="253" y="168" text-anchor="middle" class="rt-s">工具配了没</text>
+        <text x="426" y="168" text-anchor="middle" class="rt-s">测试/结果跑给它看没</text>
+        <text x="600" y="168" text-anchor="middle" class="rt-s">完成标准写死没</text>
+        <text x="340" y="212" text-anchor="middle" class="rt-s">沿路线依次排查，缺哪问补哪问，别急着骂模型</text>
+      </svg>
+    </div>
+    <div class="q4">
+      <div class="qcard"><span class="q-no">1</span><span class="q-t">它知道吗</span><span class="q-key">Context</span><p>材料给够没</p></div>
+      <div class="qcard"><span class="q-no">2</span><span class="q-t">它做得到吗</span><span class="q-key">Capability</span><p>工具配了没</p></div>
+      <div class="qcard"><span class="q-no">3</span><span class="q-t">它看得见结果吗</span><span class="q-key">Evidence</span><p>测试/结果跑给它看没</p></div>
+      <div class="qcard key"><span class="q-no">4</span><span class="q-t">它知道啥时候算完吗</span><span class="q-key">Gates</span><p>完成标准写死没</p></div>
+    </div>
+    <p>要点三条：① <strong>道术之分</strong>——OpenWiki/Hook/多 Agent 全是"术"，四问才是"道"；② <strong>双保险</strong>——AGENTS.md 教流程（软）+ PreToolUse Hook 拦关键动作（硬，改代码前查 Spec 没有就拒绝），光教不拦它可能跳过（同构：咱家 AGENTS.md 教规矩 + 红黄绿灯拦动作）；③ <strong>干完留三类资产</strong>——业务事实（查得到依据）/ 回归测试（错了能报警）/ 机器可判规则（AI 自己会查），下次任务不从零开始。</p>
+    <blockquote><strong>不只是告诉 Agent 什么叫完成，而是让不满足条件的任务无法被当成完成。</strong></blockquote>
+    <p><strong>Co-Evolving 印证</strong>（DAIR.AI 论文周报，数字已核 arXiv 2610.13075 等）：让 AI 整套照抄专家工作全轨迹反而降 <span class="num">4</span>–<span class="num">30</span> 分，只纠失败步骤、保留自己打法的才涨——抄壳子配置没用，缺的是自家四问的答案，与 DSH 四部曲"两半论"（工具给内核、vault 自己搭）同一条线。</p>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>四问诊断：AI 没干好，先查哪问</h2>
-    <table class="tbl">
-      <thead><tr><th>四问</th><th>英文</th><th>查什么</th></tr></thead>
+    <h2>减法版 Harness：外壳编码的是"模型还做不到的假设"</h2>
+    <div class="bigq">
+      外壳里的每一行脚手架代码，都在编码一个"模型当下还做不到"的假设。
+      <small>—— Anthropic 工程报告《Harness design for long-running application development》（2026-03）。模型跨过那道门槛，这些代码就从扶手变成绊脚石。判断任何一条规则该不该留，只问这一句。</small>
+    </div>
+    <p>（AIE Shanghai 2026 一线复盘并入，2026-12-01；三刀、光杆司令的账本、极简四问、三个旋钮、格式陷阱等细节在 md 已移入<span style="color:var(--ink-faint)">_附录/Harness-实测与数据附录</span>，本页只留尺子。）</p>
+    <h3>AGENTS.md 盲法消融（poteto，2026-12-08 并入）</h3>
+    <p>Lauren Tan（@poteto，在 SpaceXSI 做 Grok Bot）公开的仓库审计提示词（老金整理，公众号 2026-12-07）。她的判断：很多写给 agent 的长文档只是占上下文——有些规则代码早就表达了，有些已经过时，只有少数是真正需要人拿主意的业务判断。</p>
+    <blockquote><strong>能让系统报错的规则，就别靠 AI 记住；需要人拿主意的地方，把理由留给人看。</strong></blockquote>
+    <ol>
+      <li><strong>盘点</strong>：列每份面向 agent 的文本（AGENTS.md、skills、cursor 规则、架构/规格文档）及字节数，分三类——重复代码或类型（删）/ 可机制强制（转 lint、类型、测试）/ 不可再简化的判断（可留，但要简洁）</li>
+      <li><strong>精简并强制</strong>：先把可强制执行的搬进 CI / lint / 测试，删失效文字，根目录指令只留自动化检查抓不到的</li>
+      <li><strong>盲法消融</strong>：固定代码与测试，只变文本——A 完整指令 / B 仅领域相关 / C 最简根指令（0 技能），各跑 3 次全新隔离实验；<strong>预先登记规则</strong>（例如"大字文本的中位数得分要高出 2 分才留"）；用独立裁判模型 + 客观评分标准，只对盲化后的差异和产物打分</li>
+      <li><strong>报告并删</strong>：哪些文档从没被打开过、额外文字在哪帮了或害了；通过不了的删掉；<strong>反复出现的失败模式转成测试或 lint，而不是写新的文字</strong></li>
+    </ol>
+    <div class="warn"><b>最容易测歪的地方：</b>一边给 C 组加测试、一边让 A 组看老文档，最后分不清起作用的是短指令还是新测试。<b>先把代码和测试固定下来，再单独比文字。</b></div>
+    <h3>OpenAI 官方的同款做法（2026-12-16 并入）</h3>
+    <p>来源：OpenAI Developers《使用 GPT-6.3》「提示词编写最佳实践」（已对照官方原页）。模型厂商自己给助手写规矩的方法，和上面两把尺子是同一条线：<strong>从现有提示词入手，逐条移除有关格式、编码风格、前端设计的笼统指令</strong>（应用只要一行状态更新，就删掉"始终提供摘要和后续步骤"这类要求）；留住应用真正依赖的约定、设计要求和输出格式；每改一处，用相同的任务、按正式使用时的设置比较改前改后。</p>
+    <p>五段范本（摘自 Codex 系统提示词，原本是给 GPT-6.3 Astra 写的；换模型要不要用，按上面的尺子逐条试）：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>行为</th><th>官方要求大意</th></tr></thead>
       <tbody>
-        <tr><td>它知道吗</td><td>Context</td><td>材料给够没</td></tr>
-        <tr><td>它做得到吗</td><td>Capability</td><td>工具配了没</td></tr>
-        <tr><td>它看得见结果吗</td><td>Evidence</td><td>测试 / 结果跑给它看没</td></tr>
-        <tr><td>它知道啥时候算完吗</td><td>Gates</td><td>完成标准写死没</td></tr>
+        <tr><td>独立判断</td><td>用户质疑时先客观评估质疑本身；自己的推理仍成立就阐明理由并坚持；不确定就进一步调查；错了就承认具体错误并纠正</td></tr>
+        <tr><td>完成任务</td><td>无人监督的任务要写明怎么验证结果，允许尝试不同方法；用其他结果替代原定结果前先与用户确认；障碍只影响部分任务时，完成其余部分并说明哪些没完成及原因；自己选的方法受阻，就在任务范围内换方法继续</td></tr>
+        <tr><td>进度更新</td><td>开始时简述计划；趁用户还有机会提意见时，及时指出重要发现或方向变化；没有变化可跳过例行更新（范本约每 60 秒一次简短进度）</td></tr>
+        <tr><td>为他人撰写内容</td><td>写明目标受众和沟通目的；区分"有助于撰写内容的背景信息"和"应当传达给受众的信息"，省略内部讨论过程</td></tr>
+        <tr><td>用代码生成动画</td><td>描述对象应如何运动，Blender、WebGL 仅为示例；能看到渲染帧就检查帧间运动是否自然（迈下一步之前支撑脚踩稳）；运动合物理、结构准确、注重构图，避免只对生成图做平面二维扭曲</td></tr>
       </tbody>
-    </table>
-    <p>要点三条：①道术之分——OpenWiki / Hook / 多 Agent 全是"术"，四问才是"道"；②双保险——AGENTS.md 教流程（软）+ PreToolUse Hook 拦关键动作（硬）；③干完留三类资产——业务事实、回归测试、机器可判规则，下次任务不从零开始。</p>
-    <blockquote>不只是告诉 Agent 什么叫完成，而是让不满足条件的任务无法被当成完成。</blockquote>
+    </table></div>
+    <p><strong>对桑老哥</strong>：全局与项目 AGENTS.md 可挑一件返工过的真实任务，删一条试一次，变差就加回来；五段范本当体检清单，哪条助手做不到才写进规矩。他的"卡住先自救、连错两次就停"与「完成任务」一段同义，且多一道刹车，不必改。</p>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>减法尺子：别给模型加它已经会的东西</h2>
-    <div class="quote-card">外壳里的每一行脚手架代码，都在编码一个"模型当下还做不到"的假设。</div>
-    <p>模型跨过那道门槛，这些代码就从扶手变成绊脚石。判断任何一条规则该不该留，只问这一句。</p>
-    <p>延伸出一条更好用的规矩：<strong>能让系统报错的规则，就别靠 AI 记住；需要人拿主意的地方，把理由留给人看。</strong></p>
-    <h3>AGENTS.md 盲法消融（四步）</h3>
-    <ol>
-      <li><strong>盘点：</strong>列每份面向 agent 的文本及字节数，分三类——重复代码（删）/ 可机制强制（转 lint、类型、测试）/ 不可再简化的判断（可留，但要简洁）。</li>
-      <li><strong>精简并强制：</strong>先把可强制执行的搬进 CI / lint / 测试，删失效文字，根目录指令只留自动化检查抓不到的。</li>
-      <li><strong>盲法消融：</strong>固定代码与测试，只变文本——A 完整指令 / B 仅领域相关 / C 最简根指令，各跑 3 次隔离实验；预先登记规则；用独立裁判模型 + 客观评分。</li>
-      <li><strong>报告并删：</strong>哪些文档从没被打开过、额外文字在哪帮了或害了；通过不了的删掉；反复出现的失败模式转成测试或 lint，而不是写新的文字。</li>
-    </ol>
-    <div class="warn"><b>最容易测歪的地方：</b>一边给 C 组加测试、一边让 A 组看老文档，最后分不清起作用的是短指令还是新测试。先把代码和测试固定下来，再单独比文字。</div>
+    <h2>前提与局限</h2>
+    <ul>
+      <li>Harness 不是 MCP 那种统一协议，是各家自研的工程层，<strong>暂无行业标准</strong></li>
+      <li>数据来自 Floatboat 自家基准 + HLR 是新提指标（非行业标准），但分子分母全用第三方公开分数，可重算</li>
+      <li>短任务（一次问答）Harness 增益小（<span class="num">1.9%</span>），这种场景升级模型更直接</li>
+      <li>来源级深潜（DSH 四部曲 / 演化地图 / 批准拦不住 / 学术三道 / 长任务七层设置 / Yarchi 七层栈 / 自我改进团队）在 md 已拆入<span style="color:var(--ink-faint)">_附录/Harness-实测与数据附录</span>（2026-12-03 拆分）</li>
+    </ul>
+    <h3>对你的落地</h3>
+    <p>你做视频 / 写 Listing / 做设计，AI 跑偏不是模型笨，是你（或工具）没搭好"拽回标准"的机制。你其实已经在搭简易 Harness：AGENTS.md 规则 = 给 AI 的长期工作约束；闸门系统 = 防跑偏的收敛机制；<a href="../01-ai/上下文工程.html">上下文工程</a> 三件套 = 管什么信息留窗口 / 压缩 / 丢；<a href="../01-ai/循环工程.html">循环工程</a> = Loop 层。区别只是 Floatboat 做到了工业级且量化了价值（HLR）。<strong>你搭的是个人级 Harness，原理一致。</strong></p>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>边界</h2>
-    <ul>
-      <li>Harness 不是 MCP 那种统一协议，是各家自研的工程层，暂无行业标准。</li>
-      <li>数据来自 Floatboat 自家基准 + HLR 是新提指标（非行业标准），但分子分母全用第三方公开分数，可重算。</li>
-      <li>短任务（一次问答）Harness 增益小（1.9%），这种场景升级模型更直接。</li>
-      <li>"抄壳子"没用：让 AI 整套照抄专家工作全轨迹反而降 4–30 分，只纠失败步骤、保留自己打法的才涨。</li>
-    </ul>
-  </section>
-
-  <section id="s10" class="reveal">
-    <h2>对桑老哥的落地</h2>
-    <p>你做视频 / 写 Listing / 做设计，AI 跑偏不是模型笨，是你（或工具）没搭好"拽回标准"的机制。你其实已经在搭简易 Harness：</p>
-    <ul>
-      <li>AGENTS.md 规则 = 给 AI 的长期工作约束；</li>
-      <li>闸门系统 = 防止 AI（和你自己）跑偏的收敛机制；</li>
-      <li>上下文工程三件套 = 管什么信息留窗口 / 压缩 / 丢；</li>
-      <li>循环工程 = Loop 层。</li>
-    </ul>
-    <p>区别只是 Floatboat 做到了工业级且量化了价值（HLR）。你搭的是个人级 Harness，原理一致。</p>
-  </section>
-
-  <section id="s11" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="./循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">Loop 层怎么做；本条讲模型之外整套执行系统</span></a>
-      <a href="./上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">管什么信息留窗口 / 压缩 / 丢</span></a>
-      <a href="./Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">Model + Harness = Agent 的左边</span></a>
-      <a href="./Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">转起来后怎么自己变好</span></a>
-      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">可连接 / 可执行 / 可约束的实现件</span></a>
-      <a href="./目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">四问里 Gates 的完整版</span></a>
+      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">四层之一：Agent Loop 长程能否收敛</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">四问之"它知道吗"的供给端</span></a>
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">等式右边：Model + Harness 的产物</span></a>
+      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">评测监控同源：可观测的进阶</span></a>
+      <a href="../01-ai/AI概念导航图.html"><span class="rel-t">AI概念导航图</span><span class="rel-d">四层工程嵌套的第③层</span></a>
+      <a href="../01-ai/可信完成.html"><span class="rel-t">可信完成</span><span class="rel-d">Gates 问的落点：啥时候算完</span></a>
+      <a href="../03-agent/MCP-Skill-Hook三件套.html"><span class="rel-t">MCP-Skill-Hook三件套</span><span class="rel-d">可连接、可执行的零件箱</span></a>
+      <a href="../01-ai/Evals评测体系.html"><span class="rel-t">Evals评测体系</span><span class="rel-d">术语辨析：Eval Harness 是评估台子，不是本条</span></a>
     </div>
   </section>
 
-  <section id="s12" class="reveal">
-    <h2>附录与来源</h2>
-    <p><strong>附录（来源级深潜）：</strong>DSH 四部曲 / 演化地图 / 川处安串线 / 批准拦不住（93% 安慰剂）/ 学术三道 / 长任务七层设置 / Yarchi 七层栈 / 减法细节 / 自我改进团队——见 <code>_附录/Harness-附录.md</code>。2026-12-03 拆分：主线 491 行 → 超重来源级内容移入附录。</p>
+  <section id="s10" class="reveal">
+    <h2>来源</h2>
     <ul class="src-list">
       <li>机器之心《贵57.1倍的Opus 4.8五项全输，赢它的不是模型，是Harness》（2026-08-08）</li>
-      <li>Floatboat Harness 基准报告：floatboat.ai/news/harness-benchmark</li>
-      <li>贾克斯《AI 写代码越快，企业越需要自己的 Harness》（上海 AI Maker Summit 2026-09-13）</li>
-      <li>iaiuse《你给 AI 加的"聪明设计"，可能正在拖累它》（AIE 观察 01，2026-11-28）</li>
-      <li>Lauren Tan（@poteto）仓库审计提示词，老金整理（2026-12-07）</li>
-      <li>其余见词条 frontmatter sources（DSH 四部曲 / Yarchi / beamnxw / DAIR.AI / NO1ennn 等）</li>
+      <li>Floatboat Harness 基准报告：<a class="ext" href="https://floatboat.ai/news/harness-benchmark" target="_blank" rel="noopener noreferrer">floatboat.ai</a></li>
+      <li>贾克斯《AI 写代码越快，企业越需要自己的 Harness》（上海 AI Maker Summit 2026-09-13，WaytoAGI 飞书转载；四问诊断并入 2026-09-15）</li>
+      <li>川处安《一篇速通入门：重新理解 AI Agent 的一切》（@leoshen0 2026-09-15，WaytoAGI 转载）</li>
+      <li>Yarchi《AI Agent 的 5 个层次》（@undefinedKi 2026-09-28，WaytoAGI 转载；外部实证节 2026-10-10 并入）</li>
+      <li>DAIR.AI《10.12—10.19｜本周精选 AI 论文》（@dair_ai 2026-10-19，WaytoAGI 转载；学术侧三道同向证据，数字已核 arXiv 2610.13075 / 2610.14224 / 2610.12668）</li>
+      <li>Yarchi《How to Build a Production AI Agent: The 7 Layers》（2026-10-30，WaytoAGI 转载；七层栈 2026-11-02 并入，赞助内容已标注）</li>
+      <li>beamnxw《Make Opus 5.5 Finish Long Tasks: A Reusable Harness Engineering Setup》（2026-10-07，WaytoAGI 转载；长任务七层设置 2026-10-30 并入）</li>
+      <li>知识猫·Tintycke《你真的会写提示词吗！？》（2026-11-22，WaytoAGI 飞书；Harness=Agent−Model、guides/sensors 八件等 2026-11-23 并入）</li>
+      <li>iaiuse《你给 AI 加的"聪明设计"，可能正在拖累它》【AIE 观察 01】（公众号 2026-11-28，WaytoAGI 飞书；减法版 Harness 2026-12-01 并入）</li>
+      <li>NO1ennn《如何用 Gemini 4 Neon 构建最强大的自我改进智能体团队》（2026-11-29，WaytoAGI 飞书；2026-12-02 并入附录）</li>
+      <li>Lauren Tan（@poteto）仓库审计提示词，老金整理（公众号 2026-12-07，WaytoAGI 飞书；盲法消融 2026-12-08 并入）</li>
+      <li>OpenAI Developers《使用 GPT-6.3》「提示词编写最佳实践」：<a class="ext" href="https://developers.openai.com/zh-Hans/api/docs/guides/latest-model?model=gpt-6.3-astra" target="_blank" rel="noopener noreferrer">developers.openai.com</a>（2026-12-16 对照官方原页并入）</li>
+      <li>轮班工程师比喻（《2026 Agent工程师12步路线图》@0xCodez，2026-08-21 存）；词源与"六可"功能定义（桑老哥 2026-08-13 补充整理）</li>
     </ul>
-    <p>词条源：concepts(概念库)/AI底层逻辑/Harness.md（2026-08-11 建条，2026-12-03 更新）· 本页生成 2026-12-11</p>
   </section>
+
+  <footer class="page-foot">
+    <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · Harness</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/Harness.md（2026-08-11 建条）· 本页生成 2026-12-18</p>
+  </footer>
 
 </main>
 
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">六个可</a></li>
-    <li><a href="#s3">来龙去脉</a></li>
-    <li><a href="#s4">长任务为什么跑偏</a></li>
-    <li><a href="#s5">四层</a></li>
-    <li><a href="#s6">HLR 杠杆率</a></li>
-    <li><a href="#s7">四问诊断</a></li>
-    <li><a href="#s8">减法尺子</a></li>
-    <li><a href="#s9">边界</a></li>
-    <li><a href="#s10">对桑老哥</a></li>
-    <li><a href="#s11">关联词条</a></li>
-    <li><a href="#s12">附录与来源</a></li>
+    <li><a href="#s1">一句话 + 词源</a></li>
+    <li><a href="#s2">两个比喻</a></li>
+    <li><a href="#s3">六个"可"</a></li>
+    <li><a href="#s4">来龙去脉 + 四层</a></li>
+    <li><a href="#s5">HLR + 真 Proactive</a></li>
+    <li><a href="#s6">四问诊断 ·核心</a></li>
+    <li><a href="#s7">减法尺子</a></li>
+    <li><a href="#s8">边界与落地</a></li>
+    <li><a href="#s9">关联词条</a></li>
+    <li><a href="#s10">来源</a></li>
   </ul>
 </aside>
 </div>
@@ -244,6 +322,7 @@
 
 <script>
 (function(){
+  // 阅读进度条
   var prog = document.getElementById('prog');
   function onScroll(){
     var h = document.documentElement;
@@ -253,6 +332,7 @@
   document.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  // 渐入（reduced-motion 下 CSS 已直接显示）
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
@@ -262,6 +342,7 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
+  // TOC 当前节高亮
   var links = document.querySelectorAll('#toc a');
   var secs = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window) {

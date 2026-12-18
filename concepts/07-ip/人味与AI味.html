@@ -12,67 +12,47 @@
 :root {
   --fam:#be123c; --fam-deep:#881337; --fam-soft:#fff1f2; --fam-line:#fecdd3;
 }
-/* ---- 页面专属：对比布局 ---- */
+/* ---- 页面专属：判断路线布局（衬线金句 + 路线图 + 打分卡） ---- */
 
-/* 大对照：减法 vs 加法 */
-.vs { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
-@media (min-width:820px) { .vs { grid-template-columns:1fr 1fr; } }
-.vs-col { border-radius:var(--r-box); padding:16px 20px; border:1px solid var(--line); position:relative; }
-.vs-col.dead { background:var(--g2); }
-.vs-col.alive { background:var(--fam-soft); border-color:var(--fam-line); }
-.vs-col .vs-name { font-family:var(--font-head); font-weight:700; font-size:18px; color:var(--ink); display:inline-block; margin-right:10px; }
-.vs-col .vs-badge {
-  display:inline-block; font-size:14.5px; font-weight:700; border-radius:999px;
-  padding:0 12px; vertical-align:2px;
+/* SVG 引色：class→var */
+.rt { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.3; }
+.ra { stroke:var(--fam); fill:none; stroke-width:2.4; }
+.rd { stroke:var(--g5); fill:none; stroke-width:2; stroke-dasharray:8 6; }
+.rx { stroke:var(--g5); stroke-width:3; stroke-linecap:round; }
+.rf { fill:var(--fam); }
+.rp { fill:var(--fam); }
+.rt-t { fill:var(--fam-deep); font-weight:700; }
+.rm { fill:var(--ink-soft); }
+.rf2 { fill:var(--ink-faint); }
+
+.route-svg { width:100%; height:auto; display:block; margin:14px 0; }
+.svg-cap { font-size:14.5px; color:var(--ink-faint); margin:8px 0 12px; }
+
+/* 衬线金句 */
+.bigline {
+  font-family:var(--font-head); font-size:clamp(20px,3.4vw,26px);
+  font-weight:700; color:var(--ink); line-height:1.65; margin:4px 0 14px;
 }
-.vs-col.dead .vs-badge { background:var(--g5); color:var(--g0); }
-.vs-col.alive .vs-badge { background:var(--fam); color:#fff; }
-.vs-col .vs-how { font-size:15px; color:var(--g8); margin:10px 0; padding-bottom:10px; border-bottom:1px dashed var(--line); }
-.vs-col ul { margin-bottom:0; }
-.vs-col li { font-size:15px; color:var(--g8); }
-.vs-col.alive li b { color:var(--fam-deep); }
 
-/* 镜子 vs 靶子 */
-.mirror { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
-@media (min-width:820px) { .mirror { grid-template-columns:1fr auto 1fr; align-items:stretch; } }
-.mi-card { border-radius:var(--r-box); border:1px solid var(--line); background:var(--g0); padding:14px 18px; }
-.mi-card .mi-t { font-weight:700; font-size:16.5px; margin-bottom:6px; }
-.mi-card.ok .mi-t { color:var(--fam-deep); }
-.mi-card.ng .mi-t { color:var(--ink-soft); }
-.mi-card p { font-size:15px; margin-bottom:6px; }
-.mi-card .mi-v { font-size:14.5px; color:var(--ink-faint); border-top:1px dashed var(--line); padding-top:6px; margin:0; }
-.mi-mid { display:flex; align-items:center; justify-content:center; }
-.mi-mid span {
-  font-family:var(--font-head); font-weight:700; font-size:15px; color:var(--ink-faint);
-  writing-mode:vertical-rl; letter-spacing:.3em;
-}
-@media (max-width:819px) { .mi-mid { display:none; } }
+/* 加法三件套卡 */
+.trio { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
+@media (min-width:768px) { .trio { grid-template-columns:1fr 1fr 1fr; } }
+.trio .card h3 { margin-top:0; font-size:16.5px; color:var(--fam-deep); }
+.trio .card p { font-size:15px; color:var(--g8); margin-bottom:0; }
 
-/* 反噬案例卡 */
-.backfire { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:820px) { .backfire { grid-template-columns:1fr 1fr 1fr; } }
-.bf-card { background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam); border-radius:var(--r-box); padding:13px 16px; }
-.bf-card .bf-stat { font-size:24px; font-weight:700; color:var(--fam-deep); font-variant-numeric:tabular-nums; line-height:1.3; }
-.bf-card .bf-stat small { font-size:14.5px; font-weight:400; color:var(--ink-faint); display:block; }
-.bf-card p { font-size:14.5px; color:var(--ink-soft); margin:6px 0 0; }
+/* 打分卡 */
+.score { background:var(--g0); border:1.5px solid var(--fam-line); border-radius:var(--r-box); padding:16px 18px; margin:16px 0; }
+.score .sc-t { font-weight:700; color:var(--fam-deep); font-size:16px; margin-bottom:10px; }
+.score .sc-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px; padding:8px 0; border-top:1px dashed var(--fam-line); font-size:15px; color:var(--g8); }
+.score .sc-row:first-of-type { border-top:none; }
+.score .sc-q { font-weight:600; color:var(--ink); }
+.verdict { display:inline-block; padding:0 10px; border-radius:999px; font-size:14.5px; font-weight:700; white-space:nowrap; }
+.v-del { background:#fef2f2; color:#991b1b; border:1px solid #fecaca; }
+.v-keep { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
 
-/* 小黑话对照表内高亮 */
-.dict-tbl td.k { font-weight:600; color:var(--ink); }
-
-/* 官方组合拳框（与提示词工程的挂链） */
-.official {
-  background:var(--g0); border:1.5px dashed var(--fam-line); border-radius:var(--r-box);
-  padding:14px 18px; margin:16px 0;
-}
-.official .o-t { font-weight:700; color:var(--fam-deep); margin-bottom:6px; font-size:15.5px; }
-
-/* 警示条（琥珀，非家族色） */
-.warn {
-  border-left:4px solid #d97706; background:#fffbeb;
-  border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
-  color:#78350f; font-size:15.5px;
-}
-.warn b { color:#92400e; }
+/* 金句条 */
+.gold { border-left:4px solid var(--fam); background:var(--fam-soft); border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0; color:var(--g8); font-size:15.5px; }
+.gold b { color:var(--fam-deep); }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -97,168 +77,186 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">个人IP · 写作里的指纹学</p>
+    <p class="kicker">个人IP · 去 AI 味靠加法，不靠减法</p>
     <h1>人味与AI味</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-24</span>
       <span>下次复核 2027-01-21</span>
-      <span class="num">验证 true · 置信 high</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂着嘴，示意人味是藏在自己都说不清的用词选择里"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂嘴欲言又止，示意人味是说不清的那部分——本条教你怎么把它留住"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>AI 味就是均值味——所有检测器测的都是你离"平均水位"多远；去 AI 味，减法是死路，加三样东西才是活路。</blockquote>
+    <p class="bigline">AI 味就是均值味——所有检测器测的都是你离"平均水位"多远。人味 = 偏离平均值的那部分。</p>
+    <p>去 AI 味，<strong>减法是死路，加三样东西才是活路</strong>（具体、判断、在场，见下面路线图）。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>AI 味 = 均值味</h2>
-    <p><span class="num">1964</span> 年《联邦党人文集》悬案：12 篇不知是汉密尔顿还是麦迪逊写的，哈佛统计学家不看观点不看文采，只数 upon/by/whilst 这 30 个虚词的频率，全部判给麦迪逊。道理：<strong>写了什么可以模仿，你自己都意识不到的用词习惯模仿不了</strong>——这就是功能词指纹（Burrows Delta，60 年后成了 AI 检测器的祖师爷）。</p>
-    <p>所有 AI 检测器（GPTZero 等）不管叫什么名字，五个旋钮测的都是同一件事：<strong>你的文字离模型输出的平均值多远</strong>——挑词是不是太"最可能"（困惑度低）、节奏是不是太平（突发性低）、结构是不是总分总模板、用词分布像不像模型指纹（delves 一词 2024 年医学论文暴增 28 倍）。</p>
-    <p>所以：越像平均值，越像 AI。<strong>人味 = 偏离平均值的那部分。</strong></p>
-    <div class="official">
-      <p class="o-t">为什么 AI 天生四平八稳（2026-12-07 补）</p>
-      <p style="font-size:15px; margin-bottom:0;">机器能自测代码和数学，文字好坏只能靠人打分。大规模打分时，人对有棱角的新奇表达容易犹豫，对熟悉顺耳的四平八稳反而给高分；而打分是逐条的，单看一句客套话挑不出毛病——训练出来就是「套话复读机」。来源：Felix Rieseberg《垃圾内容制造机也可以是绝佳的文字编辑》，流程见 <a href="../07-ip/公众号写作系统.html#s7">公众号写作系统 §6</a>。</p>
-    </div>
+    <h2>AI 味 = 均值味 ·核心</h2>
+    <p>1963 年《联邦党人文集》悬案：12 篇不知是汉密尔顿还是麦迪逊写的，哈佛统计学家（Mosteller 与 Wallace，论文 1963 年发在 JASA，1964 年成书；词条原写 1964，2026-12-18 复习时核对更正）不看观点不看文采，只数 upon/by/whilst 这 <span class="num">30 个</span>虚词的频率，全部判给麦迪逊。道理：<strong>写了什么可以模仿，你自己都意识不到的用词习惯模仿不了</strong>——这就是功能词指纹（Burrows Delta，60 年后成了 AI 检测器的祖师爷）。</p>
+    <p>所有 AI 检测器（GPTZero 等）不管叫什么名字，五个旋钮测的都是同一件事：你的文字离模型输出的平均值多远——挑词是不是太"最可能"（困惑度低）、节奏是不是太平（突发性低）、结构是不是总分总模板、用词分布像不像模型指纹（delves 一词 2024 年医学论文暴增 <span class="num">28 倍</span>——倍数系转引，2026-12-18 复习时只核到原始研究存在（Kobak 等，Science Advances 2025），未在原文核到该数字 <code>[待核实]</code>）。</p>
+    <p>所以：<strong>越像平均值，越像 AI</strong>。</p>
+    <h3>为什么 AI 天生四平八稳（2026-12-07 补）</h3>
+    <p>机器能自测代码和数学，文字好坏只能靠人打分。大规模打分时，人对有棱角的新奇表达容易犹豫，对熟悉顺耳的四平八稳反而给高分；而打分是逐条的，单看一句客套话挑不出毛病——训练出来就是"套话复读机"。来源：Felix Rieseberg《垃圾内容制造机也可以是绝佳的文字编辑》，详见 <a href="公众号写作系统.html">公众号写作系统</a> §6。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>去味两条路：减法死路，加法活路 ·核心</h2>
-    <div class="vs" aria-label="减法路线与加法路线左右对照">
-      <div class="vs-col dead">
-        <span class="vs-name">减法路线</span><span class="vs-badge">死路</span>
-        <p class="vs-how">做法：humanizer 工具——删破折号、删"此外然而"、打散模板。</p>
-        <ul>
-          <li>参数就二三十个，全世界卷死</li>
-          <li>随便改写一遍，检测率 <span class="num">70% → 4.6%</span>，永远在过期</li>
-          <li>最致命：<strong>只能不像 AI，不能更像你</strong></li>
-        </ul>
+    <h2>去味两条路：减法死路，加法活路</h2>
+    <svg class="route-svg" viewBox="0 0 680 290" role="img" aria-label="路线图：从被检出AI味的文字出发，减法路线删破折号删口水词，越改越像别人，是死路；加法路线加具体加判断加在场，更像你自己，天然免疫猫鼠游戏">
+      <rect x="16" y="120" width="128" height="48" rx="10" class="rt"/>
+      <text x="80" y="148" text-anchor="middle" font-size="13.5" class="rt-t">AI 味的文字</text>
+      <circle cx="180" cy="144" r="6" class="rp"/>
+      <path d="M 180 144 C 260 80, 380 60, 560 66" class="rd"/>
+      <path d="M 180 144 C 260 210, 380 230, 555 224" class="ra"/>
+      <g class="rx"><line x1="580" y1="56" x2="600" y2="76"/><line x1="600" y1="56" x2="580" y2="76"/></g>
+      <text x="360" y="40" text-anchor="middle" font-size="13.5" class="rf2">减法路线（humanizer 工具）</text>
+      <text x="360" y="58" text-anchor="middle" font-size="12" class="rf2">删破折号 / 删「此外然而」 / 打散模板</text>
+      <text x="590" y="100" text-anchor="middle" font-size="12" class="rf2">随便改一遍就过期</text>
+      <text x="360" y="196" text-anchor="middle" font-size="13.5" class="rt-t">加法路线（几乎没人走）</text>
+      <text x="360" y="214" text-anchor="middle" font-size="12" class="rm">加具体 + 加判断 + 加在场</text>
+      <line x1="575" y1="206" x2="575" y2="242" class="ra" stroke-width="2"/>
+      <polygon points="575,206 607,214 575,222" class="rf"/>
+      <text x="560" y="262" text-anchor="middle" font-size="12.5" class="rt-t">更像你，天然免疫</text>
+    </svg>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>路线</th><th>做法</th><th>结局</th></tr></thead>
+      <tbody>
+        <tr><td><strong>减法</strong>（humanizer 工具）</td><td>删破折号、删"此外然而"、打散模板</td><td>三死穴：参数就二三十个全世界卷死；随便改写一遍检测率 <span class="num">70%→4.6%</span> 永远过期；最致命——<strong>只能不像 AI，不能更像你</strong></td></tr>
+        <tr><td><strong>加法</strong>（几乎没人走）</td><td>加具体+判断+在场</td><td>检测器测不出判断是不是不可外包的，天然免疫猫鼠游戏</td></tr>
+      </tbody>
+    </table></div>
+    <h3>加法三件套</h3>
+    <div class="trio">
+      <div class="card">
+        <h3>具体度</h3>
+        <p>真实数字/地名/细节，AI 生造不出来的低概率锚点。</p>
       </div>
-      <div class="vs-col alive">
-        <span class="vs-name">加法路线</span><span class="vs-badge">活路</span>
-        <p class="vs-how">做法：加具体+判断+在场（几乎没人走）。</p>
-        <ul>
-          <li><b>具体度</b>：真实数字、地名、细节——AI 生造不出来的低概率锚点</li>
-          <li><b>判断浓度</b>：不可外包的观点，敢拍板的结论</li>
-          <li><b>在场感</b>（不可替换性）：一句话检验——把作者换成任何别人，这句话还成立吗？"我认为这很重要"换谁都成立=假在场；"我昨天在杭州被这个 bug 坑了三小时"=真在场</li>
-        </ul>
-        <p style="font-size:15px; margin:10px 0 0; color:var(--fam-deep); font-weight:600;">检测器测不出判断是不是不可外包的，天然免疫猫鼠游戏。</p>
+      <div class="card">
+        <h3>判断浓度</h3>
+        <p>不可外包的观点，敢拍板的结论。</p>
+      </div>
+      <div class="card">
+        <h3>在场感（不可替换性）</h3>
+        <p>一句话检验——把作者换成任何别人，这句话还成立吗？</p>
       </div>
     </div>
-    <div class="official">
-      <p class="o-t">官方操作模板：与提示词工程的挂链</p>
-      <p style="font-size:15px; margin-bottom:0;"><a href="../01-ai/提示词工程.html">提示词工程</a>里的官方"去 AI 味组合拳"（<strong>负面清单+正面规范</strong>，2026-09-22 并入）= 本文加法路线的官方操作模板——<strong>官方禁的口水词正是"均值味"高发词</strong>。两页互为表里：本页讲为什么，那页讲怎么写。</p>
+    <div class="score">
+      <p class="sc-t">打分卡：在场感自检（写完就问——换个人还成立吗）</p>
+      <div class="sc-row"><span class="sc-q">"我认为这很重要"</span><span>换谁都成立 = 假在场</span><span class="verdict v-del">删或改</span></div>
+      <div class="sc-row"><span class="sc-q">"我昨天在杭州被这个 bug 坑了三小时"</span><span>只有你能写 = 真在场</span><span class="verdict v-keep">留下</span></div>
     </div>
   </section>
 
   <section id="s4" class="reveal">
     <h2>检测器反噬：以维护人味之名，消灭人味</h2>
-    <p>古德哈特崩塌（指标跟权力挂钩就失真，详见<a href="../01-ai/图谱工程.html">图谱工程</a>）的社会版：</p>
-    <div class="backfire">
-      <div class="bf-card">
-        <p class="bf-stat">61.3%<small>91 篇真人托福作文被误判</small></p>
-        <p>非母语学生用词简单，恰好撞上"均值味"判据。</p>
-      </div>
-      <div class="bf-card">
-        <p class="bf-stat">主动写差<small>学生躲检测的新姿势</small></p>
-        <p>简化用词、删有力段落、故意加错别字。</p>
-      </div>
-      <div class="bf-card">
-        <p class="bf-stat">2-8 倍<small>人类对多样性的贡献 vs GPT-4</small></p>
-        <p>AI 辅助悖论：人人觉得作品更有创意，所有作品更相似——每个人都更像"合格的人"，最后全都一样。</p>
-      </div>
-    </div>
+    <p>古德哈特崩塌（指标跟权力挂钩就失真，详见 <a href="../01-ai/图谱工程.html">图谱工程</a>）的社会版：</p>
+    <ul>
+      <li><span class="num">91 篇</span>真人托福作文送检，<span class="num">61.3%</span> 被误判为 AI（非母语学生用词简单，恰好撞上"均值味"判据）</li>
+      <li>学生主动"写差"躲检测：简化用词、删有力段落、故意加错别字</li>
+      <li>AI 辅助悖论：人人觉得作品更有创意，所有作品更相似（人类对多样性的贡献是 GPT-4 的 <span class="num">2–8 倍</span>）——每个人都更像"合格的人"，最后全都一样</li>
+    </ul>
   </section>
 
   <section id="s5" class="reveal">
     <h2>镜子不是靶子：可诊断，不可优化</h2>
-    <p>作者预注册实验：8 篇确定人写的中文，让 AI 做一次最普通的"润色通顺专业"，抹掉 <span class="num">11</span> 个具体锚点（年龄、数字、口语细节）；8 个去 AI 味工具修复，最高救回 <span class="num">1</span> 个。</p>
-    <p><strong>洗掉的人味没有任何工具找得回来。人味没有修复，只有预防——别让 AI 覆盖你的分布。</strong></p>
-    <div class="mirror" aria-label="镜子与靶子对照">
-      <div class="mi-card ok">
-        <p class="mi-t">工具是镜子（可以）</p>
-        <p>告诉你哪段塌了，诊断交还作者。</p>
-        <p class="mi-v">改写权在自己手里</p>
-      </div>
-      <div class="mi-mid"><span>对照</span></div>
-      <div class="mi-card ng">
-        <p class="mi-t">工具是靶子（不行）</p>
-        <p>自动改到过线——一旦接上自动改写，工具自己就变成同质化引擎。</p>
-        <p class="mi-v">改写权绝不外放</p>
-      </div>
-    </div>
-    <p>这是<a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a>的写作版：诊断交还作者，改写权绝不外放。本文自身就是示范——作者大方声明"研究和统计是 AI 干的，选题、观点、取舍是我定的"，即<a href="../01-ai/AI与人的分工原则.html">AI与人的分工原则</a>的活例。</p>
+    <p>作者预注册实验：8 篇确定人写的中文，让 AI 做一次最普通的"润色通顺专业"，抹掉 <span class="num">11 个</span>具体锚点（年龄/数字/口语细节）；8 个去 AI 味工具修复，最高救回 <span class="num">1 个</span>。</p>
+    <p>结论：<strong>洗掉的人味没有任何工具找得回来。人味没有修复，只有预防</strong>——别让 AI 覆盖你的分布。工具只能是<strong>镜子</strong>（告诉哪段塌了），不能是<strong>靶子</strong>（自动改到过线）；一旦接上自动改写，工具自己就变成同质化引擎。→ <a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a> 的写作版：诊断交还作者，改写权绝不外放。</p>
+    <p>本文自身就是示范：作者大方声明"研究和统计是 AI 干的，选题/观点/取舍是我定的"——<a href="../01-ai/AI与人的分工原则.html">AI与人的分工原则</a> 的活例。</p>
   </section>
 
   <section id="s6" class="reveal">
     <h2>IP 落地三招</h2>
     <ol>
       <li>别让 AI"润色到通顺专业"——那是把你的指纹推向模型中心，<strong>越润越像所有人</strong></li>
-      <li>分工：AI 管研究、检索、搭结构，你管判断、细节、经历——你的"被坑三小时"别人写不出来</li>
+      <li>分工：AI 管研究/检索/搭结构，你管判断/细节/经历——你的"被坑三小时"别人写不出来</li>
       <li>写完自检一条：这段话换别人还成立吗？成立就删或改</li>
     </ol>
   </section>
 
   <section id="s7" class="reveal">
+    <h2>11 种 AI 味句式与二次 AI 味（2026-12-14 并入）</h2>
+    <p class="svg-cap">来源：草木沛沛《我终于搞懂了什么叫 AI 味》（X @waterkk0720 2026-12-12，WaytoAGI 飞书转载）。核心论点：多数人只改表面词汇（删"不是…而是…"），真正要改的是 AI 的「伪人逻辑」——句式结构、情绪转折、语气。注意：个人拆解 + 自家开源 skill 推广。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>句式</th><th>底层成因</th></tr></thead>
+      <tbody>
+        <tr><td class="n">①</td><td><strong>占位符逻辑句</strong>"表面是 C，真正起作用的是 B，A 是那条线，D 是落点"</td><td>AI 先画概念图再硬塞进中文，没法验证也没法反驳</td></tr>
+        <tr><td class="n">②</td><td><strong>否定没人说过的观点</strong>"不是 C，也不是 D"</td><td>立靶自打，跟空气辩论</td></tr>
+        <tr><td class="n">③</td><td><strong>预告式开头</strong>"就两点""一句话"</td><td>被训练要"结构清晰"，养出报数习惯</td></tr>
+        <tr><td class="n">④</td><td><strong>单字评价 + 无参照比较</strong>"这段很稳，比刚才沉"</td><td>模糊质感评价，无落脚点</td></tr>
+        <tr><td class="n">⑤</td><td><strong>承诺腔/陪伴腔</strong>"这账我认""睡吧，我守着"</td><td>无前情托底的空心深情</td></tr>
+        <tr><td class="n">⑥</td><td><strong>给对方的话打分</strong>"这句接得漂亮"</td><td>焦点从内容挪到措辞，爹味</td></tr>
+        <tr><td class="n">⑦</td><td><strong>重动词 + 短句加力</strong>"死死锁住注意力""掰开揉碎"</td><td>每句都用力，读者很累</td></tr>
+        <tr><td class="n">⑧</td><td><strong>情绪跳步</strong>"怕，但更怕……"</td><td>省掉人消化情绪的过程，像当众解剖自己</td></tr>
+        <tr><td class="n">⑨</td><td><strong>车轱辘话</strong>同段近义词反复表态</td><td>滚雪球生成，信息量零增加</td></tr>
+        <tr><td class="n">⑩</td><td><strong>标准答案感</strong>"这取决于""既要 A 也不能忽视 B"</td><td>训练要求安全不冒犯 + 客服语料</td></tr>
+        <tr><td class="n">⑪</td><td><strong>去 AI 味又长出新的 AI 味</strong>"我认。这不是写出来的，是长出来的"</td><td>模型在新规则里照样挑最稳妥的词反复用</td></tr>
+      </tbody>
+    </table></div>
+    <blockquote>
+      <strong>⑪ 是关键</strong>：模型在训练里就是揣摩标注员给高分——你换一套规则，它照样在新规则里挑最稳妥的几个词反复用。所以<strong>单靠通用清单不够，治本是让 AI 像你自己一样写作</strong>（你自己的节奏、看问题的角度和真实经历去对齐）。
+    </blockquote>
+    <p>与本文框架的关系：§1「均值味」解释了为什么（模型偏向平均），§2「加法三件套」解释了怎么加，<strong>这一节把"是什么"拆到了句式</strong>。开源工具 <code>de-ai-writing</code>（makarkee）把 11 种拆成四维细则 + 阈值 + 二次 AI 味自检 + 克制边界（句长只报告不硬改；删空话不编造素材）。已装进 <code>skills测评/.agents/skills/</code>，<strong>未实测</strong>。</p>
+  </section>
+
+  <section id="s8" class="reveal">
+    <h2>删装饰 ≠ 删指纹（2026-10-27，防本词条被误用）</h2>
+    <p><a href="../05-video/代码画视频三路线.html">代码画视频三路线</a> §4.9 卡尔六条提示语全是减法（删标题上方装饰英文小字/去掉层层套框/字号收敛到 3–4 档/颜色按含义分配），看似与本文"减法死路"打架，实则分界在<strong>这东西是谁写出来的</strong>——破折号、口水词、你特有的啰嗦是你分布的一部分，删掉=回到均值；标题上方的装饰小字、每段套的圆角框、失控的字号是<strong>模型偏好的产物</strong>，不是你写的，删掉=回到中性而非回到平均。</p>
+    <div class="gold"><b>判据一句话：</b>模型自己长出来的赘肉可以割，你自己长出来的毛病不能割（那是人味的来源）。</div>
+  </section>
+
+  <section id="s9" class="reveal">
     <h2>小白说法 ↔ 专业术语</h2>
-    <div class="tbl-scroll"><table class="tbl dict-tbl">
+    <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>小白说法</th><th>专业术语</th></tr></thead>
       <tbody>
-        <tr><td class="k">你的用词习惯像指纹</td><td>功能词指纹（Burrows Delta）</td></tr>
-        <tr><td class="k">AI 味 = 大家都这么写</td><td>均值味（低困惑度、低突发性）</td></tr>
-        <tr><td class="k">删掉 AI 痕迹</td><td>减法路线（humanizer）</td></tr>
-        <tr><td class="k">写具体、写判断、写自己</td><td>加法路线（不可替换性）</td></tr>
-        <tr><td class="k">为过检测而写反而毁写作</td><td>古德哈特崩塌</td></tr>
-        <tr><td class="k">只照镜子不打靶</td><td>诊断 ≠ 优化</td></tr>
+        <tr><td>你的用词习惯像指纹</td><td>功能词指纹（Burrows Delta）</td></tr>
+        <tr><td>AI 味 = 大家都这么写</td><td>均值味（低困惑度、低突发性）</td></tr>
+        <tr><td>删掉 AI 痕迹</td><td>减法路线（humanizer）</td></tr>
+        <tr><td>写具体、写判断、写自己</td><td>加法路线（不可替换性）</td></tr>
+        <tr><td>为过检测而写反而毁写作</td><td>古德哈特崩塌</td></tr>
+        <tr><td>只照镜子不打靶</td><td>诊断 ≠ 优化</td></tr>
       </tbody>
     </table></div>
   </section>
 
-  <section id="s8" class="reveal">
-    <h2>和已学概念的连接</h2>
-    <ul>
-      <li><a href="../01-ai/AI与人的分工原则.html">AI与人的分工原则</a>：AI 管研究你管判断，本文是写作场景的实证</li>
-      <li><a href="../01-ai/提示词工程.html">提示词工程</a>：官方"去 AI 味组合拳"（负面清单+正面规范，2026-09-22 并入）= 本文加法路线的官方操作模板——官方禁的口水词正是"均值味"高发词</li>
-      <li><a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a> / <a href="../01-ai/Agent自进化.html">Agent自进化</a>：镜子不是靶子 = 控制面分离，评估权不外放</li>
-      <li><a href="../01-ai/图谱工程.html">图谱工程</a>：检测器反噬 = 古德哈特定律（AI 客服解决率骗局同款）</li>
-      <li><a href="../02-think/隐性知识.html">隐性知识</a>：在场感 = 说不出但藏在选择里的那部分知识</li>
-      <li><a href="../02-think/最后一公里.html">最后一公里</a>：AI 产出中位数，人味就是最后 10% 的打磨</li>
-    </ul>
-  </section>
-
-  <section id="s9" class="reveal">
-    <h2>一句话带走</h2>
-    <blockquote>写完问一句：这段话换别人还成立吗？成立就删——<strong>人味就是删剩下的那部分</strong>。</blockquote>
-  </section>
-
   <section id="s10" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../01-ai/提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">去AI味组合拳 = 加法路线的官方操作模板（双向挂链）</span></a>
-      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">AI 管研究你管判断的活例</span></a>
-      <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">镜子不是靶子的原型</span></a>
-      <a href="../05-video/代码画视频三路线.html"><span class="rel-t">代码画视频三路线</span><span class="rel-d">删装饰 ≠ 删指纹：模型长出来的赘肉可以割，你自己长出来的毛病不能割（2026-10-27 双向挂链）</span></a>
-      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">检测器反噬 = 古德哈特定律</span></a>
-      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">控制面分离：评估权不外放</span></a>
-      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">在场感 = 藏在选择里的知识</span></a>
-      <a href="../02-think/最后一公里.html"><span class="rel-t">最后一公里</span><span class="rel-d">人味 = 最后 10% 的打磨</span></a>
-      <a href="../07-ip/公众号写作系统.html"><span class="rel-t">公众号写作系统</span><span class="rel-d">写作流水线里守人味；§6 给「AI 当编辑不当作者」的五步与三段提示词（2026-12-07 补链）</span></a>
-      <a href="../07-ip/系列化内容IP.html"><span class="rel-t">系列化内容IP</span><span class="rel-d">本篇讲单条/单角色怎么写；那条讲怎么让一个结构衍生上千条——世界观四件套、爆过选题再做、三类视觉资产、先跑通再自动化</span></a>
-    </div>
+    <h2>一句话带走</h2>
+    <p class="bigline">写完问一句：这段话换别人还成立吗？成立就删——人味就是删剩下的那部分。</p>
   </section>
 
   <section id="s11" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">AI 管研究你管判断，本文是写作场景的实证</span></a>
+      <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">镜子不是靶子 = 诊断交还作者，改写权不外放</span></a>
+      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">控制面分离，评估权不外放</span></a>
+      <a href="../01-ai/提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">官方"去 AI 味组合拳"（负面清单+正面规范）= 加法路线的官方操作模板</span></a>
+      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">在场感 = 说不出但藏在选择里的那部分知识</span></a>
+      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">检测器反噬 = 古德哈特定律（AI 客服解决率骗局同款）</span></a>
+      <a href="../02-think/最后一公里.html"><span class="rel-t">最后一公里</span><span class="rel-d">AI 产出中位数，人味就是最后 10% 的打磨</span></a>
+      <a href="../05-video/代码画视频三路线.html"><span class="rel-t">代码画视频三路线</span><span class="rel-d">画面去 AI 味三板斧 = 「瑕疵当质感」的视觉版</span></a>
+      <a href="公众号写作系统.html"><span class="rel-t">公众号写作系统</span><span class="rel-d">§6「AI 当编辑不当作者」的五步流程与三段提示词</span></a>
+      <a href="一人公司内容获客循环.html"><span class="rel-t">一人公司内容获客循环</span><span class="rel-d">同家族互链：一人公司的内容获客机器</span></a>
+      <a href="系列化内容IP.html"><span class="rel-t">系列化内容IP</span><span class="rel-d">本篇讲单条/单角色怎么写；那条讲「怎么让一个结构衍生上千条」</span></a>
+    </div>
+  </section>
+
+  <section id="s12" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>李韭二《什么他妈的叫他妈的人味》（@li9292，2026-08-18。自称"10亿 Token、100 篇论文、10+ 开源项目"，含预注册实验；WaytoAGI 飞书转载）</li>
+      <li>主源：李韭二《什么他妈的叫他妈的人味》(@li9292, 2026-08-18。自称"10亿 Token、100 篇论文、10+ 开源项目"，含预注册实验；WaytoAGI 飞书转载)</li>
+      <li>草木沛沛《我终于搞懂了什么叫 AI 味》（X @waterkk0720 2026-12-12，WaytoAGI 飞书转载；11 种句式与二次 AI 味 2026-12-14 并入；个人拆解 + 自家开源 skill 推广）</li>
+      <li>Felix Rieseberg《垃圾内容制造机也可以是绝佳的文字编辑》（2026-12-07 补节来源，详见公众号写作系统 §6）</li>
+      <li>Kobak 等 delves 原始研究（Science Advances 2025；「暴增 28 倍」倍数系转引未核，[待核实]）</li>
+      <li>开源工具 de-ai-writing（makarkee），已装进 skills测评/.agents/skills/，未实测</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 个人IP家族 · 人味与AI味</p>
-    <p>词条源：concepts(概念库)/个人IP/人味与AI味.md（2026-08-24 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/个人IP/人味与AI味.md（2026-08-24 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -267,16 +265,17 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">AI味=均值味</a></li>
-    <li><a href="#s3">减法vs加法 ·核心</a></li>
+    <li><a href="#s2">AI 味 = 均值味 ·核心</a></li>
+    <li><a href="#s3">去味两条路</a></li>
     <li><a href="#s4">检测器反噬</a></li>
     <li><a href="#s5">镜子不是靶子</a></li>
-    <li><a href="#s6">IP落地三招</a></li>
-    <li><a href="#s7">小白说法↔专业术语</a></li>
-    <li><a href="#s8">和已学概念的连接</a></li>
-    <li><a href="#s9">一句话带走</a></li>
-    <li><a href="#s10">关联词条</a></li>
-    <li><a href="#s11">来源</a></li>
+    <li><a href="#s6">IP 落地三招</a></li>
+    <li><a href="#s7">11 种句式</a></li>
+    <li><a href="#s8">删装饰≠删指纹</a></li>
+    <li><a href="#s9">小白↔专业对照</a></li>
+    <li><a href="#s10">一句话带走</a></li>
+    <li><a href="#s11">关联词条</a></li>
+    <li><a href="#s12">来源</a></li>
   </ul>
 </aside>
 </div>

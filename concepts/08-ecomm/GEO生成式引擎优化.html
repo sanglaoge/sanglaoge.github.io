@@ -8,141 +8,102 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：电商设计 · 明快橙（判断路线·引用打分） ---- */
+/* ---- 家族皮肤：电商设计 · 明快橙（流程布局·引用管线） ---- */
 :root {
   --fam:#c2410c; --fam-deep:#7c2d12; --fam-soft:#fff7ed; --fam-line:#fed7aa;
 }
-/* ---- 页面专属：判断路线布局 ---- */
+/* ---- 页面专属：流程布局 ---- */
 
-/* 衬线金句 */
-.punch {
-  font-family:var(--font-head); font-size:clamp(20px,3.4vw,28px); font-weight:700;
-  line-height:1.65; color:var(--g9); border-left:4px solid var(--fam);
-  padding:4px 0 4px 18px; margin:18px 0;
+/* 三层次阶梯 */
+.ladder { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; counter-reset:ld; }
+@media (min-width:640px) { .ladder { grid-template-columns:1fr 1fr 1fr; } }
+.lstp {
+  position:relative; background:var(--g0); border:1px solid var(--line);
+  border-radius:var(--r-el); padding:12px 14px 10px 44px; box-shadow:var(--sh-1);
+  counter-increment:ld;
 }
-.punch .hl-w { color:var(--fam-deep); }
-
-/* SVG 路线图 */
-.routescroll { overflow-x:auto; -webkit-overflow-scrolling:touch; margin:16px 0; }
-.route { min-width:640px; width:100%; height:auto; display:block; }
-.svg-line { stroke:var(--g4); stroke-width:2; fill:none; }
-.svg-line-new { stroke:var(--fam); stroke-width:2.5; fill:none; }
-.svg-node-old { fill:var(--g2); stroke:var(--g5); stroke-width:1.5; }
-.svg-node-new { fill:var(--fam); stroke:var(--fam); stroke-width:1.5; }
-.svg-txt { fill:var(--g7); font-size:14.5px; font-family:var(--font-body); }
-.svg-txt-new { fill:var(--fam-deep); font-size:14.5px; font-weight:700; font-family:var(--font-body); }
-.svg-cap { fill:var(--ink-faint); font-size:14.5px; font-family:var(--font-body); }
-.svg-brace { stroke:var(--fam); stroke-width:1.5; fill:none; }
-
-/* 三层卡（被看到/被选择/被吸收） */
-.lvl3 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:768px) { .lvl3 { grid-template-columns:repeat(3,1fr); } }
-.lvl { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 16px; }
-.lvl .lv-n { font-size:13px; font-weight:700; color:var(--ink-faint); letter-spacing:.06em; }
-.lvl .lv-t { font-weight:700; font-size:16px; color:var(--ink); margin-top:2px; }
-.lvl .lv-d { font-size:14.5px; color:var(--ink-soft); margin-top:4px; }
-.lvl.new { border-color:var(--fam-line); background:var(--fam-soft); }
-.lvl.new .lv-n { color:var(--fam-deep); }
-.lvl .lv-b { display:inline-block; margin-top:6px; font-size:13px; border-radius:999px; padding:0 10px; font-weight:600; }
-.lvl.old .lv-b { background:var(--g2); color:var(--g7); border:1px solid var(--g4); }
-.lvl.new .lv-b { background:var(--g0); color:var(--fam-deep); border:1px solid var(--fam-line); }
-
-/* 权重打分卡 */
-.wbar { background:var(--g2); border-radius:999px; height:8px; width:100%; max-width:220px; margin-top:5px; overflow:hidden; }
-.wbar span { display:block; height:100%; background:var(--fam); border-radius:999px; }
-.tbl th.c, .tbl td.c { text-align:center; white-space:nowrap; }
-.chip-w { display:inline-block; font-size:13px; font-weight:700; border-radius:999px; padding:0 10px; }
-.chip-hi { background:var(--fam-soft); color:var(--fam-deep); border:1px solid var(--fam-line); }
-.chip-mid { background:var(--g2); color:var(--g7); border:1px solid var(--g4); }
-
-/* 写法对照 */
-.duo { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:768px) { .duo { grid-template-columns:1fr 1fr; } }
-.duo .du-c { border-radius:var(--r-el); padding:12px 16px; font-size:15px; }
-.duo .bad { background:var(--g2); border:1px solid var(--g4); color:var(--g7); }
-.duo .good { background:var(--fam-soft); border:1px solid var(--fam-line); color:var(--g8); }
-.duo .du-t { font-size:13px; font-weight:700; margin-bottom:4px; }
-.duo .bad .du-t { color:var(--g6); }
-.duo .good .du-t { color:var(--fam-deep); }
-
-/* 数据锚点 */
-.facts { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:16px 0; }
-.fact { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 14px 10px; }
-.fact .fv { font-size:23px; font-weight:700; color:var(--fam); line-height:1.2; font-variant-numeric:tabular-nums; }
-.fact .fk { font-size:14.5px; color:var(--ink-soft); margin-top:2px; }
-
-/* 验收三层（打分卡） */
-.accept { counter-reset:ac; }
-.acc { display:grid; grid-template-columns:88px 1fr; gap:0; border:1px solid var(--line); border-radius:var(--r-el); overflow:hidden; margin-bottom:10px; counter-increment:ac; }
-@media (max-width:639px) { .acc { grid-template-columns:1fr; } }
-.acc .ac-l { background:var(--fam-soft); color:var(--fam-deep); padding:12px 14px; font-weight:700; font-size:15.5px; font-family:var(--font-head); }
-.acc .ac-r { padding:12px 16px; background:var(--g0); font-size:14.5px; color:var(--g8); }
-.acc .ac-q { font-weight:700; color:var(--g9); font-size:15px; }
-.tri-q { text-align:center; }
-.tri-q b { color:var(--fam-deep); }
-
-/* 误区列表 */
-.myth { list-style:none; padding-left:0; }
-.myth li { padding:7px 0 7px 26px; position:relative; border-bottom:1px solid var(--line); color:var(--g8); font-size:15.5px; }
-.myth li:last-child { border-bottom:none; }
-.myth li::before { content:"×"; position:absolute; left:4px; top:6px; color:var(--fam); font-weight:700; }
-.myth li b { color:var(--g9); }
-
-/* Entity 四问 */
-.e4 { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:16px 0; }
-.eq { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:10px 14px; }
-.eq .eq-t { font-weight:700; font-size:15px; color:var(--ink); }
-.eq .eq-d { font-size:14.5px; color:var(--ink-soft); margin-top:2px; }
-.eq.key { border-color:var(--fam-line); background:var(--fam-soft); }
-.eq.key .eq-t { color:var(--fam-deep); }
-
-/* 三词体检 */
-.tri3 { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:16px 0; }
-.t3 { background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-el); padding:10px 14px; text-align:center; }
-.t3 .t3-t { font-weight:700; font-size:16px; color:var(--fam-deep); }
-.t3 .t3-d { font-size:14.5px; color:var(--g8); margin-top:2px; }
-
-/* 风险/边界提示 */
-.warn {
-  border-left:4px solid #d97706; background:#fffbeb; border-radius:0 var(--r-el) var(--r-el) 0;
-  padding:12px 16px; margin:16px 0; font-size:15.5px; line-height:1.8; color:#78350f;
+.lstp::before {
+  content:counter(ld); position:absolute; left:12px; top:12px;
+  width:24px; height:24px; line-height:24px; text-align:center; border-radius:50%;
+  background:var(--fam); color:#fff; font-weight:700; font-size:14px;
 }
-.warn b { color:#92400e; }
+.lstp.hot { border-color:var(--fam-line); background:var(--fam-soft); }
+.lstp .lt { font-weight:700; font-size:15.5px; color:var(--ink); }
+.lstp .ld { font-size:14.5px; color:var(--g7); line-height:1.6; margin-top:2px; }
+.lstp .le {
+  display:inline-block; margin-top:5px; font-size:13px; font-weight:600;
+  color:var(--fam-deep); background:var(--g0); border:1px solid var(--fam-line);
+  border-radius:999px; padding:0 10px; white-space:nowrap;
+}
 
-/* 结论速查条 */
-.chain {
-  border:1px solid var(--line); background:var(--g2); border-radius:var(--r-el);
-  padding:10px 14px; margin:14px 0; font-size:15px; color:var(--g8); line-height:1.75;
-}
-.chain b { color:var(--g9); }
+/* 数字锚点条 */
+.anchors { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin:16px 0; }
+.an { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:10px 12px 8px; text-align:center; }
+.an .av { font-size:21px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.3; }
+.an .ak2 { font-size:14.5px; color:var(--ink-faint); }
 
-/* 有序步骤（生产线 / 投钱节奏） */
-.steps { list-style:none; padding-left:0; margin:14px 0; counter-reset:st; }
-.steps li {
-  counter-increment:st; position:relative; padding:10px 0 10px 42px;
-  border-bottom:1px solid var(--line); font-size:15.5px; line-height:1.8; color:var(--g8);
+/* 提示条与案例卡 */
+.demo {
+  border:1.5px dashed var(--fam-line); background:var(--fam-soft);
+  border-radius:var(--r-box); padding:13px 18px; margin:16px 0;
+  font-size:15.5px; color:var(--g8);
 }
-.steps li:last-child { border-bottom:none; }
-.steps li::before {
-  content:counter(st); position:absolute; left:0; top:9px; width:26px; height:26px; line-height:26px;
-  text-align:center; border-radius:50%; background:var(--fam); color:#ffffff;
-  font-size:14.5px; font-weight:700;
-}
-.steps li b { color:var(--g9); }
+.demo b { color:var(--fam-deep); }
 
-/* 三层 ROI 叠加 */
-.roi3 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:768px) { .roi3 { grid-template-columns:repeat(3,1fr); } }
-.roi {
-  background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam-line);
-  border-radius:var(--r-el); padding:12px 16px;
+/* 写法对比双栏 */
+.vs2 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:640px) { .vs2 { grid-template-columns:1fr 1fr; } }
+.vs2col { border-radius:var(--r-el); padding:12px 16px; }
+.vs2col.bad { background:var(--g2); border:1px solid var(--line); }
+.vs2col.good { background:var(--fam-soft); border:1px solid var(--fam-line); }
+.vs2col .vt2 { font-weight:700; font-size:14.5px; margin-bottom:4px; }
+.vs2col.bad .vt2 { color:var(--ink-faint); }
+.vs2col.good .vt2 { color:var(--fam-deep); }
+
+/* 验收三连问 */
+.q3 { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
+@media (min-width:640px) { .q3 { grid-template-columns:1fr 1fr 1fr; } }
+.qc {
+  background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-el);
+  padding:12px 14px; font-size:14.5px; color:var(--g7); line-height:1.65;
 }
-.roi .ro-n { font-size:15.5px; font-weight:700; color:var(--fam-deep); }
-.roi .ro-p {
-  font-family:var(--font-head); font-size:21px; font-weight:700; color:var(--fam);
-  font-variant-numeric:tabular-nums; line-height:1.45; margin:2px 0;
+.qc b { display:block; color:var(--fam-deep); font-size:16.5px; font-family:var(--font-head); margin-bottom:3px; }
+
+/* 六步投放 */
+.steps6 { counter-reset:s6; list-style:none; padding-left:0; margin:14px 0; }
+.steps6 li {
+  counter-increment:s6; position:relative; padding:8px 0 8px 44px;
+  border-bottom:1px solid var(--line); font-size:15.5px; color:var(--g8);
 }
-.roi .ro-d { font-size:14.5px; color:var(--ink-soft); }
+.steps6 li:last-child { border-bottom:none; }
+.steps6 li::before {
+  content:counter(s6); position:absolute; left:0; top:8px;
+  width:28px; height:28px; line-height:28px; text-align:center; border-radius:var(--r-el);
+  background:var(--fam-soft); border:1px solid var(--fam-line); color:var(--fam-deep);
+  font-weight:700; font-size:15px;
+}
+.steps6 li b { color:var(--g9); }
+
+/* SVG 引色（hex 只在 :root） */
+.p-box { fill:var(--g0); stroke:var(--line); }
+.p-hot { fill:var(--fam); stroke:var(--fam); }
+.p-mid { fill:var(--fam-soft); stroke:var(--fam-line); }
+.p-t { fill:var(--ink); font-size:14.5px; font-weight:600; }
+.p-thot { fill:#ffffff; font-size:14.5px; font-weight:700; }
+.p-tmid { fill:var(--fam-deep); font-size:14.5px; font-weight:600; }
+.p-chev { fill:var(--g4); }
+.p-brk { stroke:var(--fam); fill:none; stroke-width:1.5; }
+.p-brk2 { stroke:var(--g4); fill:none; stroke-width:1.5; }
+.p-lab { fill:var(--fam-deep); font-size:14.5px; font-weight:700; }
+.p-lab2 { fill:var(--ink-faint); font-size:14.5px; }
+.f-srcbox { fill:var(--fam); }
+.f-srctxt { fill:#ffffff; font-size:14.5px; }
+.f-srcsub { fill:#ffffff; font-size:14.5px; opacity:.85; }
+.f-chip { fill:var(--g0); stroke:var(--line); }
+.f-chipg { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.5; }
+.f-cht { fill:var(--g8); font-size:14.5px; }
+.f-chtg { fill:var(--fam-deep); font-size:14.5px; font-weight:600; }
+.f-line { stroke:var(--fam-line); stroke-width:1.5; }
 
 /* 动效兜底 */
 @media (prefers-reduced-motion:reduce) {
@@ -155,11 +116,10 @@
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">电商设计</span><span class="sep">›</span>
     <span class="here">GEO生成式引擎优化</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -167,355 +127,337 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">电商设计 · 让 AI 引用你的内容工程</p>
-    <h1>GEO 生成式引擎优化</h1>
+    <p class="kicker">电商设计 · 让内容被 AI 引用的内容工程</p>
+    <h1>GEO生成式引擎优化</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-06-28</span>
       <span>下次复核 2027-02-02</span>
-      <span>更新 2026-11-24</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举着牌子，示意被 AI 引用推荐等于被举牌点名"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象高高举着牌子，隐喻让品牌在 AI 的答案里被看见、被点名、被引用"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <h2>一句话说清楚</h2>
-    <p class="punch">GEO = 让你的内容被 AI 引用和推荐——不是发更多文章，而是让内容变成 AI 能放心使用的<span class="hl-w">证据</span>。</p>
-    <blockquote>最常见的误区：「多发文章 AI 就会引用我」——错。批量发稿只解决「被看到」，不解决「被吸收」。</blockquote>
+    <h2>一句话说清楚 · 当前格局</h2>
+    <blockquote>GEO = 让你的内容被 AI 引用和推荐。不是发更多文章，而是让内容变成 AI 能放心使用的<b>证据</b>。</blockquote>
+    <div class="anchors">
+      <div class="an"><div class="av">~42%</div><div class="ak2">SEO 仍占的流量大头</div></div>
+      <div class="an"><div class="av">~0.29%</div><div class="ak2">GEO 当前合计流量占比</div></div>
+      <div class="an"><div class="av">20%+</div><div class="ak2">AI 概览已覆盖的关键词比例</div></div>
+      <div class="an"><div class="av">-34.5%</div><div class="ak2">AI 概览下排名第一的点击量降幅</div></div>
+    </div>
+    <p>趋势明确但<b>别 all in</b>：SEO 先做扎实再叠加。三大误区——「GEO 流量已经很大了」（还在早期，提前布局但别押注）；「SEO 做好了 GEO 自然就有」（需要额外品牌建设 + 内容种草）；「GEO 和 SEO 做一样的事」（外链优先级变了，答案型内容不同）。</p>
   </section>
 
   <section id="s2" class="reveal">
     <h2>三个层次：从被看到到被吸收</h2>
-    <div class="lvl3">
-      <div class="lvl old"><div class="lv-n">层次一 · 传统 SEO 时代就有</div><div class="lv-t">被看到（索引）</div><div class="lv-d">页面进入 AI 候选池</div><span class="lv-b">旧战场</span></div>
-      <div class="lvl new"><div class="lv-n">层次二 · 新战场</div><div class="lv-t">被选择（重排）</div><div class="lv-d">AI 认为你比其他来源更有用</div><span class="lv-b">新战场</span></div>
-      <div class="lvl new"><div class="lv-n">层次三 · 新战场</div><div class="lv-t">被吸收/归因（装配+引用）</div><div class="lv-d">你的事实进入答案，品牌没被张冠李戴</div><span class="lv-b">新战场</span></div>
+    <div class="demo"><b>最常见的误区：</b>「多发文章 AI 就会引用我」——错。批量发稿只解决「被看到」，不解决「被吸收」。</div>
+    <div class="ladder">
+      <div class="lstp"><div class="lt">被看到 · 索引</div><div class="ld">页面进入 AI 候选池</div><span class="le">传统 SEO 时代就有</span></div>
+      <div class="lstp hot"><div class="lt">被选择 · 重排</div><div class="ld">AI 认为你比其他来源更有用</div><span class="le">新战场</span></div>
+      <div class="lstp hot"><div class="lt">被吸收 · 归因</div><div class="ld">你的事实进入答案，品牌没被张冠李戴</div><span class="le">新战场</span></div>
     </div>
-    <p>同一个问题，AI 可能列出十几个参考来源，但真正被答案吸收的只有两三篇——有的链接只是出现在来源列表里，正文完全没用到。</p>
+    <p>同样一个问题，AI 可能列出十几个参考来源，但<b>真正被答案吸收的只有两三篇</b>——有的链接只是出现在来源列表里，正文完全没用到。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>AI 回答的 8 个环节（路线图）</h2>
-    <div class="routescroll">
-      <svg class="route" viewBox="0 0 680 170" role="img" aria-label="AI 回答八环节流程：记忆、索引、查询、检索是 SEO 时代旧战场；重排、装配、引用是 GEO 新战场；最后是治理">
-        <line class="svg-line" x1="30" y1="52" x2="330" y2="52"/>
-        <line class="svg-line-new" x1="330" y1="52" x2="575" y2="52"/>
-        <line class="svg-line" x1="575" y1="52" x2="648" y2="52"/>
-        <circle class="svg-node-old" cx="46" cy="52" r="16"/>
-        <circle class="svg-node-old" cx="128" cy="52" r="16"/>
-        <circle class="svg-node-old" cx="210" cy="52" r="16"/>
-        <circle class="svg-node-old" cx="292" cy="52" r="16"/>
-        <circle class="svg-node-new" cx="376" cy="52" r="17"/>
-        <circle class="svg-node-new" cx="460" cy="52" r="17"/>
-        <circle class="svg-node-new" cx="544" cy="52" r="17"/>
-        <circle class="svg-node-old" cx="630" cy="52" r="16"/>
-        <text class="svg-txt" x="46" y="92" text-anchor="middle">记忆</text>
-        <text class="svg-txt" x="128" y="92" text-anchor="middle">索引</text>
-        <text class="svg-txt" x="210" y="92" text-anchor="middle">查询</text>
-        <text class="svg-txt" x="292" y="92" text-anchor="middle">检索</text>
-        <text class="svg-txt-new" x="376" y="92" text-anchor="middle">重排</text>
-        <text class="svg-txt-new" x="460" y="92" text-anchor="middle">装配</text>
-        <text class="svg-txt-new" x="544" y="92" text-anchor="middle">引用</text>
-        <text class="svg-txt" x="630" y="92" text-anchor="middle">治理</text>
-        <text class="svg-cap" x="170" y="26" text-anchor="middle">SEO 时代就在做</text>
-        <path class="svg-brace" d="M 355 108 C 355 122, 370 130, 376 130 L 544 130 C 550 130, 565 122, 565 108"/>
-        <text class="svg-txt-new" x="460" y="152" text-anchor="middle">GEO 新战场（最该盯的三环）</text>
-      </svg>
-    </div>
+    <h2>AI 怎么决定引用你：六要素 + 8 环节 ·核心</h2>
+    <p>李相宇 GEO 第二讲拆解了 AI 决定引用谁时的加权打分维度：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>要素</th><th>权重</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td><b>相关性</b></td><td class="n num">30%</td><td>语义匹配（不是关键词堆砌）</td></tr>
+        <tr><td><b>权威性</b></td><td>高</td><td>来源可信度（专家、权威机构）</td></tr>
+        <tr><td><b>时效性</b></td><td>高</td><td>内容够新</td></tr>
+        <tr><td><b>可抽取</b></td><td>高</td><td>AI 能轻松读懂（结构化、有明确数据）</td></tr>
+        <tr><td><b>一致性</b></td><td>中</td><td>多处信息一致</td></tr>
+        <tr><td><b>安全性</b></td><td>中</td><td>内容安全合规</td></tr>
+      </tbody>
+    </table></div>
+    <div class="demo"><b>证据引用层权重最高（43%）：</b>文章里有<b>权威原文引用、统计数据、可信来源</b>的，被 AI 引用概率最高。有数据有出处 = AI 眼中的硬通货。</div>
+    <h3>AI 回答一个问题的 8 个环节</h3>
+    <svg viewBox="0 0 680 168" width="100%" role="img" aria-label="AI 回答的 8 个环节管线：记忆、索引、查询、检索、重排、装配、引用、治理，其中重排装配引用是 GEO 新战场">
+      <rect x="8" y="42" width="76" height="44" rx="8" class="p-box"/>
+      <text x="46" y="69" text-anchor="middle" class="p-t">记忆</text>
+      <rect x="92" y="42" width="76" height="44" rx="8" class="p-box"/>
+      <text x="130" y="69" text-anchor="middle" class="p-t">索引</text>
+      <rect x="176" y="42" width="76" height="44" rx="8" class="p-box"/>
+      <text x="214" y="69" text-anchor="middle" class="p-t">查询</text>
+      <rect x="260" y="42" width="76" height="44" rx="8" class="p-box"/>
+      <text x="298" y="69" text-anchor="middle" class="p-t">检索</text>
+      <rect x="344" y="42" width="76" height="44" rx="8" class="p-hot"/>
+      <text x="382" y="69" text-anchor="middle" class="p-thot">重排</text>
+      <rect x="428" y="42" width="76" height="44" rx="8" class="p-hot"/>
+      <text x="466" y="69" text-anchor="middle" class="p-thot">装配</text>
+      <rect x="512" y="42" width="76" height="44" rx="8" class="p-hot"/>
+      <text x="550" y="69" text-anchor="middle" class="p-thot">引用</text>
+      <rect x="596" y="42" width="76" height="44" rx="8" class="p-mid"/>
+      <text x="634" y="69" text-anchor="middle" class="p-tmid">治理</text>
+      <polygon points="85,58 85,70 91,64" class="p-chev"/>
+      <polygon points="169,58 169,70 175,64" class="p-chev"/>
+      <polygon points="253,58 253,70 259,64" class="p-chev"/>
+      <polygon points="337,58 337,70 343,64" class="p-chev"/>
+      <polygon points="421,58 421,70 427,64" class="p-chev"/>
+      <polygon points="505,58 505,70 511,64" class="p-chev"/>
+      <polygon points="589,58 589,70 595,64" class="p-chev"/>
+      <path d="M8,94 v8 h328 v-8" class="p-brk2"/>
+      <text x="172" y="126" text-anchor="middle" class="p-lab2">SEO 时代就在做</text>
+      <path d="M344,94 v8 h244 v-8" class="p-brk"/>
+      <text x="466" y="126" text-anchor="middle" class="p-lab">GEO 新战场：盯重排 · 装配 · 引用</text>
+    </svg>
+    <p>前四个环节是 SEO 时代就在做的事；生成式搜索才有的新战场是<b>重排、装配、引用</b>这三个——GEO 的力气花在这里。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>AI 引用六要素（打分卡）</h2>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>要素</th><th class="c">权重</th><th>说明</th></tr></thead>
-      <tbody>
-        <tr><td><strong>相关性</strong><div class="wbar"><span style="width:30%"></span></div></td><td class="c num">30%</td><td>语义匹配，不是关键词堆砌</td></tr>
-        <tr><td><strong>权威性</strong></td><td class="c"><span class="chip-w chip-hi">高</span></td><td>来源可信度（专家、权威机构）</td></tr>
-        <tr><td><strong>时效性</strong></td><td class="c"><span class="chip-w chip-hi">高</span></td><td>内容够新</td></tr>
-        <tr><td><strong>可抽取</strong></td><td class="c"><span class="chip-w chip-hi">高</span></td><td>AI 能轻松读懂（结构化、有明确数据）</td></tr>
-        <tr><td><strong>一致性</strong></td><td class="c"><span class="chip-w chip-mid">中</span></td><td>多处信息一致</td></tr>
-        <tr><td><strong>安全性</strong></td><td class="c"><span class="chip-w chip-mid">中</span></td><td>内容安全合规</td></tr>
-      </tbody>
-    </table></div>
-    <div class="diagnosis" style="border-left:4px solid var(--fam); background:var(--fam-soft); border-radius:0 var(--r-el) var(--r-el) 0; padding:12px 18px; margin:16px 0; font-size:15.5px;">
-      <strong>证据引用层权重最高（43%）</strong>：文章里有权威原文引用、统计数据、可信来源的，被 AI 引用概率最高。有数据有出处 = AI 眼中的硬通货。（李相宇 GEO 第二讲）
+    <h2>AI 眼中的内容质量：四可 + 单篇 7 模块</h2>
+    <p>人的「质量」= 观点犀利、故事打动人；<b>AI 的「质量」= 有对象、有范围、有步骤、有边界</b>——可判断、可抽取、可验证、可组合。</p>
+    <div class="vs2">
+      <div class="vs2col bad">
+        <div class="vt2">AI 没法用</div>
+        <p style="margin:0;font-size:14.5px;">「我们是领先的解决方案」——没有可抽取的事实。</p>
+      </div>
+      <div class="vs2col good">
+        <div class="vt2">AI 直接拿去用</div>
+        <p style="margin:0;font-size:14.5px;">「适合月订单 1000-10000 单的 Shopify 店铺，部署 5 步：授权→知识库→FAQ→规则→试运行。适用物流/退货/售前，复杂客诉需人工复核」——能直接回答 3 个问题。</p>
+      </div>
     </div>
-  </section>
-
-  <section id="s5" class="reveal">
-    <h2>AI 眼中的「内容质量」</h2>
-    <p>人的质量 = 观点犀利、故事打动人；AI 的质量 = <strong>有对象、有范围、有步骤、有边界</strong>（可判断、可抽取、可验证、可组合）。</p>
-    <div class="duo">
-      <div class="du-c bad"><div class="du-t">AI 没法用</div>「我们是领先的解决方案」——没有可抽取的事实</div>
-      <div class="du-c good"><div class="du-t">直接拿去回答 3 个问题</div>「适合月订单 1000-10000 单的 Shopify 店铺，部署 5 步：授权→知识库→FAQ→规则→试运行。适用物流/退货/售前，复杂客诉需人工复核」</div>
-    </div>
+    <p>证据密度高的内容四要素：<b>权威原文引语、统计数据、可引用性、可信来源</b>。</p>
+    <div class="demo"><b>人和 AI 同时服务：</b>人需要场景、故事、判断、节奏；AI 需要结构、证据、实体、边界、来源。文章负责让人愿意读，工程负责让 AI 愿意用。</div>
     <h3>单篇 GEO 内容的 7 个模块</h3>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>模块</th><th>做什么</th><th>为什么 AI 需要</th></tr></thead>
       <tbody>
-        <tr><td>标题</td><td>对应真实用户问题</td><td>AI 按问题检索，不按吸睛标题</td></tr>
-        <tr><td>定义块</td><td>开头快速给出适用范围</td><td>AI 不喜欢猜</td></tr>
-        <tr><td>证据块</td><td>80-150 字答案级段落</td><td>可被 AI 直接拿走用</td></tr>
-        <tr><td>结构块</td><td>H2/H3/列表/表格/FAQ/步骤</td><td>机器理解的接口</td></tr>
-        <tr><td>实体块</td><td>品牌名/产品名/时间一致</td><td>避免 AI 混淆</td></tr>
-        <tr><td>风险块</td><td>适用/不适用/限制条件</td><td>边界让内容更可信</td></tr>
-        <tr><td>引用块</td><td>来源、更新时间</td><td>归因准确</td></tr>
+        <tr><td><b>标题</b></td><td>对应真实用户问题</td><td>AI 按问题检索，不按吸睛标题。「GEO内容工程怎么做」能被任务型检索识别；「AI时代内容团队必须知道的秘密」AI 猜不出你在讲什么</td></tr>
+        <tr><td><b>定义块</b></td><td>开头快速给出适用范围</td><td>AI 不喜欢猜</td></tr>
+        <tr><td><b>证据块</b></td><td><span class="num">80-150</span> 字答案级段落</td><td>可被 AI 直接拿走用</td></tr>
+        <tr><td><b>结构块</b></td><td>H2/H3/列表/表格/FAQ/步骤</td><td><b>机器理解的接口</b></td></tr>
+        <tr><td><b>实体块</b></td><td>品牌名/产品名/时间一致</td><td>避免 AI 混淆</td></tr>
+        <tr><td><b>风险块</b></td><td>适用/不适用/限制条件</td><td>边界让内容更可信</td></tr>
+        <tr><td><b>引用块</b></td><td>来源、更新时间</td><td>归因准确</td></tr>
       </tbody>
     </table></div>
+    <h3>工程思维做内容 = 需求 + 系统 + 反馈</h3>
+    <p>李相宇 GEO 第二讲的核心方法论：<b>需求</b>——把模糊目标（「让 AI 推荐我品牌」）转化为精准指标（哪些词、哪个平台、什么问题）；<b>系统</b>——选题、素材、结构、分发每个环节拆解量化；<b>反馈</b>——用数据验证效果持续迭代。普通内容管理是「今天想到什么写什么，看流量看发布量」；工程思维是「目标明确→拆解要素→量化打分→迭代优化」。</p>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>内容工程 8 模块：知识库才是地基</h2>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>模块</th><th>核心任务</th></tr></thead>
+      <tbody>
+        <tr><td class="n num">1</td><td><b>问题地图 + 提示策略</b></td><td>收集 <span class="num">100-300</span> 个真实问题，按意图/角色/场景分组；区分了解/对比/选择/购买/实施/风险 6 类</td></tr>
+        <tr><td class="n num">2</td><td><b>知识资产库</b></td><td>品牌事实、客户案例、数据口径、竞品对比、行业判断——<b>知识库薄 = 内容只能泛泛而谈</b></td></tr>
+        <tr><td class="n num">3</td><td><b>结构与证据</b></td><td>把知识切成可检索、可组合、可引用的<b>知识原子</b>：主张 + 证据 + 来源 + 时间 + 适用范围</td></tr>
+        <tr><td class="n num">4</td><td><b>任务化生产</b></td><td>每篇内容是明确任务：目标提示→目标答案→所需证据→页面结构→风险边界→上线测试</td></tr>
+        <tr><td class="n num">5</td><td><b>内容管理</b></td><td>草稿→审核→版本→发布→更新，改了什么、为什么改、影响哪个提示</td></tr>
+        <tr><td class="n num">6</td><td><b>质量门禁</b></td><td>发布前过评分卡：结构/证据/风险/表达/可发布性</td></tr>
+        <tr><td class="n num">7</td><td><b>权威网络分发</b></td><td>官网 + 第三方媒体 + 社区 + 客户联合案例，同一事实多源一致</td></tr>
+        <tr><td class="n num">8</td><td><b>观测与归因</b></td><td>多平台、多提示、多时间段连续观测引用/吸收/归因/情绪/竞品</td></tr>
+      </tbody>
+    </table></div>
+    <div class="demo"><b>一句话压舱：</b>提示词只是工具，知识库才是地基。</div>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>21 万条样本给出的硬数字</h2>
-    <div class="facts">
-      <div class="fact num"><div class="fv">6.3 倍</div><div class="fk">平台+社区类域名仅占 4.68%，却贡献 29% 引用量（效率是均值 6.3 倍）</div></div>
-      <div class="fact num"><div class="fv">70%</div><div class="fk">高引用标题含 2026 年份；只写「最新/近期」的引用率不足 10%</div></div>
-      <div class="fact num"><div class="fv">31-50 字</div><div class="fk">高引用标题长度：年份+品类+地域+动作词+关键维度</div></div>
+    <h2>数据打法：信源偏好与标题公式（21 万条样本）</h2>
+    <p>姚金刚 07-25 直播纪要，基于 21 万条 AI 引用记录（去重 19 万，覆盖 12 个 AI 平台、620 个跨行业问题）：</p>
+    <div class="anchors">
+      <div class="an"><div class="av">4.68%</div><div class="ak2">平台+社区类域名占域名的比例，却贡献 29% 引用量</div></div>
+      <div class="an"><div class="av">6.3 倍</div><div class="ak2">平台+社区类引用效率 vs 均值（高优首选）</div></div>
+      <div class="an"><div class="av">70%</div><div class="ak2">高引用标题含 2026 年份</div></div>
+      <div class="an"><div class="av">&lt;10%</div><div class="ak2">只写「最新/近期」的引用率</div></div>
     </div>
-    <p>最高效标题组合：<strong>年份+榜单、年份+推荐选购</strong>。开头 300 字最关键——别写情绪化引入，直接给「回答什么问题、适合谁、判断标准」。高引用特征词：年份、榜单、排行、推荐、选购、指南、步骤、对比、评测、口碑。</p>
+    <p><b>年份铁律</b>：最高效标题组合是「年份 + 榜单」「年份 + 推荐选购」。<b>溢出效应</b>：单平台 GEO 运营会跨平台溢出，多平台布局溢出被放大。<b>零和博弈</b>：GEO 没捷径，比的是全维度精细化运营。政府机构域名抓取量高但引用占比低。</p>
     <h3>各 AI 平台信源偏好</h3>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>AI 平台</th><th>偏好信源</th></tr></thead>
       <tbody>
-        <tr><td>豆包</td><td>抖音（接近 28%）、今日头条</td></tr>
-        <tr><td>腾讯元宝</td><td>公众号、腾讯新闻（腾讯系）</td></tr>
-        <tr><td>通义千问</td><td>UC、阿里生态</td></tr>
-        <tr><td>DeepSeek</td><td>门户、媒体、第三方（无自家生态）</td></tr>
-        <tr><td>百度 AI</td><td>百度自家（文库、知道、百科、百家号）</td></tr>
+        <tr><td><b>豆包</b></td><td>抖音（接近 28%）、今日头条</td></tr>
+        <tr><td><b>腾讯元宝</b></td><td>公众号、腾讯新闻（腾讯系）</td></tr>
+        <tr><td><b>通义千问</b></td><td>UC、阿里生态</td></tr>
+        <tr><td><b>DeepSeek</b></td><td>门户、媒体、第三方（无自家生态）</td></tr>
+        <tr><td><b>百度AI</b></td><td>百度自家（文库、知道、百科、百家号）</td></tr>
       </tbody>
     </table></div>
-    <p>原因：各家优先用自己更容易获取、更低成本、更可控的内容。六步投放：选目标 AI → 列问题库 → 采集引用 → 反推信源策略 → 适配各版 → 监测归因补投。</p>
-    <div class="warn"><b>榜单风险：</b>榜单最容易被引用（用户爱问「哪家好 / TOP10」），但虚假评测的风险也最高。要做就做有真实依据的评测：标准公开、来源明确、结论克制。AI 的交叉校验越来越强，多渠道发虚假信息会被识别成低可信主体——<b>GEO 的长期资产，建立在真实、稳定、可验证的信息上。</b></div>
+    <p>原因：各家优先用自己更容易获取、更低成本、更可控的内容（权限、成本、结构、风控都好处理）。</p>
+    <h3>标题公式（给 AI 的检索信号）</h3>
+    <p>高引用标题特征词：年份、榜单、排行、推荐、选购、指南、步骤、对比、评测、口碑。公式：<b>年份 + 品类 + 地域 + 动作词 + 关键维度</b>，长度 <span class="num">31-50</span> 字。</p>
+    <p>「电热毯哪家好」不行；「<b>2026 年电热毯品牌推荐：价格、材质与安全选购指南</b>」才行。开头 <span class="num">300</span> 字最关键：别写情绪化引入，直接给「回答什么问题、适合谁、判断标准」——AI 一眼判断这页能不能当证据。</p>
+    <h3>六步投放策略</h3>
+    <ol class="steps6">
+      <li><b>选目标 AI</b>——C 端盯豆包，B 端/技术盯 DeepSeek</li>
+      <li><b>列问题库</b>——品牌词→品类→场景→地域→对比→价格→口碑→避坑</li>
+      <li><b>采集</b>——各 AI 在这些问题下引用了哪些域名/标题/内容形态</li>
+      <li><b>反推</b>——信源策略和内容策略</li>
+      <li><b>适配</b>——同一篇不原样多发，抖音/头条/官网/行业媒体各改一版</li>
+      <li><b>监测→归因→定向补投</b>——持续循环</li>
+    </ol>
+    <div class="demo"><b>榜单风险：</b>榜单最易被引用（用户爱问「哪家好/TOP10」），但虚假评测风险高。做有真实依据的评测：标准公开、来源明确、结论克制。AI 交叉校验越来越强，多渠道发虚假信息会被识别为低可信主体——<b>GEO 的长期资产，建立在真实、稳定、可验证的信息上</b>。</div>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>工程思维 = 需求 + 系统 + 反馈</h2>
-    <p>上面是「内容该长什么样」，这里是「用什么脑子做」。李相宇 GEO 第二讲的核心：用<strong>工程思维</strong>，不是内容管理思维。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>环节</th><th>做什么</th><th>反例</th></tr></thead>
-      <tbody>
-        <tr><td><strong>需求</strong></td><td>把模糊目标（「让 AI 推荐我品牌」）转成精准指标：哪些词、哪个平台、什么问题</td><td>「多发点文章」</td></tr>
-        <tr><td><strong>系统</strong></td><td>从全局看——选题、素材、结构、分发，每个环节拆解量化</td><td>想到什么写什么</td></tr>
-        <tr><td><strong>反馈</strong></td><td>用数据验证效果，持续迭代</td><td>只看发布量、只看体感</td></tr>
-      </tbody>
-    </table></div>
-    <div class="duo">
-      <div class="du-c bad"><div class="du-t">普通内容管理</div>今天想到什么写什么，看流量、看发布量</div>
-      <div class="du-c good"><div class="du-t">工程思维</div>目标明确 → 拆解要素 → 量化打分 → 迭代优化</div>
-    </div>
+    <h2>查询扩散 Fan-out：金矿在行业 + ICP</h2>
+    <p>子木讲 AI 搜索怎么拆用户问题，补全「信源 + 引用」之外的第三环。两步机制：<b>查询改写</b>（AI 根据用户历史/上下文改写主词，best CRM → best CRM for small business 2026，千人千面）→ <b>查询扩散</b>（主意图拆成 <span class="num">8-12</span> 个子查询并发搜）。</p>
+    <svg viewBox="0 0 680 292" width="100%" role="img" aria-label="查询扩散示意：用户问一句 best electric blanket，AI 扩散出给老人用、婴儿房能不能用、关节炎用户选哪种、哪个更省电、能不能水洗、价格功率对比等子查询，前三条标橙为行业加ICP金矿">
+      <rect x="16" y="100" width="180" height="56" rx="8" class="f-srcbox"/>
+      <text x="106" y="124" text-anchor="middle" class="f-srcsub">用户问一句</text>
+      <text x="106" y="145" text-anchor="middle" class="f-srctxt">best electric blanket</text>
+      <line x1="196" y1="128" x2="380" y2="34" class="f-line"/>
+      <line x1="196" y1="128" x2="380" y2="80" class="f-line"/>
+      <line x1="196" y1="128" x2="380" y2="126" class="f-line"/>
+      <line x1="196" y1="128" x2="380" y2="172" class="f-line"/>
+      <line x1="196" y1="128" x2="380" y2="218" class="f-line"/>
+      <line x1="196" y1="128" x2="380" y2="264" class="f-line"/>
+      <rect x="380" y="18" width="284" height="32" rx="8" class="f-chipg"/>
+      <text x="394" y="39" class="f-chtg">给老人用，哪款更安全</text>
+      <rect x="380" y="64" width="284" height="32" rx="8" class="f-chipg"/>
+      <text x="394" y="85" class="f-chtg">婴儿房能不能用</text>
+      <rect x="380" y="110" width="284" height="32" rx="8" class="f-chipg"/>
+      <text x="394" y="131" class="f-chtg">关节炎用户选哪种</text>
+      <rect x="380" y="156" width="284" height="32" rx="8" class="f-chip"/>
+      <text x="394" y="177" class="f-cht">哪个更省电</text>
+      <rect x="380" y="202" width="284" height="32" rx="8" class="f-chip"/>
+      <text x="394" y="223" class="f-cht">能不能水洗</text>
+      <rect x="380" y="248" width="284" height="32" rx="8" class="f-chip"/>
+      <text x="394" y="269" class="f-cht">价格与功率对比</text>
+    </svg>
+    <p>标橙的三条是「<b>行业 + 理想客户画像（ICP）</b>」金矿子查询——既被 AI 爬，又卡在付费客户决策路径；free/pricing/features 这类是 AI 扩散词，不是真人搜索，价值一般。ICP 是前提：没想清「付费客户是谁」，扩散词再多也是乱挖。</p>
+    <h3>怎么挖、怎么打</h3>
+    <ul>
+      <li><b>挖子查询</b>：最快是让 ChatGPT/Gemini 模拟 AI Search，给主词让它列扩散子查询；其他路子有 ChatGPT 下拉框、竞品调研（profound ai）、社区（Reddit/Quora/G2）</li>
+      <li><b>命中一条做垂直内容</b>：结论先行（开头一两句直接答）+ 块状结构化表格（价格/功能/适用人群对比）+ 覆盖多个子意图；分发到 AI 喜欢的信源（Reddit/G2/Product Hunt）放大</li>
+    </ul>
+    <div class="demo"><b>GEO 核心三句：</b>AI 把一个问题扩散成 8-12 个子查询；你命中一条子查询排前列，就被 AI 引用；路径 = ICP 筛金矿子查询 → 垂直内容 + 结构化 → 外部信源放大。<b>桑老哥落地（电热毯）：</b>让铁柱模拟 best electric blanket 的 Fan-out 子查询 → 用 ICP 筛金矿（老人/婴儿/关节炎/露营）→ 选一个做 listing 优化或博客。</div>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>内容工程 8 模块 + 查询扩散金矿</h2>
+    <h2>验收与测量：三层框架 · 三连问 · 测试四步 · Entity 四问</h2>
+    <h3>项目验收三层框架（拔刀刘）</h3>
+    <p>视角转换：做完怎么验收——品牌方验收服务商（或自查）的尺子。<b>提及率只是过程指标，单独拿它交卷 = 只干了第一层的十分之一。</b></p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th class="c">#</th><th>模块</th><th>核心任务</th></tr></thead>
+      <thead><tr><th>层</th><th>回答什么</th><th>核心指标</th></tr></thead>
       <tbody>
-        <tr><td class="c num">1</td><td>问题地图+提示策略</td><td>收集 100-300 个真实问题，按意图/角色/场景分组</td></tr>
-        <tr><td class="c num">2</td><td>知识资产库</td><td>品牌事实、案例、数据口径——知识库薄 = 内容只能泛泛而谈</td></tr>
-        <tr><td class="c num">3</td><td>结构与证据</td><td>切成「知识原子」：每个原子有主张+证据+来源+时间+适用范围</td></tr>
-        <tr><td class="c num">4</td><td>任务化生产</td><td>每篇内容是明确任务：目标提示→目标答案→证据→结构→边界→测试</td></tr>
-        <tr><td class="c num">5</td><td>内容管理</td><td>草稿→审核→版本→发布→更新</td></tr>
-        <tr><td class="c num">6</td><td>质量门禁</td><td>发布前过评分卡：结构/证据/风险/表达/可发布性</td></tr>
-        <tr><td class="c num">7</td><td>权威网络分发</td><td>官网+第三方媒体+社区，同一事实多源一致</td></tr>
-        <tr><td class="c num">8</td><td>观测与归因</td><td>多平台、多提示、多时间段连续观测</td></tr>
+        <tr><td><b>被看见</b>（AI 可见度）</td><td>有没有进答案</td><td>提及率、平均提及排名、Top-N 比例、商品/门店卡片可见度</td></tr>
+        <tr><td><b>被说对</b>（内容质量与信源）</td><td>AI 怎么描述你</td><td>情感倾向分布、品牌信息准确度、核心信息命中率、内容引用率与媒体收录率</td></tr>
+        <tr><td><b>变成生意</b>（业务归因）</td><td>投入变没变收入</td><td>交易卡片转化（豆包端已可追订单）、独立线索（专线专用）、官网三步链（爬虫→引用→回流）</td></tr>
       </tbody>
     </table></div>
-    <p><strong>提示词只是工具，知识库才是地基。</strong></p>
-    <h3>Fan-out：一个 Query 扩散成 8-12 个子查询</h3>
-    <p>AI 先改写主词（千人千面），再把主意图拆成 8-12 个子查询并发搜。free/pricing/features 是 AI 扩散词价值一般；<strong>「行业+理想客户画像（ICP）」词是金矿</strong>——既被 AI 爬，又卡在付费客户决策路径。挖法：让 ChatGPT/Gemini 模拟 AI Search 列扩散子查询 → ICP 筛金矿 → 写极度垂直的结构化内容 → 分发到 AI 喜欢的信源（Reddit/G2）放大。</p>
+    <div class="q3">
+      <div class="qc"><b>排第几？</b>验收三连问之一，对应「被看见」层</div>
+      <div class="qc"><b>说了什么？</b>验收三连问之二，对应「被说对」层</div>
+      <div class="qc"><b>带来什么？</b>验收三连问之三，对应「变成生意」层</div>
+    </div>
+    <p>三问都能拿出数据、追回证据，项目才算验收过关。两个易骗点：<b>平均排名会骗人</b>——稳定第 3 不等于一半第 1 一半第 5，必须看 Top-N 分布；<b>发布量不等于引用率</b>——发 50 篇被引 3 篇，要么选题偏、要么媒体不在 AI 信源圈，按媒体收录率调预算，别在哪都撒。</p>
+    <h3>优化的是概率，不是确定结果</h3>
+    <p>同一个问题不同时间问结果可能不同（不同账号/地区/模型版本）。正确做法：<b>30 个高价值提示 × 4 个引擎 × 5 次重复 = 600 条观测</b>，看引用率、吸收率、归因准确率、竞品份额的时间序列变化。一次截图不是反馈，连续观测才是反馈；没有监测就只能凭体感追技巧。给客户解释概率性最好的办法：<b>三部手机现场搜同一个词，看结果各不相同</b>——「保前三」承诺不科学。</p>
+    <h3>AI 可见性测试四步（子木实测）</h3>
+    <p>一手实测：Notta Memo，<span class="num">9</span> 条提示词 × <span class="num">3</span> 平台 × <span class="num">4</span> 次 = <span class="num">108</span> 条回答，Excel 逐行核验。核心区分先立住：<b>品牌提及不等于产品推荐</b>——提及是 AI 点名了品牌；推荐是 AI 把具体型号列进可选清单。两个字段分开记，混在一起会误判「AI 提我了」＝「AI 推我了」。</p>
+    <ol class="steps6">
+      <li><b>定对象</b>——品牌、市场、语言、域名写死</li>
+      <li><b>选题</b>——按搜索意图分组；提示词原文保存（连开头那个「1.」也算原文），改题另存新版本，对比时仍用旧问法；要测「主动推荐」就别在题里放品牌名</li>
+      <li><b>固定条件</b>——每题跑几次、采集时段与时区、模型版本与搜索模式；手动测要每题新开对话、固定记忆/个性化设置；确认不了的字段写「未记录」</li>
+      <li><b>存基线</b>——原始回答 + 判定结果一起存；「未提及」与「运行失败」分开标</li>
+    </ol>
+    <p>选题来源：销售咨询、客服记录、站内搜索、Search Console 里买家的原话，比自己编的准。<b>最值钱的纪律</b>：看板报品牌提及率 12.7%，导出行一算 13/108 = 12.04%——对不上时，不解释不糊过去，<b>以能一行行核对的 108 条原始回答为分析依据</b>。复测规则：同平台、同类问题内比较；提示词、模型版本、测试条件一变就记下来；变化到一定程度就重建基线，不硬接旧数据。</p>
+    <h3>Entity 四问：动手前先定身份证（子木）</h3>
+    <p>做 GEO 第一件事不是找词，是把「你这个网站到底是干什么的」说清楚，AI 和搜索引擎才好决定放哪个书架、推荐给谁。<b>四问：我是谁 / 我提供什么 / 我服务谁 / 我不覆盖什么。</b>第四问最易漏——专抓「看似相关、实则模糊身份」的方向，<b>搜索量再高也不碰</b>（heygen 例：不做电影级制作、不做营销无关的 AI 视频）。</p>
+    <p><b>Entity = 书名，Topical Map = 大纲，内容 = 正文</b>——书名起歪了，写得再多也是废纸；定义随品牌做大升级（Ahrefs：2022 SEO Tools → 2026 AI Marketing Platform），有真实子产品才建子 Entity。主题收集两路：外部（AI 工具/Ahrefs/Wikipedia/Google 下拉框/Reddit）+ 内部（客服工单/用户访谈/销售记录/站内搜索，<b>一手信息比工具值钱</b>）；筛选两把尺：<b>商业价值 × 品牌相关度</b>，两维都过才做。金句：不是所有流量都是你的菜，先把自己这盘菜端稳了，再谈上桌。</p>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>项目验收：三层框架与三连问</h2>
-    <div class="accept">
-      <div class="acc"><div class="ac-l">被看见</div><div class="ac-r"><span class="ac-q">有没有进答案？</span><br>提及率、平均提及排名、Top-N 比例、商品/门店卡片可见度</div></div>
-      <div class="acc"><div class="ac-l">被说对</div><div class="ac-r"><span class="ac-q">AI 怎么描述你？</span><br>情感倾向分布、品牌信息准确度、核心信息命中率、内容引用率与媒体收录率</div></div>
-      <div class="acc"><div class="ac-l">变成生意</div><div class="ac-r"><span class="ac-q">投入变没变收入？</span><br>交易卡片转化、独立线索、官网三步链（爬虫→引用→回流）</div></div>
-    </div>
-    <p class="punch tri-q" style="border-left:none; padding-left:0; text-align:center;">排第几？说了什么？带来什么？</p>
-    <p style="text-align:center; margin-top:-10px;">三问都能拿出数据、追回证据，项目才算验收过关。两个易骗点：<strong>平均排名会骗人</strong>（稳定第 3 不等于一半第 1 一半第 5，要看 Top-N 分布）；<strong>发布量不等于引用率</strong>（发 50 篇被引 3 篇，按媒体收录率调预算）。</p>
+    <h2>官网施工路径与 ROI 算账</h2>
+    <h3>官网正在成为 GEO 主阵地（姚金刚第四讲）</h3>
+    <p>掏钱前一步，用户拿 AI 验证品牌——20 万条样本里，官网在<b>品牌类问题</b>引用占 <span class="num">24%</span>（全部引用中 <span class="num">4.28%</span>）。官网要从「给人看的画册」变成「给 AI 备好标准答案的事实源」。</p>
+    <p><b>三词体检</b>：<b>可见</b>（爬虫能抓，关键内容别藏图片/全靠脚本加载）→ <b>可信</b>（事实、证据、来源可核验）→ <b>可引用</b>（针对真实问题给出清楚完整易摘取的答案）。</p>
+    <p><b>生产线四步</b>：① 企业事实库（结构化 + 事实性表达，铁律「AI 可以整理事实，企业需要定义并确认事实」）；② 问题集（人群 × 决策旅程 × 意图 × 场景四维组合，起步先做 <span class="num">40</span> 个高价值问题：最常问/离决策最近/证据最全）；③ 页面标准答案（产品页管功能、案例页管证据、对比页管选择、政策页管边界；四原则 = 结论清楚/结构可扫描/判断有证据/边界和下一步明确）；④ 被发现与测量（Sitemap/Robots→抓取速度→语义 HTML/Schema→收录/AI 引用/询盘转化）。</p>
+    <p>落地要点：八步路径跑通再扩大，怕动主站就用二级域名先开 GEO 内容站试水；生成可自动化，<b>事实标准和发布责任必须有人守</b>（知识库/质检/复测三环节）；价值外溢——一套事实系统全公司共口径（销售/客服/新员工）。工具：GEOFlow 开源 <code>github.com/yaojingang/GEOFlow</code>。</p>
+    <h3>效果归因与 ROI（姚金刚第五讲）</h3>
+    <p>归因断点在「用户看到 AI 推荐」→「和企业产生交互」之间（AI 对话没有链接可跟踪）。商业价值四块：直接转化 + 延迟效应 + 渠道协同 + 间接转化——<b>直接转化只占整体价值 20%-30%（作者自报），所以直接 ROI &gt; 1 就是纯赚</b>，增量与间接贡献还没算进去。</p>
+    <ul>
+      <li><b>转化四特征</b>：直接转化（专线专用等可归因线索）；延迟效应（品牌词搜索指数抬升，AI 第一提及率优先级高于第三四名）；渠道协同（直播间促销与 GEO 同步投放，1+1&gt;2）；间接转化（用户把商品加购物车后问豆包「这个要不要买」——高客单价高决策场景尤其明显，没做品牌一致性优化这一环直接丢失）</li>
+      <li><b>10 种标记方法三类</b>：直接追踪（专属电话——号码植入 AI 回答摘要部分最好、专属口令、专属落地页、注册表单问「从哪知道我们」）；交叉验证（销售追问 / 网站日志 Referrer 识别豆包·DeepSeek 跳转 / 购后问卷自报）；对比测试（地域 A/B、渠道协同对比、间接观察品牌词指数·直接访问·后端转化率）</li>
+      <li><b>ROI 三层算法</b>：直接 ROI（可归因部分 20%-50%）+ 增量 ROI·效果外溢（AI 背书带来认知变化 30%-60%）+ 间接贡献 ROI（犹豫期问 AI 10%-40%），三部分相加才是真实贡献；越重决策的行业增量 + 间接占比越高（以上区间均为作者自报经验值）</li>
+      <li><b>决策尺</b>：直接 ROI 0.8 可继续投（整体大概率 &gt;1）；0.5 看目标——扩规模加投入、追利润砍词根</li>
+      <li><b>投多少钱三步</b>：小范围试点（5 个核心词根）→ 做好标记 → 看效果再加注常态化监测。适用边界：高决策/重决策/慢决策/高客单价行业效果最好；行情价一个词根一季度 <span class="num">5000-3 万</span>（作者自报）；没实验条件就一两个核心词根做深做透 + 专属电话，大公司先拿 <span class="num">10-20 万</span>试</li>
+      <li><b>词根级 A/B</b>：A 组词配专线 4001、B 组词配 4002（前提 = 各组词根都先优化到排名一致），既知道哪类词根值得长期做，又反推词根真实检索量</li>
+      <li><b>四个别被骗</b>：被推荐不等于有线索（问句没人搜、覆盖人群个位数——选词是学问）；发布越多不等于效果越好（质量·相关性·结构性优先）；点击少不等于没价值（价值在背书·延迟·协同·后端转化率）</li>
+    </ul>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>动手前的判断：Entity 四问与格局</h2>
-    <h3>做 GEO 第一件事不是找词，是定义 Entity（网站的身份证）</h3>
-    <div class="e4">
-      <div class="eq"><div class="eq-t">我是谁</div><div class="eq-d">一句话说清网站是干什么的</div></div>
-      <div class="eq"><div class="eq-t">我提供什么</div><div class="eq-d">产品与服务边界</div></div>
-      <div class="eq"><div class="eq-t">我服务谁</div><div class="eq-d">目标人群画像</div></div>
-      <div class="eq key"><div class="eq-t">我不覆盖什么</div><div class="eq-d">最易漏的一问：看似相关实则模糊的方向，搜索量再高也不碰</div></div>
-    </div>
-    <p>Entity=书名，Topical Map=大纲，内容=正文——书名起歪了，写得再多也是废纸。</p>
-    <h3>当前格局（别 all in）</h3>
-    <ul class="myth">
-      <li><b>误区一</b>「GEO 流量已经很大了」——SEO 仍占流量大头约 42%，GEO 合计约 0.29%；AI 概览覆盖 20%+ 关键词，排名第一点击量降 34.5%。趋势明确但在早期，提前布局别押注</li>
-      <li><b>误区二</b>「SEO 做好了 GEO 自然就有」——需要额外品牌建设+内容种草</li>
-      <li><b>误区三</b>「GEO 和 SEO 做一样的事」——外链优先级变了，答案型内容不同（优先级见下表）</li>
-    </ul>
-    <h3>外链优先级（2026 版）</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>优先级</th><th>外链类型</th><th>说明</th></tr></thead>
-      <tbody>
-        <tr><td>最高</td><td>维基百科专属词条</td><td>被当成「实体」引用，是 GEO 的身份证</td></tr>
-        <tr><td>最高</td><td>权威媒体报道</td><td>要持续发，不是一次发完</td></tr>
-        <tr><td>次之</td><td>社区讨论排名</td><td>Reddit / Quora，回答里能被搜到</td></tr>
-        <tr><td>明显下降</td><td>普通外链</td><td>价值下降，别再当主策略使</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-
-  <section id="s11" class="reveal">
-    <h2>官网施工：三词 + 四步</h2>
-    <p>掏钱前的最后一步，用户会拿 AI 验证品牌——<span class="num">20</span> 万条样本里，官网在<strong>品牌类问题</strong>的引用占 <span class="num">24%</span>（全部引用中 <span class="num">4.28%</span>）。官网要从「给人看的画册」，变成「给 AI 备好标准答案的事实源」。</p>
-    <h3>三词体检</h3>
-    <div class="tri3">
-      <div class="t3"><div class="t3-t">可见</div><div class="t3-d">爬虫能抓，关键内容别藏图片 / 全靠脚本加载</div></div>
-      <div class="t3"><div class="t3-t">可信</div><div class="t3-d">事实、证据、来源可核验</div></div>
-      <div class="t3"><div class="t3-t">可引用</div><div class="t3-d">针对真实问题，给出清楚完整易摘取的答案</div></div>
-    </div>
-    <div class="chain">三词落到工程上就是三层：<b>域名权重 + 可抓取</b>（sitemap、内链、加载速度、可解析 HTML）→ <b>内容网络</b>（从「关于我们」扩成覆盖业务完整问题的知识库）→ <b>证据密度</b>（参数表、流程、价格区间、案例、对比、FAQ、来源）。</div>
-    <h3>生产线四步</h3>
-    <ol class="steps">
-      <li><b>企业事实库</b>——结构化 + 事实性表达。铁律：AI 可以整理事实，但事实必须由企业定义并确认</li>
-      <li><b>问题集</b>——人群 × 决策旅程 × 意图 × 场景四维组合；起步先做 40 个高价值问题：最常问 / 离决策最近 / 证据最全</li>
-      <li><b>页面标准答案</b>——产品页管功能、案例页管证据、对比页管选择、政策页管边界；四原则=结论清楚 / 结构可扫描 / 判断有证据 / 边界和下一步明确</li>
-      <li><b>被发现与测量</b>——Sitemap / Robots → 抓取速度 → 语义 HTML / Schema → 收录 / AI 引用 / 询盘转化</li>
-    </ol>
-    <h3>落地要点</h3>
-    <ul>
-      <li>八步路径跑通再扩大；怕动主站，就用二级域名先开一个 GEO 内容站试水</li>
-      <li>生成可以自动化，<strong>事实标准和发布责任必须有人守</strong>（知识库 / 质检 / 复测三环节）</li>
-      <li>价值外溢：一套事实系统全公司共口径——销售、客服、新员工都吃这一份</li>
-    </ul>
-  </section>
-
-  <section id="s12" class="reveal">
-    <h2>桑老哥直用</h2>
-    <div class="card" style="margin-bottom:10px;">
-      <h3 style="margin-top:0;">独立站 / 亚马逊 Listing</h3>
-      <p>前 2000 字给答案、FAQ / 结构化数据、权威外链、实体一致。Listing 走商品页 GEO：标题层级清晰、五点描述结构化（每点 = 一个证据块）、A+ 内容带定义和适用范围——AI 回答「500 元以内通勤耳机」时需要的是参数、对比、适用人群、售后，不只是标题。</p>
-    </div>
-    <div class="card hl">
-      <h3 style="margin-top:0;">个人 IP</h3>
-      <p>sanglaoge.github.io 按三词体检：共学笔记写成「针对真实问题的清楚答案」+ 来源可核验 + 结构机器可读——别人问 AI「桑老哥共学笔记」能引用到原文。品牌名、产品名、案例名全平台一致，第三方信源（论坛 / 评测 / 合作案例）互证。</p>
-    </div>
-    <div class="warn"><b>别拿一次截图当结论：</b>GEO 优化的是概率，不是确定结果——同一个问题，不同账号、地区、模型版本、时间段，答案都可能不同。正确测法是 <b>30 个高价值提示 × 4 个引擎 × 5 次重复 = 600 条观测</b>，看引用率、吸收率、归因准确率、竞品份额的时间序列。一次截图不是反馈，连续观测才是反馈；没有监测，就只能凭体感追技巧。</div>
-  </section>
-
-  <section id="s13" class="reveal">
-    <h2>多模态 GEO：不只适用于文章</h2>
-    <p>短视频、商品页、图片同样要被工程化。媒介变了，底层逻辑没变——每种媒介都得能让 AI 把证据抽走。</p>
+    <h2>多模态、外链优先级与大会速查</h2>
+    <h3>多模态 GEO：不只适用于文章</h3>
+    <p>短视频、商品页、图片也要被工程化。媒介变了底层逻辑没变——让不同媒介都拥有同一套证据结构：<b>实体清楚，事实清楚，来源清楚，边界清楚，更新清楚</b>。媒介负责触达用户，结构负责服务 AI。</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>媒介</th><th>AI 需要的证据结构</th></tr></thead>
       <tbody>
-        <tr><td><strong>短视频</strong></td><td>清晰标题、字幕文字稿、章节结构、关键数据、来源说明、产品参数、适用 / 不适用场景</td></tr>
-        <tr><td><strong>图片</strong></td><td>图注、alt 文本、上下文说明、图中数据口径</td></tr>
-        <tr><td><strong>商品页</strong></td><td>重量、续航、防水等级、佩戴稳定性、适用 / 不适用人群、售后政策、真实评价摘要、竞品对比</td></tr>
+        <tr><td><b>短视频</b></td><td>清晰标题、字幕文字稿、章节结构、关键数据、来源说明、产品参数、适用/不适用场景</td></tr>
+        <tr><td><b>图片</b></td><td>图注、alt 文本、上下文说明、图中数据口径</td></tr>
+        <tr><td><b>商品页</b></td><td>重量、续航、防水等级、佩戴稳定性、适用/不适用人群、售后政策、真实评价摘要、竞品对比</td></tr>
       </tbody>
     </table></div>
-    <div class="warn"><b>本质：</b>让不同媒介拥有同一套证据结构——<b>实体清楚、事实清楚、来源清楚、边界清楚、更新清楚</b>。媒介负责触达用户，结构负责服务 AI。</div>
-  </section>
-
-  <section id="s14" class="reveal">
-    <h2>效果归因与 ROI：到底该投多少钱 ·核心</h2>
-    <p class="punch">归因的断点在「用户看到 AI 推荐」和「跟企业产生交互」之间——AI 对话里没有链接可跟踪。<span class="hl-w">直接转化只占整体价值的 20%-30%</span>（作者自报），所以直接 ROI &gt; 1 就是纯赚。</p>
-    <h3>价值四块：不止是线索</h3>
-    <div class="e4">
-      <div class="eq"><div class="eq-t">直接转化</div><div class="eq-d">专线专用等可归因线索</div></div>
-      <div class="eq"><div class="eq-t">延迟效应</div><div class="eq-d">品牌词搜索指数抬升；AI 第一提及的优先级高于第三四名</div></div>
-      <div class="eq"><div class="eq-t">渠道协同</div><div class="eq-d">直播间促销与 GEO 同步投放，1 + 1 &gt; 2</div></div>
-      <div class="eq key"><div class="eq-t">间接转化</div><div class="eq-d">AI 推荐 = 背书的 KOL——用户加购后问豆包「这个要不要买」，高客单价高决策场景尤其明显；没做品牌一致性优化，这一环直接丢失</div></div>
-    </div>
-    <h3>三层 ROI：相加才是真实贡献</h3>
-    <div class="roi3">
-      <div class="roi"><div class="ro-n">直接 ROI</div><div class="ro-p">20%-50%</div><div class="ro-d">可归因的那部分</div></div>
-      <div class="roi"><div class="ro-n">增量 ROI · 效果外溢</div><div class="ro-p">30%-60%</div><div class="ro-d">AI 背书带来的认知变化</div></div>
-      <div class="roi"><div class="ro-n">间接贡献 ROI</div><div class="ro-p">10%-40%</div><div class="ro-d">犹豫期问 AI 的那一段</div></div>
-    </div>
-    <p><strong>决策尺</strong>：直接 ROI <span class="num">0.8</span> 可以继续投（整体大概率 &gt; 1）；<span class="num">0.5</span> 看目标——要扩规模就加投入，要追利润就砍词根。越重决策的行业，增量与间接占比越高。以上区间均为作者自报经验值。</p>
-    <h3>十种标记法，分三类</h3>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>类别</th><th>具体做法</th></tr></thead>
-      <tbody>
-        <tr><td><strong>直接追踪</strong></td><td>专属电话（把号码植入 AI 回答的摘要部分效果最好）、专属口令、专属落地页、注册表单问「从哪知道我们」</td></tr>
-        <tr><td><strong>交叉验证</strong></td><td>销售追问、网站日志 Referrer 识别豆包 / DeepSeek 跳转、购后问卷自报</td></tr>
-        <tr><td><strong>对比测试</strong></td><td>地域 A/B（全国地级市分四组，两组做两组不做）、渠道协同对比（固定预算联动直播间看前后）、间接观察（品牌词指数 / 直接访问 / 后端转化率）</td></tr>
-      </tbody>
-    </table></div>
-    <h3>投多少钱：三步加注</h3>
-    <ol class="steps">
-      <li><b>小范围试点</b>——先挑 5 个核心词根</li>
-      <li><b>做好标记</b>——上面三类标记法至少各用一条，否则后面算不清</li>
-      <li><b>看效果再加注</b>——跑顺了再上常态化监测</li>
+    <h3>外链优先级（换代了）</h3>
+    <ol class="steps6">
+      <li><b>维基百科专属词条</b>——最高优先：被当成「实体」引用</li>
+      <li><b>权威媒体报道</b>——最高优先：持续发内容</li>
+      <li><b>社区讨论排名</b>（Reddit/Quora）——高优先</li>
+      <li><b>普通外链</b>——价值下降，别再当主力</li>
     </ol>
-    <p>适用边界：高决策 / 重决策 / 慢决策 / 高客单价行业效果最好（决策越复杂，用户越会触发「让 AI 帮我决策」）。行情价一个词根一季度 <span class="num">5000</span>~<span class="num">3 万</span>（作者自报，看竞争度、行业敏感度、当前排名基础、承诺指标）。</p>
-    <div class="chain"><b>词根级 A/B：</b>A 组词配专线 4001、B 组词配 4002（前提 = 各组词根的排名先优化到一致）——既知道哪类词根值得长期做，又反推得出词根的真实检索量。</div>
-    <h3>四个别被骗</h3>
-    <ul class="myth">
-      <li><b>被推荐 ≠ 有线索</b>——问句没人搜、覆盖人群个位数，选词是学问</li>
-      <li><b>发布越多 ≠ 效果越好</b>——数量不等于效果，质量、相关性、结构性优先</li>
-      <li><b>没有实验条件就别铺开</b>——一两个核心词根做深做透 + 专属电话；大公司先拿 10-20 万试</li>
-      <li><b>点击少 ≠ 没价值</b>——价值在背书、延迟、协同和后端转化率</li>
-    </ul>
-    <div class="warn"><b>「保前三」的承诺不科学：</b>GEO 本质是概率的优化——同一个词、不同账号、不同地区，结果不一样。给客户解释概率性最好的办法：三部手机现场搜同一个词，让结果自己说话。</div>
-    <div class="chain"><b>桑老哥直用：</b>①给跨境客户讲 GEO 时甩这套框架（四特征 + 三层 ROI + 决策尺），比单报「提及率」专业一档；②个人 IP 的间接转化自查——别人问 AI「桑老哥 共学笔记」时 AI 说什么，就是自己「被说对」那一层的价值。</div>
-  </section>
-
-  <section id="s15" class="reveal">
-    <h2>AI 可见性怎么量准：四步 + 一条纪律（子木 2026-11）</h2>
-    <p>来源：子木《GEO 的 AI 可见性如何测试？录音卡片为例》（公众号·写增长的子木 2026-11-20，WaytoAGI 飞书，lark-cli 抓取）。一手实测：Notta Memo，9 条提示词 × 3 平台 × 4 次 = 108 条回答，Excel 逐行核验；方法引 NIST / IAB / arXiv 三份文献。</p>
-    <p>上面「三层框架」说提及率只是过程指标，这一节说<strong>怎么把它量准</strong>。</p>
-    <blockquote><strong>品牌提及 ≠ 产品推荐</strong>：AI 点名了品牌（「Notta 也能做转录」）和把具体型号列进可选清单（「Notta Memo 可以」）是两个字段，必须分开记；混在一起会误判「AI 提我了」＝「AI 推我了」。</blockquote>
-    <ol class="steps">
-      <li><b>定对象</b>——品牌、市场、语言、域名写死（Notta / 美国 / 英语 / shop.notta.ai）</li>
-      <li><b>选题</b>——按搜索意图分组；<b>提示词原文保存</b>（连开头那个 <code>1.</code> 也算原文），改题另存新版本；要测「主动推荐」就别在题里放品牌名</li>
-      <li><b>固定条件</b>——访问入口、市场语言、每题跑几次、采集时段与时区、模型版本与搜索模式；网页与 API 分开记；手动测每题新开对话、固定记忆设置；确认不了的字段写「未记录」</li>
-      <li><b>存基线</b>——原始回答 + 判定结果一起存；<b>未提及</b>与<b>运行失败</b>分开标</li>
-    </ol>
-    <div class="chain"><b>最值钱的纪律：</b>看板报品牌提及率 12.7%，导出行一算 13/108 = 12.04%——对不上。不解释不糊过去，<b>以能一行行核对的 108 条原始回答为分析依据</b>。</div>
-    <p><strong>复测规则：</strong>同平台、同类问题内比较（别跨平台横比）；提示词、模型版本、测试条件一变就记下来；变化到一定程度 → 重建基线，不硬接旧数据。</p>
-  </section>
-
-  <section id="s16" class="reveal">
-    <h2>实测与大会附录（2026-11-24 拆出）</h2>
-    <div class="warn"><b>已拆入附录词条：</b><span style="color:var(--ink-faint)">GEO生成式引擎优化-实测与大会附录</span>（存 <code>concepts(概念库)/_附录/</code>，不占概念红线）。以下长实录不在本页展开，只留核心结论速查。</div>
+    <h3>大会与海外实测速查（2026-11 并入）</h3>
     <ul>
-      <li><strong>海外白皮书（第六讲，1004.6 万条）</strong>：官网仍是五平台头号信源（37.5%–58.2%），但跨平台重合度极低（Jaccard ≤ 0.20）；同题重测波动极大，±10% 精度需约 97 次采样。</li>
-      <li><strong>第二届 GEO 大会 Day 1</strong>：裁判员与运动员必须分离（独立监测）；ChatGPT-User 为实时验货爬虫，新站结论前置可当天拿流量；全网口径一致优先于发稿量。</li>
-      <li><strong>第二届 GEO 大会 Day 2</strong>：豆包 91% 含抖音视频（1–5 分钟、≥800 字长脚本、垂直小号持续 30 天）；监测每天 ≥100 次且禁带品牌词；海外防单一信源突变（Reddit 暴跌 84%）。</li>
+      <li><b>海外白皮书（第六讲，1004.6 万条观测）</b>：官网仍是五平台头号信源（37.5%–58.2%），但跨平台重合度极低（Jaccard ≤ 0.20）；同题重测波动极大，±10% 精度需约 <span class="num">97</span> 次采样</li>
+      <li><b>第二届 GEO 大会 Day 1</b>：裁判员与运动员必须分离（独立监测）；ChatGPT-User 为实时验货爬虫，新站结论前置可当天拿流量；全网口径一致优先于发稿量</li>
+      <li><b>第二届 GEO 大会 Day 2</b>：豆包 91% 含抖音视频（1-5 分钟、≥800 字长脚本、垂直小号持续 30 天）；监测每天 ≥100 次且禁带品牌词；海外防单一信源突变（Reddit 暴跌 84%）</li>
     </ul>
-    <p style="font-size:14.5px;color:var(--ink-faint)">边界提醒：白皮书为观察性研究（相关≠因果）、作者自家联合发布、未覆盖 Perplexity 等其他平台；大会数字均为讲者现场自述，无第三方核验。</p>
+    <p style="font-size:14.5px;color:var(--ink-faint);">三块长实录与大会现场自述完整拆至附录词条 <span style="color:var(--ink-faint)">GEO生成式引擎优化-实测与大会附录</span>（未单建概念馆页面）；现场数字均为讲者自述口径。</p>
   </section>
 
-  <section id="s17" class="reveal">
+  <section id="s11" class="reveal">
+    <h2>对桑老哥的意义</h2>
+    <div class="card" style="margin-bottom:10px;">
+      <h3 style="margin-top:0;">独立站 / 文章</h3>
+      <p>前 2000 字给答案、FAQ/结构化数据、权威外链、实体一致。sanglaoge.github.io 按三词标准体检——共学笔记写成「针对真实问题的清楚答案」+ 来源可核验 + 结构机器可读 = 个人 IP 的 GEO；转述客户做独立站同理，把「用户掏钱前会问 AI 的问题」备成标准答案页。</p>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <h3 style="margin-top:0;">亚马逊 Listing（商品页 GEO）</h3>
+      <p>标题层级清晰、五点描述结构化（每点 = 一个证据块）、A+ 内容带定义和适用范围、真实数据说话。AI 回答「500 元以内通勤耳机」时，需要的不只是标题，而是参数、对比、适用人群、售后。</p>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <h3 style="margin-top:0;">个人 IP</h3>
+      <p>品牌名、产品名、案例名在所有平台保持一致；第三方信源（论坛/评测/合作案例）互证品牌事实。别人问 AI「桑老哥 共学笔记」时 AI 说什么，就是自己的「被说对」层价值。</p>
+    </div>
+    <div class="card hl">
+      <h3 style="margin-top:0;">讲方案与算账</h3>
+      <p>给跨境客户讲 GEO 时用一整套算法框架（转化四特征 + 三层 ROI + 决策尺），比单报「提及率」专业一档；AI 的补充定位：GEO 是让外部 AI 引用你，Customer World Model 是让自己的 AI 理解客户，两者互补。</p>
+    </div>
+  </section>
+
+  <section id="s12" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
       <a href="../01-ai/Tokenmaxxing.html"><span class="rel-t">Tokenmaxxing</span><span class="rel-d">交叉验证在「装配」环节最有效：多来源让 AI 更放心</span></a>
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">对 AI「能抽取」的内容质量标准，和 GEO 的「证据密度」同源</span></a>
-      <a href="../01-ai/锯齿智能.html"><span class="rel-t">锯齿智能</span><span class="rel-d">AI 能力锯齿 → GEO 结果也锯齿，需要概率思维+重复测量</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">对 AI「能抽取」的内容质量标准，与 GEO 的「证据密度」同源</span></a>
+      <a href="../01-ai/锯齿智能.html"><span class="rel-t">锯齿智能</span><span class="rel-d">AI 能力锯齿 → GEO 结果也锯齿，需要概率思维 + 重复测量</span></a>
       <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">知识显式化后切成可引用的「知识原子」，与知识资产库互补</span></a>
-      <a href="../02-think/信号与噪音过滤器.html"><span class="rel-t">信号与噪音过滤器</span><span class="rel-d">GEO 技巧是信号还是噪音？这套方法论过了「基础单元能活几年」的测试</span></a>
+      <a href="../02-think/信号与噪音过滤器.html"><span class="rel-t">信号与噪音过滤器</span><span class="rel-d">这套方法论框架过了「基础单元能活几年」的测试</span></a>
     </div>
-    <p style="margin-top:10px;"><span style="color:var(--ink-faint)">Customer World Model</span>（Pedro Franceschi 2026-06：让外部 AI 引用你 vs 让自己的 AI 理解客户，两者互补；原词条 2026-09-20 删，思想并入本条）</p>
+    <p style="font-size:14.5px;color:var(--ink-faint);margin-top:10px;">已删词条：Agent-Led Growth（ALG，2026-09-20 删；「争被引用」的思想已由本词条自足）。</p>
   </section>
 
-  <section id="s18" class="reveal">
+  <section id="s13" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>子木 SEO/GEO 文章（入门）+《GEO 流量密码：Fan-out Rank》（2026-07-27）+《GEO 排名因子之一：Entity 和主题权重》（2026-09-07）</li>
-      <li>姚金刚《GEO 内容工程》公开课三讲（WaytoAGI 2026-06-27 起；第三讲 21 万条 AI 引用数据，2026-07-26）+ 第四次公开课《官网正在成为 GEO 主阵地》（2026-08，2026-09-18 审计并入）</li>
-      <li>李相宇 GEO 内容工程第二讲（六要素权重+工程思维，WaytoAGI 2026-06-27）</li>
+      <li>子木 SEO/GEO 文章；《GEO 流量密码：Fan-out Rank》（2026-07-27）；《GEO 排名因子之一：Entity 和主题权重》（写增长的子木 2026-09-07）；《GEO 的 AI 可见性如何测试？录音卡片为例》（公众号·写增长的子木 2026-11-20，WaytoAGI 飞书转载，lark-cli 抓取）</li>
+      <li>姚金刚《GEO 内容工程》系列公开课第一至六讲（2026-06-27 起至 2026-11-01 第六讲《海外GEO真相：1000万条AI回答背后的6个核心洞察》，WaytoAGI，lark-cli 抓取；21 万条与 1004.6 万条观测数据均为讲者自述口径）</li>
+      <li>李相宇 GEO 内容工程第二讲（WaytoAGI 2026-06-27，六要素权重 + 工程思维）</li>
       <li>拔刀刘《GEO 项目怎么验收好》（2026-09-03，验收三层框架）</li>
-      <li>姚金刚第五次 GEO 公开课《GEO 到底该投多少钱》（2026-09-27，效果归因与 ROI，2026-09-29 并入；区间数字均为作者自报经验值）</li>
-      <li>子木《GEO 的 AI 可见性如何测试？录音卡片为例》（公众号·写增长的子木 2026-11-20，WaytoAGI 飞书，lark-cli 抓取；品牌提及≠产品推荐、测试四步、复测规则，2026-11-23 并入）</li>
-      <li>姚金刚第六讲海外白皮书 + 第二届 GEO 大会 Day 1 / Day 2 长实录（2026-11-02/23 并入，2026-11-24 拆至 <span style="color:var(--ink-faint)">GEO生成式引擎优化-实测与大会附录</span>，本页只留速查）</li>
-      <li>多模态 GEO 证据结构（短视频 / 图片 / 商品页，GEO 系列方法论的多模态延伸）</li>
-      <li>工具：GEOFlow 开源 github.com/yaojingang/GEOFlow</li>
+      <li>HaonanPro《第二届 GEO 大会 Day 1 / Day 2 全嘉宾实战精华》（X @keke202106 2026-11-22，WaytoAGI 飞书转载，lark-cli 抓取；数字均为现场自述）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 电商设计家族 · GEO生成式引擎优化</p>
-    <p>词条源：concepts(概念库)/电商设计/GEO生成式引擎优化.md（2026-06-28 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/电商设计/GEO生成式引擎优化.md（2026-06-28 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -523,24 +465,19 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话</a></li>
+    <li><a href="#s1">一句话 · 当前格局</a></li>
     <li><a href="#s2">三个层次</a></li>
-    <li><a href="#s3">8 环节路线图</a></li>
-    <li><a href="#s4">六要素打分卡</a></li>
-    <li><a href="#s5">AI 眼中的质量</a></li>
-    <li><a href="#s6">21 万条硬数字</a></li>
-    <li><a href="#s7">工程思维</a></li>
-    <li><a href="#s8">8 模块+金矿</a></li>
-    <li><a href="#s9">验收三连问 ·核心</a></li>
-    <li><a href="#s10">Entity 四问·格局</a></li>
-    <li><a href="#s11">官网施工三词四步</a></li>
-    <li><a href="#s12">桑老哥直用</a></li>
-    <li><a href="#s13">多模态 GEO</a></li>
-    <li><a href="#s14">归因与 ROI ·核心</a></li>
-    <li><a href="#s15">可见性怎么量准</a></li>
-    <li><a href="#s16">实测与大会附录（已拆）</a></li>
-    <li><a href="#s17">关联词条</a></li>
-    <li><a href="#s18">来源</a></li>
+    <li><a href="#s3">六要素 + 8 环节 ·核心</a></li>
+    <li><a href="#s4">内容质量四可</a></li>
+    <li><a href="#s5">内容工程 8 模块</a></li>
+    <li><a href="#s6">信源偏好与标题公式</a></li>
+    <li><a href="#s7">查询扩散 Fan-out</a></li>
+    <li><a href="#s8">验收与测量 ·核心</a></li>
+    <li><a href="#s9">官网施工与 ROI</a></li>
+    <li><a href="#s10">多模态 · 外链 · 大会</a></li>
+    <li><a href="#s11">桑老哥适用</a></li>
+    <li><a href="#s12">关联词条</a></li>
+    <li><a href="#s13">来源</a></li>
   </ul>
 </aside>
 </div>

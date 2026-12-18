@@ -12,44 +12,24 @@
 :root {
   --fam:#4d7c0f; --fam-deep:#3f6212; --fam-soft:#f7fee7; --fam-line:#d9f99d;
 }
-/* ---- 页面专属：叙事布局 ---- */
+/* ---- 页面专属：对比布局（坟场vs活图谱 + 多组左右对照） ---- */
 
-/* 时间线 */
-.tl { list-style:none; margin:18px 0; padding:0; border-left:2px solid var(--fam-line); }
-.tl li { position:relative; padding:0 0 20px 26px; }
-.tl li:last-child { padding-bottom:4px; }
-.tl li::before {
-  content:""; position:absolute; left:-8px; top:7px; width:12px; height:12px;
-  border-radius:50%; background:var(--fam); border:2px solid var(--g0);
-}
-.tl .tl-date { font-size:14.5px; font-weight:700; color:var(--fam-deep); font-variant-numeric:tabular-nums; }
-.tl .tl-t { font-weight:700; font-size:16px; color:var(--ink); margin:2px 0; }
-.tl p { font-size:15px; margin-bottom:0; }
+/* SVG 引色：class→var */
+.sv-dead { fill:var(--g2); stroke:var(--g4); stroke-width:1.2; }
+.sv-alive { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.4; }
+.sv-link { stroke:var(--fam-line); stroke-width:1.6; }
+.sv-div { stroke:var(--g3); stroke-width:1; stroke-dasharray:5 5; }
+.sv-t { fill:var(--fam-deep); font-weight:700; }
+.sv-f { fill:var(--ink-faint); }
 
-/* 故事卡 */
-.story { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
-@media (min-width:768px) { .story { grid-template-columns:1fr 1fr; } }
-.story .card { border-top:4px solid var(--fam); }
-.story .card h3 { margin:0 0 4px; font-size:17px; color:var(--fam-deep); }
-.story .card .st-en { font-size:14.5px; color:var(--ink-faint); margin-bottom:10px; }
-.story .card p { font-size:15px; }
-.story .card .st-home {
-  margin-top:10px; font-size:14.5px; color:var(--fam-deep); font-weight:600;
-  background:var(--fam-soft); border:1px solid var(--fam-line);
-  border-radius:var(--r-el); padding:6px 10px; line-height:1.6;
-}
+.contrast-svg { width:100%; height:auto; display:block; margin:14px 0; }
 
-/* 活图谱 vs 孤岛 SVG 配色（fill/stroke 全走 class→var） */
-.graph { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); padding:14px 10px 4px; margin:16px 0; }
-.graph svg { width:100%; height:auto; display:block; }
-.gn-live { fill:var(--fam); }
-.gn-dead { fill:var(--g4); }
-.ge { stroke:var(--fam); stroke-width:1.8; opacity:.5; }
-.giso { stroke:var(--g4); stroke-width:1.4; stroke-dasharray:4 4; fill:none; }
-.gdiv { stroke:var(--line); stroke-width:1.4; }
-.gtxt { fill:var(--ink); font-weight:700; }
-.gsub { fill:var(--g6); }
-.graph-cap { font-size:14.5px; color:var(--ink-faint); margin:8px 4px 6px; }
+/* 左右对照双栏 */
+.duo { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media (min-width:768px) { .duo { grid-template-columns:1fr 1fr; } }
+.duo .card h3 { margin-top:0; color:var(--fam-deep); font-size:16.5px; }
+.duo .card p, .duo .card ul { font-size:15px; color:var(--g8); }
+.duo .card ul { padding-left:1.3em; margin:6px 0 0; }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -74,155 +54,167 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">学习方法 · 知识怎么摆、怎么养</p>
+    <p class="kicker">学习方法 · 图谱互链 + 定期回顾，只囤不迭代就是坟场</p>
     <h1>知识图谱与主动迭代</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-15</span>
       <span>下次复核 2027-02-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象扒墙探头张望，示意顺着词条链接在知识网络里顺藤摸瓜"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探身张望，示意在知识图谱里顺藤摸瓜、定期回看查漏"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <h2>核心洞见</h2>
-    <blockquote>知识库不是收藏夹。笔记之间连成图谱（放），加上定期回顾评测让图谱活起来（迭代）——<strong>只囤不迭代，图谱就是坟场</strong>。</blockquote>
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      知识库不是收藏夹。笔记之间连成图谱（放），加上定期回顾评测让图谱活起来（迭代）——<strong>只囤不迭代，图谱就是坟场。</strong>
+    </blockquote>
+    <p>知识的两条腿：<strong>图谱</strong>=用 <code>wikilink</code> 把笔记互相连接，形成能顺藤摸瓜的网络；<strong>主动迭代</strong>=定期回顾、评测、更新旧知识，让连接保持有效。收藏≠学会，连接+回顾才≈学会。</p>
+    <svg class="contrast-svg" viewBox="0 0 680 240" role="img" aria-label="对比图：左边只囤不迭代是一堆互不相连的孤岛坟场，右边连接加回顾是彼此连通、顺藤摸瓜的活图谱">
+      <line x1="340" y1="18" x2="340" y2="222" class="sv-div"/>
+      <text x="155" y="36" text-anchor="middle" font-size="13.5" class="sv-f">只囤不迭代 → 坟场（孤岛）</text>
+      <g class="sv-dead">
+        <circle cx="100" cy="78" r="14"/>
+        <circle cx="185" cy="112" r="14"/>
+        <circle cx="118" cy="162" r="14"/>
+        <circle cx="222" cy="62" r="14"/>
+        <circle cx="205" cy="172" r="14"/>
+        <circle cx="88" cy="122" r="14"/>
+      </g>
+      <text x="505" y="36" text-anchor="middle" font-size="13.5" class="sv-t">连接 + 回顾 → 活图谱</text>
+      <g class="sv-link">
+        <line x1="480" y1="66" x2="556" y2="94"/>
+        <line x1="556" y1="94" x2="522" y2="140"/>
+        <line x1="522" y1="140" x2="434" y2="112"/>
+        <line x1="434" y1="112" x2="480" y2="66"/>
+        <line x1="470" y1="178" x2="522" y2="140"/>
+        <line x1="470" y1="178" x2="434" y2="112"/>
+        <line x1="586" y1="158" x2="556" y2="94"/>
+        <line x1="586" y1="158" x2="522" y2="140"/>
+        <line x1="424" y1="182" x2="470" y2="178"/>
+      </g>
+      <g class="sv-alive">
+        <circle cx="480" cy="66" r="13"/>
+        <circle cx="556" cy="94" r="13"/>
+        <circle cx="522" cy="140" r="13"/>
+        <circle cx="434" cy="112" r="13"/>
+        <circle cx="470" cy="178" r="13"/>
+        <circle cx="586" cy="158" r="13"/>
+        <circle cx="424" cy="182" r="13"/>
+      </g>
+      <text x="505" y="222" text-anchor="middle" font-size="12.5" class="sv-f">检索时顺藤摸瓜，断了就修</text>
+    </svg>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>一句话说清楚</h2>
-    <p>知识的两条腿：<strong>图谱</strong> = 用 <code>&#91;&#91;wikilink&#93;&#93;</code> 把笔记互相连接，形成能顺藤摸瓜的网络；<strong>主动迭代</strong> = 定期回顾、评测、更新旧知识，让连接保持有效。<strong>收藏不等于学会，连接+回顾才约等于学会。</strong></p>
-  </section>
-
-  <section id="s3" class="reveal">
-    <h2>来历：一条时间线</h2>
-    <ul class="tl" aria-label="词条来历时间线">
-      <li>
-        <div class="tl-date num">2026-04-12</div>
-        <div class="tl-t">三人讨论组里生出来</div>
-        <p>1人2agent讨论组《如何快速内化知识并做输出》（观自方法论），第一次把「图谱」和「迭代」绑成一对说。原始讨论存档在 <span style="color:var(--ink-faint)">AGI共学笔记/讨论组/discussion/</span>。</p>
-      </li>
-      <li>
-        <div class="tl-date num">2026-04 → 08</div>
-        <div class="tl-t">在共学里慢慢长</div>
-        <p>概念库词条养成「关联词条」区+强制挂链的规矩，新知识入库必须挂链接，不造孤岛——图谱这条腿先落地。</p>
-      </li>
-      <li>
-        <div class="tl-date num">2026-09-15</div>
-        <div class="tl-t">断链扫描逼出来的补建</div>
-        <p>铁柱跑全库体检，发现 4 处引用欠账——大家都在 <code>&#91;&#91;</code>链接<code>&#93;&#93;</code> 到这个概念，词条本身却不存在。本条由铁柱综合补建还账，<span class="num">4</span> 处欠账一次结清。</p>
-      </li>
-    </ul>
-  </section>
-
-  <section id="s4" class="reveal">
-    <h2>两个部件 ·核心</h2>
-    <div class="story" aria-label="两个部件故事卡">
+    <h2>两个部件</h2>
+    <div class="duo">
       <div class="card">
         <h3>部件一：知识图谱（放）</h3>
-        <p class="st-en">把笔记互链，检索时顺藤摸瓜</p>
-        <p>单条笔记是孤零零的点，<code>&#91;&#91;wikilink&#93;&#93;</code> 把点连成网。查一个概念，顺着链接能带出一串相关概念——检索不是靠搜索框碰运气，是靠网络顺藤摸瓜。</p>
-        <p class="st-home">在咱家对应：概念库词条的「关联词条」区 + Obsidian 双链</p>
+        <p>笔记互链，检索时顺藤摸瓜。</p>
+        <ul>
+          <li>咱家对应：概念库词条的「关联词条」区 + Obsidian 双链</li>
+        </ul>
       </div>
       <div class="card">
         <h3>部件二：主动迭代（养）</h3>
-        <p class="st-en">定期回顾/评测/更新，删过时的、并重复的</p>
-        <p>连接会过期：旧知识被推翻、链接失效、重复词条冒出来。定期回顾评测，把假话改掉、把重复并掉，图谱才一直可信。</p>
-        <p class="st-home">在咱家对应：<span style="color:var(--ink-faint)">学习账本</span>的对账日 + 全库体检（断链/孤岛/重复词条扫描）</p>
+        <p>定期回顾/评测/更新，删过时的、并重复的。</p>
+        <ul>
+          <li>咱家对应：学习账本的对账日 + 全库体检（断链/孤岛/重复词条扫描）</li>
+        </ul>
       </div>
     </div>
-  </section>
-
-  <section id="s5" class="reveal">
-    <h2>活图谱 vs 孤岛坟场</h2>
-    <div class="graph">
-      <svg viewBox="0 0 680 270" role="img" aria-label="对比图：左边活图谱，节点互相连接成网可顺藤摸瓜；右边孤岛坟场，节点互不相连，检索只能靠运气">
-        <line x1="340" y1="20" x2="340" y2="250" class="gdiv"/>
-        <text x="170" y="34" text-anchor="middle" font-size="15" class="gtxt">活图谱：连成网</text>
-        <text x="510" y="34" text-anchor="middle" font-size="15" class="gtxt">孤岛坟场：只囤不迭代</text>
-        <g>
-          <line x1="70" y1="90" x2="160" y2="66" class="ge"/>
-          <line x1="160" y1="66" x2="252" y2="98" class="ge"/>
-          <line x1="70" y1="90" x2="112" y2="160" class="ge"/>
-          <line x1="112" y1="160" x2="206" y2="172" class="ge"/>
-          <line x1="206" y1="172" x2="252" y2="98" class="ge"/>
-          <line x1="160" y1="66" x2="206" y2="172" class="ge"/>
-          <line x1="206" y1="172" x2="292" y2="140" class="ge"/>
-          <line x1="112" y1="160" x2="70" y2="90" class="ge"/>
-          <circle cx="70" cy="90" r="10" class="gn-live"/>
-          <circle cx="160" cy="66" r="10" class="gn-live"/>
-          <circle cx="252" cy="98" r="10" class="gn-live"/>
-          <circle cx="112" cy="160" r="10" class="gn-live"/>
-          <circle cx="206" cy="172" r="10" class="gn-live"/>
-          <circle cx="292" cy="140" r="10" class="gn-live"/>
-        </g>
-        <text x="170" y="225" text-anchor="middle" font-size="12.5" class="gsub">查一个带一串，顺藤摸瓜</text>
-        <text x="170" y="246" text-anchor="middle" font-size="12.5" class="gsub">定期回顾让连接保持有效</text>
-        <g>
-          <circle cx="392" cy="80" r="10" class="gn-dead"/>
-          <circle cx="392" cy="80" r="20" class="giso"/>
-          <circle cx="486" cy="64" r="10" class="gn-dead"/>
-          <circle cx="486" cy="64" r="20" class="giso"/>
-          <circle cx="588" cy="96" r="10" class="gn-dead"/>
-          <circle cx="588" cy="96" r="20" class="giso"/>
-          <circle cx="436" cy="150" r="10" class="gn-dead"/>
-          <circle cx="436" cy="150" r="20" class="giso"/>
-          <circle cx="546" cy="164" r="10" class="gn-dead"/>
-          <circle cx="546" cy="164" r="20" class="giso"/>
-          <circle cx="624" cy="186" r="10" class="gn-dead"/>
-          <circle cx="624" cy="186" r="20" class="giso"/>
-        </g>
-        <text x="510" y="225" text-anchor="middle" font-size="12.5" class="gsub">互不相连，检索靠运气</text>
-        <text x="510" y="246" text-anchor="middle" font-size="12.5" class="gsub">收藏了安心，用时找不着</text>
-      </svg>
-    </div>
-    <p class="graph-cap">图谱的「健康检查」可以借用评测体系的思路：断链 = 血管堵塞，孤岛 = 死组织。</p>
-  </section>
-
-  <section id="s6" class="reveal">
-    <h2>和其他词条的咬合</h2>
+    <h3>和其他词条的咬合</h3>
     <ul>
-      <li><a href="AI学习七步回路.html">飞轮学习法</a> — 主动迭代是飞轮的动力源：每转一圈（回顾一次）图谱更准</li>
-      <li><a href="../06-learn/IPO知识内化方法论.html">IPO知识内化方法论</a> — 本词条管 O 阶段（Output 后的知识怎么摆）：图谱是组织形态，迭代是维护动作</li>
+      <li><a href="AI学习七步回路.html">AI学习七步回路</a> — 主动迭代是飞轮的动力源：每转一圈（回顾一次）图谱更准</li>
+      <li><a href="IPO知识内化方法论.html">IPO知识内化方法论</a> — 本词条管 O 阶段（Output 后的知识怎么摆）：图谱是组织形态，迭代是维护动作</li>
       <li>评测体系 — 知识图谱的「健康检查」：断链=血管堵塞，孤岛=死组织</li>
     </ul>
   </section>
 
-  <section id="s7" class="reveal">
+  <section id="s3" class="reveal">
+    <h2>主动迭代的工程版：知识工厂（Harrison Chase / LangChain，2026-11-23 并入）</h2>
+    <p>前面讲"要主动迭代"，这一节讲<strong>迭代的活派给谁、怎么跑成系统</strong>（LangChain 自家市场拓展/内容制作/LangSmith 三个 agent 都在跑）。</p>
+
+    <h3>先分清上下文与知识</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th></th><th>定义</th></tr></thead>
+      <tbody>
+        <tr><td><strong>上下文</strong></td><td>执行一项任务时手头能用的信息</td></tr>
+        <tr><td><strong>知识</strong></td><td><strong>持续维护、可反复使用</strong>的理解——某指标什么意思、哪个来源可信、某种情况通常怎么处理</td></tr>
+      </tbody>
+    </table></div>
+    <p>知识工厂 = 把散落各处、没写下来的经验，整理成智能体能用的知识，以后当上下文喂进去。</p>
+
+    <h3>三类知识</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>类别</th><th>装什么</th><th>咱家对应</th></tr></thead>
+      <tbody>
+        <tr><td><strong>技能</strong></td><td>工作怎么做的流程、指令、脚本</td><td><code>.agents/skills/</code>、<code>制作SOP.md</code></td></tr>
+        <tr><td><strong>领域知识</strong></td><td>产品/客户/竞争对手的定义、政策、事实（不易过时）</td><td><code>concepts(概念库)</code>、各项目 AGENTS.md</td></tr>
+        <tr><td><strong>数据访问指南</strong></td><td>数据在哪、怎么查</td><td><code>index.md</code>、lark-cli 规矩、各库路径表</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>最值钱的分工：执行者只报缺口，不许顺手改知识</h3>
+    <blockquote>
+      让各自忙于完成任务的智能体同时维护知识，内容很容易失去条理、彼此矛盾。
+      <span class="q-src">—— Harrison Chase《如何搭建知识工厂》</span>
+    </blockquote>
+    <div class="duo">
+      <div class="card">
+        <h3>执行 agent</h3>
+        <p>干活时发现"查不到/查到的是错的" → 用工具<strong>上报</strong>（说清在哪，可附建议改法）。</p>
+      </div>
+      <div class="card">
+        <h3>知识维护 agent</h3>
+        <p>后台定时跑，能读原始资料（Notion/Slack 等）、能看执行轨迹、能读上报 → <strong>统一改</strong>。</p>
+      </div>
+    </div>
+
+    <h3>四组件</h3>
+    <ol>
+      <li>缺口上报工具（给执行 agent）</li>
+      <li>知识维护 agent（定时 + 能访问原始资料 + 能看轨迹）</li>
+      <li>存放地（GitHub / Notion / OKF / 图数据库都行；<strong>格式简单、留余地</strong>，标准还没形成）</li>
+      <li>学习循环：执行 → 暴露缺口 → 补知识 → 下次更好</li>
+    </ol>
+
+    <h3>从一项反复发生的工作流开始</h3>
+    <p>别一上来搭全套。先让它做起来，<strong>看它在哪卡住</strong>，再把卡点纳入维护。</p>
+    <p>实例：做营收报告 = 技能（怎么写）+ 长期知识（ARR 怎么算）+ 取数指南（BigQuery 怎么读）；某天发现列改名 → 上报 → 当晚维护 agent 更新技能 → 下次自动用新列名。</p>
+  </section>
+
+  <section id="s4" class="reveal">
     <h2>桑老哥适用场景</h2>
     <ul>
-      <li>每月让铁柱跑一次「全库体检」（AGENTS.md 规则 8）：断链、孤岛、导航过时三查——这就是<strong>主动迭代的制度化</strong></li>
-      <li>新知识入库<strong>必须挂链接</strong>（不造孤岛），旧知识被推翻<strong>必须改词条</strong>（不留假话）</li>
+      <li>每月让铁柱跑一次「全库体检」（AGENTS.md 规则 8）：断链、孤岛、导航过时三查——这就是主动迭代的制度化</li>
+      <li>新知识入库必须挂链接（不造孤岛），旧知识被推翻必须改词条（不留假话）</li>
     </ul>
   </section>
 
-  <section id="n1" class="reveal">
-    <h2>主动迭代的工程版：知识工厂（Harrison Chase / LangChain，2026-11-23 并入）</h2>
-<blockquote>来源：Harrison Chase《如何搭建知识工厂》（X @hwchase17 2026-11-20，WaytoAGI 飞书 A9mQwXBR3i9MsTkDJTDc1faPnUb → obj_token Y22RdDATUoKZeXxNFKhcgSBKnmg，lark-cli 抓取；LangChain 自家市场拓展/内容制作/LangSmith 三个 agent 都在跑）。</blockquote>
-<p>前面讲"要主动迭代"，这一节讲<strong>迭代的活派给谁、怎么跑成系统</strong>。</p>
-  </section>
-
-  <section id="s8" class="reveal">
+  <section id="s5" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="AI学习七步回路.html"><span class="rel-t">飞轮学习法</span><span class="rel-d">主动迭代的动力源，每转一圈图谱更准</span></a>
-      <a href="../06-learn/IPO知识内化方法论.html"><span class="rel-t">IPO知识内化方法论</span><span class="rel-d">本词条管 O 阶段：输出后的知识怎么摆</span></a>
-      <a href="../02-think/信号与噪音过滤器.html"><span class="rel-t">信号与噪音过滤器</span><span class="rel-d">决定什么值得进图谱，先过滤再连接</span></a>
+      <a href="AI学习七步回路.html"><span class="rel-t">AI学习七步回路</span><span class="rel-d">主动迭代是飞轮的动力源：每转一圈图谱更准</span></a>
+      <a href="IPO知识内化方法论.html"><span class="rel-t">IPO知识内化方法论</span><span class="rel-d">本词条管 O 阶段：图谱是组织形态，迭代是维护动作</span></a>
+      <a href="../02-think/信号与噪音过滤器.html"><span class="rel-t">信号与噪音过滤器</span><span class="rel-d">进图谱前先过筛，不收噪音</span></a>
+      <div class="card" style="padding:10px 14px;font-size:15px;"><span class="rel-t" style="color:var(--ink-faint);">学习账本</span><span class="rel-d">对账日=主动迭代的节奏（不建页，见学习账本文档）</span></div>
     </div>
-    <p style="font-size:14.5px;color:var(--ink-faint)">另有 <span style="color:var(--ink-faint)">学习账本</span>（无独立页面）——迭代对账日的落地工具。</p>
   </section>
 
-  <section id="s9" class="reveal">
+  <section id="s6" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>观自知识内化工作流（2026-04-12 三人讨论，原始讨论存档在 AGI共学笔记/讨论组/discussion/）</li>
-      <li>桑老哥共学实践综合（2026-09-15 铁柱补建，还 4 处引用欠账）</li>
+      <li>1人2agent讨论组《如何快速内化知识并做输出》（2026-04-12，观自方法论；原始讨论存档在 <code>AGI共学笔记/讨论组/discussion/</code>）</li>
+      <li>2026-09-15 铁柱综合补建（断链扫描发现的 4 处引用欠账）</li>
+      <li>Harrison Chase《如何搭建知识工厂》（X @hwchase17 2026-11-20，WaytoAGI 飞书转载，lark-cli 抓取；上下文vs知识/三类知识/上报与维护分工/四组件，2026-11-23 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 学习方法家族 · 知识图谱与主动迭代</p>
-    <p>词条源：concepts(概念库)/学习方法/知识图谱与主动迭代.md（2026-09-15 建条）· 本页生成 2026-11-23</p>
+    <p>词条源：concepts(概念库)/学习方法/知识图谱与主动迭代.md（2026-09-15 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -230,16 +222,12 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">一句话说清楚</a></li>
-    <li><a href="#s3">来历时间线</a></li>
-    <li><a href="#s4">两个部件 ·核心</a></li>
-    <li><a href="#s5">活图谱vs孤岛</a></li>
-    <li><a href="#s6">词条咬合</a></li>
-    <li><a href="#s7">桑老哥适用</a></li>
-    <li><a href="#n1">主动迭代的工程版：知识工厂（Harrison Chase / LangChain，2026-11-23 并入）</a></li>
-    <li><a href="#s8">关联词条</a></li>
-    <li><a href="#s9">来源</a></li>
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">两个部件</a></li>
+    <li><a href="#s3">知识工厂 ·核心</a></li>
+    <li><a href="#s4">桑老哥适用</a></li>
+    <li><a href="#s5">关联词条</a></li>
+    <li><a href="#s6">来源</a></li>
   </ul>
 </aside>
 </div>

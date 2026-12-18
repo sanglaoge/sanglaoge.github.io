@@ -8,57 +8,55 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（系统·克制·可信） ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-/* ---- 页面专属：叙事布局（故事卡 + 竖时间线 + 世代演进条） ---- */
-
-/* 故事双卡 */
-.story2 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:760px) { .story2 { grid-template-columns:1fr 1fr; } }
-.story2 .scard { border-radius:var(--r-box); padding:16px 18px; border:1px solid var(--line); background:var(--g0); box-shadow:var(--sh-1); }
-.story2 .scard.closed { background:var(--g2); }
-.story2 .scard.open { background:var(--fam-soft); border-color:var(--fam-line); }
-.story2 .scard .st-k { font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--ink-faint); }
-.story2 .scard.open .st-k { color:var(--fam-deep); }
-.story2 .scard h3 { margin:4px 0 8px; font-size:18px; font-family:var(--font-head); }
-.story2 .scard p { font-size:15px; color:var(--g8); margin:0; }
-.story2 .scard .end { margin-top:10px; font-weight:700; color:var(--ink); font-size:15px; }
-.story2 .scard.open .end { color:var(--fam-deep); }
-
-/* 四步竖时间线 */
-.tl { position:relative; margin:18px 0; padding-left:24px; border-left:2px solid var(--fam-line); }
-.tl-item { position:relative; padding:0 0 18px; }
-.tl-item:last-child { padding-bottom:0; }
-.tl-item::before {
-  content:""; position:absolute; left:-30px; top:7px; width:12px; height:12px;
-  border-radius:50%; background:var(--fam); border:2px solid var(--g0);
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-.tl-item .tl-tag {
-  display:inline-block; font-size:13px; font-weight:700; padding:0 10px;
-  border-radius:999px; background:var(--fam-soft); color:var(--fam-deep);
-  border:1px solid var(--fam-line); margin-right:8px; vertical-align:2px;
-}
-.tl-item h3 { display:inline; font-size:16.5px; margin:0; }
-.tl-item p { margin:6px 0 0; font-size:15px; color:var(--g8); }
+/* ---- 页面专属：叙事布局（时间线+故事卡） ---- */
 
-/* 五世代演进条 */
-.eras { display:flex; overflow-x:auto; margin:14px 0 4px; }
-.era { flex:1 1 0; min-width:150px; border-left:1px solid var(--line); padding:11px 13px 10px; background:var(--g0); }
-.era:first-child { border-left:none; }
-.era .yr { font-size:13px; color:var(--ink-faint); font-variant-numeric:tabular-nums; }
-.era .nm { font-weight:700; font-size:15px; color:var(--ink); margin:2px 0; }
-.era .ds { font-size:13.5px; color:var(--ink-soft); line-height:1.55; }
-.era.now { background:var(--fam-soft); }
-.era.now .nm { color:var(--fam-deep); }
-.eras-cap { font-size:14px; color:var(--ink-faint); }
-
-/* 妙招卡 */
-.trick {
-  background:var(--fam-soft); border:1.5px dashed var(--fam-line); border-radius:var(--r-box);
-  padding:15px 18px; margin:16px 0;
+/* 故事卡 */
+.story {
+  background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-box);
+  padding:18px 20px; margin:16px 0;
 }
-.trick .tk-t { font-weight:700; color:var(--fam-deep); margin-bottom:6px; font-size:16px; }
-.trick p { font-size:15px; color:var(--g8); margin:0; }
+.story .st-t {
+  font-family:var(--font-head); font-size:17.5px; font-weight:700;
+  color:var(--fam-deep); line-height:1.6; margin-bottom:8px;
+}
+.story p { font-size:15.5px; margin-bottom:0; }
+
+/* 竖向时间线 */
+.timeline { position:relative; margin:18px 0 6px; padding-left:6px; }
+.timeline .tl-item { position:relative; padding:0 0 20px 26px; border-left:2px solid var(--fam-line); }
+.timeline .tl-item:last-child { padding-bottom:4px; }
+.timeline .tl-item::before {
+  content:""; position:absolute; left:-7px; top:4px;
+  width:12px; height:12px; border-radius:50%;
+  background:var(--fam); border:2px solid var(--fam-soft);
+}
+.timeline .tl-item.offline::before { background:var(--g5); }
+.timeline .tl-tag { font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--ink-faint); }
+.timeline .tl-t { font-weight:700; font-size:16.5px; color:var(--fam-deep); margin:2px 0; }
+.timeline .tl-d { font-size:15px; color:var(--g8); }
+
+/* 进化线世代（横向时间条） */
+.gens { display:flex; gap:0; margin:18px 0 6px; overflow-x:auto; }
+.gens .gen {
+  flex:1 1 0; min-width:118px; padding:12px 14px 10px;
+  border-left:1px solid var(--line); position:relative; background:var(--g0);
+}
+.gens .gen:first-child { border-left:none; }
+.gens .gen .g-year { font-size:13px; font-weight:700; color:var(--ink-faint); letter-spacing:.1em; }
+.gens .gen .g-name { font-weight:700; font-size:15.5px; color:var(--ink); margin:2px 0; }
+.gens .gen .g-d { font-size:14px; color:var(--ink-soft); margin-top:6px; line-height:1.55; }
+.gens .gen.now { background:var(--fam-soft); }
+.gens .gen.now .g-name { color:var(--fam-deep); }
+.gens .gen.now::after {
+  content:"现在"; position:absolute; top:-11px; right:8px;
+  background:var(--fam); color:#fff; font-size:12px; font-weight:700;
+  padding:1px 9px; border-radius:999px;
+}
+.gcap { font-size:14.5px; color:var(--ink-faint); margin-bottom:10px; }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -72,7 +70,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">RAG检索增强生成</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -83,88 +81,81 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 地基概念 · 开卷考试</p>
-    <h1>RAG 检索增强生成</h1>
+    <p class="kicker">AI底层逻辑 · L6 知识记忆层（地基四件套）</p>
+    <h1>RAG检索增强生成</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2027-06-12</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微笑递上小抄，示意RAG就是开卷考前递参考资料"></div>
+    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象轻松微笑，示意开卷考试的从容：不用死记，翻资料照着答"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>回答前先翻你的资料，再照着答，还能给出处。不训练模型，只递小抄。</blockquote>
-    <p>RAG = Retrieval-Augmented Generation（检索增强生成）。它的故事从一个学生讲起：</p>
-    <div class="story2">
-      <div class="scard closed">
-        <span class="st-k">改造前</span>
-        <h3>闭卷考试的学生</h3>
-        <p>AI 书读得多，但知识停在训练那天、不懂你的私有资料、答不上来还硬编——这就是幻觉。</p>
-        <p class="end">硬编 = 幻觉</p>
-      </div>
-      <div class="scard open">
-        <span class="st-k">改造后</span>
-        <h3>开卷考试的学生</h3>
-        <p>RAG 干的事，就是把它变成开卷——回答前去资料库翻出相关那几页，摊桌上照着答。</p>
-        <p class="end">翻资料 = 有出处</p>
-      </div>
+    <blockquote>
+      回答前先翻你的资料，再照着答，还能给出处。<strong>不训练模型，只递小抄。</strong>
+    </blockquote>
+    <div class="story">
+      <p class="st-t">闭卷学生 → 开卷考生</p>
+      <p>AI 像一个只会闭卷考试的学生：书读得多，但知识停在训练那天、不懂你的私有资料、答不上来还硬编（幻觉）。RAG（Retrieval-Augmented Generation）干的事，就是把它变成开卷——回答前去资料库翻出相关那几页，摊桌上照着答。</p>
     </div>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>核心流程：四步 ·核心</h2>
-    <div class="tl" aria-label="RAG四步流程时间线">
-      <div class="tl-item">
-        <span class="tl-tag">离线 · 平时做</span><h3>① 建库</h3>
-        <p>资料切块 → 转坐标存好。</p>
+    <h2>核心流程（四步时间线）</h2>
+    <div class="timeline">
+      <div class="tl-item offline">
+        <span class="tl-tag">离线 · 平时做</span>
+        <p class="tl-t">① 建库</p>
+        <p class="tl-d">资料切块 → 转坐标存好。</p>
       </div>
       <div class="tl-item">
-        <span class="tl-tag">在线 · 提问时</span><h3>② 检索 Retrieve</h3>
-        <p>问题转坐标，捞最近几段。</p>
+        <span class="tl-tag">在线 · 提问时</span>
+        <p class="tl-t">② 检索 Retrieve</p>
+        <p class="tl-d">问题转坐标，捞最近几段。</p>
       </div>
       <div class="tl-item">
-        <span class="tl-tag">在线</span><h3>③ 增强 Augment</h3>
-        <p>资料拼进提示词。</p>
+        <span class="tl-tag">在线</span>
+        <p class="tl-t">③ 增强 Augment</p>
+        <p class="tl-d">资料拼进提示词。</p>
       </div>
       <div class="tl-item">
-        <span class="tl-tag">在线</span><h3>④ 生成 Generate</h3>
-        <p>照资料答，标出处。</p>
+        <span class="tl-tag">在线</span>
+        <p class="tl-t">④ 生成 Generate</p>
+        <p class="tl-d">照资料答，标出处。</p>
       </div>
     </div>
-    <p>第一步在平时做完，后三步都发生在你提问的那一刻——这就是「先翻资料再回答」的机器版。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>最被误解：RAG 不训练模型</h2>
+    <h2>最被误解的：RAG 不训练模型</h2>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th></th><th>微调 Fine-tuning</th><th>RAG</th></tr></thead>
       <tbody>
-        <tr><td>本质</td><td>真训练 · 改造大脑</td><td><strong>不碰参数 · 只递小抄</strong></td></tr>
-        <tr><td>比喻</td><td>送学生回学校重读三年</td><td>考试前塞几页参考资料</td></tr>
-        <tr><td>更新</td><td>知识一变就得重训</td><td>资料变了加进库即可</td></tr>
+        <tr><td><strong>本质</strong></td><td>真训练 · 改造大脑</td><td>不碰参数 · 只递小抄</td></tr>
+        <tr><td><strong>比喻</strong></td><td>送学生回学校重读三年</td><td>考试前塞几页参考资料</td></tr>
+        <tr><td><strong>更新</strong></td><td>知识一变就得重训</td><td>资料变了加进库即可</td></tr>
       </tbody>
     </table></div>
+    <h3>向量化：按"意思"找（最妙一招）</h3>
+    <p>传统搜索只认字面（搜"请假"会漏掉"休假"）。向量化把每段文字变成坐标——<strong>意思相近的坐标挨得近</strong>，按距离找 = 按意思找。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>向量化：按「意思」找（最妙一招）</h2>
-    <div class="trick">
-      <p class="tk-t">坐标挨得近 = 意思挨得近</p>
-      <p>传统搜索只认字面——搜「请假」会漏掉「休假」。向量化把每段文字变成坐标，<strong>意思相近的坐标挨得近</strong>，按距离找 = 按意思找。</p>
+    <h2>进化线（五个世代）</h2>
+    <div class="gens" aria-label="RAG 进化线：从朴素 RAG 到智能体 RAG">
+      <div class="gen"><span class="g-year">2023</span><div class="g-name">朴素 RAG</div><p class="g-d">建库→检索→拼进去→答，四步直给</p></div>
+      <div class="gen"><span class="g-year">—</span><div class="g-name">进阶 RAG</div><p class="g-d">检索前后加优化工序</p></div>
+      <div class="gen"><span class="g-year">2024</span><div class="g-name">模块化 / 图 RAG</div><p class="g-d">拆模块、上图谱</p></div>
+      <div class="gen now"><span class="g-year">2025</span><div class="g-name">智能体 RAG</div><p class="g-d">会自我纠错，跟 Agent 合流，变成"该用才用"的工具</p></div>
     </div>
+    <p class="gcap">终点不是更强的检索，是 RAG 变成 Agent 手里"该用才用"的工具之一。</p>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>进化线：五个世代</h2>
-    <div class="eras" aria-label="RAG五世代演进条">
-      <div class="era"><span class="yr">2023</span><div class="nm">朴素 RAG</div><p class="ds">切块-检索-拼接，直来直去</p></div>
-      <div class="era"><span class="yr">进化</span><div class="nm">进阶 RAG</div><p class="ds">检索前后加优化</p></div>
-      <div class="era"><span class="yr">2024</span><div class="nm">模块化 / 图 RAG</div><p class="ds">组件可插拔，关系成图</p></div>
-      <div class="era now"><span class="yr">2025 · 现在</span><div class="nm">智能体 RAG</div><p class="ds">会自我纠错，跟 Agent 合流</p></div>
-    </div>
-    <p class="eras-cap">趋势一句话：从「给啥用啥」变成「该用才用」的工具——检索本身成了 <a href="../01-ai/Agent（智能体）.html">Agent（智能体）</a> 手里的一件兵器。</p>
+    <h2>桑老哥适用</h2>
+    <p>你天天在用 RAG——铁柱读你的笔记（概念库、AGENTS.md、MEMORY.md）然后回答你。资料库有的答得准，没有的就可能瞎编。懂了这条你就懂：<strong>为什么让铁柱读链接再回答比让它凭记忆答靠谱。</strong></p>
   </section>
 
   <section id="s6" class="reveal">
@@ -176,36 +167,26 @@
   </section>
 
   <section id="s7" class="reveal">
-    <h2>桑老哥适用</h2>
-    <ul>
-      <li>你天天在用 RAG——铁柱读你的笔记（概念库、AGENTS.md、MEMORY.md）然后回答你</li>
-      <li>资料库有的答得准，没有的就可能瞎编。懂了这条你就懂：<strong>为什么让铁柱读链接再回答，比让它凭记忆答靠谱</strong></li>
-      <li>跟 <a href="../01-ai/AI记忆系统三层架构.html">AI记忆系统三层架构</a> 接得上：第二层外部向量库（MemOS）干的就是 RAG 检索这活</li>
-    </ul>
-  </section>
-
-  <section id="s8" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">翻出来的资料怎么拼进提示词</span></a>
-      <a href="../01-ai/提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">增强步的本质：资料拼进 prompt</span></a>
-      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">智能体 RAG 世代：该用才用的工具</span></a>
-      <a href="../01-ai/AI记忆系统三层架构.html"><span class="rel-t">AI记忆系统三层架构</span><span class="rel-d">第二层向量库 = RAG 的库</span></a>
-      <a href="../01-ai/AI幻觉（Hallucination）.html"><span class="rel-t">AI幻觉（Hallucination）</span><span class="rel-d">RAG 是最直接的修法：把事实放进上下文，让平坦猜测变尖锐猜测</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">检索结果拼进窗口，就是一次上下文工程</span></a>
+      <a href="../01-ai/提示词工程.html"><span class="rel-t">提示词工程</span><span class="rel-d">第③步"增强"落在提示词上</span></a>
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">进化终点：跟 Agent 合流</span></a>
+      <a href="../01-ai/AI记忆系统三层架构.html"><span class="rel-t">AI记忆系统三层架构</span><span class="rel-d">L6 邻居：向量库就是第二层</span></a>
+      <a href="../01-ai/AI幻觉（Hallucination）.html"><span class="rel-t">AI幻觉（Hallucination）</span><span class="rel-d">RAG 是最直接的修法：把事实放进上下文，让平坦猜测变尖锐猜测（2026-11-16 新增）</span></a>
     </div>
   </section>
 
-  <section id="s9" class="reveal">
+  <section id="s8" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>桑老哥 AGI 共学笔记 · HTML 可视化笔记 · 2026-07</li>
-      <li>概念库重建（从 HTML 可视化笔记恢复 2026-08-03）</li>
+      <li>概念库重建（从 HTML 可视化笔记恢复 2026-08-03）；桑老哥 AGI 共学笔记 · HTML 可视化笔记 · 2026-07</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · RAG检索增强生成</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/RAG检索增强生成.md（2026-08-03 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/RAG检索增强生成.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -213,15 +194,14 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">核心流程四步 ·核心</a></li>
+    <li><a href="#s1">一句话 + 故事卡</a></li>
+    <li><a href="#s2">核心流程四步</a></li>
     <li><a href="#s3">RAG 不训练模型</a></li>
-    <li><a href="#s4">向量化妙招</a></li>
-    <li><a href="#s5">五个世代</a></li>
+    <li><a href="#s4">进化线五世代</a></li>
+    <li><a href="#s5">桑老哥适用</a></li>
     <li><a href="#s6">前提与局限</a></li>
-    <li><a href="#s7">桑老哥适用</a></li>
-    <li><a href="#s8">关联词条</a></li>
-    <li><a href="#s9">来源</a></li>
+    <li><a href="#s7">关联词条</a></li>
+    <li><a href="#s8">来源</a></li>
   </ul>
 </aside>
 </div>

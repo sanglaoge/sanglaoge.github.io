@@ -12,9 +12,9 @@
 :root {
   --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0;
 }
-/* ---- 页面专属：判断路线布局（金句 + 穿透路线图 + 四件套） ---- */
-
-.main-col > section { margin-bottom:56px; }
+/* ---- 页面专属：流程布局（四层穿透图 + 四件套卡 + 案例账目表） ---- */
+.main-col { font-variant-numeric:tabular-nums; }
+.main-col > section { margin-bottom:52px; }
 .entry-head blockquote, .creed { font-family:var(--font-head); }
 .creed {
   font-size:clamp(19px,3vw,24px); line-height:1.8; color:var(--g9);
@@ -22,59 +22,49 @@
 }
 .creed .mark { color:var(--fam); font-weight:700; }
 
-/* 穿透路线图 */
-.route { margin:26px 0 10px; }
-.route svg { width:100%; height:auto; display:block; }
-.route .mk { fill:var(--fam); }
-.route .ln { stroke:var(--fam); stroke-width:2; }
-.route .lyr { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.8; }
-.route .ed { stroke:var(--fam-line); stroke-width:1.6; fill:none; }
-.route .tx { fill:var(--fam-deep); }
-.route .tx-s { fill:var(--ink-faint); }
-.route-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
+/* 四层穿透图 */
+.pipe { margin:22px 0 10px; }
+.pipe svg { width:100%; height:auto; display:block; }
+.pipe .lv { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.6; }
+.pipe .lv-top { fill:#ffffff; stroke:var(--fam); stroke-width:1.8; }
+.pipe .ln { stroke:var(--fam); stroke-width:2; fill:none; }
+.pipe .mk { fill:var(--fam); }
+.pipe .tx { fill:var(--fam-deep); font-weight:700; }
+.pipe .tx-s { fill:var(--ink-faint); }
+.pipe .sc { fill:var(--fam-deep); }
+.pipe-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
 
-/* 关键数字 */
-.stat-row { display:flex; flex-wrap:wrap; gap:12px; margin:18px 0 6px; }
-.stat-chip {
-  background:var(--fam-soft); border:1px solid var(--fam-line);
-  border-radius:var(--r-el); padding:10px 18px; text-align:center; min-width:104px;
+/* 关键数字条 */
+.knum {
+  display:flex; align-items:baseline; gap:14px; margin:16px 0;
+  background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-box);
+  padding:12px 18px;
 }
-.stat-chip .n { display:block; font-family:var(--font-head); font-size:24px; font-weight:700; color:var(--fam-deep); line-height:1.3; }
-.stat-chip .l { display:block; font-size:14.5px; color:var(--ink-soft); }
-.stat-chip.wide { min-width:0; text-align:left; }
-.stat-chip.wide .l { line-height:1.6; }
+.knum .n { font-family:var(--font-head); font-weight:700; color:var(--fam); font-size:clamp(30px,5vw,42px); line-height:1.1; }
+.knum .cap { font-size:15px; color:var(--g8); }
 
-/* 两个核心原则 */
-.duo2 { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
-@media (min-width:768px) { .duo2 { grid-template-columns:1fr 1fr; } }
-.duo { background:var(--g0); border:1px solid var(--line); border-left:4px solid var(--fam); border-radius:var(--r-el); padding:14px 18px; }
-.duo .du-t { font-weight:700; color:var(--fam-deep); margin-bottom:4px; }
-.duo .du-d { font-size:15px; color:var(--g8); }
-
-/* 长任务四件套 */
-.kit4 { counter-reset:kt; display:grid; grid-template-columns:1fr; gap:16px; margin:22px 0; }
-@media (min-width:768px) { .kit4 { grid-template-columns:1fr 1fr; } }
-.kit {
+/* 四件套卡 */
+.kit { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; counter-reset:kit; }
+@media (min-width:820px) { .kit { grid-template-columns:1fr 1fr; } }
+.kc {
   background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
-  padding:18px 18px 14px; counter-increment:kt; position:relative; box-shadow:var(--sh-1);
+  padding:16px 18px 12px; position:relative; counter-increment:kit; font-size:15.5px;
 }
-.kit::before {
-  content:counter(kt); position:absolute; top:-12px; left:16px; width:26px; height:26px;
-  line-height:26px; text-align:center; background:var(--fam); color:#fff;
-  border-radius:50%; font-weight:700; font-size:14.5px;
+.kc::before {
+  content:counter(kit); position:absolute; top:-12px; left:16px;
+  width:26px; height:26px; line-height:26px; text-align:center;
+  background:var(--fam); color:#fff; border-radius:50%; font-weight:700; font-size:14.5px;
 }
-.kit .kt-t { font-weight:700; color:var(--ink); margin:4px 0 6px; }
-.kit p { font-size:15px; margin-bottom:0; }
+.kc h3 { margin:4px 0 6px; font-size:16.5px; color:var(--fam-deep); }
 
-/* 底线提示 */
-.drift {
+/* 提示块 */
+.warn-box {
   border:1.5px dashed var(--fam-line); background:var(--fam-soft);
   border-radius:var(--r-box); padding:14px 18px; margin:18px 0;
   color:var(--g8); font-size:15.5px;
 }
-.drift b { color:var(--fam-deep); }
+.warn-box b { color:var(--fam-deep); }
 
-/* 动效兜底 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -86,7 +76,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">思维模型</span><span class="sep">›</span>
     <span class="here">约束先行</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -97,114 +87,124 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">思维模型 · Agent 协作的规矩层</p>
+    <p class="kicker">思维模型 · 没有规矩不动手</p>
     <h1>约束先行</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
-      <span>更新 2026-12-12</span>
-      <span>下次复核 2027-06-12</span>
+      <span>下次复核 2027-06-18</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象扶墙张望，示意动手前先看清规矩再进场"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头看路，示意像规划路网一样先探清规矩再动手干活"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <p class="creed">用好 Agent，最重要的不是 Skills 和 Prompt 技巧，是在让 Agent 干任何事之前，先把规范从上往下定好——<span class="mark">没有规矩的地方，不动手</span>。</p>
+    <p class="creed">用好 Agent 最重要的不是 Skills 和 Prompt 技巧，是在让 Agent 干任何事之前，先把规范从上往下定好——<span class="mark">没有规矩的地方，不动手</span>。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>四层穿透体系</h2>
-    <p>一句话解释：<strong>全局规矩 → 项目规矩 → 文件夹规矩</strong>，约束从上往下穿透，一层管一层。</p>
-    <div class="route">
-      <svg viewBox="0 0 680 340" role="img" aria-label="四层穿透体系图：全局AGENTS.md 向下穿透到项目AGENTS.md、规范文档、记忆文件，右侧标注每层的作用范围">
+    <h2>四层穿透体系 ·核心</h2>
+    <p>一句话解释：全局规矩 → 项目规矩 → 文件夹规矩，约束从上往下穿透，一层管一层。</p>
+    <div class="pipe">
+      <svg viewBox="0 0 680 350" role="img" aria-label="约束四层穿透：全局AGENTS.md、项目AGENTS.md、规范文档、记忆文件，作用范围逐层收窄">
         <defs>
-          <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id="pm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" class="mk"/>
           </marker>
         </defs>
-        <!-- 第 1 层 -->
-        <rect x="40" y="18" width="350" height="60" rx="12" class="lyr"/>
-        <text x="215" y="44" text-anchor="middle" font-size="16" font-weight="700" class="tx">全局 AGENTS.md</text>
-        <text x="215" y="66" text-anchor="middle" font-size="13.5" class="tx-s">你是谁、做事原则</text>
-        <line x1="405" y1="48" x2="428" y2="48" class="ed"/>
-        <text x="436" y="53" font-size="14" class="tx-s">所有项目通用</text>
-        <line x1="215" y1="78" x2="215" y2="98" class="ln" marker-end="url(#ra)"/>
-        <!-- 第 2 层 -->
-        <rect x="40" y="102" width="350" height="60" rx="12" class="lyr"/>
-        <text x="215" y="128" text-anchor="middle" font-size="16" font-weight="700" class="tx">项目 AGENTS.md</text>
-        <text x="215" y="150" text-anchor="middle" font-size="13.5" class="tx-s">这个项目怎么干</text>
-        <line x1="405" y1="132" x2="428" y2="132" class="ed"/>
-        <text x="436" y="137" font-size="14" class="tx-s">只进这个项目时加载</text>
-        <line x1="215" y1="162" x2="215" y2="182" class="ln" marker-end="url(#ra)"/>
-        <!-- 第 3 层 -->
-        <rect x="40" y="186" width="350" height="60" rx="12" class="lyr"/>
-        <text x="215" y="222" text-anchor="middle" font-size="16" font-weight="700" class="tx">规范文档 / 架构说明</text>
-        <line x1="405" y1="216" x2="428" y2="216" class="ed"/>
-        <text x="436" y="221" font-size="14" class="tx-s">具体操作流程</text>
-        <line x1="215" y1="246" x2="215" y2="266" class="ln" marker-end="url(#ra)"/>
-        <!-- 第 4 层 -->
-        <rect x="40" y="270" width="350" height="60" rx="12" class="lyr"/>
-        <text x="215" y="306" text-anchor="middle" font-size="16" font-weight="700" class="tx">记忆文件 / 对话记录</text>
-        <line x1="405" y1="300" x2="428" y2="300" class="ed"/>
-        <text x="436" y="305" font-size="14" class="tx-s">实际执行痕迹</text>
+        <rect x="40" y="14" width="360" height="56" rx="14" class="lv-top"/>
+        <text x="220" y="37" text-anchor="middle" font-size="15.5" fill="#1c1917">全局 AGENTS.md（你是谁、做事原则）</text>
+        <text x="220" y="58" text-anchor="middle" font-size="13" class="tx-s">第 1 层</text>
+        <text x="430" y="48" font-size="13.5" class="sc">→ 所有项目通用</text>
+        <line x1="220" y1="70" x2="220" y2="96" class="ln" marker-end="url(#pm)"/>
+        <rect x="40" y="98" width="360" height="56" rx="14" class="lv"/>
+        <text x="220" y="121" text-anchor="middle" font-size="15.5" class="tx">项目 AGENTS.md（这个项目怎么干）</text>
+        <text x="220" y="142" text-anchor="middle" font-size="13" class="tx-s">第 2 层</text>
+        <text x="430" y="132" font-size="13.5" class="sc">→ 只进这个项目时加载</text>
+        <line x1="220" y1="154" x2="220" y2="180" class="ln" marker-end="url(#pm)"/>
+        <rect x="40" y="182" width="360" height="56" rx="14" class="lv"/>
+        <text x="220" y="205" text-anchor="middle" font-size="15.5" class="tx">规范文档 / 架构说明</text>
+        <text x="220" y="226" text-anchor="middle" font-size="13" class="tx-s">第 3 层</text>
+        <text x="430" y="216" font-size="13.5" class="sc">→ 具体操作流程</text>
+        <line x1="220" y1="238" x2="220" y2="264" class="ln" marker-end="url(#pm)"/>
+        <rect x="40" y="266" width="360" height="56" rx="14" class="lv"/>
+        <text x="220" y="289" text-anchor="middle" font-size="15.5" class="tx">记忆文件 / 对话记录</text>
+        <text x="220" y="310" text-anchor="middle" font-size="13" class="tx-s">第 4 层</text>
+        <text x="430" y="300" font-size="13.5" class="sc">→ 实际执行痕迹</text>
       </svg>
-      <p class="route-cap">约束从上往下穿透，一层管一层——越往上越稳定，越往下越具体</p>
+      <p class="pipe-cap">约束从上往下穿透：上层管下层，出问题先查上层规矩缺没缺</p>
     </div>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>关键数字</h2>
-    <div class="stat-row">
-      <div class="stat-chip"><span class="n num">80 行</span><span class="l">以内最好</span></div>
-      <div class="stat-chip"><span class="n num">80 行</span><span class="l">硬限：全局 / 项目 / 概念库都卡</span></div>
-      <div class="stat-chip wide"><span class="n" style="font-size:17px; padding-top:4px;">为什么</span><span class="l">AGENTS.md 超过 80 行，Agent 开始遗漏内容；2026-12-02 起按硬限执行，超了拆到规范文档</span></div>
+    <h2>关键数字与两个核心原则</h2>
+    <div class="knum">
+      <span class="n">80 行</span>
+      <span class="cap">AGENTS.md 最好 80 行以内；2026-12-02 起按 80 行硬限执行（全局 / 项目 / 概念库都卡 80 行，超了拆到规范文档）。超过 80 行，Agent 开始遗漏内容。</span>
     </div>
+    <ul>
+      <li><strong>没有规范的工作空间不动手</strong>——新项目先写 AGENTS.md</li>
+      <li><strong>改规则也要走规则的路</strong>——先改文档再改实践</li>
+    </ul>
+    <blockquote>约束先行 ＝ 模拟经营游戏的路网规划：前期花一小时规划主干道，后面省无数小时返工。</blockquote>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>两个核心原则</h2>
-    <div class="duo2">
-      <div class="duo"><p class="du-t">没有规范的工作空间不动手</p><p class="du-d">新项目第一件事：先写 AGENTS.md，再谈干活。</p></div>
-      <div class="duo"><p class="du-t">改规则也要走规则的路</p><p class="du-d">先改文档，再改实践——顺序反了，规矩就失效。</p></div>
+    <h2>长任务四件套（老金《百万行背后19个坑》，2026-07）</h2>
+    <p>下长任务（迁移 / 重构 / 批量改稿 / 资料整理）前，先把四样写进文件再放手：</p>
+    <div class="kit">
+      <div class="kc"><h3>规则书</h3><p>先写清哪些照做、哪些重做、依赖啥；拿 3 个样本试航把坑炸出来（试错样本可扔）。</p></div>
+      <div class="kc"><h3>裁判</h3><p>什么算对先定，且用"故意改坏的版本"测一次——原版过、坏版也过＝裁判失灵（"能运行"≠行为一致，太松）。</p></div>
+      <div class="kc"><h3>任务账本</h3><p>下一步写进文件 / 队列，别只存聊天里（聊天会压缩、会话会换、人会忘）。</p></div>
+      <div class="kc"><h3>断点</h3><p>靠文件接住不靠人回忆；换个人只看文件就能说出"做完了啥 / 下一步啥 / 卡哪"才算合格。</p></div>
     </div>
-    <blockquote>约束先行 = 模拟经营游戏的路网规划。前期花一小时规划主干道，后面省无数小时返工。</blockquote>
+    <blockquote>容易忘的交给文件，容易争的交给裁判，最后取舍留给人。重复出错改规则别改结果——经验写回长期规则才算修到上游。<strong>填不出完成标准，先别扩 Agent。</strong><span class="q-src">这是五要素"合格线"在长任务场景的完整落地版；对应目标契约与五个闸门的验收闸门</span></blockquote>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>长任务四件套 ·核心</h2>
-    <p>下长任务（迁移 / 重构 / 批量改稿 / 资料整理）前，先把四样写进文件再放手：</p>
-    <div class="kit4">
-      <div class="kit"><p class="kt-t">规则书</p><p>先写清哪些照做、哪些重做、依赖啥；拿 3 个样本试航把坑炸出来（试错样本可扔）。</p></div>
-      <div class="kit"><p class="kt-t">裁判</p><p>什么算对先定，并用"故意改坏的版本"测一次——原版过、坏版也过 = 裁判失灵（"能运行"不等于行为一致，太松）。</p></div>
-      <div class="kit"><p class="kt-t">任务账本</p><p>下一步写进文件 / 队列，别只存聊天里——聊天会压缩、会话会换、人会忘。</p></div>
-      <div class="kit"><p class="kt-t">断点</p><p>靠文件接住，不靠人回忆；换个人只看文件就能说出"做完了啥 / 下一步啥 / 卡哪"才算合格。</p></div>
-    </div>
-    <div class="drift"><b>底线三句：</b>容易忘的交给文件，容易争的交给裁判，最后取舍留给人。重复出错改规则别改结果——经验写回长期规则，才算修到上游。<b>填不出完成标准，先别扩 Agent。</b>这是五要素"合格线"在长任务场景的完整落地版，对应 <a href="../01-ai/目标契约与五个闸门.html">目标契约与五个闸门</a> 的验收闸门。</div>
-    <p class="route-cap" style="text-align:left;">来源：老金《百万行背后 19 个坑》（2026-07）</p>
+    <h2>规模是照妖镜：四笔账（卡兹克圆明园复盘）</h2>
+    <p>规矩立了还不够：<strong>项目一放大，小毛病跟着放大</strong>——做小物件感知不到，到了整座园林全爆出来（一手复盘，数字为作者自述、工程未公开、未独立复核；2026-12-18 并入）。上面的四层体系同样出自这位作者（2026-04），这一节是八个月后项目放大到圆明园级别的实战补丁。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>账</th><th>错法</th><th>对法</th></tr>
+      <tr><td>内存</td><td>100 棵树各算各的摆动</td><td>几种树原型共享模型与动画计算（实例化），采样阶段 33GB→2GB</td></tr>
+      <tr><td>体积</td><td>每个镜头各存一份资产：14 个镜头 30.27GB，35% 是重复数据</td><td>建筑、植物、人物、材质、灯光、动画、摄影机分开管、互相引用，世界建一次拍多少镜头都行</td></tr>
+      <tr><td>算力</td><td>三个项目并行，后台 14 个 Blender 进程、52GB 硬盘交换</td><td>按机器占用决定谁能同时跑、谁排队</td></tr>
+      <tr><td>硬盘</td><td>中间文件到处拉：92.5 秒成片占 965GB</td><td>留有效工程与回退版本，清完剩 29GB</td></tr>
+    </table></div>
+    <h3>规矩的三种落法（"规则书＋裁判"的细化）</h3>
+    <ol>
+      <li><strong>能写成规则的进 AGENTS.md</strong>——长期生效，踩到新坑就补一条</li>
+      <li><strong>能用代码查的写成检查程序</strong>——每次重要修改后量一遍（物体数、面数、重复数据、内存、体积），与上一版比</li>
+      <li><strong>剩下的看实际效果，由人定</strong>——明确的技术错误自动拦；只是"可能有问题"的就提醒，让 AI 对比优化前后的画面</li>
+    </ol>
+    <div class="warn-box"><b>两条最容易漏：</b>① <b>预算不写死数字</b>——让 AI 先实测本机（配置、内存、硬盘，再真跑一个测试场景）再定预算与并发，别人的参数搬过来是灾难；② <b>不许靠降画质或删资产过关</b>——不然 AI 会为了过体检把作品做丑。所以正式创作前先说「先别动手，搭好制作系统等我」。</div>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">约束加载与执行的骨架，规矩挂在骨架上跑</span></a>
-      <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">规矩沉淀成可复用资产，跨会话带走</span></a>
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">规矩以什么方式、放在哪个位置进上下文</span></a>
-      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">约束先行的执行前落地版：暂停闸门 = 高风险操作必须确认</span></a>
-      <a href="../04-skill/Skill工程实践.html"><span class="rel-t">技能进化</span><span class="rel-d">重复错误改规则不改结果，经验写回长期规则</span></a>
-    </div>
+    <h2>桑老哥对照</h2>
+    <p>派大活开头先说<strong>「别动手，先验机器、定预算、写体检」</strong>，七条去掉 Blender 字样就能用；<code>scripts/site_sync.py check</code> 就是现成的检查程序，再写检查时标清哪条硬拦、哪条只提醒。</p>
   </section>
 
   <section id="s7" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">约束先行的执行前落地版：暂停闸门＝高风险操作必须确认</span></a>
+      <a href="../04-skill/Skill工程实践.html"><span class="rel-t">Skill工程实践</span><span class="rel-d">重复错误改规则不改结果，经验写回长期规则</span></a>
+    </div>
+    <p style="margin-top:12px;font-size:15px;color:var(--g8)">另相关的词条：<a href="../01-ai/Harness.html">Harness</a> · <a href="../04-skill/Skills（技能文件）.html">Skills（技能文件）</a> · <a href="../01-ai/上下文工程.html">上下文工程</a></p>
+  </section>
+
+  <section id="s8" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>桑老哥实践总结</li>
-      <li>老金《百万行背后 19 个坑》（2026-07）</li>
+      <li>桑老哥实践总结（self-created，2026-08-03 建条）</li>
+      <li>老金《百万行背后19个坑》（2026-07）——长任务四件套</li>
+      <li>数字生命卡兹克《毫无保留地分享一下，我用GPT-6.3 Astra复原圆明园的完整工作流》（公众号·数字生命卡兹克，日期未获取；数字为作者自述、未独立复核；2026-12-18 并入「规模是照妖镜」一节；四层体系同样出自该作者 2026-04 文章）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 思维模型家族 · 约束先行</p>
-    <p>词条源：concepts(概念库)/思维模型/约束先行.md（2026-08-03 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/思维模型/约束先行.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -213,12 +213,13 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">四层穿透体系</a></li>
-    <li><a href="#s3">关键数字</a></li>
-    <li><a href="#s4">两个核心原则</a></li>
-    <li><a href="#s5">长任务四件套 ·核心</a></li>
-    <li><a href="#s6">关联词条</a></li>
-    <li><a href="#s7">来源</a></li>
+    <li><a href="#s2">四层穿透体系 ·核心</a></li>
+    <li><a href="#s3">关键数字与两个原则</a></li>
+    <li><a href="#s4">长任务四件套</a></li>
+    <li><a href="#s5">规模是照妖镜</a></li>
+    <li><a href="#s6">桑老哥对照</a></li>
+    <li><a href="#s7">关联词条</a></li>
+    <li><a href="#s8">来源</a></li>
   </ul>
 </aside>
 </div>

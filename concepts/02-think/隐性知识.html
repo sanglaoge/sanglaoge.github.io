@@ -12,9 +12,9 @@
 :root {
   --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0;
 }
-/* ---- 页面专属：阶梯布局（显性化深度逐级下沉 + 冰山图） ---- */
-
-.main-col > section { margin-bottom:56px; }
+/* ---- 页面专属：叙事布局（冰山图 + 故事卡 + 抽取三步走） ---- */
+.main-col { font-variant-numeric:tabular-nums; }
+.main-col > section { margin-bottom:52px; }
 .entry-head blockquote, .creed { font-family:var(--font-head); }
 .creed {
   font-size:clamp(19px,3vw,24px); line-height:1.8; color:var(--g9);
@@ -22,74 +22,43 @@
 }
 .creed .mark { color:var(--fam); font-weight:700; }
 
-/* 三级台阶 */
-.ladder { display:grid; gap:14px; margin:22px 0 10px; }
-.rung {
-  background:var(--g0); border:1px solid var(--line); border-left:5px solid var(--fam);
-  border-radius:var(--r-el); padding:14px 18px; box-shadow:var(--sh-1);
-}
-@media (min-width:768px) {
-  .rung:nth-of-type(1) { margin-right:58%; }
-  .rung:nth-of-type(2) { margin-left:19%; margin-right:39%; }
-  .rung:nth-of-type(3) { margin-left:38%; }
-}
-.rung .rg-tag {
-  display:inline-block; font-size:14.5px; font-weight:700; color:var(--fam-deep);
-  background:var(--fam-soft); border:1px solid var(--fam-line);
-  border-radius:999px; padding:0 12px; margin-bottom:6px;
-}
-.rung .rg-t { font-weight:700; color:var(--ink); margin-bottom:4px; }
-.rung .rg-d { font-size:15px; color:var(--g8); margin-bottom:0; }
-
 /* 冰山图 */
-.ice-fig { margin:24px 0 6px; }
-.ice-fig svg { width:100%; height:auto; display:block; }
-.ice-fig .ice { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.8; }
-.ice-fig .wln { stroke:var(--ink-faint); stroke-width:1.6; stroke-dasharray:6 6; }
-.ice-fig .tx { fill:var(--fam-deep); }
-.ice-fig .tx-s { fill:var(--ink-faint); }
-.fig-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
+.iceberg { margin:22px 0 10px; }
+.iceberg svg { width:100%; height:auto; display:block; }
+.iceberg .water { fill:var(--fam-soft); }
+.iceberg .berg { fill:#ffffff; stroke:var(--fam); stroke-width:1.8; }
+.iceberg .wl { stroke:var(--fam-line); stroke-width:1.6; stroke-dasharray:6 5; }
+.iceberg .tx { fill:var(--fam-deep); font-weight:700; }
+.iceberg .tx-s { fill:var(--ink-faint); }
+.iceberg .pct { fill:var(--fam); font-weight:700; font-family:var(--font-head); }
+.iceberg-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
 
-/* 焦点 / 辅助意识两卡 */
-.duo2 { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
-@media (min-width:768px) { .duo2 { grid-template-columns:1fr 1fr; } }
-.duo { background:var(--g0); border:1px solid var(--line); border-left:4px solid var(--fam); border-radius:var(--r-el); padding:14px 18px; }
-.duo .du-t { font-weight:700; color:var(--fam-deep); margin-bottom:4px; }
-.duo .du-d { font-size:15px; color:var(--g8); }
-
-/* 案例故事卡 */
+/* 故事卡 */
+.stories { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
+@media (min-width:820px) { .stories { grid-template-columns:1fr 1fr 1fr; } }
 .story {
-  border:1.5px dashed var(--fam-line); background:var(--fam-soft);
-  border-radius:var(--r-box); padding:16px 20px; margin:0 0 14px;
-  color:var(--g8); font-size:15.5px;
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  box-shadow:var(--sh-1); padding:16px 18px 12px; font-size:15.5px;
 }
-.story .st-tag { display:inline-block; font-size:14.5px; font-weight:700; color:var(--fam-deep); letter-spacing:.08em; margin-bottom:6px; }
-.story b { color:var(--fam-deep); }
+.story h3 { margin:0 0 8px; font-size:16.5px; color:var(--fam-deep); }
 
-/* 提取方法五卡 */
-.mine5 { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
-@media (min-width:640px) { .mine5 { grid-template-columns:1fr 1fr; } }
-@media (min-width:1024px) { .mine5 { grid-template-columns:repeat(3,1fr); } }
-.mine { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 16px; }
-.mine .mn-t { font-weight:700; color:var(--ink); font-size:15.5px; }
-.mine p { font-size:14.5px; color:var(--g8); margin-bottom:0; }
-
-/* 提示框 */
-.drift {
-  border:1.5px dashed var(--fam-line); background:var(--fam-soft);
-  border-radius:var(--r-box); padding:14px 18px; margin:18px 0;
-  color:var(--g8); font-size:15.5px;
+/* 抽取三步走流程条 */
+.flow { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:14px 0 20px; font-size:15px; }
+.flow .fg {
+  background:var(--fam-soft); color:var(--fam-deep); border:1px solid var(--fam-line);
+  border-radius:999px; padding:3px 16px; font-weight:600;
 }
-.drift b { color:var(--fam-deep); }
+.flow .ar { color:var(--fam); font-weight:700; }
 
-/* 未入馆灰链卡 */
-.rel-off {
-  display:block; background:var(--g2); border:1px dashed var(--g4);
-  border-radius:var(--r-el); padding:10px 14px; font-size:15px; color:var(--ink-faint);
+/* 四式卡 */
+.how4 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media (min-width:820px) { .how4 { grid-template-columns:1fr 1fr; } }
+.how4 .hc {
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
+  padding:14px 18px 10px; font-size:15.5px;
 }
-.rel-off .rel-t { color:var(--ink-soft); font-weight:600; }
+.how4 .hc h3 { margin:0 0 6px; font-size:16px; color:var(--fam-deep); }
 
-/* 动效兜底 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -101,7 +70,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">思维模型</span><span class="sep">›</span>
     <span class="here">隐性知识</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -112,130 +81,144 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">思维模型 · 说不出来的那九成</p>
+    <p class="kicker">思维模型 · 藏在行为里的判断标准</p>
     <h1>隐性知识</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2027-11-07</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂着嘴，示意最核心的知识说不出口"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂着嘴，示意隐性知识说不出来——藏在每次选择里，得从行为反推"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <p class="creed">人类最重要的知识是"说不出来"的——它藏在你的每一次选择里，从来没被显式化。直接问"你怎么判断的"得不到真实答案，<span class="mark">要从具体行为中反推</span>。</p>
+    <p class="creed">人类最重要的知识是<span class="mark">"说不出来"</span>的——它藏在你的每一次选择里，从来没被显式化。直接问"你怎么判断的"得不到真实答案，需要从具体行为中反推。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>什么是隐性知识</h2>
-    <p>Michael Polanyi 在 1966 年《The Tacit Dimension》提出：人类知识分两种。</p>
-    <div class="tbl-scroll">
-    <table class="tbl">
-      <thead>
-        <tr><th>类型</th><th>特点</th><th>举例</th></tr>
-      </thead>
-      <tbody>
-        <tr><td><strong>显性知识</strong></td><td>能说出来、写下来</td><td>"骑自行车要双手握把"</td></tr>
-        <tr><td><strong>隐性知识</strong></td><td>结构性的不可言说</td><td>骑自行车的平衡感</td></tr>
-      </tbody>
-    </table>
+    <h2>什么是隐性知识 ·核心</h2>
+    <p>Michael Polanyi（1966《The Tacit Dimension》）提出：人类知识分两种。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>类型</th><th>特点</th><th>举例</th></tr>
+      <tr><td><strong>显性知识</strong></td><td>能说出来、写下来</td><td>"骑自行车要双手握把"</td></tr>
+      <tr><td><strong>隐性知识</strong></td><td>结构性的不可言说</td><td>骑自行车的平衡感</td></tr>
+    </table></div>
+    <p>关键点：隐性知识不是"暂时说不出来"，而是<strong>本质上无法用语言完整表达</strong>。就像骑自行车，你会骑，但你写不出一份让从没骑过的人照着做就能骑的说明书。</p>
+    <p><strong>两个核心概念</strong>：焦点意识＝你注意力集中的地方（比如盯钉子）；辅助意识＝后台自动运行的部分（手腕调整角度）。把辅助意识强行拉到焦点位置，会破坏知识本身的运作。</p>
+    <div class="iceberg">
+      <svg viewBox="0 0 680 300" role="img" aria-label="隐性知识冰山模型：水面之上是显性知识小尖，水面之下是隐性的巨大山体，两者差距可能达到90%">
+        <rect x="0" y="88" width="680" height="212" class="water"/>
+        <line x1="0" y1="88" x2="680" y2="88" class="wl"/>
+        <text x="664" y="78" text-anchor="end" font-size="13" class="tx-s">水面</text>
+        <polygon points="340,16 402,86 374,122 470,192 396,264 296,252 232,172 298,98" class="berg"/>
+        <text x="108" y="58" font-size="15.5" class="tx">显性知识</text>
+        <text x="108" y="80" font-size="13" class="tx-s">露出水面的：你说得出来的规则</text>
+        <text x="108" y="192" font-size="15.5" class="tx">隐性知识</text>
+        <text x="108" y="214" font-size="13" class="tx-s">水面以下的：你用但说不出来的判断标准</text>
+        <text x="596" y="166" text-anchor="middle" font-size="13.5" class="tx-s">两者差距可能达到</text>
+        <text x="596" y="222" text-anchor="middle" font-size="40" class="pct">90%</text>
+      </svg>
+      <p class="iceberg-cap">你给了 AI"不要标题党"5 个字，但真实规则有 50 个字带边界条件</p>
     </div>
-    <p><strong>关键点（易误解处）：</strong>隐性知识不是"暂时说不出来"，而是<strong>本质上无法用语言完整表达</strong>。你会骑自行车，但你写不出一份让从没骑过的人照着做就能骑的说明书。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>显性化深度：三级台阶 ·核心</h2>
-    <p>同一个判断，显式化到什么深度，效果天差地别——越往下，越说不出来，也越值钱：</p>
-    <div class="ladder">
-      <div class="rung">
-        <span class="rg-tag">表层</span>
-        <p class="rg-t">能一句话说出的规则</p>
-        <p class="rg-d">"不要标题党"——5 个字。</p>
+    <h2>三个经典案例</h2>
+    <div class="stories">
+      <div class="story">
+        <h3>消防队长</h3>
+        <p>站了不到一分钟直觉喊撤，事后发现火在地板下面。大脑后台整合了三条线索（温度异常＋水枪效果差＋房间安静），输出"感觉不对劲"。</p>
       </div>
-      <div class="rung">
-        <span class="rg-tag">中层</span>
-        <p class="rg-t">带边界条件的完整规则</p>
-        <p class="rg-d">"吸引力必须来自内容本身的分量，不能来自信息差的套路，除非内容确实够炸裂"——50 个字量级。</p>
+      <div class="story">
+        <h3>老司机变道</h3>
+        <p>开了十年的司机说"凭感觉"变道；新手反而能一步步讲清楚离合挂挡——讲得清楚的不一定做得好，做得好的不一定讲得清楚。</p>
       </div>
-      <div class="rung">
-        <span class="rg-tag">深层</span>
-        <p class="rg-t">藏在对味里的判断体系</p>
-        <p class="rg-d">每一个"对味""感觉""味道不对"背后，一套你自己都没意识到的标准。</p>
+      <div class="story">
+        <h3>面试官判断</h3>
+        <p>凭直觉准确判断候选人，但让他把标准逐条拆解出来，反而判断变差。</p>
       </div>
-    </div>
-    <div class="ice-fig">
-      <svg viewBox="0 0 680 260" role="img" aria-label="冰山模型：水面上是显性知识（说得出来的规则），水面下是隐性知识（用但说不出来的判断标准）">
-        <text x="340" y="16" text-anchor="middle" font-size="14.5" class="tx-s">显性知识 · 说得出来的规则</text>
-        <polygon points="340,26 384,96 448,240 232,240 296,96" class="ice"/>
-        <line x1="30" y1="96" x2="650" y2="96" class="wln"/>
-        <text x="646" y="88" text-anchor="end" font-size="13" class="tx-s">水面线</text>
-        <text x="340" y="150" text-anchor="middle" font-size="19" font-weight="700" class="tx">隐性知识</text>
-        <text x="340" y="176" text-anchor="middle" font-size="14" class="tx">用但说不出来的判断标准</text>
-        <text x="340" y="202" text-anchor="middle" font-size="14" class="tx-s">差距可能达到 90%</text>
-      </svg>
-      <p class="fig-cap">冰山模型：你给 AI 的"不要标题党"只是水面上的 5 个字，水面下还压着整套判断标准</p>
     </div>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>两个核心概念：焦点意识与辅助意识</h2>
-    <div class="duo2">
-      <div class="duo"><p class="du-t">焦点意识</p><p class="du-d">你注意力集中的地方——比如锤子敲下去时，盯着钉子。</p></div>
-      <div class="duo"><p class="du-t">辅助意识</p><p class="du-d">后台自动运行的部分——手腕在自动微调角度，你根本没在想它。</p></div>
-    </div>
-    <div class="drift"><b>别硬掰：</b>把辅助意识强行拉到焦点位置，会破坏知识本身的运作——这就是"一解释就变味、一拆标准就失准"的机制。</div>
+    <h2>与 AI 协作的关系</h2>
+    <p>隐性知识是 AI"不够懂你"的根本原因：</p>
+    <ul>
+      <li><strong>不是 AI 太笨，是你最重要的判断标准你自己也说不清楚</strong></li>
+      <li>"不要标题党" vs "吸引力必须来自内容本身的分量，不能来自信息差的套路，除非内容确实够炸裂"——精度差距巨大</li>
+      <li>每一个"对味""感觉""味道不对"背后，都藏着一套你自己都没意识到的判断体系</li>
+    </ul>
+    <blockquote>"直觉 95% 是对的，想法 75% 是错的。"（Mark Pincus，2026-06-14）直觉（"用户需要 X"）＝隐性知识的输出；想法（"做一个带 Y 功能的 Z"）＝隐性知识显式化后的版本。显式化过程会引入误差——这就是为什么"感觉对了但做出来不对"。产品工作要把直觉和想法拆开：先验证直觉方向对不对，再迭代具体实现。<span class="q-src">来源：<span style="color:var(--ink-faint)">2026-06-14-Zynga创始人-Proven-Better-New</span>（学习账本）</span></blockquote>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>经典案例</h2>
-    <div class="story">
-      <span class="st-tag">消防队长</span>
-      <p>进屋站了不到一分钟，直觉喊撤——事后发现火在地板下面。大脑后台整合了三条线索（温度异常、水枪效果差、房间安静），输出一个<b>"感觉不对劲"</b>。</p>
+    <h2>怎么抽：从行为反推</h2>
+    <p>抽的是"知道但说不清"的判断标准，目的是变成能写进 SOP / Skill 的显性规则。<strong>抽不出原料，后面工程化再好也白搭。</strong>三步走：</p>
+    <div class="flow">
+      <span class="fg">① 企业驻场四式（手边有专家）</span><span class="ar">→</span>
+      <span class="fg">② 挖自己五追问（手边没专家）</span><span class="ar">→</span>
+      <span class="fg">③ 写成决策树（落进 SOP / Skill）</span>
     </div>
-    <div class="story">
-      <span class="st-tag">老司机变道</span>
-      <p>开了十年的司机说<b>"凭感觉"</b>变道；新手反而能一步步讲清楚离合挂挡——说得越细的，恰恰是还没内化的。</p>
+    <blockquote><strong>铁律：</strong>逼专家写 SOP，他只会写"具体情况具体分析"这类正确废话。<strong>抽象是工程师 / AI 的活，专家只负责"实操"和"判对错"。</strong>专家的价值全在分叉判断和例外，不在动作顺序——不抽就永远卡在一个人脑子里，他休假 / 离职，判断就消失；想做成 Skill 让 AI 复用，第一步就得先抽。</blockquote>
+    <h3>① 企业驻场四式（Yangyi FDE 方法论，2026-07）</h3>
+    <div class="how4">
+      <div class="hc"><h3>影随＋出声思考</h3><p>坐专家旁边看他真干活，要求边做边念。重点抓他<strong>停顿、皱眉、回头看别的数据</strong>的点（那是决策点），顺畅流过的部分不重要。</p></div>
+      <div class="hc"><h3>关键决策法</h3><p>让专家回忆"上次那个差点出事的单子"，别问"一般怎么做"。人对具体事件记忆精度远高于流程归纳。</p></div>
+      <div class="hc"><h3>追术语边界</h3><p>专家说"这客户不太行"→追"多不行？回款超几天？新老一样吗？"追到"客户类型×账期×历史违约"变成可判定规则。<strong>术语＝压缩的判据，工程师的工作是解压缩。</strong></p></div>
+      <div class="hc"><h3>不完美初稿当诱饵</h3><p>先起草一版哪怕是错的给专家骂 → 他改 → 拿新 case 让 SOP 和他同跑，不一致处就是漏抽的隐规则。<strong>人批判远强于创造。</strong></p></div>
     </div>
-    <div class="story">
-      <span class="st-tag">面试官判断</span>
-      <p>凭直觉能准确判断候选人；让他把标准逐条拆解出来再判断，<b>反而变差</b>。</p>
-    </div>
+    <p><strong>交付节奏（贪吃蛇不是瀑布）</strong>：先交一个极窄的"薄切片"（先替专家干最烦的脏活买信任），每两周滚一块，别闷头做三个月再上线。</p>
+    <h3>② 挖自己五追问（tacit-mining）</h3>
+    <p>手边没专家、挖自己时用。唯一原则同源：<strong>不问抽象标准只问具体行为</strong>——直接问"你怎么判断的"会触发事后合理化。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>追问</th><th>原理</th><th>举例</th></tr>
+      <tr><td><strong>关键事件锚定</strong></td><td>从真实案例切入</td><td>"你改那篇时删了什么？为什么？"</td></tr>
+      <tr><td><strong>对比逼近</strong></td><td>让你选，不让你描述</td><td>给两个标题让你选，从选择里提取规则</td></tr>
+      <tr><td><strong>反事实探测</strong></td><td>每次只变一个变量</td><td>"如果不是 Anthropic 发的，你还排第一吗？"</td></tr>
+      <tr><td><strong>Laddering 追问</strong></td><td>从表面往深层爬</td><td>"不行"→"哪里不行"→"太长"→底层价值观</td></tr>
+      <tr><td><strong>隐喻捕捉</strong></td><td>捕捉"感觉""味道"等词</td><td>"你说 AI 味，形容一下它像什么？"</td></tr>
+    </table></div>
+    <p>操作：说 <code>/tacit-mining</code> 或"挖隐性知识"启动；被动模式＝桑老哥说"不对 / 味道不对"时铁柱追问而非直接改；产物存 <code>memory/tacit/</code> 按域分类，<code>map.md</code> 做索引。</p>
+    <h3>③ 抽出来写成什么：决策树，不是步骤流水</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <tr><th>要素</th><th>抓什么</th></tr>
+      <tr><td>触发</td><td>什么信号让专家开始注意</td></tr>
+      <tr><td>判据</td><td>拿哪几个变量判断、阈值多少</td></tr>
+      <tr><td>动作</td><td>判断后做什么</td></tr>
+      <tr><td><strong>例外</strong></td><td>"但如果……就不这样"——<strong>最值钱，占专家水平一半以上</strong></td></tr>
+    </table></div>
+    <p><strong>没例外分支的 SOP ＝ 把专家降维成新人。</strong></p>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>与 AI 协作的关系</h2>
-    <p>隐性知识是 AI"不够懂你"的根本原因：<strong>不是 AI 太笨，是你最重要的判断标准你自己也说不清楚</strong>。每一个"对味""感觉""味道不对"背后，都藏着一套你自己都没意识到的判断体系。</p>
-    <blockquote>"直觉 95% 是对的，想法 75% 是错的。"直觉（"用户需要 X"）= 隐性知识的输出；想法（"做一个带 Y 功能的 Z"）= 显式化后的版本——显式化过程会引入误差，这就是"感觉对了但做出来不对"。产品工作要把直觉和想法拆开：先验证直觉方向对不对，再迭代具体实现。
-      <span class="q-src">Mark Pincus 直觉 / 想法分离（2026-06-14），原文见 <span style="color:var(--ink-faint)">2026-06-14-Zynga创始人-Proven-Better-New</span></span>
-    </blockquote>
+    <h2>实例：gotchas ＝ 隐性知识的显式化（归藏案例）</h2>
+    <blockquote>归藏在设计 Skill 中写"不要纯白纯黑""连续三页相同节奏是 P0 错误""文字不能压脸"——这些不是从书本学的，是从真实失败中总结的隐性审美判断。<strong>正向原则（"用好看的配色"）模型已经知道，负面边界（"不要紫色渐变发光"）才是专家经验。</strong>Skill 的核心价值就是把这类隐性知识固化成可执行约束。<span class="q-src">来源：<span style="color:var(--ink-faint)">2026-06-12-归藏-万字长文Skills看法</span>（学习账本）</span></blockquote>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>提取方法：五把铲子</h2>
-    <p>系统做法参见 隐性知识抽取（已并入本页九手法全景），或用 <code>/tacit-mining</code> 触发：</p>
-    <div class="mine5">
-      <div class="mine"><p class="mn-t">关键事件法</p><p>从真实案例切入，重建当时的判断。</p></div>
-      <div class="mine"><p class="mn-t">对比逼近</p><p>给你两个选项让你选，从选择里提取规则。</p></div>
-      <div class="mine"><p class="mn-t">反事实法</p><p>每次只变一个变量，看判断会不会变。</p></div>
-      <div class="mine"><p class="mn-t">Laddering 追问</p><p>从表面偏好一层层追到底层价值观。</p></div>
-      <div class="mine"><p class="mn-t">隐喻捕捉</p><p>当用户说出"感觉""像""味道"时激活。</p></div>
-    </div>
+    <h2>三条边界</h2>
+    <ul>
+      <li><strong>判对错权必须在专家手里</strong>：AI 能抽不能终审，否则把偏见和智慧一起学进去，沉淀出一套自信的错误</li>
+      <li><strong>别指望 100% 抽出</strong>：专家会战略性保留最关键的 20% 当护城河。对策是横向找 2-3 个专家交叉验证，降低对单一专家的依赖</li>
+      <li><strong>企业场景才需要"利益绑定"</strong>：驻场抽专家知识要动结构（重新定义角色 / 先干脏活买信任 / 奖金署名）。个人用 AI 抽自己的标准不需要这套政治</li>
+    </ul>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>gotchas：隐性知识的显式化载体</h2>
-    <div class="drift">归藏在设计 Skill 中写下<b>"不要纯白纯黑""连续三页相同节奏是 P0 错误""文字不能压脸"</b>——这些不是从书本学的，是从真实失败中总结的隐性审美判断。正向原则（"用好看的配色"）模型已经知道，<b>负面边界（"不要紫色渐变发光"）才是专家经验</b>。Skill 的核心价值，就是把这类隐性知识固化成可执行约束。
-      <span class="q-src" style="display:block; margin-top:8px; font-size:14.5px; color:var(--ink-faint);">原文见 <span style="color:var(--ink-faint)">2026-06-12-归藏-万字长文Skills看法</span></span>
-    </div>
+    <h2>桑老哥适用（最要紧）</h2>
+    <ul>
+      <li>让铁柱抽你的<strong>选品 / 设计 / 运营判断标准</strong>时，用 A 组四式，<strong>别直接问"你怎么选的"</strong>——问出来的都是事后合理化</li>
+      <li>追你每句"不太行""不对味""感觉不对"的边界，解压成规则写进 Skill 的 gotchas</li>
+      <li>说 <code>/tacit-mining</code> 或"挖隐性知识"启动；被动模式＝你说"不对"时铁柱追问，不直接改</li>
+    </ul>
   </section>
 
   <section id="s9" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../02-think/AI-native创业公司的完整图景.html"><span class="rel-t">AI-native创业公司的完整图景</span><span class="rel-d">隐性知识显式化是第四层基础："没有记录就没有发生在你的AI里"</span></a>
-      <a href="../01-ai/AI记忆系统三层架构.html"><span class="rel-t">AI记忆系统三层架构</span><span class="rel-d">记忆系统存储显性知识，隐性知识需要主动挖掘</span></a>
+      <a href="../02-think/AI-native创业公司的完整图景.html"><span class="rel-t">AI-native创业公司的完整图景</span><span class="rel-d">隐性知识显式化是 AI-native 公司的第四层基础："没有记录就没有发生在你的AI里"</span></a>
+      <a href="../01-ai/AI记忆系统三层架构.html"><span class="rel-t">AI记忆系统三层架构</span><span class="rel-d">记忆系统存储显性知识，隐性知识需要主动挖掘；抽出来之后存哪也看这条（索引常驻/详情按需/档案搜索）</span></a>
       <a href="../04-skill/Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">Skill 中的 gotchas 是隐性知识的显式化载体</span></a>
-      <span class="rel-off"><span class="rel-t">跨会话记忆的实现方式对比</span>—— 未入馆词条，暂无页面</span>
     </div>
   </section>
 
@@ -246,13 +229,15 @@
       <li>Gary Klein 的 CDM 关键决策法</li>
       <li>George Kelly 的 Repertory Grid</li>
       <li>Dreyfus 五阶段模型</li>
-      <li>xiaohuailabs / tacit-mining 开源技能</li>
+      <li>Yangyi FDE 企业落地方法论 ＋ xiaohuailabs/tacit-mining 开源技能（2026-10-29 自原「隐性知识抽取」词条并入，含 tacit-mining 五追问与 FDE 四式）</li>
+      <li>Mark Pincus 直觉 / 想法分离（2026-06-14 共学）</li>
+      <li>归藏设计 Skill 案例（2026-06-12，学习账本）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 思维模型家族 · 隐性知识</p>
-    <p>词条源：concepts(概念库)/思维模型/隐性知识.md（2026-08-03 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/思维模型/隐性知识.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -261,13 +246,13 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">什么是隐性知识</a></li>
-    <li><a href="#s3">显性化三级台阶 ·核心</a></li>
-    <li><a href="#s4">焦点与辅助意识</a></li>
-    <li><a href="#s5">经典案例</a></li>
-    <li><a href="#s6">与AI协作的关系</a></li>
-    <li><a href="#s7">提取方法</a></li>
-    <li><a href="#s8">gotchas 案例</a></li>
+    <li><a href="#s2">什么是隐性知识 ·核心</a></li>
+    <li><a href="#s3">三个经典案例</a></li>
+    <li><a href="#s4">与 AI 协作的关系</a></li>
+    <li><a href="#s5">怎么抽：三步走</a></li>
+    <li><a href="#s6">gotchas 实例</a></li>
+    <li><a href="#s7">三条边界</a></li>
+    <li><a href="#s8">桑老哥适用</a></li>
     <li><a href="#s9">关联词条</a></li>
     <li><a href="#s10">来源</a></li>
   </ul>

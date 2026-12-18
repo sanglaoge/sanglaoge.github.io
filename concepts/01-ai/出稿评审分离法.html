@@ -8,52 +8,42 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（冷静·可靠·结构性） ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-
-/* ---- 页面专属：对比布局（双角色对照 + 误区vs正解 + 模板块） ---- */
-.heroq {
-  font-family:var(--font-head); font-size:clamp(20px,3.4vw,28px);
-  line-height:1.65; color:var(--ink); font-weight:700;
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-.heroq em { font-style:normal; color:var(--fam-deep); }
+/* ---- 页面专属：流程布局（三步闭环图 + 案例卡 + 模板块） ---- */
 
-/* 双角色对峙 */
-.duel { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; position:relative; }
-@media (min-width:760px) { .duel { grid-template-columns:1fr 1fr; } }
-.role { border-radius:var(--r-box); padding:16px 18px; box-shadow:var(--sh-1); border:1px solid var(--line); background:var(--g0); }
-.role.wri { border-top:4px solid var(--fam); }
-.role.rev { border-top:4px solid var(--fam-deep); background:var(--fam-soft); }
-.role .r-tag { font-size:14.5px; font-weight:700; letter-spacing:.1em; color:var(--ink-faint); }
-.role h3 { margin:2px 0 8px; font-size:19px; color:var(--fam-deep); }
-.role ul { margin:0; font-size:15px; }
-.duel .vs {
-  align-self:center; justify-self:center; width:44px; height:44px; line-height:44px;
-  border-radius:50%; background:var(--fam); color:#ffffff; font-weight:700; font-size:15px;
-  text-align:center; box-shadow:var(--sh-1); margin:0 auto;
-}
-@media (max-width:759px) { .duel .vs { margin:2px auto; } }
+/* 角色双卡 */
+.role2 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media (min-width:768px) { .role2 { grid-template-columns:1fr 1fr; } }
+.role2 .card h3 { margin-top:0; font-size:16.5px; color:var(--fam-deep); }
+.role2 .card p { margin-bottom:0; }
 
-/* 三步流程 */
-.steps3 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
-@media (min-width:760px) { .steps3 { grid-template-columns:1fr 1fr 1fr; } }
-.step3 { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); padding:12px 15px; box-shadow:var(--sh-1); }
-.step3 .sp-no {
-  display:inline-block; width:26px; height:26px; line-height:26px; text-align:center;
-  border-radius:50%; background:var(--fam); color:#ffffff; font-weight:700; font-size:14.5px; margin-right:8px;
-}
-.step3 h3 { display:inline; font-size:16.5px; color:var(--ink); }
-.step3 p { margin:8px 0 0; font-size:15px; }
+/* SVG 上色全走 class→var */
+.lp-box { fill:var(--fam-soft); stroke:var(--fam); }
+.lp-box-deep { fill:var(--fam); }
+.lp-arrow { stroke:var(--fam); fill:none; }
+.lp-dash { stroke:var(--fam-line); fill:none; }
+.lp-text { fill:var(--g8); }
+.lp-text-deep { fill:var(--fam-deep); }
+.lp-text-faint { fill:var(--g6); }
 
-/* 评委 prompt 模板（直接抄块） */
+/* 模板代码块 */
 .tpl {
-  background:var(--g2); border:1px solid var(--line); border-left:4px solid var(--fam-deep);
-  border-radius:0 var(--r-box) var(--r-box) 0; padding:14px 18px; margin:16px 0;
-  font-size:15.5px; line-height:1.9; color:var(--g8);
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.8;
+  background:var(--g2); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:14px 16px; margin:12px 0; white-space:pre-wrap;
 }
-.tpl .tpl-t { font-size:14.5px; font-weight:700; color:var(--fam-deep); margin-bottom:6px; letter-spacing:.06em; }
+.tpl b { color:var(--fam-deep); }
 
-/* 警示条（琥珀，与样张一致） */
+/* 六问表编号 */
+.qn { font-variant-numeric:tabular-nums; font-weight:700; color:var(--fam-deep); }
+
+/* 规则层对照 */
+.layer-tbl td.h { white-space:nowrap; font-weight:600; color:var(--ink); }
+
+/* 警示条 */
 .warn {
   border-left:4px solid #d97706; background:#fffbeb;
   border-radius:0 var(--r-el) var(--r-el) 0; padding:13px 16px; margin:16px 0;
@@ -61,6 +51,7 @@
 }
 .warn b { color:#92400e; }
 
+/* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -71,11 +62,10 @@
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">出稿评审分离法</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -83,75 +73,80 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 独立验收思想（一个写、一个查）</p>
+    <p class="kicker">AI底层逻辑 · 方法论 · 一个写一个查</p>
     <h1>出稿评审分离法</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-07-29</span>
       <span>下次复核 2027-01-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌打分，示意评审者独立亮出对稿子的判定"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂住嘴不表扬，示意评审者闭上夸奖的嘴、只挑毛病"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <h2>核心洞见</h2>
-    <p class="heroq">别让同一个 AI 自己写、自己打分——<em>运动员兼裁判，必然护短</em>。</p>
-    <p>拆成「出稿者」和「评审者」两个角色，质量立刻上一档。这是「双 Agent 协作」里最值钱、也最通用的一条思想：从「一个 AI 又干又验」，升级到「一个写、一个查」。</p>
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      别让同一个 AI 自己写、自己打分——运动员兼裁判，必然护短。拆成「出稿者」和「评审者」两个角色，质量立刻上一档。
+      <span class="q-src">—— 核心洞见 · 桑老哥共学总结</span>
+    </blockquote>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>是什么：一个任务拆两个角色</h2>
-    <div class="duel">
-      <div class="role wri">
-        <span class="r-tag">角色一</span>
+    <h2>是什么 · 为什么重要</h2>
+    <p>把一个 AI 任务拆成两个独立角色：</p>
+    <div class="role2">
+      <div class="card">
         <h3>出稿者</h3>
-        <ul>
-          <li>专心产出：写方案/文案/代码</li>
-          <li>不负责验收自己</li>
-        </ul>
+        <p>专心产出（写方案/文案/代码）</p>
       </div>
-      <div class="vs">VS</div>
-      <div class="role rev">
-        <span class="r-tag">角色二</span>
+      <div class="card">
         <h3>评审者</h3>
-        <ul>
-          <li>独立挑刺，不表扬、只找问题</li>
-          <li>没有「作者包袱」，能挑出真问题</li>
-        </ul>
+        <p>独立挑刺，<strong>不表扬、只找问题</strong></p>
       </div>
     </div>
-    <p>两者最好是<strong>不同模型</strong>，至少也要<strong>换一个新对话</strong>——同一对话里 AI 有惯性，会护着自己写的东西。</p>
+    <p>两者最好是<strong>不同模型</strong>，至少也要<strong>换一个新对话</strong>。</p>
+    <p>同一个 AI 验收自己的产出，会有「自我证实偏差」——倾向于说自己写得好、对自己写的毛病视而不见。拆开后，评审者没有「作者包袱」，能挑出真问题。这是「双 Agent 协作」里最值钱、也最通用的一条思想：从「一个 AI 又干又验」，升级到<strong>「一个写、一个查」</strong>。</p>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>为什么重要：自我证实偏差</h2>
-    <p>同一个 AI 验收自己的产出，会有「自我证实偏差」——倾向于说自己写得好、对自己写的毛病视而不见。拆开后评审者才能挑出真问题。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>误区：运动员兼裁判</th><th>正解：一个写、一个查</th></tr></thead>
-      <tbody>
-        <tr><td>写完自己看一遍就说好</td><td>换模型/换新对话的评审者挑刺</td></tr>
-        <tr><td>AI 默认客气、爱表扬</td><td>喂评委 prompt，明令「只挑毛病」</td></tr>
-        <tr><td>作者包袱：看不见自己的毛病</td><td>评审者没参与写作，视角独立</td></tr>
-      </tbody>
-    </table></div>
+    <h2>怎么用：三步闭环 ·核心</h2>
+    <svg viewBox="0 0 680 250" width="100%" role="img" aria-label="三步闭环图：出稿者写稿，评审者只挑毛病，意见带回改稿，过关才交付">
+      <defs>
+        <marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" class="lp-box-deep"/>
+        </marker>
+      </defs>
+      <rect x="50" y="70" width="160" height="48" rx="10" class="lp-box" stroke-width="1.6"/>
+      <text x="130" y="100" text-anchor="middle" font-size="16" font-weight="700" class="lp-text-deep">① 出稿 · AI-A</text>
+      <rect x="470" y="70" width="160" height="48" rx="10" class="lp-box" stroke-width="1.6"/>
+      <text x="550" y="100" text-anchor="middle" font-size="16" font-weight="700" class="lp-text-deep">② 评审 · AI-B</text>
+      <rect x="260" y="170" width="160" height="48" rx="10" class="lp-box" stroke-width="1.6"/>
+      <text x="340" y="200" text-anchor="middle" font-size="16" font-weight="700" class="lp-text-deep">③ 改稿 · 回到 A</text>
+      <path d="M210 94 L462 94" class="lp-arrow" stroke-width="2" marker-end="url(#arr5)"/>
+      <text x="336" y="84" text-anchor="middle" font-size="14.5" class="lp-text">稿子 + 评委 prompt</text>
+      <path d="M500 118 C450 160 430 170 424 176" class="lp-arrow" stroke-width="2" marker-end="url(#arr5)"/>
+      <text x="512" y="158" text-anchor="middle" font-size="14.5" class="lp-text">只挑毛病</text>
+      <path d="M256 194 C190 180 160 130 140 122" class="lp-arrow" stroke-width="2" marker-end="url(#arr5)"/>
+      <text x="162" y="176" text-anchor="middle" font-size="14.5" class="lp-text">意见带回，改到过关</text>
+      <path d="M630 118 L630 218" class="lp-arrow" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr5)"/>
+      <text x="630" y="238" text-anchor="middle" font-size="14.5" class="lp-text-faint">过关 → 你拍板</text>
+    </svg>
+    <ol>
+      <li><strong>出稿</strong>：让 AI-A 按需求出第一版</li>
+      <li><strong>评审</strong>：把稿子丢给 AI-B（换模型或换新对话），喂它「评委 prompt」</li>
+      <li><strong>改稿</strong>：把评审意见带回 AI-A，改到过关</li>
+    </ol>
+    <p><strong>评委 prompt（直接抄）：</strong></p>
+    <div class="tpl">你是挑剔的评委。下面这份稿子，<b>只挑毛病，不要表扬</b>。按 3 个维度找问题：
+① 有没有跑题或漏需求
+② 有没有事实错误或逻辑漏洞
+③ 有没有更好的替代方案
+每个问题给出具体位置和修改建议。<b>禁止说「总体不错」</b>。</div>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>怎么用：三步</h2>
-    <div class="steps3">
-      <div class="step3"><span class="sp-no">1</span><h3>出稿</h3><p>让 AI-A 按需求出第一版。</p></div>
-      <div class="step3"><span class="sp-no">2</span><h3>评审</h3><p>把稿子丢给 AI-B（换模型或换新对话），喂它「评委 prompt」。</p></div>
-      <div class="step3"><span class="sp-no">3</span><h3>改稿</h3><p>把评审意见带回 AI-A，改到过关。</p></div>
-    </div>
-    <div class="tpl">
-      <div class="tpl-t">评委 PROMPT（直接抄）</div>
-      你是挑剔的评委。下面这份稿子，只挑毛病，不要表扬。按 3 个维度找问题：①有没有跑题或漏需求 ②有没有事实错误或逻辑漏洞 ③有没有更好的替代方案。每个问题给出具体位置和修改建议。禁止说「总体不错」。
-    </div>
-  </section>
-
-  <section id="s5" class="reveal">
-    <h2>同一思想家族（一个写一个查，多个名字）</h2>
-    <p>2026-08-25 桑老哥梳理：知识库里这套「独立验收、别自评」的思想有多个名字。</p>
+    <h2>同一思想家族（2026-08-25 梳理：不同概念同一表述）</h2>
+    <p>知识库里「一个写一个查、独立验收、别自评」的思想有多个名字。读到任何一个表述，知道它们是同一思想家族，在<strong>「谁写、谁查、查的人有没有独立依据」</strong>这三个问题上是同一个答案：</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>表述</th><th>出处</th><th>侧重</th></tr></thead>
       <tbody>
@@ -160,63 +155,111 @@
         <tr><td>独立怀疑者/评估器</td><td><a href="../01-ai/循环工程.html">循环工程</a></td><td>独立怀疑者 &gt; 自我批判</td></tr>
         <tr><td>验证器/Verifier</td><td><a href="../01-ai/图谱工程.html">图谱工程</a>（Worker/Verifier 不共享上下文）</td><td>干活的和验收的不能共享上下文</td></tr>
         <tr><td>别让提方案的人移动标准线</td><td><a href="../01-ai/图谱工程.html">图谱工程</a> 规则6</td><td>被考核者不能改及格线</td></tr>
-        <tr><td><strong>出稿评审分离法</strong></td><td>本词条</td><td>拆出稿者＋评审者，最轻量可抄</td></tr>
+        <tr><td>Critic 部门</td><td><a href="../05-video/代码画视频三路线.html">代码画视频三路线</a> 4.7（Mori 五部门流水线）</td><td>视频制作里独立评论家，换干净上下文只喂简报+渲染帧，缺陷写成带 PRESERVE 的工单</td></tr>
+        <tr><td><strong>出稿评审分离法</strong></td><td>本词条</td><td>拆出稿者+评审者，最轻量可抄</td></tr>
       </tbody>
     </table></div>
-    <blockquote>用法：读到任何一个表述，知道它们是同一思想家族，在「谁写、谁查、查的人有没有独立依据」这三个问题上是同一个答案。</blockquote>
+  </section>
+
+  <section id="s5" class="reveal">
+    <h2>自指风险：规则是谁写的（2026-11-23 并入）</h2>
+    <blockquote>
+      「你是不是也是和主力模型商量出来的这个方案，它又做选手又做裁判了。」
+      <span class="q-src">—— 卡兹克多模型协同文评论区 · 用户「山粉圆子烧肉」</span>
+    </blockquote>
+    <p>出稿评审分离法有个自己容易漏掉的盲区：<strong>评审规则本身，往往也是 AI 帮你写的。</strong>卡兹克那套调度规则（主力模型站中间、Gemini 当军师、GPT 做硬活）公布在 AGENTS.md 里，而那份 AGENTS.md 是他和主力模型一起磨出来的。结果就是：<strong>规则把「主力模型站中间」安排得最舒服</strong>。文章本身没提这一点。</p>
+    <p>这和本词条的主张是同一件事往上挪了一层：</p>
+    <div class="tbl-scroll"><table class="tbl layer-tbl">
+      <thead><tr><th>层</th><th>选手</th><th>裁判</th></tr></thead>
+      <tbody>
+        <tr><td class="h">常规</td><td>写稿的 AI</td><td>换模型/换对话的评审 AI</td></tr>
+        <tr><td class="h"><strong>规则层</strong></td><td>帮你写规则的那个 AI</td><td><strong>谁？</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>可做的三件事</strong>：</p>
+    <ol>
+      <li><strong>知道这回事</strong>——规则是哪个模型参与写的，心里有数；它给自己安排的位置，多问一句「凭什么」</li>
+      <li><strong>让没参与写规则的模型审一遍规则</strong>——哪怕只审「这份分工有没有偏向你自己」</li>
+      <li><strong>规则里的分工用实际产出校准</strong>——谁站中间不由规则说了算，看一段时间里谁验收出错最少</li>
+    </ol>
+    <div class="warn"><b>边界：</b>这不是说 AI 帮写的规则不可信，而是<b>「分离」要分离到底</b>——只分稿子不分规则，等于裁判的考核标准是选手定的。</div>
   </section>
 
   <section id="s6" class="reveal">
+    <h2>审片六问：让评审者自己挑毛病（2026-12-14 并入）</h2>
+    <blockquote>来源：阿真《GPT-6.3 Astra 视觉创作对比》（2026-12-12，WaytoAGI 飞书）。原文提示词已收在 <code>AGI共学笔记/提示词库/2026-12-14-艺术总监审片（让模型自己挑毛病再改，阿真）.md</code>。</blockquote>
+    <p>第一版做完不够好时，别只说「再优化一下」。让它<strong>换身份</strong>（顶级审美 + 行业经验 + 真实用户），自己运行/截图/逐帧看，然后回答六问：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>问什么</th></tr></thead>
+      <tbody>
+        <tr><td class="qn">1</td><td>哪里看起来<strong>廉价、粗糙、平庸</strong>，或有明显 AI 痕迹？</td></tr>
+        <tr><td class="qn">2</td><td>哪些细节<strong>经不起细看</strong>？</td></tr>
+        <tr><td class="qn">3</td><td>哪些设计缺乏<strong>合理性、原创性、专业性</strong>？</td></tr>
+        <tr><td class="qn">4</td><td>哪些地方<strong>实现了功能，却不惊艳</strong>？</td></tr>
+        <tr><td class="qn">5</td><td>还有哪些<strong>我没想到、你也没想到</strong>的提升空间？</td></tr>
+        <tr><td class="qn">6</td><td>哪些是真正优秀、必须保留的？</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>三条不能省的要求</strong>：</p>
+    <ol>
+      <li><strong>允许重构局部甚至整体</strong> + <strong>保留优化前的版本</strong>——两句要一起给，它才敢动大刀，也才回得去</li>
+      <li>每轮修改后<strong>重新运行并对比前后差异</strong>，不是改完就交</li>
+      <li>明确写「<strong>不要为了增加复杂度堆砌元素，也不要仅仅修复技术错误</strong>」——否则它会加装饰糊弄</li>
+    </ol>
+  </section>
+
+  <section id="s7" class="reveal">
+    <h2>桑老哥适用场景</h2>
+    <ul>
+      <li><strong>选品方案</strong>：A 出「为啥选这品」，B 当评委挑「数据准不准/逻辑硬不硬/漏没漏竞品」</li>
+      <li><strong>Listing 文案</strong>：A 写标题五点，B 扮买家挑「卖点清不清/有没有看不懂的词」</li>
+      <li><strong>任何重要决策</strong>：A 给方案，B 专门唱反调</li>
+    </ul>
+  </section>
+
+  <section id="s8" class="reveal">
     <h2>前提与局限</h2>
     <ul>
       <li><strong>简单任务别用</strong>——杀鸡用牛刀，浪费时间</li>
-      <li><strong>评审者必须换模型或换新对话</strong>——同一对话里 AI 有惯性，挑不出真问题</li>
+      <li><strong>评审者必须换模型或换新对话</strong>——同一对话里 AI 有惯性，会护着自己写的东西，挑不出真问题</li>
       <li><strong>必须喂评委 prompt</strong>——AI 默认客气、爱表扬，不明确叫它「只挑刺」它就糊弄</li>
       <li><strong>最终拍板还是你</strong>——AI 评审是辅助，不是替你做决策</li>
     </ul>
   </section>
 
-  <section id="s7" class="reveal">
-    <h2>桑老哥适用场景</h2>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>场景</th><th>怎么拆</th></tr></thead>
-      <tbody>
-        <tr><td>选品方案</td><td>A 出「为啥选这品」，B 当评委挑「数据准不准/逻辑硬不硬/漏没漏竞品」</td></tr>
-        <tr><td>Listing 文案</td><td>A 写标题五点，B 扮买家挑「卖点清不清/有没有看不懂的词」</td></tr>
-        <tr><td>任何重要决策</td><td>A 给方案，B 专门唱反调</td></tr>
-      </tbody>
-    </table></div>
-    <div class="warn"><b>现实映射：</b>你的铁柱（生成）＋爱马仕（评估）＋桑老哥拍板，天然满足「生成器决定产出什么，评估器决定拒绝什么」。</div>
-  </section>
-
-  <section id="n1" class="reveal">
-    <h2>自指风险：规则是谁写的（2026-11-23 并入）</h2>
-<blockquote>来源：卡兹克多模型协同文的评论区（用户「山粉圆子烧肉」），原文：<strong>"你是不是也是和主力模型商量出来的这个方案，它又做选手又做裁判了。"</strong></blockquote>
-<p>出稿评审分离法有个自己容易漏掉的盲区：<strong>评审规则本身，往往也是 AI 帮你写的。</strong></p>
-<p>卡兹克那套调度规则（主力模型站中间、Gemini 当军师、GPT 做硬活）公布在 AGENTS.md 里，而那份 AGENTS.md 是他和主力模型一起磨出来的。结果就是：<strong>规则把"主力模型站中间"安排得最舒服</strong>。文章本身没提这一点。</p>
-<p>这和本词条的主张是同一件事往上挪了一层：</p>
-<p>层 ｜ 选手 ｜ 裁判</p>
-<p>常规 ｜ 写稿的 AI ｜ 换模型/换对话的评审 AI</p>
-<p><strong>规则层</strong> ｜ 帮你写规则的那个 AI ｜ <strong>谁？</strong></p>
-<p><strong>可做的三件事</strong>：</p>
-<ol><li><strong>知道这回事</strong>——规则是哪个模型参与写的，心里有数；它给自己安排的位置，多问一句"凭什么"</li><li><strong>让没参与写规则的模型审一遍规则</strong>——哪怕只审"这份分工有没有偏向你自己"</li><li><strong>规则里的分工用实际产出校准</strong>——谁站中间不由规则说了算，看一段时间里谁验收出错最少</li></ol>
-<p>边界：这不是说 AI 帮写的规则不可信，而是<strong>"分离"要分离到底</strong>——只分稿子不分规则，等于裁判的考核标准是选手定的。</p>
-  </section>
-
-  <section id="s8" class="reveal">
+  <section id="s9" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
+      <a href="../01-ai/AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">同一个 AI 自我验收的根因，就是确认偏误</span></a>
+      <a href="../01-ai/可信完成.html"><span class="rel-t">可信完成</span><span class="rel-d">交叉验证家族：换来源不信单一</span></a>
+      <a href="../01-ai/锯齿智能.html"><span class="rel-t">锯齿智能</span><span class="rel-d">交叉验证家族：能力参差要多来源</span></a>
+      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">独立怀疑者/评估器 &gt; 自我批判</span></a>
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">动手前检查 + 独立验收，同一思想落地</span></a>
+      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">Verifier 不共享上下文；规则 6 别让提方案的人移动标准线</span></a>
+      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">定目标 + 划边界 + 设验收，评审者是「验收」角色</span></a>
+      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">补「人为什么会松手」的机制</span></a>
       <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">人 vs AI 的分工；本条是 AI vs AI 的分工</span></a>
-      <a href="../01-ai/AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">同一个 AI 自我验收的根因</span></a>
-      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">定目标+划边界+设验收，评审者是「验收」角色</span></a>
-      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">动手前检查+独立验收，同一思想的落地</span></a>
-      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">人为什么会松手：评审分离挡的是认知外包</span></a>
+      <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">本条管「一个写一个查」，阶梯管「查分几层 + 强制收敛轮次」</span></a>
+      <a href="../01-ai/演示优于描述.html"><span class="rel-t">演示优于描述</span><span class="rel-d">本条管「谁写谁审」，演示管「需求怎么递进去才不失真」</span></a>
+      <a href="../05-video/代码画视频三路线.html"><span class="rel-t">代码画视频三路线</span><span class="rel-d">视频流水线版：五部门分工 + 评论家不自审 + 局部修复两轮上限</span></a>
+      <a href="../05-video/AI视频连贯性手法.html"><span class="rel-t">AI视频连贯性手法</span><span class="rel-d">跨镜连续性版：先审片/重建/对齐坐标，全通过才写回记忆</span></a>
+      <a href="../05-video/AI短剧制作流水线.html"><span class="rel-t">AI短剧制作流水线</span><span class="rel-d">主创+独立质检四角色：审核只挑刺不改文件</span></a>
+      <a href="../03-agent/Agent组队机制.html"><span class="rel-t">Agent组队机制</span><span class="rel-d">多 Agent 协作里的角色分工</span></a>
     </div>
+  </section>
+
+  <section id="s10" class="reveal">
+    <h2>来源</h2>
+    <ul class="src-list">
+      <li>桑老哥共学总结（source_type: self-created，validation: logical）</li>
+      <li>卡兹克《毫无保留地分享一下，我是如何让多个大模型完美协同的》评论区（2026-11-23，桑老哥贴全文）；「选手兼裁判」自指风险 2026-11-23 并入</li>
+      <li>阿真《GPT-6.3 Astra 视觉创作对比》（2026-12-12，WaytoAGI 飞书转载；审片六问 2026-12-14 并入）</li>
+    </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · 出稿评审分离法</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/出稿评审分离法.md（2026-07-29 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/出稿评审分离法.md（2026-07-29 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -224,15 +267,16 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">是什么 ·核心</a></li>
-    <li><a href="#s3">为什么重要</a></li>
-    <li><a href="#s4">怎么用三步</a></li>
-    <li><a href="#s5">同一思想家族</a></li>
-    <li><a href="#s6">前提与局限</a></li>
+    <li><a href="#s1">一句话说清楚</a></li>
+    <li><a href="#s2">是什么 · 为什么</a></li>
+    <li><a href="#s3">三步闭环 + 评委prompt ·核心</a></li>
+    <li><a href="#s4">同一思想家族</a></li>
+    <li><a href="#s5">自指风险：规则是谁写的</a></li>
+    <li><a href="#s6">审片六问</a></li>
     <li><a href="#s7">桑老哥适用</a></li>
-    <li><a href="#n1">自指风险：规则是谁写的</a></li>
-    <li><a href="#s8">关联词条</a></li>
+    <li><a href="#s8">前提与局限</a></li>
+    <li><a href="#s9">关联词条</a></li>
+    <li><a href="#s10">来源</a></li>
   </ul>
 </aside>
 </div>
@@ -240,6 +284,7 @@
 
 <script>
 (function(){
+  // 阅读进度条
   var prog = document.getElementById('prog');
   function onScroll(){
     var h = document.documentElement;
@@ -249,6 +294,7 @@
   document.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
 
+  // 渐入（reduced-motion 下 CSS 已直接显示）
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
@@ -258,6 +304,7 @@
     document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
   }
 
+  // TOC 当前节高亮
   var links = document.querySelectorAll('#toc a');
   var secs = document.querySelectorAll('main section[id]');
   if ('IntersectionObserver' in window) {

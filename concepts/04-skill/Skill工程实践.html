@@ -12,62 +12,67 @@
 :root {
   --fam:#475569; --fam-deep:#1e293b; --fam-soft:#f1f5f9; --fam-line:#cbd5e1;
 }
-/* ---- 页面专属：流程布局 ---- */
+/* ---- 页面专属：阶梯布局（台阶卡逐级抬升 + 表格支撑） ---- */
 
-/* 演进条：Prompt 模板到认知资产 */
-.evo { display:flex; gap:0; margin:18px 0 6px; overflow-x:auto; }
-.evo .gen {
-  flex:1 1 0; min-width:150px; padding:12px 14px 10px;
-  border-left:1px solid var(--line); position:relative; background:var(--g0);
-}
-.evo .gen:first-child { border-left:none; }
-.evo .gen .g-no { font-size:14.5px; font-weight:700; color:var(--ink-faint); letter-spacing:.08em; }
-.evo .gen .g-name { font-weight:700; font-size:15.5px; color:var(--ink); margin:2px 0; }
-.evo .gen .g-solve { font-size:14.5px; color:var(--ink-soft); margin-top:6px; line-height:1.55; }
-.evo .gen.now { background:var(--fam-soft); }
-.evo .gen.now .g-name { color:var(--fam-deep); }
-.evo .gen.now::after {
-  content:"本条立场"; position:absolute; top:-11px; right:8px;
-  background:var(--fam); color:#fff; font-size:14.5px; font-weight:700;
-  padding:1px 9px; border-radius:999px;
-}
-.evo-cap { font-size:14.5px; color:var(--ink-faint); margin-bottom:10px; }
+/* 正文内链统一走家族色 */
+.main-col a { color:var(--fam-deep); }
+.main-col a:hover { text-decoration:underline; }
 
-/* 三层加载图 */
-.stack { margin:20px 0 6px; }
-.stack svg { width:100%; height:auto; display:block; }
-.stack .ly1 { fill:var(--fam-deep); }
-.stack .ly2 { fill:var(--fam); }
-.stack .ly3 { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.6; }
-.stack .tx-w { fill:#ffffff; font-weight:700; }
-.stack .tx-w2 { fill:#ffffff; }
-.stack .tx-d { fill:var(--fam-deep); font-weight:700; }
-.stack .tx-s { fill:var(--ink-faint); }
-.stack .mk { fill:var(--fam); }
-.stack .ln { fill:none; stroke:var(--fam); stroke-width:2; }
-.stack-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin:8px 0 10px; }
+/* 三层渐进加载阶梯 SVG */
+.stair-wrap { margin:18px 0 4px; }
+.stair-wrap svg { width:100%; height:auto; display:block; }
+.stair-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin:8px 0 12px; }
+.stairs .stp1 { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.5; }
+.stairs .stp2 { fill:var(--fam); }
+.stairs .stp3 { fill:var(--fam-deep); }
+.stairs .td  { fill:var(--fam-deep); font-weight:700; }
+.stairs .td2 { fill:var(--g7); }
+.stairs .tw  { fill:#ffffff; font-weight:700; }
+.stairs .tw2 { fill:var(--fam-soft); }
+.stairs .ts  { fill:var(--g6); }
+.stairs .arr { fill:none; stroke:var(--fam); stroke-width:2; stroke-dasharray:6 5; }
+.stairs .head { fill:var(--fam); }
+.stairs .base-l { stroke:var(--g4); stroke-width:1.5; }
 
 /* 数据对比卡 */
-.stat2 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
-@media (min-width:768px) { .stat2 { grid-template-columns:1fr 1fr 1fr; } }
-.stat2 .card h3 { margin:0 0 8px; font-size:16px; color:var(--fam-deep); }
-.stat2 .case-stat { font-size:28px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25; }
-.stat2 .case-stat small { font-size:14.5px; font-weight:400; color:var(--ink-faint); display:block; }
+.stat3 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media (min-width:768px) { .stat3 { grid-template-columns:repeat(3,1fr); } }
+.stat3 .card h3 { margin:0 0 8px; font-size:16px; color:var(--fam-deep); }
+.stat3 .case-stat { font-size:30px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.25; }
+.stat3 .case-stat small { font-size:14.5px; font-weight:400; color:var(--ink-faint); display:block; }
 
 /* 坑卡 */
 .pit { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
-@media (min-width:768px) { .pit { grid-template-columns:1fr 1fr 1fr; } }
+@media (min-width:768px) { .pit { grid-template-columns:repeat(3,1fr); } }
 .pit .card h3 { margin:0 0 8px; font-size:16px; color:var(--fam-deep); }
 .pit .p-no {
   display:inline-block; font-size:14.5px; font-weight:700; color:#92400e;
   background:#fffbeb; border:1px solid #fde68a; border-radius:999px; padding:1px 12px; margin-bottom:8px;
 }
+.pit .card p { margin-bottom:0; }
 
-/* 判定胶囊 */
+/* 判定胶囊（替代符号标记，纯文字） */
 .pill-y { background:var(--fam-soft); color:var(--fam-deep); border:1px solid var(--fam-line);
   border-radius:999px; padding:1px 10px; font-size:14.5px; font-weight:600; white-space:nowrap; }
 .pill-n { background:var(--g2); color:var(--ink-soft); border:1px solid var(--line);
   border-radius:999px; padding:1px 10px; font-size:14.5px; font-weight:600; white-space:nowrap; }
+
+/* 流程节点条（技能内化五步） */
+.flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:16px 0; }
+.flow .f-node {
+  background:var(--fam-soft); border:1px solid var(--fam-line); color:var(--fam-deep);
+  border-radius:var(--r-el); padding:6px 14px; font-size:15px; font-weight:600;
+}
+.flow .f-sep { color:var(--g5); font-weight:700; }
+
+/* 60分到90分双卡 */
+.then-now { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
+@media (min-width:640px) { .then-now { grid-template-columns:1fr 1fr; } }
+.then-now .card h3 { margin:0 0 6px; font-size:16px; }
+.then-now .card.old h3 { color:var(--ink-soft); }
+.then-now .card.new { border-color:var(--fam-line); background:var(--g0); }
+.then-now .card.new h3 { color:var(--fam-deep); }
+.then-now .card p { margin-bottom:0; }
 
 /* 提示框 */
 .note {
@@ -82,7 +87,10 @@
   color:var(--g8); font-size:15.5px;
 }
 .imp b { color:var(--fam-deep); }
-.imp .imp-t { display:block; font-weight:700; color:var(--fam-deep); margin-bottom:4px; }
+.imp .imp-t { display:block; font-weight:700; color:var(--fam-deep); margin-bottom:6px; font-size:16px; }
+
+/* 灰字（不在总表的词条） */
+.grayref { color:var(--ink-faint); }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -95,11 +103,10 @@
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">Skill工程</span><span class="sep">›</span>
     <span class="here">Skill工程实践</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -107,114 +114,86 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">Skill工程 · 从一个 Skill 到一群 Skill 的工程账</p>
+    <p class="kicker">Skill工程 · 家族进阶 · 从一个 Skill 到一群 Skill 的工程账</p>
     <h1>Skill工程实践</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
-      <span>下次复核 2027-01-28</span>
+      <span>下次复核 2027-06-15</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂着嘴，示意规模化之后那些说不出口的隐藏坑"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意在工程实践里摸索一群 Skill 的规模化路径"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <h2>核心洞见</h2>
-    <blockquote>Skill 不是工具，是认知架构的一部分。操作型 Skill 教 Agent 完成一件事，认知型 Skill 改变 Agent 完成所有事的方式。</blockquote>
-    <p>先摆清它和 Prompt 模板的分界，后面的工程账才有意义：</p>
+    <h2>一句话说清楚</h2>
+    <blockquote><strong>Skill 不是工具，是认知架构的一部分。</strong>操作型 Skill 教 Agent 完成一件事，认知型 Skill 改变 Agent 完成所有事的方式。<span class="q-src">—— 桑老哥共学总结</span></blockquote>
+    <p>单个 Skill 怎么写看 <a href="Skills（技能文件）.html">Skills（技能文件）</a>；这一条讲装到一群之后工程上的账。</p>
+    <h3>Skill vs Prompt模板</h3>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th></th><th>Prompt 模板</th><th>Skill</th></tr></thead>
+      <thead><tr><th></th><th>Prompt模板</th><th>Skill</th></tr></thead>
       <tbody>
         <tr><td>性质</td><td>用完即走的消耗品</td><td><strong>可规模化复用的认知资产</strong></td></tr>
         <tr><td>加载</td><td>每次手动注入</td><td>成为 Agent 认知环境的一部分</td></tr>
         <tr><td>适合</td><td>一次性任务</td><td>持续运行的 AI 工作流</td></tr>
       </tbody>
     </table></div>
-    <p class="evo-cap">从模板到资产的演进：</p>
-    <div class="evo" aria-label="Prompt 模板到 Skill 资产演进条">
-      <div class="gen"><span class="g-no">阶段一</span><div class="g-name">Prompt 模板</div><p class="g-solve">手动注入 · 用完即走</p></div>
-      <div class="gen"><span class="g-no">阶段二</span><div class="g-name">单个 Skill</div><p class="g-solve">沉淀一个动作的完整打法</p></div>
-      <div class="gen now"><span class="g-no">阶段三</span><div class="g-name">Skill 工程</div><p class="g-solve">一群 Skill 的加载/触发/依赖一起管</p></div>
-    </div>
   </section>
 
   <section id="s2" class="reveal">
     <h2>不是所有能力都该做 Skill</h2>
-    <p>判断标准只有一句：<strong>一个人类在这个角色上，会使用专门的工具，还是运用自己的专业判断？</strong></p>
+    <p><strong>判断标准</strong>：一个人类在这个角色上，会使用专门的工具，还是运用自己的专业判断？</p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>能力类型</th><th>该做吗</th><th>原因</th></tr></thead>
+      <thead><tr><th>能力类型</th><th>该做 Skill 吗</th><th>原因</th></tr></thead>
       <tbody>
         <tr><td>调用 API、处理 PDF</td><td><span class="pill-y">做 · 工具型</span></td><td>按需触发</td></tr>
-        <tr><td>知道自己不知道什么</td><td><span class="pill-n">不做 · 元认知</span></td><td>应内化为行为准则</td></tr>
+        <tr><td>知道自己不知道什么</td><td><span class="pill-n">别做 · 元认知</span></td><td>应内化为行为准则</td></tr>
         <tr><td>用第一性原理思考</td><td><span class="pill-y">做 · 认知函数</span></td><td>复杂决策时触发</td></tr>
-        <tr><td>一次性任务</td><td><span class="pill-n">不做</span></td><td>直接写 prompt 即可</td></tr>
-        <tr><td>还没跑过 3 次的工作流</td><td><span class="pill-n">不做</span></td><td>过早固化锁死改进方向</td></tr>
+        <tr><td>一次性任务</td><td><span class="pill-n">别做</span></td><td>直接写 prompt 即可</td></tr>
+        <tr><td>还没跑过 <span class="num">3</span> 次的工作流</td><td><span class="pill-n">别做</span></td><td>过早固化锁死改进方向</td></tr>
       </tbody>
     </table></div>
-    <div class="imp"><span class="imp-t">关键发现：self-compass 实验</span>作者把自我能力边界评估从 Skill 删掉、改成 3 行行为准则，效果反而更好——从「需要主动调用的工具」变成了「永远在线的默认思考模式」。<strong>有些能力做成 Skill 反而降级了。</strong></div>
+    <div class="imp"><span class="imp-t">关键发现</span>作者把 self-compass（自我能力边界评估）从 Skill 删掉、改成 3 行行为准则，效果反而更好——从需要主动调用的工具，变成了<strong>永远在线的默认思考模式</strong>。</div>
   </section>
 
   <section id="s3" class="reveal">
     <h2>渐进式加载：三层架构 ·核心</h2>
-    <div class="stack">
-      <svg viewBox="0 0 680 236" role="img" aria-label="渐进式加载三层架构：第一层 name 和 description 约一百词常驻上下文，第二层 SKILL.md 正文触发后加载，第三层脚本和引用资源需要时才读取">
+    <p>Skill 不是全量塞进上下文，而是像楼梯一样逐级加载——常驻的只有第一层：</p>
+    <div class="stair-wrap">
+      <svg class="stairs" viewBox="0 0 680 250" role="img" aria-label="三层渐进加载阶梯：第一层常驻约100词，第二层触发后加载正文，第三层按需读取引用资源">
         <defs>
-          <marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
+          <marker id="mk2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="head" d="M0,0 L10,5 L0,10 z"/>
           </marker>
         </defs>
-        <rect class="ly1" x="150" y="14" width="380" height="52" rx="10"/>
-        <text class="tx-w" x="340" y="36" text-anchor="middle" font-size="16">第一层 · name + description（约 100 词）</text>
-        <text class="tx-w2" x="340" y="56" text-anchor="middle" font-size="14.5">始终在上下文 · 常驻</text>
-
-        <path class="ln" d="M340 70 L340 92" marker-end="url(#ar2)"/>
-
-        <rect class="ly2" x="90" y="96" width="500" height="52" rx="10"/>
-        <text class="tx-w" x="340" y="118" text-anchor="middle" font-size="16">第二层 · SKILL.md 正文（小于 500 行）</text>
-        <text class="tx-w2" x="340" y="138" text-anchor="middle" font-size="14.5">触发后才加载 · 按需</text>
-
-        <path class="ln" d="M340 152 L340 174" marker-end="url(#ar2)"/>
-
-        <rect class="ly3" x="30" y="178" width="620" height="52" rx="10"/>
-        <text class="tx-d" x="340" y="200" text-anchor="middle" font-size="16">第三层 · 引用资源（scripts / references）</text>
-        <text class="tx-s" x="340" y="220" text-anchor="middle" font-size="14.5">正文里写「需要时读取 X」 · 按需</text>
+        <rect class="stp1" x="24" y="150" width="196" height="62" rx="10"/>
+        <text class="td" x="122" y="174" text-anchor="middle" font-size="14.5">第一层 · 常驻上下文</text>
+        <text class="td2" x="122" y="194" text-anchor="middle" font-size="13">name + description（约100词）</text>
+        <rect class="stp2" x="242" y="96" width="196" height="116" rx="10"/>
+        <text class="tw" x="340" y="126" text-anchor="middle" font-size="14.5">第二层 · 触发后加载</text>
+        <text class="tw2" x="340" y="146" text-anchor="middle" font-size="13">SKILL.md 正文（&lt;500 行）</text>
+        <rect class="stp3" x="460" y="42" width="196" height="170" rx="10"/>
+        <text class="tw" x="558" y="72" text-anchor="middle" font-size="14.5">第三层 · 按需读取</text>
+        <text class="tw2" x="558" y="92" text-anchor="middle" font-size="13">references / scripts</text>
+        <path class="arr" d="M120 138 L 306 84 L 510 30" marker-end="url(#mk2)"/>
+        <text class="ts" x="392" y="52" text-anchor="middle" font-size="13">正文里写「需要时读取 X」</text>
+        <line class="base-l" x1="16" y1="220" x2="664" y2="220"/>
+        <text class="ts" x="340" y="242" text-anchor="middle" font-size="13">上下文成本逐层摊薄：常驻的只有第一层</text>
       </svg>
     </div>
-    <p class="stack-cap">越往下越厚，但只有第一层在天天交税——这就是「中心短，辐射厚」的加载版</p>
-    <div class="stat2">
-      <div class="card">
-        <h3>30 个 Skill 全量注入</h3>
-        <p class="case-stat">60000<small>词常驻上下文</small></p>
-      </div>
-      <div class="card">
-        <h3>渐进加载</h3>
-        <p class="case-stat">3000<small>词常驻上下文</small></p>
-      </div>
-      <div class="card">
-        <h3>省下的</h3>
-        <p class="case-stat">95%<small>上下文成本</small></p>
-      </div>
+    <p class="stair-cap">渐进式加载三层架构：第一层当「分诊台」，第二三层触发后才进上下文</p>
+    <div class="stat3">
+      <div class="card"><h3>全量注入</h3><p class="case-stat">60000 词<small>30 个 Skill 全部常驻上下文</small></p></div>
+      <div class="card"><h3>渐进加载</h3><p class="case-stat">3000 词<small>只常驻各 Skill 的 name + description</small></p></div>
+      <div class="card hl"><h3>省下的</h3><p class="case-stat">95%<small>且注意力机制计算成本是 n² 的，不是线性增长</small></p></div>
     </div>
-    <div class="note"><b>注意：</b>注意力机制的计算成本是 n² 的，不是线性增长——上下文不是「大点没关系」，是平方级变贵。</div>
   </section>
 
   <section id="s4" class="reveal">
     <h2>200+ Skill 时的三个坑</h2>
     <div class="pit">
-      <div class="card">
-        <span class="p-no">坑 1 · 超过 80 个开始</span>
-        <h3>触发精度断崖式下降</h3>
-        <p>description 语义互相干扰，模型犹豫、误触发。解法：分层可见性，每个 Agent 限制在 40-60 个 Skill 内；大型 Skill 库必须有外部权威分类法当坐标系。</p>
-      </div>
-      <div class="card">
-        <span class="p-no">坑 2</span>
-        <h3>同一个 Skill，不同 Agent 行为完全不同</h3>
-        <p>解法：Skill 参数化（parameters 字段），按角色/场景切换行为模式。</p>
-      </div>
-      <div class="card">
-        <span class="p-no">坑 3</span>
-        <h3>Skill 之间隐藏依赖会炸</h3>
-        <p>重命名/删除一个 Skill 不触发依赖检查。解法：YAML 前言显式声明 dependencies，Skill-as-Code 纳入 GitOps。</p>
-      </div>
+      <div class="card"><span class="p-no">坑 1</span><h3>触发精度断崖式下降（&gt;80 个开始）</h3><p>description 语义互相干扰，模型犹豫、误触发。<strong>解法</strong>：分层可见性，每个 Agent 限制在 40-60 个 Skill 内；大型 Skill 库必须有外部权威分类法作为坐标系。</p></div>
+      <div class="card"><span class="p-no">坑 2</span><h3>同一个 Skill 不同 Agent 行为完全不同</h3><p><strong>解法</strong>：Skill 参数化（parameters 字段），按角色/场景切换行为模式。</p></div>
+      <div class="card"><span class="p-no">坑 3</span><h3>Skill 之间隐藏依赖会炸</h3><p>重命名/删除一个 Skill 不触发依赖检查。<strong>解法</strong>：YAML 前言显式声明 dependencies，Skill-as-Code 纳入 GitOps。</p></div>
     </div>
   </section>
 
@@ -230,92 +209,157 @@
         <tr><td><strong>认知函数</strong></td><td>定义「如何思考」不是「做什么」</td><td>第一性原理、批判性思维</td></tr>
       </tbody>
     </table></div>
-    <div class="imp"><span class="imp-t">最有价值的模式</span>认知函数型 Skill 的价值密度远高于操作型：装一个 PDF 处理 Skill，只在处理 PDF 时有用；装一个第一性原理 Skill，<strong>做任何决策时都会更清醒</strong>。</div>
+    <div class="imp"><span class="imp-t">最有价值的模式</span>认知函数型 Skill 的价值密度远高于操作型：装一个 PDF 处理 Skill 只在处理 PDF 时有用，装一个第一性原理 Skill 在<strong>做任何决策时都会更清醒</strong>。</div>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>跨平台标准与自我进化</h2>
-    <h3>agentskills.io — 一份 SKILL.md，30+ 客户端</h3>
-    <p>Anthropic 主导的开放标准：CLI Agent、Cursor、Codex、Copilot、Gemini CLI、VS Code 等都能加载同一份 SKILL.md。Skill 不再是某个工具的私产，而是<strong>跨平台资产</strong>（<a class="ext" href="https://agentskills.io" target="_blank" rel="noopener noreferrer">agentskills.io</a>）。</p>
-    <h3>CQS 评分：让 Skill 自己进化</h3>
-    <p>范式转移（详见关联词条·技能进化）：过去一次写 90 分才上线，现在 <strong>60 分上线，靠真实失败迭代</strong>。CQS（Character Quality Score）五个维度各 0-10 分——角色一致性、任务完成度、信息准确性、边界意识、表达清晰度。Δ &gt; +0.5 才 promote，否则 discard。关键设计：<strong>Shadow 部署</strong>（影子 session 不影响生产）+ <strong>Capsule 留底</strong>（每次改动可回滚）。</p>
-  </section>
-
-  <section id="s6b" class="reveal">
-    <h2>从几十个 Skill 到可视化系统</h2>
-    <p>空格丶把几十个 Skill 改造成一套能自动跑的内容创作系统（公众号 2026-11-03；仓库 <code>SpaceZephyr/creator-buddy</code> 1,825 星、<b>无 LICENSE</b>、2026-08-26 后未更新）。<strong>先分清：内容自动化 ≠ 代码自动化。</strong></p>
-    <div class="imp"><span class="imp-t">本节最该记住的一句</span>代码有对错，测试过了就是过了；内容没有标准、风格各异、灵感每天在变。所以内容侧只能是：<strong>AI 自主执行（采集/拆解/初稿）→ 把结果摆到人面前 → 人做决策、参与创作。</strong>不是「全自动出稿」。</div>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>步</th><th>人干什么</th><th>系统干什么</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>刷到好内容，粘个链接</td><td>抓回博主粉丝数、历史爆款</td></tr>
-        <tr><td>2</td><td>点进去看</td><td>视频转逐字稿 + 拆开头钩子 / 观众痛点 / 内容结构</td></tr>
-        <tr><td>3</td><td>觉得有用点「采纳」</td><td>存进选题库</td></tr>
-        <tr><td>4</td><td>进写作台</td><td>出初稿，还能改写成可直接念的口播</td></tr>
-      </tbody>
-    </table></div>
-    <p>后台另有一条：<strong>每天定时采集几十个关注对象的更新</strong>，不占人。搭建方式不是写代码——把常用 Skill 装进去，用大白话描述要什么页面/数据/按钮，豆包工作背后调飞书秒搭的现成组件，<strong>前端 + 后端 + 数据库一条龙</strong>，作者实测 50 分钟出 7 页。</p>
-    <div class="note"><b>别混：</b>Agent-Autoloop 那类常驻服务管多 Agent 并发调度；本节是<b>网页应用</b>，把零散 Skill 变成能天天用的界面。前者要写 <code>rules.json</code> + 权限配置，后者用大白话；前者风险在早期版本 + 订阅额度，后者风险在数据放第三方 + 供应商绑定。</div>
-    <div class="pit">
-      <div class="card">
-        <span class="p-no">边界 1</span>
-        <h3>无 LICENSE</h3>
-        <p>严格说默认保留所有权利，<b>商用前必须问作者</b>。</p>
-      </div>
-      <div class="card">
-        <span class="p-no">边界 2</span>
-        <h3>接口随时失效</h3>
-        <p>仓库三个月没更新，抓小红书/抖音这类能力随时可能坏。</p>
-      </div>
-      <div class="card">
-        <span class="p-no">边界 3</span>
-        <h3>数字是自报</h3>
-        <p>50 分钟是作者自报；「不输顶级模型」是主观评价；平台托管 = 数据与流程绑在那家平台，迁移成本先想。</p>
-      </div>
-    </div>
-    <div class="note"><b>桑老哥对号：</b>Skill 是零件，可视化系统是成品。攒了几十个 Skill 之后，问题不再是「该用哪个」，而是<b>能不能自动跑、我只看结果</b>——但到这一步之前，先把重复流程写成规范的 Skill。</div>
+    <h2>agentskills.io：跨平台标准</h2>
+    <p>Anthropic 主导的开放标准，一份 SKILL.md 可被 <span class="num">30+</span> 客户端加载：CLI Agent、Cursor、Codex、Copilot、Gemini CLI、VS Code 等。<strong>Skill 不再是某个工具的私产，而是跨平台资产。</strong></p>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>对桑老哥的实操指导</h2>
+    <h2>Skill 自我进化</h2>
+    <p>（2026-12-15 并入原「技能进化」全节）技能不是写完就冻结的静态文件，而是靠真实失败数据迭代的活物：</p>
+    <div class="then-now">
+      <div class="card old"><h3>PAST · 旧做法</h3><p>一次写到 <span class="num">90</span> 分才敢上线</p></div>
+      <div class="card new"><h3>NOW · 现在的做法</h3><p>先写 <span class="num">60</span> 分上线，收集真实失败案例迭代到 <span class="num">90</span> 分</p></div>
+    </div>
+    <h3>Skill 生命周期 8 步法（归藏 2026-06，<span class="grayref">2026-06-12-归藏-万字长文Skills看法</span>）</h3>
+    <ol>
+      <li>发现真实需求（从重复工作开始，不先抽象）</li>
+      <li>先做高质量产物</li>
+      <li>抽象流程（步骤/输入/输出/约束）</li>
+      <li>工程化模板（审美/版式/验证/修复固化）</li>
+      <li>跨模型测试（好模型看上限，差模型保下限）</li>
+      <li>封装发布</li>
+      <li>内容分发</li>
+      <li>收集反馈（只吸收提升泛化与稳定性的部分）</li>
+    </ol>
+    <h3>CQS 评分</h3>
+    <p>Character Quality Score：<strong>5 维度各 0-10 分</strong>——角色一致性、任务完成度、信息准确性、边界意识、表达清晰度。<span class="num">Δ &gt; +0.5 → promote</span>，否则 discard。配套 <strong>Shadow 部署</strong>（影子 session 不影响生产）+ <strong>Capsule 留底</strong>（每次改动可回滚）。</p>
+    <h3>价值分布：三重跃迁</h3>
+    <div class="flow">
+      <span class="f-node">一次性劳动</span><span class="f-sep">→</span>
+      <span class="f-node">可复用模块</span><span class="f-sep">→</span>
+      <span class="f-node">24h 运转</span><span class="f-sep">→</span>
+      <span class="f-node">可流通数字资产</span>
+    </div>
+    <p>APP 会过时，Skill 会升值。取舍：做内容/教育分发优于保护，商业闭环交付保护优于分发。</p>
+    <h3>分化规律：通用被吸收、专有才值钱（lencx 2026-07）</h3>
     <ul>
-      <li><strong>不是越多越好</strong>：每多装一个 Skill，增加其他 Skill 误触发概率。</li>
-      <li><strong>装之前问</strong>：这个该做 Skill 还是写进行为准则？我真正会用吗？</li>
-      <li><strong>先 60 分再迭代</strong>：不追求一次写完美，收集使用反馈后优化。</li>
-      <li><strong>description 要差异化</strong>：语义重叠=误触发，加互斥指向（「Do NOT use for → 其他技能」）。</li>
-      <li><strong>定期清理</strong>：不用的 Skill 白占语义空间，及时删。</li>
+      <li>通用公开技巧（Git 操作、格式转换）迟早被模型权重和内置工具吸收</li>
+      <li><strong>长期值钱的是组织/个人专属、持续更新、带真实责任的部分</strong>——护城河 = procedure + current sources + tools + policy + verifier + recovery + provenance</li>
+      <li>桑老哥的 <a href="审美规则化.html">审美规则化</a>、选品直觉才值得深做</li>
+    </ul>
+    <h3>迭代铁律</h3>
+    <ul>
+      <li><strong>重复错误改规则别改结果</strong>（老金 2026-07）：同一错反复出现，别挨个补成品，回去改产生这条错的规则，并补回归测试</li>
+      <li><strong>改根因 + 独立候选</strong>（艾笑 2026-07）：正式版在用时先开独立候选修改，人确认后再应用，不在末尾堆「严禁 XX」补丁</li>
+      <li><strong>安装清单与迭代快照</strong>：不放概念词条，统一维护在 <code>桑老哥私人助理/config/当前全局skill记录.md</code></li>
     </ul>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>前提与局限</h2>
-    <ul>
-      <li>本条是规模化之后的工程账：手里没几个 Skill 时，「三层加载」「200+ 坑」只是预防针，别提前优化。</li>
-      <li>元认知类能力（知道自己不知道什么）做成 Skill 反而变差——先分清能力类型再动手。</li>
-      <li>CQS 评分与 Shadow 部署是作者实践提炼，量化和回滚机制需要 Git 纪律撑着。</li>
-    </ul>
+    <h2>技能内化：Skill 从哪来</h2>
+    <p>（2026-10-29 并入）上面讲的是 Skill <strong>怎么变强</strong>，这里补 <strong>Skill 怎么生出来</strong>：把专家经验（文章、文档、SOP）喂给 Agent，让它读、提炼、生成、安装。</p>
+    <div class="flow">
+      <span class="f-node">专家经验文档</span><span class="f-sep">→</span>
+      <span class="f-node">Agent 阅读理解</span><span class="f-sep">→</span>
+      <span class="f-node">提炼核心流程</span><span class="f-sep">→</span>
+      <span class="f-node">生成 Skill 文件</span><span class="f-sep">→</span>
+      <span class="f-node">安装测试</span>
+    </div>
+    <p><strong>为什么值得单独说</strong>：这是从「被动执行」到「主动学习」的分界。人不写代码也能教 Agent 新技能——运营自己就能把 SOP 喂成 Skill，不用等开发。</p>
+    <h3>两条边界（照抄会踩坑）</h3>
+    <div class="then-now">
+      <div class="card new"><h3>一、上游得先抽原料</h3><p>直接喂原始文档，Agent 学到的是「动作顺序」，不是「判断标准」。真正的价值在分叉判断和例外——那要先抽（见 <a href="../02-think/隐性知识.html">隐性知识</a>），抽出来才打包。</p></div>
+      <div class="card new"><h3>二、别指望一次到位</h3><p>第一版 Skill 是 <span class="num">60</span> 分，靠真实失败案例迭代到 <span class="num">90</span> 分（见上一节）。</p></div>
+    </div>
+    <p><strong>桑老哥适用</strong>：团队积累的选品/Listing/运营经验先文档化，再喂成 Skill；Listing 优化流程的指令模板就是技能内化的雏形。</p>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="Skill工程实践.html"><span class="rel-t">技能进化</span><span class="rel-d">60 分上线靠真实失败迭代</span></a>
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">Skill 运行在 Harness 之上</span></a>
-      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">Skill 是 Agent 的认知模块</span></a>
-      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">GoalPro 实战：prompt-only 闸门是触发精准度的最高体现</span></a>
-    </div>
+    <h2>从几十个 Skill 到可视化系统</h2>
+    <blockquote>来源：空格丶《我把几十个 Skill 改造成一套能自动跑的内容创作系统》（公众号·空格的键盘 2026-11-03，WaytoAGI 转载 Mam5wDUX7iPjnfk4lQYce8zvnff，2026-11-02 并入）。
+    <span class="q-src">实核：SpaceZephyr/creator-buddy 1,825★ / 270 fork / 无 LICENSE / 最后更新 2026-08-26（三个月未动）；文末为新用户 30 天体验+签到领额度的推广，结论打折看。</span></blockquote>
+    <h3>先分清：内容自动化 ≠ 代码自动化</h3>
+    <p>DeepSeek SuperAgent 那套管的是代码——<strong>代码有对错</strong>，测试过了就是过了。内容没有：<strong>没有衡量标准、每人风格不同、灵感每天在变</strong>。所以内容侧只能是这个分工：</p>
+    <div class="imp"><span class="imp-t">本节最该记住的定位</span>AI 自主执行（采集/拆解/初稿）→ 把结果摆到人面前 → 人做决策、参与创作。<strong>不是「全自动出稿」，是把挑选和拆解的苦活干掉，判断留给人。</strong></div>
+    <h3>系统长什么样（四步）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>步</th><th>人干什么</th><th>系统干什么</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td>刷到好内容，粘个链接</td><td>抓回博主粉丝数、历史爆款</td></tr>
+        <tr><td class="n">2</td><td>点进去看</td><td>视频转逐字稿 + 拆开头钩子 / 观众痛点 / 内容结构</td></tr>
+        <tr><td class="n">3</td><td>觉得有用点「采纳」</td><td>存进选题库</td></tr>
+        <tr><td class="n">4</td><td>进写作台</td><td>出初稿，还能改写成可直接念的口播</td></tr>
+      </tbody>
+    </table></div>
+    <p>后台另有一条：<strong>每天定时采集几十个关注对象的更新</strong>，不占人。</p>
+    <h3>怎么搭的：不用写代码</h3>
+    <ol>
+      <li>把常用 Skill 装进去（平台 / 能力 / 插件 / 数据源）</li>
+      <li><strong>用大白话描述要什么</strong>：做几个页面、有哪些数据、点哪个按钮出什么结果</li>
+      <li>剩下它做——豆包工作背后调<strong>飞书秒搭</strong>的现成组件（数据表、图表、弹窗、工作流、读写接口），<strong>前端 + 后端 + 数据库一条龙</strong>，作者实测 <span class="num">50</span> 分钟出 <span class="num">7</span> 个页面</li>
+    </ol>
+    <blockquote><strong>Skill 是零件，可视化系统是成品。</strong>攒了几十个 Skill 之后，问题不再是「该用哪个」，而是「能不能自动跑、我只看结果」。</blockquote>
+    <h3>与「常驻自动化中台」不是一回事（别混）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th></th><th>Agent-Autoloop 那类</th><th>本节这种</th></tr></thead>
+      <tbody>
+        <tr><td>形态</td><td>常驻服务挂在本机</td><td>网页应用（平台托管）</td></tr>
+        <tr><td>要写什么</td><td><code>rules.json</code> + 权限配置</td><td>大白话描述流程</td></tr>
+        <tr><td>解决什么</td><td>多 Agent 并发调度、事件触发</td><td>把零散 Skill 变成能天天用的界面</td></tr>
+        <tr><td>主要风险</td><td>早期版本 + 订阅额度</td><td>数据在第三方平台 + 供应商绑定</td></tr>
+      </tbody>
+    </table></div>
+    <h3>边界</h3>
+    <ul>
+      <li>creator-buddy <strong>无 LICENSE</strong>：严格说默认保留所有权利，<strong>商用前必须问作者</strong></li>
+      <li>仓库三个月没更新，接口类能力（抓小红书/抖音）<strong>随时可能失效</strong></li>
+      <li><span class="num">50</span> 分钟是作者自报；「不输顶级模型」是主观评价</li>
+      <li>平台托管 = 数据与流程都绑在那家平台上，迁移成本要先想</li>
+    </ul>
   </section>
 
   <section id="s10" class="reveal">
+    <h2>对桑老哥的实操指导</h2>
+    <ul>
+      <li><strong>不是越多越好</strong>：每多装一个 Skill，增加其他 Skill 误触发概率</li>
+      <li><strong>装之前问</strong>：这个该做 Skill 还是写进行为准则？我真正会用吗？</li>
+      <li><strong>先 60 分再迭代</strong>：不要追求一次写完美，收集使用反馈后优化</li>
+      <li><strong>description 要差异化</strong>：语义重叠=误触发，加互斥指向（"Do NOT use for → 其他技能"）</li>
+      <li><strong>定期清理</strong>：不用的 Skill 白占语义空间，及时删</li>
+      <li><strong>Skill 攒多了要往「成品」走</strong>（上一节）：零散的 Skill 每次都得人挑着用；拼成一个界面/一条流水线，才谈得上「每天用」。你的热点日报 + 选题池 + 写作已经是三块零件，缺的是把它们摆在一处，不是再多装一个 Skill</li>
+      <li><strong>别为了「看起来自动」上常驻调度系统</strong>：定时任务用现有桌面端就够；真正该自动的是「采集 + 拆解」，判断类（选题、风格、要不要发）留给自己</li>
+    </ul>
+  </section>
+
+  <section id="s11" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="Skills（技能文件）.html"><span class="rel-t">Skills（技能文件）</span><span class="rel-d">Skill 的编写骨架、四条手感与五条件判断</span></a>
+      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">Skill 的原料从哪来：先抽判断标准，再打包</span></a>
+      <a href="审美规则化.html"><span class="rel-t">审美规则化</span><span class="rel-d">不易被通用模型吸收的专有品味资产</span></a>
+      <a href="../02-think/约束先行.html"><span class="rel-t">约束先行</span><span class="rel-d">负面边界与闸门规则</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">Skill 运行在 Harness 之上</span></a>
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">Skill 是 Agent 的认知模块</span></a>
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">GoalPro 实战案例：prompt-only 闸门是触发精准度的最高体现</span></a>
+    </div>
+  </section>
+
+  <section id="s12" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>桑老哥共学总结（source_type: self-created · validation: logical）</li>
+      <li>桑老哥共学总结</li>
+      <li>归藏《万字长文 Skills 看法》（2026-06）&amp; lencx《Agent 开发指南》（2026-07）&amp; 老金/艾笑迭代原则（原词条「技能进化」，2026-12-15 并入第 7 节）</li>
+      <li>空格丶《我把几十个 Skill 改造成一套能自动跑的内容创作系统》（公众号·空格的键盘 2026-11-03，WaytoAGI 转载 Mam5wDUX7iPjnfk4lQYce8zvnff，2026-11-02 并入第 9 节；creator-buddy 实核 1,825★/无 LICENSE/2026-08-26 后未更新）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · Skill工程家族 · Skill工程实践</p>
-    <p>词条源：concepts(概念库)/Skill工程/Skill工程实践.md（2026-08-03 建条）· 本页生成 2026-09-22 · 2026-11-07 补可视化系统节</p>
+    <p>词条源：concepts(概念库)/Skill工程/Skill工程实践.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -323,17 +367,18 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">核心洞见</a></li>
+    <li><a href="#s1">一句话说清楚</a></li>
     <li><a href="#s2">该不该做 Skill</a></li>
-    <li><a href="#s3">三层加载 ·核心</a></li>
+    <li><a href="#s3">三层渐进加载 ·核心</a></li>
     <li><a href="#s4">200+ 的三个坑</a></li>
     <li><a href="#s5">五个设计模式</a></li>
-    <li><a href="#s6">标准与自我进化</a></li>
-    <li><a href="#s6b">从 Skill 到可视化系统</a></li>
-    <li><a href="#s7">桑老哥实操</a></li>
-    <li><a href="#s8">前提与局限</a></li>
-    <li><a href="#s9">关联词条</a></li>
-    <li><a href="#s10">来源</a></li>
+    <li><a href="#s6">跨平台标准</a></li>
+    <li><a href="#s7">自我进化</a></li>
+    <li><a href="#s8">技能内化</a></li>
+    <li><a href="#s9">可视化系统</a></li>
+    <li><a href="#s10">桑老哥实操</a></li>
+    <li><a href="#s11">关联词条</a></li>
+    <li><a href="#s12">来源</a></li>
   </ul>
 </aside>
 </div>

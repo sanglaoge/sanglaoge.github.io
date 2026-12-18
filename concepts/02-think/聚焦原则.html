@@ -12,8 +12,8 @@
 :root {
   --fam:#8c4a1f; --fam-deep:#5b2e0c; --fam-soft:#f9f1e8; --fam-line:#e5d5c0;
 }
-/* ---- 页面专属：对比布局（误区 vs 正解 双栏） ---- */
-
+/* ---- 页面专属：判断路线布局（放弃路线图 + 怎么用四步 + 自查打分卡） ---- */
+.main-col { font-variant-numeric:tabular-nums; }
 .main-col > section { margin-bottom:56px; }
 .entry-head blockquote, .creed { font-family:var(--font-head); }
 .creed {
@@ -22,58 +22,44 @@
 }
 .creed .mark { color:var(--fam); font-weight:700; }
 
-/* 公式条 */
-.formula { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:20px 0 8px; }
-.formula .f-box {
-  background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:var(--r-el);
-  padding:8px 18px; font-size:15.5px; color:var(--fam-deep); font-weight:700;
-}
-.formula .f-op { font-family:var(--font-head); font-size:20px; color:var(--ink-faint); }
-.formula .f-res { background:var(--fam); color:#fff; border-radius:var(--r-el); padding:8px 18px; font-size:15.5px; font-weight:700; }
-
-/* 对比双栏 */
-.duel { display:grid; grid-template-columns:1fr; gap:14px; margin:20px 0; }
-@media (min-width:768px) { .duel { grid-template-columns:1fr 1fr; } }
-.duel-col { border-radius:var(--r-box); padding:18px 20px 14px; }
-.duel-bad { background:var(--g2); border:1px solid var(--line); }
-.duel-good { background:var(--fam-soft); border:1.5px solid var(--fam-line); }
-.duel-col .dl-tag {
-  display:inline-block; font-size:14.5px; font-weight:700; padding:1px 12px;
-  border-radius:999px; margin-bottom:10px;
-}
-.duel-bad .dl-tag { background:var(--g0); color:var(--ink-soft); border:1px solid var(--g4); }
-.duel-good .dl-tag { background:var(--g0); color:var(--fam-deep); border:1px solid var(--fam-line); }
-.duel-col .dl-t { font-family:var(--font-head); font-size:19px; font-weight:700; color:var(--ink); margin-bottom:10px; }
-.duel-col ul { list-style:none; padding:0; margin:0; }
-.duel-col li { font-size:15px; color:var(--g8); padding:7px 0 7px 16px; position:relative; border-top:1px dashed var(--line); }
-.duel-col li:first-child { border-top:none; }
-.duel-bad li::before { content:"×"; position:absolute; left:0; color:var(--ink-faint); font-weight:700; }
-.duel-good li::before { content:"·"; position:absolute; left:1px; color:var(--fam); font-weight:900; }
-.duel-col li b { color:var(--g9); }
-
-/* 为什么重要三卡 */
-.why3 { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
-@media (min-width:768px) { .why3 { grid-template-columns:1fr 1fr 1fr; } }
-.why { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); padding:16px 18px; box-shadow:var(--sh-1); }
-.why .wy-t { font-weight:700; color:var(--ink); margin-bottom:6px; }
-.why p { font-size:15px; margin-bottom:0; }
+/* 路线图 */
+.route { margin:24px 0 10px; }
+.route svg { width:100%; height:auto; display:block; }
+.route .mk { fill:var(--fam); }
+.route .ln { stroke:var(--fam); stroke-width:2; fill:none; }
+.route .dia { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.8; }
+.route .box { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.6; }
+.route .box-hl { fill:#ffffff; stroke:var(--fam); stroke-width:1.8; }
+.route .st { fill:#ffffff; stroke:var(--fam-line); stroke-width:1.6; }
+.route .tx { fill:var(--fam-deep); font-weight:700; }
+.route .tx-s { fill:var(--ink-faint); }
+.route-cap { font-size:14.5px; color:var(--ink-faint); text-align:center; margin-top:8px; }
 
 /* 怎么用四步 */
-.how4 { counter-reset:hw; display:grid; grid-template-columns:1fr; gap:16px; margin:22px 0; }
-@media (min-width:768px) { .how4 { grid-template-columns:1fr 1fr; } }
-.how {
+.use4 { counter-reset:us; display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
+@media (min-width:768px) { .use4 { grid-template-columns:1fr 1fr; } }
+.use4 .u {
   background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box);
-  padding:18px 18px 14px; counter-increment:hw; position:relative; box-shadow:var(--sh-1);
+  padding:16px 18px 12px; counter-increment:us; position:relative; font-size:15.5px;
 }
-.how::before {
-  content:counter(hw); position:absolute; top:-12px; left:16px; width:26px; height:26px;
-  line-height:26px; text-align:center; background:var(--fam); color:#fff;
-  border-radius:50%; font-weight:700; font-size:14.5px;
+.use4 .u::before {
+  content:counter(us); position:absolute; top:-12px; left:16px;
+  width:26px; height:26px; line-height:26px; text-align:center;
+  background:var(--fam); color:#fff; border-radius:50%; font-weight:700; font-size:14.5px;
 }
-.how .hw-t { font-weight:700; color:var(--ink); margin:4px 0 6px; }
-.how p { font-size:15px; margin-bottom:0; }
+.use4 .u h3 { margin:4px 0 6px; font-size:16.5px; color:var(--fam-deep); }
 
-/* 动效兜底 */
+/* 自查打分卡 */
+.verdict { margin:18px 0; }
+.verdict .v-row {
+  display:flex; align-items:flex-start; gap:12px;
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
+  padding:12px 16px; margin-bottom:8px;
+}
+.verdict .v-q { flex:1; font-size:15.5px; color:var(--g8); }
+.verdict .v-a { flex:none; font-size:14px; font-weight:700; white-space:nowrap; padding:2px 12px; border-radius:999px; margin-top:2px; background:var(--fam-soft); color:var(--fam-deep); border:1px solid var(--fam-line); }
+.verdict .v-d { flex:none; font-size:14.5px; color:var(--ink-soft); white-space:nowrap; margin-top:3px; }
+
 @media (prefers-reduced-motion:reduce) {
   .reveal { transition:none; opacity:1; transform:none; }
 }
@@ -85,7 +71,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">思维模型</span><span class="sep">›</span>
     <span class="here">聚焦原则</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -96,118 +82,119 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">思维模型 · 判断力加压强</p>
+    <p class="kicker">思维模型 · 战略是放弃的艺术</p>
     <h1>聚焦原则</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2027-02-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举着牌子，示意把所有注意力定在一个焦点上"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象高举牌子锁定焦点，示意千军万马只对准一个城墙口冲锋"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <p class="creed">聚焦不只是"专注做一件事"——<span class="mark">判断力</span>（知道什么最关键并敢放弃其他）和<span class="mark">压强</span>（投入压倒性资源打穿）缺一不可。战略的核心不是选什么，是放弃什么。</p>
-    <div class="formula">
-      <span class="f-box">判断力</span><span class="f-op">+</span>
-      <span class="f-box">压强</span><span class="f-op">=</span>
-      <span class="f-res">聚焦</span>
-    </div>
+    <p class="creed">聚焦 ＝ <span class="mark">判断力 ＋ 压强</span>。战略的核心不是选什么，是<span class="mark">放弃什么</span>。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>一句话说清楚</h2>
-    <p>聚焦 = 判断力 + 压强：先靠判断力找到那个"最值得打"的城墙口，再用压倒性的资源打穿它。不是什么都做 60 分，是一个做到 <strong class="num">95 分</strong>。</p>
-    <blockquote>概念根："压强原则"的经典根是华为基本法 / 任正非——"千军万马只对准同一个城墙口冲锋"，已流传 20+ 年。Anthropic 的"聚焦 coding"是该原则的一个应用案例，不是概念出处。
-      <span class="q-src">来源文章：拆解 Anthropic（Celia）、tw93 开源产品方法论（向阳乔木），2026-05-28 沉淀</span>
-    </blockquote>
+    <h2>是什么</h2>
+    <p>聚焦不只是"专注做一件事"，而是两样东西缺一不可：<strong>判断力</strong>（知道什么最关键并敢放弃其他）和<strong>压强</strong>（投入压倒性资源打穿）。</p>
+    <blockquote>千军万马只对准同一个城墙口冲锋。<span class="q-src">"压强原则"的经典根：华为基本法 / 任正非（已流传 20+ 年）；Anthropic 的"聚焦 coding"是该原则的应用案例，不是概念出处</span></blockquote>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>两种打法对照 ·核心</h2>
-    <div class="duel">
-      <div class="duel-col duel-bad">
-        <span class="dl-tag">反模式</span>
-        <p class="dl-t">摊薄兵力</p>
-        <ul>
-          <li>OpenAI 同时铺 <b class="num">300 个</b>项目，被 Anthropic 田忌赛马</li>
-          <li>什么都做 <b class="num">60 分</b>，没有一个 <b class="num">95 分</b></li>
-          <li>频繁切换赛道，复利永远为零</li>
-          <li>反复纠结"该做什么"，决策消耗大</li>
-        </ul>
-      </div>
-      <div class="duel-col duel-good">
-        <span class="dl-tag">正解</span>
-        <p class="dl-t">压强打穿</p>
-        <ul>
-          <li>Anthropic 只压 coding，连多模态都不碰</li>
-          <li>Costco 只做低价、Apple 只做体验——一个变量推到极致</li>
-          <li>tw93 的 Mole 半年迭代 <b class="num">40 个</b>版本，越做越多人知道</li>
-          <li>提前把事定死，不用反复纠结——长期主义的本质不是坚持，是提前定死</li>
-        </ul>
-      </div>
-    </div>
+    <h2>为什么重要</h2>
+    <ol>
+      <li><strong>摊薄兵力的代价被低估</strong>——OpenAI 同时铺 300 个项目被 Anthropic 田忌赛马，桑老哥四条线（选品 / 运营 / 共学 / IP）也面临同样风险</li>
+      <li><strong>复利效应需要时间积累</strong>——tw93 的 Mole 半年迭代 40 个版本，越做越多人知道。频繁切换赛道，复利永远为零</li>
+      <li><strong>减少决策消耗</strong>——长期主义的本质不是坚持，是提前把事定死，不用反复纠结</li>
+    </ol>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>为什么重要</h2>
-    <div class="why3">
-      <div class="why"><p class="wy-t">摊薄的代价被低估</p><p>兵力散在多条线，每条都打不穿。桑老哥四条线（选品 / 运营 / 共学 / IP）面临同样风险。</p></div>
-      <div class="why"><p class="wy-t">复利需要时间积累</p><p>频繁切换赛道，复利永远为零；守住一个口子持续迭代，时间才站在你这边。</p></div>
-      <div class="why"><p class="wy-t">减少决策消耗</p><p>长期主义的本质不是坚持，是提前把事定死，不用反复纠结。</p></div>
+    <h2>怎么用：判断路线 ·核心</h2>
+    <div class="route">
+      <svg viewBox="0 0 680 320" role="img" aria-label="聚焦判断路线：手里的事先问什么最关键，敢放弃的走左路省决策精力，最关键走右路压强打穿到95分">
+        <defs>
+          <marker id="rm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" class="mk"/>
+          </marker>
+        </defs>
+        <rect x="270" y="10" width="140" height="42" rx="21" class="st"/>
+        <text x="340" y="36" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1c1917">手里所有的事</text>
+        <line x1="340" y1="52" x2="340" y2="86" class="ln" marker-end="url(#rm)"/>
+        <path d="M340 88 L480 146 L340 204 L200 146 Z" class="dia"/>
+        <text x="340" y="140" text-anchor="middle" font-size="15" font-weight="700" class="tx">什么最关键？</text>
+        <text x="340" y="164" text-anchor="middle" font-size="15" font-weight="700" class="tx">敢放弃其他吗？</text>
+        <line x1="200" y1="146" x2="150" y2="146" class="ln"/>
+        <line x1="150" y1="146" x2="150" y2="226" class="ln" marker-end="url(#rm)"/>
+        <text x="172" y="134" text-anchor="middle" font-size="14" font-weight="700" class="tx">放弃</text>
+        <rect x="40" y="228" width="220" height="74" rx="14" class="box"/>
+        <text x="150" y="256" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">主动设约束</text>
+        <text x="150" y="282" text-anchor="middle" font-size="13" class="tx-s">约束不是限制，是省决策精力</text>
+        <line x1="480" y1="146" x2="530" y2="146" class="ln"/>
+        <line x1="530" y1="146" x2="530" y2="226" class="ln" marker-end="url(#rm)"/>
+        <text x="508" y="134" text-anchor="middle" font-size="14" font-weight="700" class="tx">聚焦</text>
+        <rect x="420" y="228" width="220" height="74" rx="14" class="box-hl"/>
+        <text x="530" y="256" text-anchor="middle" font-size="15.5" font-weight="700" class="tx">压强打穿</text>
+        <text x="530" y="282" text-anchor="middle" font-size="13" class="tx-s">压倒性资源，一个做到 95 分</text>
+        <path d="M262 258 C 320 296 372 296 418 262" class="ln" stroke-dasharray="5 5" marker-end="url(#rm)"/>
+        <text x="340" y="312" text-anchor="middle" font-size="13" class="tx">频繁切换赛道，复利永远为零</text>
+      </svg>
+      <p class="route-cap">放弃的线用约束锁死，留下的线用压强打穿——不是什么都做 60 分，是一个做到 95 分</p>
+    </div>
+    <div class="use4">
+      <div class="u"><h3>先找到最让你难受的问题</h3><p>不是"我想做什么"，是"什么东西让我难受我顺手解掉"（tw93 六款产品全部源于自身痛点）</p></div>
+      <div class="u"><h3>主动设约束</h3><p>GitHub 只留 6 个 pin 位、一家公司待 11 年。约束不是限制，是帮你省决策精力</p></div>
+      <div class="u"><h3>把关键变量推向极致</h3><p>Anthropic 只做 coding 连多模态都不碰，Costco 只做低价，Apple 只做体验。不是什么都做 60 分，是一个做到 95 分</p></div>
+      <div class="u"><h3>记录失败比记录成功重要</h3><p>别人可以蒸馏你的产品，蒸馏不了你踩过的坑</p></div>
+    </div>
+    <h3>自查三问</h3>
+    <div class="verdict">
+      <div class="v-row"><p class="v-q">四条线（选品 / 运营 / 共学 / IP）里，哪条是城墙口？</p><span class="v-a">压强</span><span class="v-d">别同时铺 300 个项目</span></div>
+      <div class="v-row"><p class="v-q">这件事是"我想做"，还是"让我难受、我顺手解掉"？</p><span class="v-a">判断力</span><span class="v-d">从自身痛点挑赛道</span></div>
+      <div class="v-row"><p class="v-q">我是提前把事定死了，还是每天反复纠结？</p><span class="v-a">复利</span><span class="v-d">纠结本身在烧决策精力</span></div>
     </div>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>怎么用</h2>
-    <div class="how4">
-      <div class="how"><p class="hw-t">先找到最让你难受的问题</p><p>不是"我想做什么"，是"什么东西让我难受、我顺手解掉"。tw93 六款产品全部源于自身痛点。</p></div>
-      <div class="how"><p class="hw-t">主动设约束</p><p>GitHub 只留 6 个 pin 位、一家公司待 11 年。约束不是限制，是帮你省决策精力。</p></div>
-      <div class="how"><p class="hw-t">把关键变量推向极致</p><p>Anthropic 只做 coding、Costco 只做低价、Apple 只做体验。不是一个方向做到 95 分，其他碰都不碰。</p></div>
-      <div class="how"><p class="hw-t">记录失败比记录成功重要</p><p>别人可以蒸馏你的产品，蒸馏不了你踩过的坑。</p></div>
-    </div>
+    <h2>前提与局限</h2>
+    <ul>
+      <li>聚焦是<strong>高风险高回报策略</strong>——选对了赢很大，选错了浪费时间（幸存者偏差提醒）</li>
+      <li><strong>需要有判断力</strong>——判断力来自领域经验和试错，新手盲目聚焦等于赌博</li>
+      <li>资源有限时聚焦是被迫的智慧，资源充足时要主动克制更难</li>
+    </ul>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>前提与局限</h2>
+    <h2>桑老哥适用场景</h2>
     <ul>
-      <li>聚焦是高风险高回报策略——选对了赢很大，选错了浪费时间（幸存者偏差提醒）</li>
-      <li>需要有判断力——判断力来自领域经验和试错，新手盲目聚焦等于赌博</li>
-      <li>资源有限时聚焦是被迫的智慧；资源充足时要主动克制，更难</li>
+      <li><strong>选品</strong>：不是什么品类都做，选一个最有杠杆效应的品类打穿</li>
+      <li><strong>个人 IP</strong>：不是什么都分享，找到一个独特角度持续输出</li>
+      <li><strong>AI 学习</strong>：不是什么新工具都试，先把 CLI Agent 和核心 Skill 用到极致</li>
     </ul>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>桑老哥适用场景</h2>
-    <div class="why3">
-      <div class="why"><p class="wy-t">选品</p><p>不是什么品类都做，选一个最有杠杆效应的品类打穿。</p></div>
-      <div class="why"><p class="wy-t">个人 IP</p><p>不是什么都分享，找到一个独特角度持续输出。</p></div>
-      <div class="why"><p class="wy-t">AI 学习</p><p>不是什么新工具都试，先把 CLI Agent 和核心 Skill 用到极致。</p></div>
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../08-ecomm/UX十原则检查表.html"><span class="rel-t">UX十原则检查表</span><span class="rel-d">希克定律"选项越多决定越慢"与渐进式披露"第一屏只放最常用的"，就是聚焦原则落在界面上的样子（2026-12-15 新增）</span></a>
     </div>
+    <p style="margin-top:12px;font-size:15px;color:var(--g8)">另相关的词条：<a href="../02-think/约束先行.html">约束先行</a> · <a href="../06-learn/AI学习七步回路.html">AI学习七步回路</a> · <a href="../02-think/信号与噪音过滤器.html">信号与噪音过滤器</a> · <a href="../04-skill/Skill工程实践.html">Skill工程实践</a> · <a href="../02-think/隐性知识.html">隐性知识</a></p>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../02-think/约束先行.html"><span class="rel-t">约束先行</span><span class="rel-d">主动设约束就是聚焦的落地动作：先定死，再开干</span></a>
-      <a href="../06-learn/AI学习七步回路.html"><span class="rel-t">飞轮学习法</span><span class="rel-d">守住一个飞轮持续转，复利才成立</span></a>
-      <a href="../02-think/信号与噪音过滤器.html"><span class="rel-t">信号与噪音过滤器</span><span class="rel-d">先滤掉噪音，才知道哪个口子值得压</span></a>
-      <a href="../04-skill/Skill工程实践.html"><span class="rel-t">技能进化</span><span class="rel-d">在一个点上反复迭代，经验写回规则</span></a>
-      <a href="../02-think/隐性知识.html"><span class="rel-t">隐性知识</span><span class="rel-d">判断力"知道什么最关键"的来源，藏在说不出的经验里</span></a>
-    </div>
-  </section>
-
-  <section id="s9" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
       <li>拆解 Anthropic（Celia）</li>
       <li>tw93 开源产品方法论（向阳乔木）</li>
+      <li>"压强原则"经典根：华为基本法 / 任正非（已流传 20+ 年）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · 思维模型家族 · 聚焦原则</p>
-    <p>词条源：concepts(概念库)/思维模型/聚焦原则.md（2026-08-03 建条）· 本页生成 2026-09-22</p>
+    <p>词条源：concepts(概念库)/思维模型/聚焦原则.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -215,15 +202,14 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">核心洞见</a></li>
-    <li><a href="#s2">一句话说清楚</a></li>
-    <li><a href="#s3">两种打法对照 ·核心</a></li>
-    <li><a href="#s4">为什么重要</a></li>
-    <li><a href="#s5">怎么用</a></li>
-    <li><a href="#s6">前提与局限</a></li>
-    <li><a href="#s7">桑老哥适用</a></li>
-    <li><a href="#s8">关联词条</a></li>
-    <li><a href="#s9">来源</a></li>
+    <li><a href="#s1">核心公式</a></li>
+    <li><a href="#s2">是什么</a></li>
+    <li><a href="#s3">为什么重要</a></li>
+    <li><a href="#s4">判断路线 ·核心</a></li>
+    <li><a href="#s5">前提与局限</a></li>
+    <li><a href="#s6">桑老哥适用</a></li>
+    <li><a href="#s7">关联词条</a></li>
+    <li><a href="#s8">来源</a></li>
   </ul>
 </aside>
 </div>

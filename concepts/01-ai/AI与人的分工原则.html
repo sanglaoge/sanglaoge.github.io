@@ -10,51 +10,50 @@
 <style>
 /* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
 :root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-/* ---- 页面专属：对比布局 ---- */
+/* ---- 页面专属：流程布局（分工判定流水线 + 身份演进条 + 各场景分工表） ---- */
 
-/* 左右对照面板 */
-.vs { display:grid; grid-template-columns:1fr; gap:14px; margin:18px 0; }
-@media (min-width:768px) { .vs { grid-template-columns:1fr 1fr; } }
-.vs .panel { border-radius:var(--r-box); padding:16px 18px; border:1px solid var(--line); background:var(--g0); box-shadow:var(--sh-1); }
-.vs .panel.a { border-color:var(--fam-line); background:var(--fam-soft); }
-.vs .p-tag {
-  display:inline-block; font-size:14.5px; font-weight:700; padding:2px 12px;
-  border-radius:999px; margin-bottom:10px;
+/* 分工判定流水线 SVG */
+.plumb-svg { width:100%; height:auto; display:block; margin:14px 0 2px; }
+.pl-box { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.5; }
+.pl-box2 { fill:var(--g0); stroke:var(--fam-line); stroke-width:1.5; }
+.pl-deep { fill:var(--fam-deep); }
+.pl-t { font-family:var(--font-body); font-size:14px; font-weight:700; fill:var(--fam-deep); }
+.pl-w { font-family:var(--font-body); font-size:14px; font-weight:700; fill:#fff; }
+.pl-s { font-family:var(--font-body); font-size:12.5px; fill:var(--ink-faint); }
+.pl-arr { stroke:var(--fam); stroke-width:2; fill:none; }
+.pl-mk path { fill:var(--fam); }
+.pl-cap { font-size:14.5px; color:var(--ink-faint); margin:2px 0 12px; }
+
+/* 身份演进条 */
+.evo { display:flex; gap:0; margin:18px 0 6px; overflow-x:auto; }
+.evo .gen {
+  flex:1 1 0; min-width:140px; padding:12px 14px 10px;
+  border-left:1px solid var(--line); position:relative; background:var(--g0);
 }
-.vs .panel.a .p-tag { background:var(--fam); color:#fff; }
-.vs .panel.b .p-tag { background:var(--g8); color:#fff; }
-.vs .p-t { font-weight:700; color:var(--ink); margin-bottom:6px; font-size:16.5px; }
-.vs ul { margin:0; padding-left:1.2em; font-size:15px; color:var(--g8); }
-.vs ul li { margin-bottom:6px; }
-.vs .p-note { font-size:14.5px; color:var(--ink-faint); margin-top:8px; }
-.vs-mid { text-align:center; font-weight:700; color:var(--fam-deep); font-size:15px; margin:6px 0; }
-@media (min-width:768px) { .vs-mid { display:none; } }
+.evo .gen:first-child { border-left:none; }
+.evo .gen .g-no { font-size:13px; font-weight:700; color:var(--ink-faint); letter-spacing:.1em; }
+.evo .gen .g-name { font-weight:700; font-size:15.5px; color:var(--ink); margin:2px 0; }
+.evo .gen .g-do { font-size:14px; color:var(--ink-soft); margin-top:6px; line-height:1.55; }
+.evo .gen.now { background:var(--fam-soft); }
+.evo .gen.now .g-name { color:var(--fam-deep); }
+.evo-cap { font-size:14px; color:var(--ink-faint); margin-bottom:10px; }
 
-/* 金句卡 */
-.motto {
-  background:var(--g0); border:1.5px solid var(--fam-line); border-radius:var(--r-box);
-  padding:18px 20px; margin:18px 0; text-align:center;
-}
-.motto .m-t { font-family:var(--font-head); font-size:clamp(17px,2.6vw,20px); font-weight:700; color:var(--fam-deep); line-height:1.7; }
-.motto .m-s { font-size:14.5px; color:var(--ink-faint); margin-top:6px; }
+/* 双栏对照 */
+.duo { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
+@media (min-width:640px) { .duo { grid-template-columns:1fr 1fr; } }
+.duo .panel { border-radius:var(--r-box); padding:14px 16px; border:1px solid var(--line); background:var(--g0); font-size:15px; }
+.duo .panel.a { border-color:var(--fam-line); background:var(--fam-soft); }
+.duo .p-tag { font-weight:700; color:var(--fam-deep); display:block; margin-bottom:8px; font-size:15.5px; }
+.duo ul { margin:0; padding-left:1.3em; }
+.duo li { margin-bottom:5px; }
 
-/* 轻记三卡 */
-.note3 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:900px) { .note3 { grid-template-columns:1fr 1fr 1fr; } }
-.note3 .n-card { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:14px 16px; }
-.note3 .n-t { font-weight:700; color:var(--fam-deep); font-size:15.5px; margin-bottom:6px; }
-.note3 .n-src { font-size:14.5px; color:var(--ink-faint); margin-bottom:8px; }
-.note3 ul { margin:0; padding-left:1.2em; font-size:14.5px; color:var(--g8); }
-.note3 ul li { margin-bottom:5px; line-height:1.65; }
+/* 链条句 */
+.chain { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:14px 0; font-size:15px; }
+.chain .c-seg { background:var(--fam-soft); border:1px solid var(--fam-line); border-radius:999px; padding:4px 14px; color:var(--fam-deep); font-weight:600; }
+.chain .c-arrow { color:var(--g5); }
 
-/* 编号行 */
-.step-list { counter-reset:step; list-style:none; padding-left:0; }
-.step-list li { counter-increment:step; position:relative; padding-left:38px; margin-bottom:10px; color:var(--g8); }
-.step-list li::before {
-  content:counter(step); position:absolute; left:0; top:2px;
-  width:24px; height:24px; line-height:24px; text-align:center; border-radius:50%;
-  background:var(--fam); color:#fff; font-weight:700; font-size:14.5px;
-}
+/* 轻记折叠小节标题 */
+.sub-h { font-size:16px; font-weight:700; color:var(--fam-deep); margin:20px 0 8px; padding-left:10px; border-left:3px solid var(--fam-line); }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -79,55 +78,73 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 人机边界方法论</p>
+    <p class="kicker">AI底层逻辑 · 什么交给 AI、什么必须人拍板</p>
     <h1>AI与人的分工原则</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-04-12</span>
       <span>下次复核 2027-11-10</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举起牌子，示意把人和AI的分工边界宣告出来"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-捂嘴.webp" alt="IP形象捂嘴示意：在场、签字、审美这些说不清却省不掉的人的环节，AI 替不了"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>
-      确定性的事交给数据类工具，需要思考的事交给 AI，有真实成本不可逆的事人拍板授权。搞清楚边界，AI 才是帮手不是替代品。
-    </blockquote>
-    <p>AI 不是万能的，也不是无能的。关键是搞清楚"什么该交给 AI、什么必须自己来"。这个边界因人而异，取决于你的专业领域。</p>
+    <blockquote>确定性的事交给数据类工具，需要思考的事交给 AI，有真实成本不可逆的事人拍板授权。<strong>搞清楚边界，AI 才是帮手不是替代品。</strong>
+    <span class="q-src">—— 核心洞见</span></blockquote>
+    <p>AI 不是万能的，也不是无能的。关键是搞清楚「什么该交给 AI、什么必须自己来」。<strong>这个边界因人而异，取决于你的专业领域。</strong></p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>通用分工模型（·核心）</h2>
-    <p>2026-08-14 桑老哥重构，与 <a href="../01-ai/Agent（智能体）.html">Agent（智能体）</a> 工具分级对齐：</p>
-    <div class="vs" aria-label="AI自主执行与人拍板授权左右对照">
-      <div class="panel a">
-        <span class="p-tag">AI 执行 · 自主调用</span>
-        <p class="p-t">确定性的 + 思考类的</p>
-        <ul>
-          <li><strong>确定性/数据类</strong>：查、读、搜（检索/读取/搜索）</li>
-          <li><strong>思考类</strong>：总结、归纳、思考、推荐、方案生成——AI 的核心价值</li>
-        </ul>
-        <p class="p-note">按固定规则就能干的活（模板/SOP/格式转换）也由 AI 参与执行，它属于"确定性"不是"不需要 AI"——旧版"免费工具"概念已废弃（2026-08-14）。</p>
-      </div>
-      <div class="panel b">
-        <span class="p-tag">人确认后执行</span>
-        <p class="p-t">行动类的</p>
-        <ul>
-          <li><strong>发、改、删、付款</strong>——有真实成本</li>
-          <li><strong>不可逆、可能超出授权</strong>的操作</li>
-        </ul>
-        <p class="p-note">判据：有真实成本、不可逆、可能超出授权 → 人拍板；其余 → AI 自主。</p>
-      </div>
-    </div>
-    <p class="vs-mid">判据一句话：真实成本 + 不可逆 + 超授权 → 人拍板</p>
+    <h2>通用分工模型（2026-08-14 重构，与 Agent 工具分级对齐）</h2>
+    <svg class="plumb-svg" viewBox="0 0 680 236" role="img" aria-label="分工判定流水线：任务进来先过判据三问——有真实成本、不可逆、可能超授权；是则人拍板授权后执行，否则 AI 自主执行并加验证器兜底">
+      <defs>
+        <marker id="pa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse" class="pl-mk">
+          <path d="M0,0 L10,5 L0,10 z"/>
+        </marker>
+      </defs>
+      <rect x="10" y="98" width="98" height="42" rx="10" class="pl-box2"/>
+      <text x="59" y="124" text-anchor="middle" class="pl-t">任务进来</text>
+      <line x1="110" y1="119" x2="146" y2="119" class="pl-arr" marker-end="url(#pa)"/>
+      <polygon points="230,74 320,119 230,164 140,119" class="pl-box"/>
+      <text x="230" y="112" text-anchor="middle" class="pl-t">判据三问</text>
+      <text x="230" y="132" text-anchor="middle" class="pl-s">真实成本？不可逆？超授权？</text>
+      <line x1="256" y1="92" x2="420" y2="46" class="pl-arr" marker-end="url(#pa)"/>
+      <text x="322" y="56" text-anchor="middle" class="pl-s">有一项是 →</text>
+      <line x1="256" y1="146" x2="420" y2="188" class="pl-arr" marker-end="url(#pa)"/>
+      <text x="322" y="188" text-anchor="middle" class="pl-s">都不是 →</text>
+      <rect x="426" y="26" width="130" height="42" rx="10" class="pl-deep"/>
+      <text x="491" y="46" text-anchor="middle" class="pl-w">人拍板授权</text>
+      <text x="491" y="61" text-anchor="middle" class="pl-s">发/改/删/付款</text>
+      <rect x="426" y="166" width="130" height="42" rx="10" class="pl-box"/>
+      <text x="491" y="186" text-anchor="middle" class="pl-t">AI 自主执行</text>
+      <text x="491" y="201" text-anchor="middle" class="pl-s">查读搜 + 思考生成</text>
+      <line x1="558" y1="47" x2="600" y2="70" class="pl-arr" marker-end="url(#pa)"/>
+      <line x1="558" y1="187" x2="600" y2="160" class="pl-arr" marker-end="url(#pa)"/>
+      <rect x="602" y="92" width="70" height="52" rx="10" class="pl-box2"/>
+      <text x="637" y="114" text-anchor="middle" class="pl-s">结果：</text>
+      <text x="637" y="131" text-anchor="middle" class="pl-s">留证据链</text>
+      <text x="340" y="226" text-anchor="middle" class="pl-s">AI 说「完成」≠ 完成——验收永远留人一道</text>
+    </svg>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>类别</th><th>干什么</th><th>谁执行</th><th>权限</th></tr></thead>
+      <tbody>
+        <tr><td>确定性/数据类</td><td>查、读、搜（检索/读取/搜索）</td><td>AI 执行</td><td>自主调用</td></tr>
+        <tr><td>思考类</td><td>总结、归纳、思考、推荐、方案生成</td><td>AI 执行</td><td>自主（AI 的核心价值）</td></tr>
+        <tr><td>行动类</td><td>发、改、删、付款</td><td>人确认后执行</td><td><strong>必须人拍板授权</strong></td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>按固定规则就能干的活（模板/SOP/格式转换）也由 AI 参与执行，它属于「确定性」不是「不需要 AI」——旧版「免费工具」概念已废弃（2026-08-14）</li>
+      <li>判据：<strong>有真实成本、不可逆、可能超出授权 → 人拍板；其余 → AI 自主</strong></li>
+      <li>对应 <a href="../01-ai/Agent（智能体）.html">Agent（智能体）</a> 工具分级：数据类自主调用 vs 行动类必须确认</li>
+    </ul>
   </section>
 
   <section id="s3" class="reveal">
     <h2>跨境电商设计师的具体边界</h2>
-    <div class="vs" aria-label="该交给AI与必须自己把关对照">
-      <div class="panel a">
-        <span class="p-tag">该交给 AI</span>
+    <div class="duo">
+      <div class="panel a"><span class="p-tag">该交给 AI</span>
         <ul>
           <li>批量生成产品图初稿</li>
           <li>竞品数据分析</li>
@@ -135,8 +152,7 @@
           <li>关键词收集</li>
         </ul>
       </div>
-      <div class="panel b">
-        <span class="p-tag">必须自己把关</span>
+      <div class="panel"><span class="p-tag">必须自己把关</span>
         <ul>
           <li>选哪张图最能转化</li>
           <li>哪个品类值得投入</li>
@@ -148,93 +164,91 @@
   </section>
 
   <section id="s4" class="reveal">
-    <h2>CAIO：一人创业者也是自己的 CAIO</h2>
-    <p>Pedro Franceschi（Brex CEO，2026-06）：AI 带来的变化不是工程团队的局部优化，它碰产品、销售、财务、客服、组织设计。<strong>一人创业者就是自己的 CEO，所以也应该是自己的 CAIO（Chief AI Officer）。</strong>（来源：<span style="color:var(--ink-faint)">2026-06-14-Brex-CEO-AI重写公司</span>）</p>
-    <h3>"为 LLM 工作"框架：人的价值在三件事</h3>
-    <ol class="step-list">
-      <li><strong>判断做什么不做什么</strong>——Taste 决定方向</li>
-      <li><strong>把稀缺上下文灌进去</strong>——人 = 上下文搬运工</li>
-      <li><strong>把现场信号带回来</strong>——模型看不到的现实世界</li>
+    <h2>身份演进：从 IC 到 Agent Manager，再到 CAIO</h2>
+    <p class="evo-cap">人在分工里的位置一路上移：</p>
+    <div class="evo" aria-label="身份演进条：IC时代到Manager时代到Agent时代">
+      <div class="gen"><span class="g-no">旧</span><div class="g-name">IC 时代</div><p class="g-do">亲手写代码/做设计——工人</p></div>
+      <div class="gen"><span class="g-no">中</span><div class="g-name">Manager 时代</div><p class="g-do">拆任务给团队、检查结果——经理</p></div>
+      <div class="gen now"><span class="g-no">现在</span><div class="g-name">Agent 时代</div><p class="g-do">拆任务给 Agent 小队、保留最后拍板权——CEO</p></div>
+      <div class="gen"><span class="g-no">身份</span><div class="g-name">CAIO</div><p class="g-do">一人创业者就是自己的 CEO，也该是自己的 Chief AI Officer（Pedro Franceschi, Brex 2026-06）</p></div>
+    </div>
+    <h3>「为 LLM 工作」框架</h3>
+    <p>不是「AI 帮我做什么」，而是「我得围绕模型能力重新安排日程」。人的价值在：</p>
+    <ol>
+      <li><strong>判断做什么不做什么</strong> — Taste 决定方向</li>
+      <li><strong>把稀缺上下文灌进去</strong> — 人 = 上下文搬运工</li>
+      <li><strong>把现场信号带回来</strong> — 模型看不到的现实世界</li>
     </ol>
-    <p><strong>只要上下文和内存还有边界，人就有位置。</strong></p>
+    <blockquote><strong>只要上下文和内存还有边界，人就有位置。</strong></blockquote>
+    <h3>AI 前 1% 用户的共同点（Howie Liu，Airtable CEO 2026-06）</h3>
+    <ul>
+      <li>先变成问题猎人（列出反复拖延/复制/等待的环节），再变成工具使用者（挑低风险的先试 → 给上下文 → 校准结果）</li>
+      <li>「找出你想解决的问题，大概占了 80% 的战斗。」</li>
+      <li>判断 Agent 价值的标准不是「能不能写文案」，而是<strong>能不能跨工具跑完一整段流程</strong>（拿到数据 → 调用工具 → 生成结果 → 闭环反馈）</li>
+    </ul>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>从 IC 到 Agent Manager</h2>
-    <p>"最好的开发者已经在并行运行很多不同的 Agent。"——Airtable CEO Howie Liu。分工原则的进化版：人不是"亲手执行的人"，而是"拆任务给 Agent 小队、早上检查结果的人"。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>身份</th><th>人在做什么</th><th>类比</th></tr></thead>
-      <tbody>
-        <tr><td>IC 时代</td><td>亲手写代码/做设计</td><td>工人</td></tr>
-        <tr><td>Manager 时代</td><td>拆任务给团队、检查结果</td><td>经理</td></tr>
-        <tr><td><strong>Agent 时代</strong></td><td><strong>拆任务给 Agent 小队、保留最后拍板权</strong></td><td><strong>CEO</strong></td></tr>
-      </tbody>
-    </table></div>
-    <p>AI 前 1% 用户的共同点：先变成<strong>问题猎人</strong>（列出反复拖延/复制/等待的环节），再变成工具使用者（挑低风险的先试 → 给上下文 → 校准结果）。"找出你想解决的问题，大概占了 80% 的战斗。"判断 Agent 价值的标准不是"能不能写文案"，而是<strong>能不能跨工具跑完一整段流程</strong>（拿到数据 → 调用工具 → 生成结果 → 闭环反馈）。</p>
-  </section>
-
-  <section id="s5a" class="reveal">
-    <h2>Agent Manager 增厚：管 agent ≠ 管人</h2>
-    <blockquote>Addy Osmani 把"整天和 coding agent 打交道"直接类比成管理：反复选任务、写指令、委派、跟进、评估、决定发布什么。核心不是当官僚，而是"通过让他人的工作发生来拿结果"。这里说的"管理"仅指此意，不是说 agent 能替代同事。<span class="q-src">—— Addy Osmani，2026-11-08</span></blockquote>
+    <h2>Agent Manager 增厚：管 agent ≠ 管人（Addy Osmani 2026-11）</h2>
+    <p>整天和 coding agent 打交道可以直接类比成管理：反复选任务、写指令、委派、跟进、评估、决定发布什么。核心不是当官僚，而是「通过让他人的工作发生来拿结果」——仅指此意，不是说 agent 能替代同事。</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>管理实践</th><th>对 agent 怎么用</th><th>反模式</th></tr></thead>
       <tbody>
-        <tr><td>给它自检机制</td><td>测试/构建/截图，让它自己跑并出示证据；Skill、hook、subagent 都是为了收紧这个循环</td><td>把"看起来完成了"当确认，自己变成测试套件</td></tr>
-        <tr><td>设定清晰上下文</td><td>只给它在仓库里看不到的：目标、约束、范围外、成功标准（指挥官意图／"上下文而非控制"）</td><td>一行任务，真正期望只在脑子里</td></tr>
+        <tr><td>给它自检机制</td><td>测试/构建/截图，让它自己跑并出示证据</td><td>把「看起来完成了」当确认，自己变成测试套件</td></tr>
+        <tr><td>设定清晰上下文</td><td>只给仓库里看不到的：目标、约束、范围外、成功标准（「上下文而非控制」）</td><td>一行任务，真正期望只在脑子里</td></tr>
         <tr><td>让修正产生复利</td><td>同一件事纠正两次就写进 AGENTS.md 或做成 Skill</td><td>每次会话手动纠正同一件事</td></tr>
-        <tr><td>让它决定，只硬强制不可妥协的</td><td>prompts/Skill 当"请求"，hooks/deny 当"必须"</td><td>全大写规则、给偏好设钩子</td></tr>
+        <tr><td>让它决定，只硬强制不可妥协的</td><td>prompts/Skill 当「请求」，hooks/deny 当「必须」</td><td>全大写规则、给偏好设钩子</td></tr>
         <tr><td>构建前先规划</td><td>先出计划、读潜在假设再派活；大任务让另一会话做设计评审</td><td>多个 agent 抢重叠任务，下午解决合并冲突</td></tr>
         <tr><td>尽早引导，快速重置</td><td>第一分钟盯着，偏了就按 Esc；<strong>两次纠正失败就清会话重写提示词</strong>（印证 <a href="../01-ai/验证阶梯.html">验证阶梯</a>）</td><td>第三次、第四次去纠正</td></tr>
         <tr><td>委派任务，绝不委派判断</td><td>人管产品决策、安全边界、发不发布；agent 管风格、测试、lint</td><td>测试通过＋命名合理就批准大改动（批准仪式）</td></tr>
         <tr><td>设计不需要你的运行</td><td>完成标准／自检／边界／护栏／人工审批五问</td><td>睡前启动、无停止点，醒来发现整晚在错误前提上跑</td></tr>
-        <tr><td>扩展验证，不扩展注意力</td><td>用自检、目标检查、新鲜上下文审查者接替监视</td><td>开比自己能审的更多会话，用"写了多少代码"衡量</td></tr>
+        <tr><td>扩展验证，不扩展注意力</td><td>用自检、目标检查、新鲜上下文审查者接替监视</td><td>开比自己能审的更多会话，用「写了多少代码」衡量</td></tr>
       </tbody>
     </table></div>
-    <h3>三条"类比失效"的提醒</h3>
+    <p>三条「类比失效」的提醒：</p>
     <ul>
-      <li><strong>编排税（orchestration tax）</strong>：超过最初几个 agent 后，每多一个要的注意力比前一个更多。作者日常 4–5 个后台 agent＋几个本地，有些天已太多。扩产靠"更少监控"，不是"更多监控"。</li>
-      <li><strong>认知投降（cognitive surrender）</strong>：沃顿研究里，多数人接受了错误的 AI 答案，而且信心变强。对策：让 agent 先反驳自己的答案。</li>
-      <li><strong>没有经验，只有笔记本</strong>：agent 的记忆不跨会话、也不跨队友；你的判断力得写进 AGENTS.md/团队 Skill，别指望它自己长。而且"你只有一种 agent 原型"，优缺点随模型版本变。</li>
+      <li><strong>编排税（orchestration tax）</strong>：超过最初几个 agent 后，每多一个要的注意力比前一个更多。作者日常 4–5 个后台 agent＋几个本地，有些天已太多。扩产靠「更少监控」，不是「更多监控」</li>
+      <li><strong>认知投降（cognitive surrender）</strong>：沃顿研究里，多数人接受了错误的 AI 答案，而且信心变强。对策：让 agent 先反驳自己的答案</li>
+      <li><strong>没有经验，只有笔记本</strong>：agent 的记忆不跨会话、也不跨队友；判断力得写进 AGENTS.md/团队 Skill，别指望它自己长。而且「你只有一种 agent 原型」，优缺点随模型版本变</li>
     </ul>
     <p>一句话收口：<strong>智能体执行工作，你决定重要事项；审查的单位就是理解的单位，变更保持小。</strong></p>
-    <p style="font-size:14.5px;color:var(--ink-faint)">来源：Addy Osmani《你的 Coding Agent 让你成了管理者》，@addyosmani，2026-11-08，X</p>
   </section>
 
-  <section id="s5b" class="reveal">
-    <h2>斯坦福 CS146S：教的是判断，不是写码</h2>
-    <blockquote>Latent Space《How Stanford Teaches AI-Native Engineering》（2026-11-08，嘉宾 Mihail Eric：斯坦福 CS146S 讲师、Monaco AI 负责人；meng shao X 2026-11-09 转述、WaytoAGI 飞书转载）。与上节 Addy Osmani 同向，是一个"教人怎么管 Agent"的课程版。</blockquote>
-    <p><strong>课程为什么改</strong>：去年的作业，今年 Agent 一句话就能做完。继续考"独立写出一段代码"，分不清学生是懂了、还是只拿到了可运行的结果。</p>
+  <section id="s6" class="reveal">
+    <h2>斯坦福 CS146S：教的是判断，不是写码（Mihail Eric 2026-11）</h2>
+    <p>课程为什么改：去年的作业，今年 Agent 一句话就能做完。继续考「独立写出一段代码」，分不清学生是懂了、还是只拿到了可运行的结果。</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>旧考点</th><th>新考点</th></tr></thead>
       <tbody>
         <tr><td>能不能生成代码</td><td>能不能提出一个合理变更，并对它负责（真实开源仓库 + 维护者审阅）</td></tr>
       </tbody>
     </table></div>
-    <p><strong>教学顺序（先懂循环，再扩规模）</strong>：手搭极简 Agent（工具调用 → 读结果 → 继续）→ 看生产级怎么处理系统提示/计划/上下文压缩 → 上下文、技能、子 Agent → 审查、安全、后台任务、CI、团队基础设施。<strong>目的：一次失败能判断是模型、上下文、工具还是任务定义的问题</strong>，而不是换模型、加提示词。</p>
-    <p><strong>Monaco 的工具策略：买来学，自建来长期掌握（buy to learn, build to keep）</strong>：代码审查买 Devin；Agent 工作区自建 Monacoder（基于 Coder），因为要跑产品、复现故障、测补丁，跟公司环境强绑定。早期靠多开会话 + git worktree 扩并行，撞出端口冲突/磁盘占用/通知混乱——<strong>要的是隔离、可复现的工作环境，不是再开几个 Agent</strong>。</p>
-    <p><strong>最硬一条：新瓶颈是审查和理解</strong>。Faros 研究：高 AI 采用团队 PR 合并量 <span class="num">+98%</span>，PR 审查时间 <span class="num">+91%</span>。检验法：让 Agent 解释变更，再反过来问它；你答不上来、必须重开代码看的地方，就是没掌握。<strong>"看过解释"≠"理解了变更"，正如"测试通过"≠"这个功能值得做"。</strong></p>
-    <p><strong>Agent 看得到代码，看不到"为什么"</strong>：半年前否决的方案、客户承诺、风险判断都不在代码里。解法不是更大的上下文窗，是让重要决策有权威记录（决策日志/Authority Map），并告诉 Agent 哪些约束不能改。</p>
-    <blockquote>落到桑老哥：他不写代码，但管 Agent 的姿势同构——①失败先分四层再动手 ②让 Agent 解释变更再反问 ③环境隔离（Orca worktree 正是这条）。</blockquote>
-  </section>
-
-  <section id="s6" class="reveal">
-    <h2>Reward Engineering：分工的执行层</h2>
-    <p>分工原则说了"人做决策"，但没说<strong>怎么把决策传给 Agent</strong>。<a href="../01-ai/奖励工程RewardEngineering.html">奖励工程RewardEngineering</a> 填补这个空白：定目标（要什么结果）+ 设负向约束（绝对不要什么）+ 定验收标准（怎么判断对不对）。来源：<span style="color:var(--ink-faint)">2026-07-05-RichardSocher重新思考职业生涯</span>。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>传统指令</th><th>Reward Engineering 版</th></tr></thead>
-      <tbody>
-        <tr><td>"帮我做竞品分析"</td><td>"找出转化率最高的前 3 种视觉模式，禁止用形容词标签，带截图举证"</td></tr>
-        <tr><td>"帮我写 Listing"</td><td>"符合 A10 算法布局，禁止堆砌关键词，最终文案要可读"</td></tr>
-        <tr><td>"帮我选品"</td><td>"毛利率&gt;30%+竞争度&lt;阈值，禁止季节性品类，附 3 个月趋势数据"</td></tr>
-      </tbody>
-    </table></div>
+    <ul>
+      <li><strong>教学顺序（先懂循环，再扩规模）</strong>：手搭极简 Agent → 看生产级怎么处理系统提示/计划/上下文压缩 → 上下文、技能、子 Agent → 审查、安全、后台任务、CI、团队基础设施。目的：<strong>一次失败能判断是模型、上下文、工具还是任务定义的问题</strong>，而不是换模型、加提示词</li>
+      <li><strong>Monaco 工具策略：买来学，自建来长期掌握</strong>——代码审查买 Devin；Agent 工作区自建 Monacoder（要跑产品、复现故障、测补丁，跟公司环境强绑定）。多开会话撞出端口冲突/磁盘占用/通知混乱——要的是隔离、可复现的工作环境，不是再开几个 Agent</li>
+      <li><strong>最硬一条：新瓶颈是审查和理解</strong>。Faros 研究：高 AI 采用团队 PR 合并量 <strong class="num">+98%</strong>，PR 审查时间 <strong class="num">+91%</strong>。检验法：让 Agent 解释变更再反问；你答不上来、必须重开代码看的地方，就是没掌握。「看过解释」≠「理解了变更」，正如「测试通过」≠「这个功能值得做」</li>
+      <li><strong>Agent 看得到代码，看不到「为什么」</strong>：半年前否决的方案、客户承诺、风险判断都不在代码里。解法不是更大的上下文窗，是让重要决策有权威记录（决策日志/Authority Map），并告诉 Agent 哪些约束不能改</li>
+    </ul>
+    <p>落到桑老哥：他不写代码，但管 Agent 的姿势同构——①失败先分四层再动手 ②让 Agent 解释变更再反问 ③环境隔离（Orca worktree 正是这条）。</p>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>Agent 版细化：确定交规则，不确定交 AI</h2>
-    <p>熊猫Jay（2026-07）的更精准版本：<strong>确定的事交给规则（代码/模板/SOP），不确定的事交给 AI；AI 负责判断，工程负责兜底。</strong></p>
+    <h2>执行层与 Agent 版：决策怎么传给 AI</h2>
+    <h3>Reward Engineering：分工原则的执行层</h3>
+    <p>分工原则说了「人做决策」，但没说<strong>怎么把决策传给 Agent</strong>。Reward Engineering 填补空白：<strong>定目标（要什么结果）+ 设负向约束（绝对不要什么）+ 定验收标准（怎么判断对不对）</strong></p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>你的"规则"（确定性的替代品）</th><th>举例</th></tr></thead>
+      <thead><tr><th>传统指令</th><th>Reward Engineering 版</th></tr></thead>
+      <tbody>
+        <tr><td>「帮我做竞品分析」</td><td>「找出转化率最高的前 3 种视觉模式，禁止用形容词标签，带截图举证」</td></tr>
+        <tr><td>「帮我写 Listing」</td><td>「符合 A10 算法布局，禁止堆砌关键词，最终文案要可读」</td></tr>
+        <tr><td>「帮我选品」</td><td>「毛利率&gt;30%＋竞争度&lt;阈值，禁止季节性品类，附 3 个月趋势数据」</td></tr>
+      </tbody>
+    </table></div>
+    <p>来源：<span style="color:var(--ink-faint)">2026-07-05-RichardSocher重新思考职业生涯</span>（学习账本，不做页面），Richard Socher 提出的 Agent 指挥核心能力。</p>
+    <h3>Agent 版细化：确定交规则，不确定交 AI（熊猫Jay 2026-07）</h3>
+    <blockquote><strong>确定的事交给规则（代码/模板/SOP），不确定的事交给 AI；AI 负责判断，工程负责兜底。</strong></blockquote>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>你的「规则」（确定性的替代品）</th><th>举例</th></tr></thead>
       <tbody>
         <tr><td>模板</td><td>listing 模板、邮件模板、周报模板</td></tr>
         <tr><td>SOP/清单</td><td>选品清单、上架流程、质检标准</td></tr>
@@ -242,12 +256,15 @@
         <tr><td>铁柱的固定 skill</td><td>共学四步法、listing 优化流程</td></tr>
       </tbody>
     </table></div>
-    <p><strong>判断一个系统是不是 Agent</strong>，不看它接没接 AI，而看"下一步干啥是不是交给模型判断"——写死的就是工作流，AI 自己判断的才是 Agent。Google 自改进循环「规则 3：凡是答案确定的地方都用代码，不确定的才用评判器」同源，详见 <a href="../01-ai/图谱工程.html">图谱工程</a>「自改进循环 7 条规则」。</p>
+    <p>判断一个系统是不是 Agent，不看它接没接 AI，而看「下一步干啥是不是交给模型判断」——写死的就是工作流，AI 自己判断的才是 Agent。Google 自改进循环「规则 3：凡是答案确定的地方都用代码，不确定的才用评判器」与此同源（详见 <a href="../01-ai/图谱工程.html">图谱工程</a>「自改进循环 7 条规则」）。</p>
+    <h3>提问的价值（2026-08-14 修正版）</h3>
+    <p><strong>答案变易得，提问变重要。提出好问题才能得到质量高的答案，模糊的问题只能得到均值或错误答案。</strong>答案人人拿得到，谁提的问题好，谁就赢；提问能力是能练的（见 <a href="../06-learn/提问的智慧.html">提问的智慧</a> 四要素：目标+上下文+已做尝试+最小复现）。</p>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>学习/教育场景：分工细化到步骤</h2>
-    <p>快刀青衣走访美国 5 所大学（CMU/NYU/USC/UCLA/ACCD，2026-08）的观察：从「要不要封禁 AI」的恐慌，转向「<strong>这一步交给 AI 还是亲手做</strong>」的务实——分工颗粒度从"什么任务"细化到"任务的哪一步"。（来源：<span style="color:var(--ink-faint)">2026-08-11-硅谷观察-AI恐慌退潮</span>）</p>
+    <h2>学习场景细化 + 反面清单</h2>
+    <h3>分工到步骤，不一刀切（快刀青衣 2026-08）</h3>
+    <p>别问「该不该用 AI」，问「这一步该不该交给 AI」——美国大学（CMU/NYU/USC/UCLA/ACCD）从「要不要封禁 AI」的恐慌，转向「这一步交给 AI 还是亲手做」的务实：</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>角度</th><th>实证</th><th>对你的落地</th></tr></thead>
       <tbody>
@@ -256,172 +273,156 @@
         <tr><td>人主导能判断</td><td>ACCD 一边 3D 打印机一边黑白胶片暗房——新工具不赶走老手艺</td><td>AI 替代你的手不替代你的脑，审美是你的暗房</td></tr>
       </tbody>
     </table></div>
-  </section>
-
-  <section id="s9" class="reveal">
-    <h2>反面清单：分工被打破的四种方式</h2>
-    <p>《全球AI创造力发展报告2026-AI教育专项》（WEC 世界教育者大会，2026-08-21）第四章的四大风险，本质都是分工原则被打破：</p>
+    <h3>人机共生：分工原则被打破的四种方式（WEC 报告 2026-08-21）</h3>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>风险</th><th>啥意思</th><th>违反了哪条</th></tr></thead>
       <tbody>
         <tr><td>认知外包</td><td>啥都问 AI 自己不动脑，批判思维退化</td><td>思考类全交，结论不过自己的脑子</td></tr>
         <tr><td>真假难辨</td><td>AI 生成内容分不清真假</td><td>放弃了人的验证责任</td></tr>
-        <tr><td>算法偏见</td><td>AI 从历史数据学来偏见还放大，且披着"客观算法"外衣更难被质疑（2020 英国高考算法给公立学校学生降分被迫撤回；亚马逊招聘 AI 给女性简历降分）。桑老哥类比：大厨手受伤出菜多抡一下勺，徒弟把这动作当菜谱学走——数据只记录行为不记录原因</td><td>把"判断"外包给了带偏见的机器</td></tr>
-        <tr><td>情感依赖</td><td>跟 AI 产生感情依赖</td><td>把"人"的责任交给了不会负责的一方</td></tr>
+        <tr><td>算法偏见</td><td>AI 从历史数据学来偏见还放大，披着「客观算法」外衣更难质疑（案例：2020 英国高考算法降分风波被迫撤回；亚马逊招聘 AI 给女性简历降分。桑老哥类比：大厨手伤后多抡一下勺，徒弟当菜谱学走——数据只记录行为不记录原因）。<strong>固有偏见是病，算法偏见是传染病</strong>（被规模化复制放大）</td><td>把「判断」外包给了带偏见的机器</td></tr>
+        <tr><td>情感依赖</td><td>跟 AI 产生感情依赖</td><td>把「人」的责任交给了不会负责的一方</td></tr>
       </tbody>
     </table></div>
-    <blockquote>AI 越强，人越要保留思考、判断、责任这三样。人的稀缺价值最后集中在——提问、判断、创造、共情、责任。<span class="q-src">—— 桑老哥收录金句</span></blockquote>
-    <p>对分工模型的补强："思考类"要加一条边界——<strong>思考可以借 AI 的力，但思考的结论必须过自己的脑子</strong>。同报告斯坦福案例与"验过程不验成品"互证：不查作业是不是 AI 写的，改口头问答、当场讲解，验"真懂还是假懂"。</p>
+    <blockquote>AI 越强，人越要保留<strong>思考、判断、责任</strong>这三样。人的稀缺价值最后集中在——提问、判断、创造、共情、责任。教育的目标回归到「人的成长」。</blockquote>
+    <p>补强：上表「思考类」要加一条边界——<strong>思考可以借 AI 的力，但思考的结论必须过自己的脑子</strong>。斯坦福案例印证「验过程不验成品」：不查作业是不是 AI 写的（检测不准），改口头问答、当场讲解，验「真懂还是假懂」。</p>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>90/10 定律 + 在场成本：那 10% 贵在哪</h2>
+    <h3>90/10 定律：责任在人（《代码的掌控者》）</h3>
+    <blockquote>「即使 AI 完成了 90% 的工作，剩下的 10% 往往是最困难、最需要人类智慧的部分。」</blockquote>
+    <p>AI 把「执行」变得极便宜，人的价值浓缩在两件事——<strong>判断</strong>（验收好坏的审美和业务眼光）+ <strong>担责</strong>（「AI 可以优化算法，但无法承担产品失败的最终责任」）。执行那 90% 很快人人都会，判断和担责那 10% 才是稀缺的——所以别卷「会用 AI」，卷「会验收 AI」。与 YC《如何找 to C 点子》「对结果负责不是交付产物」构成双信源互证。落到桑老哥场景：审美判断和跨境业务理解就是那 10%。</p>
+    <h3>在场成本：AI 省不掉的那部分（元子 2026-11）</h3>
+    <p>90/10 回答了「人还剩什么」，这篇回答<strong>「那 10% 到底贵在哪」</strong>。一手实践：18 个助手、单月经手 94 件事（作者自报）。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th></th><th>内容</th><th>AI 能压到多低</th></tr></thead>
+      <tbody>
+        <tr><td><strong>执行成本</strong></td><td>翻网页、写代码、出稿、跑测试</td><td>接近零</td></tr>
+        <tr><td><strong>在场成本</strong></td><td>签字、负责、审美、看一眼才放心</td><td><strong>一分不省</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>实测一条：助手报「预计 8—10 分钟点提交」，真人坐到电脑前逐项核对，实打实 20—30 分钟。<strong>规矩：凡要人亲自过手确认的事，一律按 20—30 分钟算账。</strong>配套判断：「做质量好的东西，基本不太能够节省含人量。」为什么省不掉——人不是一段 API，要在一份东西下面签自己的名字，得完成一次真实的呼吸和笃定，这部分没法外包。「AI 说已生成」≠「我看到了」——「先给能点开的东西」是让人能产生意见的前提。</p>
+    <h3>落地三条（给注意力腾地方）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>抽屉</th><th>装什么</th><th>怎么处理</th></tr></thead>
+      <tbody>
+        <tr><td><strong>料</strong></td><td>参考文章、逐字稿、工具清单</td><td>自动进素材库，<strong>不读</strong>；周报一行「进了几份料、改变了哪个判断」</td></tr>
+        <tr><td><strong>知</strong></td><td>办妥的登记、常规配置、跑通的测试</td><td>叠成一行「今天办妥 N 件」，<strong>不用回</strong></td></tr>
+        <tr><td><strong>看</strong></td><td>方向选择、作品审美、花钱、对外署名</td><td>只有这抽屉能上桌，且<strong>先三行人话结论 + 直接可预览</strong></td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>作者效果：34 件待看 → 15 件；56 件杂事 → 只留 5 件（关乎钱、安全、硬截止）</li>
+      <li><strong>一页《口味原则》</strong>：把已拍板的习惯写成持续更新的规则（技术词翻大白话 / 给能直接点开试的东西 / 除五条红线——花钱、对外发布、账号登录、删东西、改身份口径——外，有推荐就直接做到可验收）。「以前写清楚过一次的判断，就让文字替我守着」</li>
+      <li><strong>每天只按 4—5 小时满格电排核心</strong>：人真正敏锐的高质量注意力一天顶多 4—5 小时，按它排最核心的创造与判断</li>
+    </ul>
+    <p>与「分工」的关系：90/10 定律——<strong>判断和担责</strong>是那 10%；本篇——那 10% 的成本叫<strong>在场</strong>，且<strong>不可压缩</strong>。结论：分工不是「把人从流程里删掉」，是<strong>把人的在场集中到最值钱的那几件事上</strong>。</p>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>90/10 定律：责任在人</h2>
-    <blockquote>"即使 AI 完成了 90% 的工作，剩下的 10% 往往是最困难、最需要人类智慧的部分。"<span class="q-src">——《代码的掌控者》，磊叔徐小磊（<span style="color:var(--ink-faint)">2026-08-21-代码的掌控者-提示词工程手册</span>）</span></blockquote>
-    <p>分工原则的量化表述：AI 把"执行"变得极便宜，人的价值浓缩在两件事——<strong>判断</strong>（验收好坏的审美和业务眼光）+ <strong>担责</strong>（"AI 可以优化算法，但无法承担产品失败的最终责任"）。执行那 <span class="num">90%</span> 很快人人都会，判断和担责那 <span class="num">10%</span> 才是稀缺的——所以别卷"会用 AI"，卷"会验收 AI"。与 YC《如何找 to C 点子》"对结果负责不是交付产物"（同日所学）双信源互证。落到桑老哥场景：审美判断和跨境业务理解就是那 10%。</p>
+    <h2>放权五问：什么活可以不看人（2026-11-20 并入）</h2>
+    <p>分工原则往上走一层：不是「这件事人做还是 AI 做」，而是<strong>「这件事能不能长期不经过人」</strong>。来源是 Qodo 赞助文（只测了一个一行修复 + 一个有风险端点）——借它的问题清单，不借它的结论。给 AI 放权前先回答五问：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>问题</th><th>落地做法</th></tr></thead>
+      <tbody>
+        <tr><td class="n">1</td><td><strong>哪些算合格？</strong></td><td>按问题严重度 + 类别定规则；安全类单独更严</td></tr>
+        <tr><td class="n">2</td><td><strong>在哪儿放？</strong></td><td>先缩范围（哪个项目/目录），加排除名单，或只允许指定来源</td></tr>
+        <tr><td class="n">3</td><td><strong>能先只看不批吗？</strong></td><td><strong>先只打标记、不真执行</strong>，把它的判断跟自己的判断并排对账</td></tr>
+        <tr><td class="n">4</td><td><strong>交完之后改了呢？</strong></td><td>重新检查，不再符合就<strong>撤回授权</strong>——审批必须跟着最新状态走</td></tr>
+        <tr><td class="n">5</td><td><strong>能解释吗？</strong></td><td>留时间线：哪条规则放行、哪条护栏拦下</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>最值钱的是第 3、4 条</strong>：第 3 条 = 观察期/影子模式——先「出声不出手」，对账十次再给权限（对桑老哥：新 Agent 先只出方案不执行）；第 4 条 = 授权会过期——批的是当时那份东西，改了就得重判（与 <a href="../01-ai/可信完成.html">可信完成</a>「AI 说通过只算它自述」同构）。<strong>反向用法：这五问答不全的地方，就是必须留人的地方。</strong></p>
   </section>
 
   <section id="s11" class="reveal">
-    <h2>记住一句话 + 提问的价值</h2>
-    <div class="motto">
-      <p class="m-t">AI 是效率倍增器，不是替代品。你用 AI 省下来的时间，应该用来做 AI 做不了的事。</p>
-    </div>
-    <p>提问的价值（2026-08-14 桑老哥修正版）：旧版金句「AI 让答案越来越便宜，反而让『你是怎么得出答案的』变得越来越贵」修正为更可操作的版本——<strong>答案变易得，提问变重要。提出好问题才能得到质量高的答案，模糊的问题只能得到均值或错误答案。</strong>答案人人拿得到，谁提的问题好，谁就赢。提问能力是能练的（见 <a href="../06-learn/提问的智慧.html">提问的智慧</a> 四要素：目标+上下文+已做尝试+最小复现）。</p>
+    <h2>轻记四条：执行贬值的时代证据</h2>
+    <h3 class="sub-h">吴恩达访谈「AI 最大的机遇并不在你想象的地方」（2026-08-31 并入）</h3>
+    <ul>
+      <li><strong>产品管理瓶颈</strong>——构建成本暴跌后，瓶颈从「会做」转向「决定做什么」；AI 缩短想法到试验的距离，但不回答什么值得做、谁愿意用</li>
+      <li><strong>学习警告</strong>——AI 交作业 ≠ 学会（吴恩达自曝：让 AI 解释组件，六个月后脑中空白只能重问）；赶进度让 AI 代做，练本事让 AI 提问/给反馈/暴露错误</li>
+      <li><strong>上下文护城河</strong>——人的判断力来自模型拿不到的上下文（客户说话的停顿/没进纪要的重点/方案失败的记忆）；把接触现实也外包 = 只能接受 AI 的平均答案</li>
+      <li>附：AI 先压缩入门任务（22-25 岁就业低于趋势 19%，新人入口变窄）；招聘先问「构建过什么」，作品 &gt; 简历</li>
+    </ul>
+    <h3 class="sub-h">OpenAI 产品负责人 Tara「AI 能力已经过剩」（2026-08-31 并入）</h3>
+    <ul>
+      <li><strong>掌舵不划船</strong>——Agent 接管执行后，人定成功标准、盯中间结果、偏航纠方向；工具趋同时人的优势剩作者性</li>
+      <li><strong>野心 = 新生产力上限</strong>——越过自身能力边界用 AI（OpenAI 现场演示 <span class="num">11 分 25 秒</span> 后台做好并上线个人网站）</li>
+      <li><strong>写作两分法</strong>——汇报型送 AI；思考型（战略判断/有争议的主张）从提纲到定稿永远自己写，删改句子 = 确认自己相信什么</li>
+      <li><strong>知识工作不能只验收最后一页</strong>——报告要问数据来源/查了哪些文件/中间推理；能客观测试的任务才敢让 AI 闭环，涉判断的留证据链人工复核</li>
+      <li>附：AI 产品设计窗口只有两三个月；第三阶段 = 长期在线的 AI 同事</li>
+    </ul>
+    <h3 class="sub-h">时代断层：执行贬值，判断力升值（卡兹克 2026-09-07 并入）</h3>
+    <ul>
+      <li><strong>执行失去稀缺性</strong>——职业价值拆成判断力 + 执行能力两层，过去绑死，现在被 AI 解耦；执行层贬值，判断层升值</li>
+      <li><strong>GUI 成为 Agent 时代的通用 API</strong>——AI 直接学会用软件本身，人类几十年软件工业积累一夜之间变成 AI 的工具箱</li>
+      <li><strong>吊诡悖论（全篇最值钱）</strong>——判断力偏偏是从执行里磨出来的：直觉 = 几万次执行、失败、返工压缩成的内隐知识。AI 能把五年压成五分钟，但<strong>结果可以压缩，人的成长压缩不了</strong></li>
+      <li><strong>塔尖实证（2026-10-12 并入）</strong>——DeepSeek 23 岁算子工程师刘胜与自述：AI 已能独立读 CUDA/PTX/SASS、独立优化算子，预判半年到一年后与自己持平甚至超越；他的应对叫<strong>机甲驾驶员</strong>——不再亲手写代码，靠对工程/模型/硬件的理解带 Agent 干活；配<strong>自我革命论</strong>：「我希望革我自己命的人是我自己。」</li>
+    </ul>
+    <blockquote>AI 可以帮你把五年压成五分钟，但结果可以压缩，人的成长可以一起压缩吗？<br>我不得不把才华埋葬在昨天，去做一位机甲驾驶员。我的手中多了些齿轮，但心中少了些节拍。<span class="q-src">—— 刘胜与</span></blockquote>
+    <p>对设计师不是焦虑文是背书文——十年电商设计执行早就长成了「什么图能带来点击率、什么配色符合品类调性」的判断力，正是解耦后最值钱的那层。</p>
+    <h3 class="sub-h">Anthropic 内部用工报告「初级岗位最先被挤压」（2026-10-16 并入，已核官方原文）</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>指标</th><th>数字</th></tr></thead>
+      <tbody>
+        <tr><td>技术部门新招里初级占比</td><td class="n"><strong>27% → 9%</strong>（图表口径到 2026-06）</td></tr>
+        <tr><td>技术部门在职初级占比</td><td class="n">21% → 14%（自 2025 年初起）</td></tr>
+        <tr><td>交互式 Agent 工时 ÷ 员工工时</td><td class="n"><strong>6 倍</strong>（研究部门 19 倍；2026-03 起 Agent 总工时已超过人）</td></tr>
+        <tr><td>工程师人均 commit</td><td class="n">6 个月前的 <strong>5.1 倍</strong>（跟踪 192 名用 coding agent 的工程师 vs 74 名未用者；agent 写的代码被回滚比例无差别）</td></tr>
+        <tr><td>交互会话时间分布</td><td class="n">约 <strong>80%</strong> 时间是 Agent 在等人回复</td></tr>
+        <tr><td>元工作占会话比例</td><td class="n">10% → <strong>22%</strong>（搭工具、写规范、盯 agent 流水线）</td></tr>
+      </tbody>
+    </table></div>
+    <p>核心结论（官方原文）：招聘经理越来越看重<strong>判断力、自主性与承诺</strong>，而不是 AI 已经能自动化的具体技术专长——直接坐实「执行贬值、判断升值」，且是一手公司数据。三条限定必须一起记：①是「份额」降不是「人数」降，技术招聘绝对量仍在增长 ②只代表 Anthropic 一家（全员持股、人均收入是同期 Meta/Google 的 2—4 倍），不能外推整个行业 ③员工保护帮不到一开始就没被招进来的人。对桑老哥的两层意思：招聘标准从「会什么」转向「判断准不准 + 能不能带 AI 干活」，不必因为不写代码而心虚；80% 时间在等人回话说明新瓶颈是人的响应带宽——人的价值越来越落「及时拍板」，而不是「亲手做完」。</p>
   </section>
 
   <section id="s12" class="reveal">
-    <h2>三条轻记（2026-08/09 并入）</h2>
-    <div class="note3">
-      <div class="n-card">
-        <p class="n-t">吴恩达：AI 最大的机遇不在你想象的地方</p>
-        <p class="n-src">Silicon Valley Girl 播客，2026-08-31 并入</p>
-        <ul>
-          <li><strong>产品管理瓶颈</strong>：构建成本暴跌后，瓶颈从"会做"转向"决定做什么"</li>
-          <li><strong>学习警告</strong>：AI 交作业不等于学会（自曝六个月后脑中空白只能重问）；赶进度让 AI 代做，练本事让 AI 提问/给反馈/暴露错误</li>
-          <li><strong>上下文护城河</strong>：判断力来自模型拿不到的上下文；把接触现实也外包 = 只能接受 AI 的平均答案</li>
-        </ul>
-      </div>
-      <div class="n-card">
-        <p class="n-t">OpenAI Tara：AI 能力已经过剩</p>
-        <p class="n-src">Lenny's Podcast，2026-08-31 并入</p>
-        <ul>
-          <li><strong>掌舵不划船</strong>：人定成功标准、盯中间结果、偏航纠方向</li>
-          <li><strong>写作两分法</strong>：汇报型送 AI；思考型（战略判断/有争议的主张）从提纲到定稿永远自己写</li>
-          <li><strong>不能只验收最后一页</strong>：涉判断的留证据链人工复核（=<a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a>同构）</li>
-        </ul>
-      </div>
-      <div class="n-card">
-        <p class="n-t">卡兹克：时代断层——执行贬值，判断力升值</p>
-        <p class="n-src">2026-09-07 并入，GPT-6 Astra Computer Use 引出的观察</p>
-        <ul>
-          <li><strong>执行与判断解耦</strong>：过去绑死（会 Blender 就是懂 3D），现在执行层贬值、判断层升值</li>
-          <li><strong>GUI 成为 Agent 时代的通用 API</strong>：AI 直接学会用软件本身</li>
-          <li><strong>吊诡悖论</strong>：判断力偏偏是从执行里磨出来的——结果可以压缩，人的成长压缩不了（与吴恩达"AI 交作业不等于学会"同构互证）</li>
-          <li><strong>塔尖实证（2026-10-12）</strong>：DeepSeek 23 岁算子工程师刘胜与（北大图灵班，写 DeepSeek v4.1 主 Attention 算子）自述——一年前 AI 只能辅助查文档/读代码/找 bug，现已能独立读 CUDA/PTX/SASS、分析指令停顿、独立优化算子；他预判半年到一年后 AI 与自己持平甚至超越（当事人一手预判，非定论）。应对方式叫<b>机甲驾驶员</b>：不再亲手写代码，靠对工程/模型/硬件的理解带 Agent 干活。配<b>自我革命论</b>——"我希望革我自己命的人是我自己。"人文一层：织毛衣的下午，机器来了毛衣还在，窗边那个下午没了（工作还在，喜欢的工作方式没了）</li>
-        </ul>
-      </div>
-    </div>
-    <blockquote>AI 可以帮你把五年压成五分钟，但结果可以压缩，人的成长可以一起压缩吗？<span class="q-src">—— 卡兹克</span></blockquote>
-    <p>落到桑老哥场景：对设计师不是焦虑文是背书文——十年电商设计执行早就长成了"什么图能带来点击率、什么配色符合品类调性"的判断力，正是解耦后最值钱的那层。日常"AI 干活、人拍板"就是文章说的未来形态。</p>
+    <h2>记住一句话</h2>
+    <blockquote><strong>AI 是效率倍增器，不是替代品。你用 AI 省下来的时间，应该用来做 AI 做不了的事。</strong></blockquote>
+    <p>金句备份：AI 让答案越来越便宜，反而让「你是怎么得出答案的」变得越来越贵。</p>
   </section>
 
   <section id="s13" class="reveal">
-    <h2>实证：Anthropic 内部用工报告「初级岗位最先被挤压」</h2>
-    <p>来源：Anthropic Institute《How employment is changing at Anthropic》（2026-10-16，作者 Nathan Wilmers / Regina Catipon / Maxim Massenkoff / Peter McCrory），基于公司内部用工、AI 使用、产出、日历与招聘数据 + 17 名员工访谈。<strong>已核官方原文</strong>（anthropic.com/news/employment-at-anthropic），数字与媒体转述一致——这是本词条第一次拿到<b>一手公司数据</b>，此前全是二手观察。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>指标</th><th>变化</th><th>口径</th></tr></thead>
-      <tbody>
-        <tr><td>技术部门新招里初级占比</td><td><strong>27% → 9%</strong></td><td>图表口径到 2026-06</td></tr>
-        <tr><td>技术部门在职初级占比</td><td>21% → 14%</td><td>自 2025 年初起</td></tr>
-        <tr><td>交互式 Agent 工时 ÷ 员工工时</td><td><strong>6 倍</strong></td><td>研究部门 19 倍；2026-03 起 Agent 总工时已超过人</td></tr>
-        <tr><td>工程师人均 commit</td><td>6 个月前的 <strong>5.1 倍</strong></td><td>跟踪 192 名用 coding agent 的工程师 vs 74 名未用者，且 agent 写的代码被回滚比例无差别</td></tr>
-        <tr><td>交互会话里 Agent 等人回复的时间</td><td>约 <strong>80%</strong></td><td>—</td></tr>
-        <tr><td>元工作（搭工具/写规范/盯流水线）占会话</td><td>10% → <strong>22%</strong></td><td>—</td></tr>
-      </tbody>
-    </table></div>
-    <blockquote>招聘经理越来越看重<strong>判断力、自主性与承诺</strong>，而不是 AI 已经能自动化的具体技术专长。<span class="q-src">—— 官方原文核心结论</span></blockquote>
-    <p>这条直接坐实本词条「执行贬值、判断升值」那层。</p>
-    <h3>三条限定必须一起记，否则会读歪</h3>
-    <ul>
-      <li><strong>是"份额"降，不是"人数"降</strong>——技术招聘绝对量仍在增长，官方与媒体均强调占比变化不证明初级录用人数下降</li>
-      <li><strong>只代表 Anthropic 一家</strong>——公司自认特殊（全员持股、人均收入是同期 Meta/Google 的 2—4 倍），不能外推整个行业</li>
-      <li>作者自己也承认：<strong>员工保护措施帮不到一开始就没被招进来的人</strong>（官方原话"Employment protections for incumbents will not benefit those not hired to begin with"）</li>
-    </ul>
-    <h3>对桑老哥的两层意思</h3>
-    <ul>
-      <li>招聘标准从"会什么"转向"判断准不准 + 能不能带 AI 干活"——跨境电商设计里"知道什么图点击率高、什么配色合品类调性"正是这种判断力，<strong>不必因为不写代码而心虚</strong></li>
-      <li><strong>80% 时间在等人回话</strong>说明新瓶颈是人的响应带宽：人的价值越来越落"及时拍板"，而不是"亲手做完"。这与 Howie Liu「Agent Manager」的指挥者位置同构</li>
-    </ul>
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">分工原则的 Agent 版细化：确定交规则，不确定交 AI</span></a>
+      <a href="../06-learn/提问的智慧.html"><span class="rel-t">提问的智慧</span><span class="rel-d">答案变易得，提问变重要（四要素）</span></a>
+      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">验证器思路 =「验过程不验成品」的工程版</span></a>
+      <a href="../08-ecomm/AI对跨境电商设计师的价值边界.html"><span class="rel-t">AI对跨境电商设计师的价值边界</span><span class="rel-d">设计侧分工边界；那篇讲「谁的活变便宜」，本文讲谁干什么</span></a>
+      <a href="../02-think/人才公式（Taste×Agency）.html"><span class="rel-t">人才公式（Taste×Agency）</span><span class="rel-d">Taste 是人做决策的能力基础</span></a>
+      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">「人做决策」的执行层技术</span></a>
+      <a href="../02-think/损失函数思维.html"><span class="rel-t">损失函数思维</span><span class="rel-d">先判断什么值得放大，再决定谁做</span></a>
+      <a href="../01-ai/演示优于描述.html"><span class="rel-t">演示优于描述</span><span class="rel-d">让判断以最小失真传到执行侧</span></a>
+      <a href="../01-ai/可信完成.html"><span class="rel-t">可信完成</span><span class="rel-d">授权会过期：AI 说通过只算自述</span></a>
+      <a href="../05-video/商业广告片编导思维.html"><span class="rel-t">商业广告片编导思维</span><span class="rel-d">广告片版分工表：AI 干调研出选项，人定方向验质量</span></a>
+      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">人为什么会松手的机制：卸载/外包/缴械光谱</span></a>
+      <a href="../05-video/代码画视频三路线.html"><span class="rel-t">代码画视频三路线</span><span class="rel-d">指挥者位置同构</span></a>
+    </div>
+    <p style="font-size:14.5px;color:var(--ink-faint)">另：文档处理分流（免费工具初筛、AI 只管提炼）是分工原则的具体实践，该词条 2026-09-20 已删，思想归本词条。</p>
   </section>
 
   <section id="s14" class="reveal">
-    <h2>前提与局限</h2>
-    <ul>
-      <li>边界因人而异，取决于你的专业领域——别人的分工表只能参考，不能照抄</li>
-      <li>旧版"免费工具"概念已废弃（2026-08-14）：确定性活也是 AI 参与执行，不是"不需要 AI"</li>
-      <li>分工不是一刀切：颗粒度要细到"任务的哪一步"（学概念亲手啃、整理笔记交 AI）</li>
-    </ul>
-  </section>
-
-  <section id="n1" class="reveal">
-    <h2>在场成本：AI 省不掉的那部分（元子，2026-11-23 并入）</h2>
-<blockquote>来源：元子《被AI助手环绕——注意力是一切的圆心》（公众号·Little Shock 2026-11-20，WaytoAGI 飞书 B0cQwDRiKiYWRZkrvL4ct27pnqE → obj_token VLa8dzCopoPHtnxHNeZcbArWnZc，lark-cli 抓取）。一手实践：18 个助手、单月经手 94 件事，看板与台账数字均为作者自报。</blockquote>
-<p>90/10 定律回答了"人还剩什么"，这篇回答<strong>"那 10% 到底贵在哪"</strong>。</p>
-  </section>
-
-  <section id="n2" class="reveal">
-    <h2>放权五问：什么活可以不看人（Qodo 审批工作流，2026-11-20 并入）</h2>
-<blockquote>来源：elvis《为编码智能体自动批准 PR》(X @omarsar0 2026-11-18，WaytoAGI 飞书 UjRRw2tfSiud8QkZ1TBcnqBDnSf → obj_token YQ8odM1wCoZ0snxyahVczW3mnHh，lark-cli 抓取)。⚠️ <strong>Qodo 赞助文</strong>（文末自认合作伙伴关系），只测了一个一行修复 + 一个有风险端点，作者自认"评估审查准确性需要更多变更"——借它的<strong>问题清单</strong>，不借它的结论。</blockquote>
-<p>分工原则往上走一层：不是"这件事人做还是 AI 做"，而是<strong>"这件事能不能长期不经过人"</strong>。给 AI 放权前先回答五问：</p>
-<p># ｜ 问题 ｜ 落地做法</p>
-<p>1 ｜ <strong>哪些算合格？</strong> ｜ 按问题严重度 + 类别定规则；安全类单独更严</p>
-<p>2 ｜ <strong>在哪儿放？</strong> ｜ 先缩范围（哪个项目/目录），加排除名单，或只允许指定来源</p>
-<p>3 ｜ <strong>能先只看不批吗？</strong> ｜ <strong>先只打标记、不真执行</strong>，把它的判断跟自己的判断并排对账</p>
-<p>4 ｜ <strong>交完之后改了呢？</strong> ｜ 重新检查，不再符合就<strong>撤回授权</strong>——审批必须跟着最新状态走</p>
-<p>5 ｜ <strong>能解释吗？</strong> ｜ 留时间线：哪条规则放行、哪条护栏拦下</p>
-<p><strong>最值钱的是第 3、4 条</strong>：</p>
-<ul><li><strong>第 3 条 = 观察期/影子模式</strong>——先"出声不出手"，对账十次再给权限（对桑老哥：新 Agent 先只出方案不执行）</li><li><strong>第 4 条 = 授权会过期</strong>——批的是当时那份东西，改了就得重判；与「AI 说通过只算它自述」（可信完成）同构</li></ul>
-<p><strong>反向用法</strong>：这五问答不全的地方，就是必须留人的地方。答得出"范围 + 观察方式 + 失效条件"，才谈得上交出去。</p>
-  </section>
-
-  <section id="s15" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../08-ecomm/AI对跨境电商设计师的价值边界.html"><span class="rel-t">AI对跨境电商设计师的价值边界</span><span class="rel-d">分工原则在跨境电商领域的应用；该篇「边界为什么会移动」解释分工线为何移动——本文讲谁干什么，那节讲谁的活变便宜（2026-11-30 新增）</span></a>
-      <a href="../02-think/人才公式（Taste×Agency）.html"><span class="rel-t">人才公式（Taste×Agency）</span><span class="rel-d">Taste 是"人做决策"的能力基础</span></a>
-      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">"人做决策"的执行层技术</span></a>
-      <a href="../02-think/损失函数思维.html"><span class="rel-t">损失函数思维</span><span class="rel-d">先判断什么值得放大，再分工</span></a>
-      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">Agent 版细化：确定交规则，不确定交 AI</span></a>
-      <a href="../01-ai/图谱工程.html"><span class="rel-t">图谱工程</span><span class="rel-d">验证器思路是"验过程不验成品"的工程版</span></a>
-      <a href="../06-learn/提问的智慧.html"><span class="rel-t">提问的智慧</span><span class="rel-d">人侧核心能力的练法</span></a>
-      <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">"会验收 AI"的落地一招</span></a>
-      <a href="../01-ai/演示优于描述.html"><span class="rel-t">演示优于描述</span><span class="rel-d">让判断以最小失真传到执行侧（2026-10-29 新增）</span></a>
-      <a href="../01-ai/认知缴械与三种债.html"><span class="rel-t">认知缴械与三种债</span><span class="rel-d">交执行不交决策：人为什么会松手，以及三种债怎么欠下</span></a>
-    </div>
-  </section>
-
-  <section id="s16" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>桑老哥共学总结（2026-04-12 建条）</li>
-      <li>快刀青衣《硅谷观察日记｜AI恐慌退潮》（2026-08，走访 NYU/CMU/USC/UCLA/ACCD）</li>
-      <li>《全球AI创造力发展报告2026-AI教育专项》（WEC 世界教育者大会，2026-08）</li>
-      <li>《代码的掌控者：AI提示词工程权威指南》（磊叔徐小磊，2025-05，2026-08-21 存）</li>
-      <li>Pedro Franceschi（Brex CEO）CAIO 观点（2026-06）</li>
-      <li>Howie Liu（Airtable CEO）谈 AI 前 1% 用户（2026-06-24 共学）</li>
-      <li>熊猫Jay《Agent实战方法论》（2026-07-07 学习账本轻记）</li>
-      <li>Richard Socher 职业生涯重思（2026-07-05 共学）</li>
-      <li>吴恩达访谈（Silicon Valley Girl 播客，WaytoAGI 转载，2026-08-31 并入）</li>
-      <li>OpenAI 产品负责人 Tara 访谈（Lenny's Podcast，WaytoAGI 转载，2026-08-31 并入）</li>
-      <li>卡兹克《因为GPT-6 Astra的爆火，我好像看见了时代的断层》（2026-09-07 并入）</li>
-      <li>文档处理分流（词条 2026-09-20 删，思想归此）</li>
-      <li>Addy Osmani《你的 Coding Agent 让你成了管理者》（@addyosmani，2026-11-08，X 原文）</li>
-      <li>Latent Space《How Stanford Teaches AI-Native Engineering — Mihail Eric, Monaco》（2026-11-08）</li>
+      <li>桑老哥共学总结（2026-08-14 通用分工模型重构）</li>
+      <li>快刀青衣《硅谷观察日记｜AI 恐慌退潮》（2026-08，走访 NYU/CMU/USC/UCLA/ACCD）</li>
+      <li>《全球 AI 创造力发展报告 2026-AI 教育专项》（WEC 世界教育者大会，2026-08）</li>
+      <li>《代码的掌控者：AI 提示词工程权威指南》（磊叔徐小磊，2025-05，2026-08-21 存）</li>
+      <li>刘胜与《我不得不把才华埋葬在昨天》（2026-10，经公众号「贾克斯的平行世界」2026-10-02 转述）</li>
+      <li>Addy Osmani《你的 Coding Agent 让你成了管理者》（@addyosmani，2026-11-08，X 原文；引用 CLI Agent 官方最佳实践与沃顿「认知投降」研究）</li>
+      <li>Latent Space《How Stanford Teaches AI-Native Engineering — Mihail Eric, Monaco》（2026-11-08；Faros 数字已核节目页，2026-11-10 并入）</li>
+      <li>elvis《为编码智能体自动批准 PR》（X @omarsar0 2026-11-18，WaytoAGI 飞书，lark-cli 抓取；放权五问 2026-11-20 并入；Qodo 赞助文，仅借问题清单）</li>
+      <li>元子《被 AI 助手环绕——注意力是一切的圆心》（公众号·Little Shock 2026-11-20，WaytoAGI 飞书，lark-cli 抓取；执行成本 vs 在场成本、三抽屉、口味原则、4—5 小时，2026-11-23 并入；数字为作者自报）</li>
+      <li>reviewed《Brex CEO 用 AI 重写公司》（2026-06-14，CAIO 概念；摘要已于 2026-10-29 归档删除）</li>
+      <li>Silicon Valley Girl 播客吴恩达访谈、Lenny's Podcast Tara 访谈（WaytoAGI 转载，2026-08-31 并入）</li>
+      <li>卡兹克《因为 GPT-6 Astra 的爆火，我好像看见了时代的断层》（2026-09-07）</li>
+      <li>Anthropic Institute《How employment is changing at Anthropic》（2026-10-16，anthropic.com/news/employment-at-anthropic，已核原文）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · AI与人的分工原则</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/AI与人的分工原则.md（2026-04-12 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/AI与人的分工原则.md（2026-04-12 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -430,25 +431,19 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">通用分工模型 ·核心</a></li>
-    <li><a href="#s3">设计师具体边界</a></li>
-    <li><a href="#s4">CAIO</a></li>
-    <li><a href="#s5">从 IC 到 Agent Manager</a></li>
-    <li><a href="#s5a">管 agent ≠ 管人</a></li>
-    <li><a href="#s5b">斯坦福 CS146S</a></li>
-    <li><a href="#s6">Reward Engineering</a></li>
-    <li><a href="#s7">确定交规则 不确定交AI</a></li>
-    <li><a href="#s8">分工细化到步骤</a></li>
-    <li><a href="#s9">反面清单</a></li>
-    <li><a href="#s10">90/10 定律</a></li>
-    <li><a href="#s11">记住一句话</a></li>
-    <li><a href="#s12">三条轻记</a></li>
-    <li><a href="#s13">Anthropic 用工实证</a></li>
-    <li><a href="#s14">前提与局限</a></li>
-    <li><a href="#n1">在场成本：AI 省不掉的那部分（元子，2026-11-23 并入）</a></li>
-    <li><a href="#n2">放权五问：什么活可以不看人（Qodo 审批工作流，2026-11-20 并入）</a></li>
-    <li><a href="#s15">关联词条</a></li>
-    <li><a href="#s16">来源</a></li>
+    <li><a href="#s2">通用分工模型</a></li>
+    <li><a href="#s3">设计师的具体边界</a></li>
+    <li><a href="#s4">身份演进到 CAIO</a></li>
+    <li><a href="#s5">管 agent ≠ 管人</a></li>
+    <li><a href="#s6">斯坦福 CS146S</a></li>
+    <li><a href="#s7">执行层与 Agent 版</a></li>
+    <li><a href="#s8">学习场景 + 反面清单</a></li>
+    <li><a href="#s9">90/10 + 在场成本</a></li>
+    <li><a href="#s10">放权五问</a></li>
+    <li><a href="#s11">轻记：时代证据</a></li>
+    <li><a href="#s12">记住一句话</a></li>
+    <li><a href="#s13">关联词条</a></li>
+    <li><a href="#s14">来源</a></li>
   </ul>
 </aside>
 </div>

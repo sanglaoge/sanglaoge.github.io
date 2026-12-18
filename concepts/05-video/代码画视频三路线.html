@@ -12,67 +12,45 @@
 :root {
   --fam:#27272a; --fam-deep:#18181b; --fam-soft:#f4f4f5; --fam-line:#d4d4d8;
 }
-/* ---- 页面专属：叙事布局 ---- */
+/* ---- 页面专属：判断路线布局（衬线金句 + SVG 路线图 + 打分卡） ---- */
+td, .num { font-variant-numeric:tabular-nums; }
 
-/* 长成记时间线 */
-.tl { position:relative; margin:22px 0 6px; padding-left:26px; }
-.tl::before { content:""; position:absolute; left:7px; top:6px; bottom:6px; width:2px; background:var(--fam-line); }
-.tl .ev { position:relative; padding:0 0 20px 0; }
-.tl .ev:last-child { padding-bottom:0; }
-.tl .ev::before {
-  content:""; position:absolute; left:-23px; top:7px; width:9px; height:9px;
-  border-radius:50%; background:var(--g0); border:2px solid var(--fam-line);
+/* 衬线金句 */
+.pull {
+  font-family:var(--font-head); font-size:clamp(19px,3vw,24px);
+  line-height:1.55; color:var(--ink); margin:20px 0 6px;
+  padding-left:16px; border-left:3px solid var(--fam);
 }
-.tl .ev.key::before { background:var(--fam); border-color:var(--fam); }
-.tl .ev .ev-date { font-size:14.5px; font-weight:700; color:var(--ink-faint); letter-spacing:.04em; font-variant-numeric:tabular-nums; }
-.tl .ev .ev-t { font-weight:700; font-size:16.5px; color:var(--ink); margin:1px 0 4px; }
-.tl .ev.key .ev-t { color:var(--fam-deep); }
-.tl .ev .ev-b { font-size:15.5px; color:var(--g8); line-height:1.68; }
+.pull-src { font-size:14.5px; color:var(--ink-faint); padding-left:16px; margin-bottom:18px; }
 
-/* 原理对照：视频模型 vs 代码画 */
-.split { display:grid; grid-template-columns:1fr; gap:0; margin:18px 0;
-  border:1px solid var(--line); border-radius:var(--r-box); overflow:hidden; background:var(--g0); }
-@media (min-width:720px) { .split { grid-template-columns:1fr 1fr; } }
-.split > div { padding:15px 17px; }
-.split > div + div { border-top:1px solid var(--line); }
-@media (min-width:720px) { .split > div + div { border-top:none; border-left:1px solid var(--line); } }
-.split h3 { margin:0 0 3px; font-size:16.5px; color:var(--ink); }
-.split .sp-sub { font-size:14.5px; color:var(--ink-faint); margin-bottom:10px; }
-.split ul { list-style:none; padding:0; margin:0; }
-.split li { font-size:15.5px; color:var(--g8); line-height:1.65; padding:7px 0 7px 15px; position:relative; border-top:1px solid var(--g2); }
-.split li:first-child { border-top:none; padding-top:0; }
-.split li::before { content:""; position:absolute; left:0; top:14px; width:5px; height:5px; border-radius:50%; background:var(--g4); }
-.split li:first-child::before { top:7px; }
-.split .win h3 { color:var(--fam-deep); }
+/* 路线图 */
+.route-map { margin:18px 0 6px; }
+.route-map svg { width:100%; height:auto; }
+.sv-a { fill:var(--fam-soft); stroke:var(--fam); }
+.sv-b { fill:var(--g2); stroke:var(--g4); }
+.sv-hi { fill:var(--fam); }
+.sv-t { fill:var(--fam-deep); }
+.sv-t2 { fill:var(--ink); }
+.sv-g { fill:var(--ink-faint); }
+.sv-ln { stroke:var(--g4); fill:none; }
+.svg-cap { font-size:14.5px; color:var(--ink-faint); margin-top:2px; }
 
-/* 路线卡 */
-.routes4 { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
-@media (min-width:700px) { .routes4 { grid-template-columns:1fr 1fr; } }
-.rt { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:15px 17px; }
-.rt .rt-tag { font-size:14.5px; font-weight:700; color:var(--ink-faint); letter-spacing:.06em; }
-.rt .rt-name { font-weight:700; font-size:17px; color:var(--ink); margin:2px 0 6px; }
-.rt .rt-tools { font-size:14.5px; color:var(--ink-faint); margin-bottom:8px; }
-.rt .rt-b { font-size:15.5px; color:var(--g8); line-height:1.66; }
-.rt .rt-fit { font-size:15px; color:var(--ink-soft); margin-top:9px; padding-top:9px; border-top:1px solid var(--g2); }
-.rt .rt-fit b { color:var(--fam-deep); }
-
-/* 五部门流程 */
-.dept { display:grid; grid-template-columns:1fr; gap:0; margin:16px 0; }
-.dept .dp {
-  display:grid; grid-template-columns:88px 1fr; gap:14px; align-items:baseline;
-  padding:11px 0; border-top:1px solid var(--g2);
+/* 打分卡：挑剔导演自查 6 项 */
+.score6 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0; }
+@media (min-width:760px) { .score6 { grid-template-columns:repeat(3,1fr); } }
+.score6 .sc { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:11px 13px; }
+.score6 .sc .sc-no {
+  display:inline-block; width:22px; height:22px; line-height:22px; text-align:center;
+  border-radius:50%; background:var(--fam); color:#fff; font-weight:700; font-size:13px; margin-right:7px;
 }
-.dept .dp:first-child { border-top:none; }
-.dept .dp-role { font-weight:700; font-size:15.5px; color:var(--fam-deep); }
-.dept .dp-body { font-size:15.5px; color:var(--g8); line-height:1.6; }
-.dept .dp-body code { font-size:.9em; }
+.score6 .sc .sc-t { font-weight:700; font-size:15px; color:var(--ink); }
+.score6 .sc p { font-size:14.5px; color:var(--ink-faint); margin:3px 0 0; line-height:1.55; }
 
-/* 两列要点 */
-.pair2 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
-@media (min-width:700px) { .pair2 { grid-template-columns:1fr 1fr; } }
-.pair2 .p-card { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:14px 16px; }
-.pair2 .p-t { font-weight:700; font-size:16px; color:var(--ink); margin-bottom:6px; }
-.pair2 .p-b { font-size:15.5px; color:var(--g8); line-height:1.68; }
+/* 延伸四笔卡 */
+.ext4 { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
+@media (min-width:820px) { .ext4 { grid-template-columns:1fr 1fr; } }
+.ext4 .card h3 { margin:0 0 6px; font-size:16px; color:var(--fam-deep); }
+.ext4 .card p, .ext4 .card li { font-size:15px; line-height:1.7; color:var(--g8); }
 
 /* 警示条 */
 .warn {
@@ -82,8 +60,12 @@
 }
 .warn b { color:#92400e; }
 
-/* 来源小字 */
-.src-note { font-size:14.5px; color:var(--ink-faint); line-height:1.7; }
+/* 数字账卡 */
+.stat3 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:700px) { .stat3 { grid-template-columns:repeat(3,1fr); } }
+.stat3 .s-card { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:13px 16px; }
+.stat3 .s-num { font-size:24px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.3; }
+.stat3 .s-num small { display:block; font-size:14.5px; font-weight:400; color:var(--ink-faint); margin-top:2px; }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -96,11 +78,10 @@
 
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
-    <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI视频</span><span class="sep">›</span>
     <span class="here">代码画视频三路线</span>
-  <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
+  </nav>
 </header>
 
 <div class="wrap">
@@ -108,454 +89,293 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI视频 · 不用视频模型这一支</p>
+    <p class="kicker">AI视频 · 不抽卡的另一条路</p>
     <h1>代码画视频三路线</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-29</span>
-      <span>更新 2026-11-25</span>
       <span>下次复核 2027-03-28</span>
-      <span>15 篇来源</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头往墙里张望，示意绕开视频模型，从代码那边进去"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌定焦点，示意在三条技术路线里拍板选路"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>
-      不用视频模型，让 AI 写代码画每一帧——哪帧不对改哪帧，画面文字不乱码。
-    </blockquote>
-    <p>视频模型是让画家凭感觉一口气画一整段；代码画是写好程序规定每一帧。前者是抽卡，后者是定点修。</p>
-    <p>这是 AI 视频家族此前真正的空白：家族里全是"怎么给视频模型写提示语"，没有"不用视频模型"这条路线。</p>
+    <p class="pull">不用视频模型，让 AI 写代码画每一帧——哪帧不对改哪帧，画面文字不乱码。</p>
+    <p class="pull-src">视频模型是概率生成，代码画是确定性绘制；这是抽卡问题的另一种解法。</p>
+    <div class="warn"><b>重点关注（2026-10-29 桑老哥点名）：</b>HyperFrames 与 Opus 5.5 代码做视频这条线是他的重点方向。落地位置在视频工厂（hyperframes-core / hyperframes-creative / hyperframes-animation 三个 skill）。学到的增量优先往这条线补，而不是新建词条。</div>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>它是怎么长成现在这样的</h2>
-    <p>这条词条不是一个来源写成的，是一个月里七次撞见叠出来的。看它的长成过程，比看结论更能说明这条路为什么成立。</p>
-
-    <div class="tl">
-      <div class="ev">
-        <p class="ev-date">2026-09-25</p>
-        <p class="ev-t">先有现象，才有解释</p>
-        <p class="ev-b">Opus 5.5 发布后，一批"好看得不寻常"的 AI 视频冒出来。张梦飞拆了 10 个案例，发现共性：<b>这些视频不是视频模型生成的，是 AI 写代码画出来的</b>（p5.js / three.js / Remotion）。代表作"末日之歌"（开源模板）、"机器人逃出虚拟世界"（12 种画风 4—5 小时没用视频模型）、《咬了一口月亮》中秋短片。</p>
-      </div>
-      <div class="ev key">
-        <p class="ev-date">2026-09-29</p>
-        <p class="ev-t">建条，同一天三篇撞上来</p>
-        <p class="ev-b">词条当天建立。同一天还有 Eian 的 8 步 SOP（"提示词只占 10%，流程占 90%"）、xilo 的万字拆解、卡尔的模型选型实测（Sonnet 便宜一半快三成，但 3D 拉胯）。一天之内四个角度，说明这不是个例。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-date">2026-09-30</p>
-        <p class="ev-t">论点被收束成一句话</p>
-        <p class="ev-b">云舒 50 个案例把整件事压成一句：<b>Coding is all you need</b>——代码写到足够好，就成了通往一切的接口，视频 / 音乐 / 3D / 游戏都从同一个代码口进去。宝玉补了工程侧细节。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-date">2026-10-08</p>
-        <p class="ev-t">工具链补上最后一公里</p>
-        <p class="ev-b">宝玉写透 HyperFrames（HeyGen 开源，5.8 万 Star，"Write HTML. Render video. Built for agents."）；xilo 补 7 类代码工具箱；成峰开源 15 种风格提示词。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-date">2026-10-20</p>
-        <p class="ev-t">从"能画"升级到"能组织生产"</p>
-        <p class="ev-b">Mori 的五部门工作室：把一个人干活拆成导演 / 美术指导 / 动画师 / 渲染工程师 / 评论家五个角色、五份文件。真正的新东西是第五个角色——评论家。</p>
-      </div>
-      <div class="ev">
-        <p class="ev-date">2026-10-21</p>
-        <p class="ev-t">开始治"太规整"的病</p>
-        <p class="ev-b">空格丶补去 AI 味三板斧：rough.js 手绘抖线、SVG 描边生长、p5.brush 四十层薄叠水彩。代码画的画面容易"太规整像 PPT"，三板斧治这个。</p>
-      </div>
-      <div class="ev key">
-        <p class="ev-date">2026-10-27</p>
-        <p class="ev-t">同一作者第二次撞见：从画面质感进到版面规范</p>
-        <p class="ev-b">卡尔再写 6 条去掉新模型 AI 味的提示语——这次治的不是线条，是<b>信息怎么摆</b>（字号、配色、框、动效）。同一人二撞，遂并入本条。至此三层齐了：质感、版面、生产线。</p>
-      </div>
-    </div>
+    <h2>来龙去脉</h2>
+    <p>Opus 5.5 发布后一批"好看得不寻常"的 AI 视频冒出来，作者拆了 <span class="num">10</span> 个案例发现共性：<strong>这些视频不是视频模型生成的，是 AI 写代码画出来的</strong>（p5.js/three.js/Remotion）。代表作："末日之歌"（开源模板）、"机器人逃出虚拟世界"（<span class="num">12</span> 种画风 <span class="num">4—5</span> 小时没用视频模型）、《咬了一口月亮》中秋短片（<span class="num">80</span> 分钟 AgentAnimationBase 底层 + 小橘猫主角）。这是 AI 视频制作家族此前真正的空白：家族里全是"怎么给视频模型写提示语"，没有"不用视频模型，代码画帧"这条路线。</p>
+    <p>一周内三次撞见同一主题，云舒 <span class="num">50</span> 案例把论点收束成一句话：<strong>Coding is all you need</strong>——代码写到足够好，就成了通往一切的接口，视频/音乐/3D/游戏都从同一个代码口进去。Eian <span class="num">8</span> 步指南补齐手把手 SOP：<strong>提示词只占 10%，流程占 90%</strong>，成败在流程不在咒语。</p>
   </section>
 
   <section id="s3" class="reveal">
     <h2>原理：代码画视频 = 翻页书</h2>
-    <div class="split">
-      <div>
-        <h3>视频模型</h3>
-        <p class="sp-sub">让画家凭感觉一口气画一整段</p>
-        <ul>
-          <li><b>概率生成</b>：每次结果不一样</li>
-          <li>不满意 → <b>重抽</b>（成本按次算）</li>
-          <li>画面写字 → <b>必乱码</b></li>
-          <li>改一个细节 → 整段重来</li>
-        </ul>
-      </div>
-      <div class="win">
-        <h3>代码画</h3>
-        <p class="sp-sub">写好程序规定每一帧</p>
-        <ul>
-          <li><b>确定性绘制</b>：同一份代码每次渲染一模一样</li>
-          <li>不满意 → <b>定点修</b>（改那几行）</li>
-          <li>画面写字 → 文字就是一个形状，<b>画出来就是对的</b></li>
-          <li>改一个细节 → 只改那一帧</li>
-        </ul>
-      </div>
-    </div>
-    <p>它和 <a href="../05-video/AI视频白模预演.html">AI视频白模预演</a> 是同一思想的两张脸——把能确定的钉死，让模型少猜：<strong>白模在空间上钉死（走位、机位），代码画在时间上钉死（每一帧）。</strong></p>
+    <p>视频模型是让画家凭感觉一口气画一整段（概率生成，每次不一样，不满意重抽）；代码画是写好程序规定每一帧——<span class="num">0.0</span> 秒下蹲、<span class="num">0.2</span> 秒腾空、<span class="num">0.4</span> 秒落地，连续播放成动画（确定性绘制，帧级可编辑）。</p>
+    <p>两个杀手锏：</p>
+    <ul>
+      <li><strong>哪帧不对改哪帧</strong>：视频模型的改法是重抽，代码画的改法是定点修——抽卡问题的另一种解法</li>
+      <li><strong>画面文字不乱码</strong>：视频模型画面写字必乱码（电商视频卖点字幕痛点），代码画里文字就是一个形状，画出来就是对的</li>
+    </ul>
+    <p>与<a href="AI视频白模预演.html">AI视频白模预演</a>是同一思想的两张脸——把能确定的钉死让模型少猜：白模在<strong>空间</strong>上钉死（走位、机位），代码画在<strong>时间</strong>上钉死（每一帧）。</p>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>两个杀手锏</h2>
-    <div class="pair2">
-      <div class="p-card">
-        <p class="p-t">哪帧不对改哪帧</p>
-        <p class="p-b">视频模型的改法是重抽，代码画的改法是定点修。0.0 秒下蹲、0.2 秒腾空、0.4 秒落地——连续播放成动画，每一帧都可编辑。<br><br>这是抽卡问题的另一种解法：那边教"抽得省"，这边是"不用抽"。</p>
-      </div>
-      <div class="p-card">
-        <p class="p-t">画面文字不乱码</p>
-        <p class="p-b">视频模型画面写字必乱码，这是电商视频卖点字幕的长期痛点。代码画里文字就是一个形状，画出来就是对的。<br><br>对做产品视频的人来说，这一条自己就值回票价。</p>
-      </div>
+    <h2>路线怎么选（三条 + 1 条延伸）</h2>
+    <div class="route-map">
+      <svg viewBox="0 0 680 236" role="img" aria-label="路线选择图：画面有必须精确的文字图表或要反复改帧，走代码画三路线；否则走视频模型抽卡；已有专业软件工作流走遥控器路线">
+        <defs>
+          <marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path class="sv-t2" d="M0,0 L10,5 L0,10 z"/>
+          </marker>
+        </defs>
+        <g font-size="14" font-weight="700" text-anchor="middle">
+          <rect class="sv-b" x="14" y="86" width="128" height="56" rx="12"/>
+          <text class="sv-t2" x="78" y="110">要做一个</text>
+          <text class="sv-t2" x="78" y="128">视频镜头</text>
+          <rect class="sv-b" x="192" y="66" width="170" height="96" rx="48"/>
+          <text class="sv-t2" x="277" y="100">画面里有必须精确</text>
+          <text class="sv-t2" x="277" y="118">的文字 / 图表？</text>
+          <text class="sv-g" x="277" y="138" font-weight="400" font-size="12">或者某一帧要反复改？</text>
+        </g>
+        <g font-size="13.5" font-weight="700" text-anchor="middle">
+          <rect class="sv-a" x="412" y="12" width="254" height="44" rx="10"/>
+          <text class="sv-t" x="539" y="30">2D · p5.js / Canvas / SVG / Remotion</text>
+          <text class="sv-g" x="539" y="47" font-weight="400" font-size="11.5">风格化短片、片头动画——最合算</text>
+          <rect class="sv-a" x="412" y="68" width="254" height="44" rx="10"/>
+          <text class="sv-t" x="539" y="86">3D · three.js</text>
+          <text class="sv-g" x="539" y="103" font-weight="400" font-size="11.5">空间感强的展示；写实人物仍短板</text>
+          <rect class="sv-a" x="412" y="124" width="254" height="44" rx="10"/>
+          <text class="sv-t" x="539" y="142">多模型混合 · AI 当导演</text>
+          <text class="sv-g" x="539" y="159" font-weight="400" font-size="11.5">大片级项目；效果最炸门槛最高</text>
+        </g>
+        <g font-size="13.5" font-weight="700" text-anchor="middle">
+          <rect class="sv-b" x="412" y="182" width="254" height="44" rx="10"/>
+          <text class="sv-t2" x="539" y="200">专业软件 · Blender/AE + MCP</text>
+          <text class="sv-g" x="539" y="217" font-weight="400" font-size="11.5">已有专业工作流的人：AI 当遥控器</text>
+        </g>
+        <g class="sv-ln" stroke-width="1.6" marker-end="url(#ar5)">
+          <line x1="142" y1="114" x2="188" y2="114"/>
+          <line x1="362" y1="94" x2="408" y2="40"/>
+          <line x1="362" y1="108" x2="408" y2="90"/>
+          <line x1="362" y1="126" x2="408" y2="146"/>
+        </g>
+        <text class="sv-g" x="384" y="34" font-size="12" text-anchor="end" font-weight="700">是</text>
+        <text class="sv-g" x="176" y="200" font-size="12" text-anchor="middle" font-weight="400">否 → 视频模型抽卡路线</text>
+        <text class="sv-g" x="176" y="218" font-size="12" text-anchor="middle" font-weight="400">见关联词条「视频生成提示词」</text>
+        <g class="sv-ln" stroke-width="1.6">
+          <line x1="78" y1="142" x2="78" y2="192"/>
+        </g>
+      </svg>
+      <p class="svg-cap">云舒版三角色叫法：<b>当画笔</b>＝2D/3D，<b>当遥控器</b>＝专业软件，<b>当包工头</b>＝多模型混合——同一条"代码是接口"论点的三个切面。</p>
     </div>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>路线</th><th>特点</th><th>适合</th></tr></thead>
+      <tbody>
+        <tr><td><strong>2D</strong>（p5.js/Canvas/SVG/Remotion）</td><td>上限比想象高（<span class="num">12</span> 画风 <span class="num">4—5</span> 小时没用视频模型）；很多作品本身就是网页</td><td>风格化短片、片头动画</td></tr>
+        <tr><td><strong>3D</strong>（three.js）</td><td>先搭片场再扛摄像机进去拍；提示词要把毛病说清（物体别悬空/别穿模/镜头别钻进地里）；做完让 AI 开浏览器自查；写实人物仍短板</td><td>空间感强的展示</td></tr>
+        <tr><td><strong>多模型混合</strong>（AI 当导演）</td><td>图片模型画角色场景 + Seedance 打底 + ElevenLabs 音效 + JS 重画；效果最炸门槛最高，要提前备素材库/API/预算</td><td>大片级项目</td></tr>
+        <tr><td><strong>专业软件延伸</strong>（Blender/AE + MCP/插件）</td><td>AI 当遥控器：助手直接调 Blender 做黏土动画；操作 AE 剪发布片只花 Pro 额度 5%（约 <span class="num">150</span> 日元），成品回 AE 还能继续改——人的手艺不动，AI 跑腿</td><td>已有专业软件工作流的人</td></tr>
+      </tbody>
+    </table></div>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>画看改循环（好看的关键）</h2>
-    <p>光会画不够。好几位作者共同的规矩是：<strong>让它渲染出静帧，回头自己看，放大挑毛病。</strong></p>
-    <p>流程：渲染截图 → 看图找问题（鸟脚悬空没踩到树枝）→ 改代码 → 重新渲染，有问题继续循环。</p>
-    <p>这是验证器思想的视频版——AI 说"画好了"不算数，渲染出来亲眼看到才算。<a href="../01-ai/目标契约与五个闸门.html">目标契约与五个闸门</a> 的"把'做完了'当不可信声明"是同根。</p>
-    <p>Opus 5.5 的进步：会自己渲染看图找问题，有些毛病人还没提它已经改了。</p>
+    <h2>画看改循环（这批视频好看的关键）</h2>
+    <p>光会画不够，好几位作者共同的规矩：<strong>让它渲染出静帧，回头自己看，放大挑毛病</strong>。流程：渲染截图 → 看图找问题（鸟脚悬空没踩到树枝）→ 改代码 → 重新渲染，有问题继续循环。</p>
+    <p>这是验证器思想的视频版——AI 说"画好了"不算数，渲染出来亲眼看到才算（<a href="../01-ai/目标契约与五个闸门.html">目标契约与五个闸门</a>"把'做完了'当不可信声明"同根）。Opus 5.5 的进步：会自己渲染看图找问题，有些毛病人还没提它已经改了。</p>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>三条路线 + 一条延伸</h2>
-    <div class="routes4">
-      <div class="rt">
-        <p class="rt-tag">路线一</p>
-        <p class="rt-name">2D</p>
-        <p class="rt-tools">p5.js / Canvas / SVG / Remotion</p>
-        <p class="rt-b">上限比想象高——12 种画风做 4—5 小时，全程没用视频模型。很多作品本身就是网页。</p>
-        <p class="rt-fit"><b>适合</b>：风格化短片、片头动画。最合算的起步路线。</p>
-      </div>
-      <div class="rt">
-        <p class="rt-tag">路线二</p>
-        <p class="rt-name">3D</p>
-        <p class="rt-tools">three.js</p>
-        <p class="rt-b">先搭片场，再扛摄像机进去拍。提示词要把毛病说清（物体别悬空 / 别穿模 / 镜头别钻进地里）；做完让 AI 开浏览器自查。写实人物仍是短板。</p>
-        <p class="rt-fit"><b>适合</b>：空间感强的展示。</p>
-      </div>
-      <div class="rt">
-        <p class="rt-tag">路线三</p>
-        <p class="rt-name">多模型混合</p>
-        <p class="rt-tools">AI 当导演</p>
-        <p class="rt-b">图片模型画角色场景 + Seedance 打底 + ElevenLabs 音效 + JS 重画。效果最炸，门槛最高：要提前备素材库 / API / 预算，让 AI 拆分镜、写生成请求、检查结果、不合格重来。</p>
-        <p class="rt-fit"><b>适合</b>：大片级项目。</p>
-      </div>
-      <div class="rt">
-        <p class="rt-tag">延伸</p>
-        <p class="rt-name">专业软件</p>
-        <p class="rt-tools">Blender / AE + MCP 或插件</p>
-        <p class="rt-b">AI 当遥控器：AI 助手 直接调 Blender 做黏土动画；操作 AE 剪发布片只花 Pro 额度 5%（约 150 日元），成品回 AE 还能继续改。<b>人的手艺不动，AI 跑腿。</b></p>
-        <p class="rt-fit"><b>适合</b>：已有专业软件工作流的人。</p>
-      </div>
-    </div>
-    <p>云舒版三角色叫法：<strong>当画笔</strong> = 2D / 3D，<strong>当遥控器</strong> = 专业软件，<strong>当包工头</strong> = 多模型混合——同一条"代码是接口"论点的三个切面。</p>
-  </section>
-
-  <section id="s6b" class="reveal">
-    <h2>第四条路：现成 Skill 做白板手绘</h2>
-    <p><code>srt-whiteboard-animation</code>（github.com/geeklee，MIT，5349 星 / 842 fork，最后更新 2026-07-27）把 SRT 字幕变成「一只手在画」的白板动画。它<strong>不是独立软件</strong>：Skill = 工作说明书 + 脚本 + 素材，装进 Agent 才跑得起来。</p>
-    <div class="routes4">
-      <div class="rt">
-        <p class="rt-tag">七步工序</p>
-        <p class="rt-name">每步都要人确认</p>
-        <p class="rt-b">① <code>parse_srt.py</code> 解析字幕 → 按 <b>25—35 秒/幕</b> 出分镜 ② 生图模型出线稿 ③ 做 <code>annotation.json</code> 把画面主体绑到字幕事件 ④ 出编号/方向检查图 ⑤ 浏览器预览台调区域/时序 ⑥ 逐幕渲染 MP4 ⑦ 多幕合并。</p>
-        <p class="rt-fit"><b>必配</b>：生图模型。Skill 本身不含任何图像模型。</p>
-      </div>
-      <div class="rt">
-        <p class="rt-tag">画法</p>
-        <p class="rt-name">stream 连续笔迹</p>
-        <p class="rt-b">每个区域在自己掩码内：起笔 <code>ink</code> 铺线稿、再 <code>color</code> 上色（权重 2:1）；未开始区域完全隐藏，重叠主体用 <code>protectedRegions</code> 保护。<code>--ink-path grid</code> 默认稳、<code>skeleton</code> 线稿清晰时更贴合。</p>
-        <p class="rt-fit"><b>出图规范</b>：米色纸 #F5EBD7 + 深灰线，只许少量红/橙/蓝；禁图内文字、写实、3D、高饱和。</p>
-      </div>
-      <div class="rt">
-        <p class="rt-tag">成本</p>
-        <p class="rt-name">60 秒 ≈ 6 分钟</p>
-        <p class="rt-b">Python 独立 venv，依赖 opencv-python / numpy / av / Pillow；PyAV 自带 H.264 编码，<b>不需要系统 ffmpeg</b>。</p>
-        <p class="rt-fit"><b>分工</b>：代码画 = 形状准、文字不乱；白板 Skill = 有「人在画」的亲切感，但每幕限 25—35 秒，生图一致性是最大变数。</p>
-      </div>
-    </div>
-    <div class="warn">
-      <b>最值钱的教训：工序边界。</b>这个 Skill 只负责渲染画面——第一版出来是哑巴视频，没配音也没字幕，作者回头问 Agent 才知道要另外让它做。<b>不要把「Skill 能做的」和「Agent 能继续帮你做的」混为一谈；装了 Skill 不等于端到端出片。</b>
+    <h2>实操要点（《咬了一口月亮》+ 8 步 SOP 精髓）</h2>
+    <ul>
+      <li><strong>起步用模板</strong>：AgentAnimationBase（"末日之歌"作者开源，p5.js + 手绘笔刷 + <span class="num">31</span> 个表情），让 AI 读完 README 和动画指南再开工</li>
+      <li><strong>两样提前备</strong>：角色设定图（各角度各姿态，或让模型手绘）、TTS 接口文档放进项目（免得最后用免费朗读声）</li>
+      <li><strong>提示词三宝</strong>：① "必须做清楚的两个瞬间"——验收标准具体到能打勾（咬一口月饼月亮同步缺一口且缺口同形状、分一半月饼月亮复圆，不是"做得唯美点"）② 先做到"月亮缺了一口"确认笑点成立再做后半段——分阶段验收，前半段不成立不烧后半段的钱 ③ 每个镜头渲染截图自己检查——把画看改循环写死在提示词里</li>
+      <li><strong>提前写死</strong>：观众画像（手机上看的中国读者）、规格（<span class="num">30—40</span> 秒 / 1920×1080 / 24fps）、镜头间转场、给观众留看懂的时间</li>
+      <li><strong>核心咒语「每一帧只由时间决定」</strong>——改哪秒改哪秒、导出结果每次一样；写进需求省一大半返工</li>
+      <li><strong>卡点别按 BPM 算</strong>——先分析真实鼓点存成表（差 <span class="num">0.05</span> 秒耳朵听得出来），动画按"第几拍"写；自己作曲时让模型输出时间表，曲子就是剧本，改音乐画面自动对齐</li>
+      <li><strong>类型切换只换"节奏"段</strong>：卡点 MV＝鼓点节奏，宣传片＝信息节奏（每 <span class="num">2—4</span> 秒讲清一件事），故事片＝剧情节奏</li>
+      <li><strong>项目放 AGENTS.md 规则手册</strong>："不要渐变背景/要卡点"等固定要求写手册不重复说</li>
+      <li><strong>避坑</strong>：免费音乐≠随便用（Uppbeat 免费档要署名且一码一视频，Pixabay 不强制署名）；字体加载完再截图；拼接咔哒声加淡入淡出；30fps 预览比 60fps 快近一倍</li>
+    </ul>
+    <h3>挑剔导演自查（联系表 <span class="num">6</span> 项打分，挑最差 <span class="num">3</span> 个改完再交）</h3>
+    <div class="score6">
+      <div class="sc"><span class="sc-no">1</span><span class="sc-t">开头 2 秒抓人</span></div>
+      <div class="sc"><span class="sc-no">2</span><span class="sc-t">手机上字清楚</span></div>
+      <div class="sc"><span class="sc-no">3</span><span class="sc-t">动作顺</span></div>
+      <div class="sc"><span class="sc-no">4</span><span class="sc-t">变化够多</span></div>
+      <div class="sc"><span class="sc-no">5</span><span class="sc-t">构图</span></div>
+      <div class="sc"><span class="sc-no">6</span><span class="sc-t">卡点准</span></div>
     </div>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>实操清单（《咬了一口月亮》实证）</h2>
-    <ul>
-      <li><strong>起步用模板</strong>：AgentAnimationBase（"末日之歌"作者开源，p5.js + 手绘笔刷 + 31 个表情），让 AI 读完 README 和动画指南再开工。</li>
-      <li><strong>两样提前备</strong>：角色设定图（各角度各姿态，或让模型手绘）、TTS 接口文档放进项目（免得最后用免费朗读声）。</li>
-      <li><strong>提示词三宝</strong>：
-        <ol>
-          <li>"必须做清楚的两个瞬间"——验收标准具体到能打勾：咬一口月饼月亮同步缺一口且缺口同形状、分一半月饼月亮复圆（不是"做得唯美点"）。</li>
-          <li>先做到"月亮缺了一口"确认笑点成立，再做后半段——分阶段验收，前半段不成立不烧后半段的钱。</li>
-          <li>每个镜头渲染截图自己检查——把画看改循环写死在提示词里。</li>
-        </ol>
-      </li>
-      <li><strong>提前写死的还有</strong>：观众画像（手机上看的中国读者）、规格（30—40 秒 / 1920×1080 / 24fps）、镜头间转场、给观众留看懂的时间。</li>
-    </ul>
+    <h2>确定性渲染三条军规 + 工具箱</h2>
+    <p><strong>三条军规（宝玉工程细节，"每一帧只由时间决定"的可执行版）</strong>：代码不能读当前时间、不能用没有固定种子的随机数、渲染时不能联网——守住三条，同一份代码每次渲染出完全相同的视频，多浏览器进程并行分渲才可能。</p>
+    <p><strong>7 类代码工具箱（xilo）</strong>：① JS+Canvas2D 平面画布 ② HTML/CSS+SVG 网页元素（产品宣传片动效）③ WebGL 着色器（独立质感层——扫描线/胶片颗粒/水面反光）④ Three.js 3D（纯代码搭不出实物级手机，但<strong>产品 3D 模型文件可直接导入做动画</strong>——电商展示对口）⑤ p5.js + p5.brush 手绘笔触 ⑥ HyperFrames/Remotion 框架类（时间线控制 vs 帧控制，实测差距不大）⑦ Manim（Python 数学动画）。</p>
+    <p><strong>HyperFrames 补上最后一公里</strong>：HeyGen 开源（<span class="num">58696</span> Star），定位 "Write HTML. Render video. Built for agents."——自搭摄像机环节（无头浏览器逐帧截图 + FFmpeg 拼接）它全包。<strong>桑老哥早已越过此步</strong>：视频工厂 2026-09-09 定稿 HyperFrames 主线在产三系列，npx 方式在 AI 沙箱有五连坑已弃用，实际方案是固定路径 + <code>HYPERFRAMES_BROWSER_PATH</code> 指向本机 Chrome + python subprocess 脱钩三件套（详见视频工厂踩坑文档）。HeyGen 选型教训：早期用 Remotion（React 框架）发现框架限制越多、智能体产出越保守雷同，换回纯 HTML 创意才回来——给智能体留自由度。</p>
+    <p><strong>15 种风格提示词全开源（成峰）</strong>：皮影戏/等距流程/比例尺对比/白板手绘/汉字演变/3D 拆解/像素典故/绘本科普/数学可视化/地图动画/数据信息图/扁平 MG/卡点金句/漫画分格/时间线——拿来即用。三大优势顺口溜：<strong>字不会错 / 改得快 / 10 块 vs 视频模型几百抽卡</strong>。</p>
   </section>
 
   <section id="s8" class="reveal">
-    <h2>8 步 SOP 精髓</h2>
-    <div class="warn"><b>核心咒语「每一帧只由时间决定」</b>——确定性绘制的可执行版：改哪秒改哪秒、导出结果每次一样。写进需求省一大半返工。</div>
-    <ul>
-      <li><strong>卡点别按 BPM 算</strong>——先分析真实鼓点存成表（差 0.05 秒耳朵听得出来），动画按"第几拍"写不按"第几秒"；自己作曲时让模型输出时间表，曲子就是剧本，改音乐画面自动对齐。</li>
-      <li><strong>挑剔导演自查</strong>——把每镜头截图拼成联系表，6 项打分（开头 2 秒抓人 / 手机上字清楚 / 动作顺 / 变化够多 / 构图 / 卡点准），挑最差 3 个改完再交。</li>
-      <li><strong>项目放 AGENTS.md 规则手册</strong>——"不要渐变背景 / 要卡点"等固定要求写手册，不重复说。</li>
-      <li><strong>类型切换只换"节奏"段</strong>：卡点 MV = 鼓点节奏，宣传片 = 信息节奏（每 2—4 秒讲清一件事），故事片 = 剧情节奏。</li>
-      <li><strong>避坑</strong>：免费音乐不等于随便用（Uppbeat 免费档要署名且一码一视频，Pixabay 不强制署名）；字体加载完再截图；拼接咔哒声加淡入淡出；30fps 预览比 60fps 快近一倍。</li>
-    </ul>
+    <h2>成本账（KV Cache 活例）</h2>
+    <div class="stat3">
+      <div class="s-card"><span class="s-num"><span class="num">80</span> 分钟</span><small>出 30—40 秒手绘短片（渲染约 21 分钟）</small></div>
+      <div class="s-card"><span class="s-num">98%</span><small>约 4400 万 token 总量是便宜的缓存读取（输出约 22 万）</small></div>
+      <div class="s-card"><span class="s-num">约 <span class="num">16.8</span> 美元</span><small>按 API 折算，占 Max 5x 周额度约 3%</small></div>
+    </div>
+    <p>同一会话反复读同一坨代码和指南，缓存命中便宜十倍以上——<a href="../01-ai/上下文工程.html">上下文工程</a> KV Cache 经济学活例：省钱主要省在同一会话内，任务干完再关。另：「一句话做视频」是用户视角，模型内部自写分镜规范 + 派子智能体分章节写 JS + 返工两轮。</p>
   </section>
 
   <section id="s9" class="reveal">
-    <h2>工具落地</h2>
+    <h2>去 AI 味：三板斧 + 版面六条</h2>
+    <p><strong>三板斧（画面"太规整像 PPT"时用，空格篇）</strong>：</p>
     <ul>
-      <li><strong>HyperFrames 补上最后一公里</strong>：HeyGen（数字人公司）开源，58696 Star，定位"Write HTML. Render video. Built for agents."——自搭摄像机环节（无头浏览器逐帧截图 + FFmpeg 拼接）它全包。</li>
-      <li><strong>HeyGen 选型教训</strong>：早期试 Remotion（React 框架），发现框架限制越多、智能体产出越保守雷同，换回纯 HTML 创意才回来——<strong>给智能体留自由度，工具不是越规范越好</strong>。</li>
-      <li><strong>7 类代码工具箱</strong>：① JS + Canvas2D 平面画布 ② HTML/CSS + SVG 网页元素（产品宣传片动效）③ WebGL 着色器（独立质感层——扫描线 / 胶片颗粒 / 水面反光）④ Three.js 3D（产品 3D 模型文件可直接交给 Opus 导入做动画，电商展示对口）⑤ p5.js + p5.brush 手绘笔触 ⑥ HyperFrames / Remotion 框架类 ⑦ Manim（Python 数学动画）。</li>
-      <li><strong>确定性渲染三条军规</strong>：代码不能读当前时间、不能用没有固定种子的随机数、渲染时不能联网。守住三条，同一份代码每次渲染出完全相同的视频，多浏览器进程并行分渲才可能。</li>
-      <li><strong>15 种风格提示词全开源</strong>：皮影戏 / 等距流程 / 比例尺对比 / 白板手绘 / 汉字演变 / 3D 拆解 / 像素典故 / 绘本科普 / 数学可视化 / 地图动画 / 数据信息图 / 扁平 MG / 卡点金句 / 漫画分格 / 时间线。三大优势：字不会错、改得快、10 块 vs 视频模型几百抽卡。</li>
+      <li><strong>rough.js 手绘线</strong>：画直线时给端点加随机偏移，再用两三条略不同的曲线叠起来——像铅笔描了两遍</li>
+      <li><strong>SVG 描边生长</strong>：虚线长度设成整条路径的长度，偏移从全长减到 0，线条就像笔画出来从头画到尾；分层插画每层错半拍出场，纸拼贴科普同一原理</li>
+      <li><strong>水彩晕染（p5.brush）</strong>：同一形状生成 <span class="num">40</span> 多个边缘带随机偏移的版本，每层只 <span class="num">4.5%</span> 不透明度叠加——晕染感自己出来</li>
     </ul>
-  </section>
-
-  <section id="s9b" class="reveal">
-    <h2>程序化 3D 页面：菜谱不是菜</h2>
-    <p>单文件网页里能塞下 1.4M 的 3D 游戏（约 700KB 是 Three.js，其余是代码），也能塞下 97K 的 WebGPU 水世界。原因不是压缩狠，是<strong>文件里存的不是模型、贴图、录音，是"怎么生成"的规则</strong>——像菜谱，不是菜。打开网页那几秒，是显卡按规则现算。</p>
-    <div class="pair2">
-      <div class="p-card">
-        <p class="p-t">两条提示词约束</p>
-        <p class="p-b">① 不用任何外部图片或模型文件，全部代码生成。② 一开始就拆成独立组件，后面改一栋楼、换一座桥不牵一发动全身。</p>
-      </div>
-      <div class="p-card">
-        <p class="p-t">自审法</p>
-        <p class="p-b">每改完一版，用浏览器打开，从几个固定角度各截一张图，让模型看着截图自己迭代——和"画看改"循环同源。</p>
-      </div>
-    </div>
-    <div class="warn"><b>边界：</b>纯代码难做人 / 动物这类曲线多的东西；可以先用 Blender / Tripo 做好模型再放进网页，体积会变大。极限压缩（97K、连 Three.js 都不要）是地狱难度，日常直接用 Three.js。</div>
-    <p class="src-note">来源：卡兹克《这些AI手搓的几百K的3D世界，正在让HTML再次伟大》（公众号·数字生命卡兹克 2026-11-16）。现象观察 + 他人 demo。</p>
+    <p>用法规矩：<strong>把工具名当参数写进提示词点名要，别只说"画得自然一点"</strong>。连到<a href="../07-ip/人味与AI味.html">人味与AI味</a>——文字去 AI 味靠"写具体 + 留瑕疵"，画面同律：规整＝均值，瑕疵＝人味。</p>
+    <p><strong>版面六条（卡尔，管"信息怎么摆"，与三板斧管"画面质感"两层不重叠）</strong>：③ 语义层最值钱——给背景/正文/次要说明/重点/状态<strong>分配固定颜色，同一含义同一色</strong>，删装饰色；⑤ 一屏只讲一件事——先定这屏最想让人看懂的那一件，再排先后；① 删重复文案——标题上方纯装饰英文小字、复述标题的解释全删；② 不要每段都加框——只在分组和提示可点击时保留边界；④ 字号收敛到 <span class="num">3—4</span> 档，用字重/间距/颜色深浅拉主次；⑥ 动效必须带目的——<strong>引导视线 / 展示变化 / 推进叙事 / 操作反馈</strong>四类之外一律删（无目的漂浮、乱弹、机械逐字蹦出），不许所有动作统一套 <span class="num">250ms</span>。六条已抽成版面自查清单写进概念馆批量生产规范。</p>
+    <div class="warn"><b>删装饰 ≠ 删指纹：</b>标题装饰英文、每段套的圆角框、失控字号是模型偏好的产物，删掉＝回到中性；你特有的用词习惯是你分布的一部分，删掉＝回到均值。防的是拿"减法死路"当挡箭牌拒绝做设计规范。</div>
   </section>
 
   <section id="s10" class="reveal">
-    <h2>五部门流水线：把自查拆成五个角色</h2>
-    <p>「挑剔导演自查」的进阶版：一个人干五个角色的活，但要交出五份文件。</p>
-    <div class="dept">
-      <div class="dp"><span class="dp-role">导演</span><span class="dp-body">片子在说什么 → 交出 <code>BRIEF.md</code></span></div>
-      <div class="dp"><span class="dp-role">美术指导</span><span class="dp-body">视觉规则（字体 / 配色 / 构图 / 动势）→ 交出 <code>STYLE.md</code></span></div>
-      <div class="dp"><span class="dp-role">动画师</span><span class="dp-body">写动画代码 → 交出源码</span></div>
-      <div class="dp"><span class="dp-role">渲染工程师</span><span class="dp-body">导出、验分辨率帧率字体资源 → 交出 MP4 + 静帧</span></div>
-      <div class="dp"><span class="dp-role">评论家</span><span class="dp-body">挑毛病 → 交出 <code>reviews/findings.md</code></span></div>
-    </div>
-    <ul>
-      <li><strong>顺序不能乱</strong>：多数视觉失败发生在渲染之前——"故事不清楚，更好的动效也救不了它"。所以导演和美术指导都要先出文件、等批准，再让动画师碰代码。</li>
-      <li><strong>一个角色一个文件</strong>：会话断了、任务跑几小时，靠文件恢复现场，不靠聊天记录还活着。这是长任务能不能扛住的真分界线。</li>
-      <li><strong>美术指导不抄图，抄规则</strong>：给 2—3 个参考，每个指定一项用途（一个定字体、一个定转场、一个定节奏），让模型抽出规则写进 STYLE.md；同时写清要避免什么。光说"高端极简电影感"等于没说。</li>
-    </ul>
-    <div class="warn"><b>第五个角色才是真增量——评论家：</b>① 干活的不给自己打分，要开全新上下文，只喂原始简报 + 渲染出的帧，不喂制作过程的心路 ② 渲染成功只证明文件存在，不证明东西好 ③ 缺陷写成工单五件套：帧号 / 看见什么 / 为什么重要 / 最小修法 / <b>PRESERVE 不许动什么</b> ④ 修复只做局部，改完只重渲受影响帧 ⑤ 同一缺陷最多修两轮，两轮不成停下说清卡点 ⑥ 绝不许为过验收而删验收要求。</div>
-    <p><strong>交付观</strong>：一次渲染不是一份交付物。16:9 / 1:1 / 9:16 各自重新排版、各自抽帧各自验收，禁止裁切复用。交付包 = 成片 + 封面帧 + 联系表 + 可编辑源文件 + 一页"还剩什么限制"的说明。</p>
-  </section>
-
-  <section id="s11" class="reveal">
-    <h2>去 AI 味：从质感一路管到版面</h2>
-    <p>代码画有个副作用——画面太规整，像 PPT。这条词条一个月里长出了三层解法，分工明确、别混用：</p>
-    <div class="split">
-      <div>
-        <h3>质感层（4.8，空格）</h3>
-        <p class="sp-sub">治"线条太干净"</p>
-        <ul>
-          <li><b>rough.js 手绘线</b>：端点加随机偏移，用两三条略不同的曲线叠起来，像铅笔描了两遍</li>
-          <li><b>SVG 描边生长</b>：虚线长度设成整条路径长度，偏移从全长减到 0，线条像笔画出来</li>
-          <li><b>水彩晕染</b>：同一形状生成 40 多个边缘带偏移的版本，每层 4.5% 不透明度叠加——中间深、边缘浅</li>
-        </ul>
-      </div>
-      <div>
-        <h3>版面层（4.9，卡尔）</h3>
-        <p class="sp-sub">治"信息不会摆"</p>
-        <ul>
-          <li><b>语义色板</b>：背景 / 正文 / 次要 / 重点 / 状态五种含义五种色，写死</li>
-          <li><b>一屏一事</b>：先定这屏最想让人看懂的那一件</li>
-          <li><b>删装饰</b>：标题上方的英文小字、每段套的框、失控的字号</li>
-          <li><b>动效四目的</b>：引导视线 / 展示变化 / 推进叙事 / 操作反馈，答不上就删</li>
-        </ul>
-      </div>
-    </div>
-    <p>三层之外还有第三层：<strong>生产线层</strong>（五部门 + 评论家），治的是"人怎么组织"。三层从上到下越来越靠近"人的判断"，而不是越来越靠近"代码技巧"。</p>
-    <div class="warn"><b>一个容易用错的地方：</b>4.9 全是减法，但 <a href="../07-ip/人味与AI味.html">人味与AI味</a> 的结论是"减法死路"。两者不冲突，分界在<b>这东西是谁写出来的</b>——破折号、口水词是你分布的一部分，删掉=回到均值；标题上方的装饰英文、每段套的框是<b>模型偏好的产物</b>，删掉=回到中性而非回到平均。<b>一句话：删装饰 ≠ 删指纹。</b></div>
-    <p>这三层已成体系：版面六条抽成了 <code>html(可视化笔记)/概念馆-批量生产规范.md</code> 的 §4.5「版面去 AI 味六查」，概念馆批量出页时与 lint 红线一起过。lint 管禁什么，§4.5 管怎么分主次，4.8 管质感。</p>
-  </section>
-
-  <section id="s12" class="reveal">
-    <h2>成本账</h2>
-    <p>80 分钟出 30—40 秒手绘短片（渲染约 21 分钟）；输出约 22 万 token；<strong>总量约 4400 万但 98% 是便宜的缓存读取</strong>——同一会话反复读同一坨代码和指南，缓存命中便宜十倍以上。</p>
-    <p>按 API 折算约 16.8 美元，占 Max 5x 周额度约 3%。</p>
-    <p>省钱的机制就在 <a href="../01-ai/上下文工程.html">上下文工程</a> 的 KV Cache 经济学里：省钱主要省在同一会话内，任务干完再关。</p>
-  </section>
-
-  <section id="s12b" class="reveal">
-    <h2>模型三级分工：Fable 指挥、Opus 干活、Sol 打后端</h2>
-    <p>2026-11-09 发布的 Fable 5.2，比 Opus 5.5 贵一倍（$8/$40 对 $4/$20；5.1 是 $10/$50，降 20%）。核心增量不是"新模型更强"，是<strong>按价分工</strong>：能力再强，也不能拿来批量抽卡。官方参数为 1M 上下文 / 128K 输出 / 知识截止 2026-06，比 5.1 快最多 30%；另有 Fast 模式 $16/$80。</p>
-    <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>角色</th><th>模型</th><th>官方价（输入 / 输出，每百万）</th><th>干什么</th></tr></thead>
-      <tbody>
-        <tr><td>宰相（指挥）</td><td>Fable 5.2</td><td>$8 / $40</td><td>规划、诊断、最难的审美判断、指挥其他模型</td></tr>
-        <tr><td>主力（干活）</td><td>Opus 5.5</td><td>$4 / $20</td><td>审美、前端、动效、日常批量</td></tr>
-        <tr><td>后端（补位）</td><td>GPT-6.2 Sol</td><td>未核</td><td>算法、后端；审美仍弱于 Opus 5.5</td></tr>
-        <tr><td>便宜执行（可选）</td><td>Sonnet 5.5</td><td>$2 / $10</td><td>批量执行，便宜一半</td></tr>
-      </tbody>
-    </table></div>
-    <p><strong>成本实测（作者账）：</strong>200 刀 Ultra，4 小时 10 个任务（Xhigh 档）烧掉总额度约 <span class="num">24%</span>，Fable 周额度用掉约 <span class="num">50%</span>。结论：贵模型只做指挥，不做抽卡和批量。</p>
-    <p><strong>最值钱的是过程：</strong>作者做上海 Apple 静安店 3D 还原（2.5 小时）时，先搜报道、找真实照片、挨张放大看细节（近 1 小时、上百张），再建模 1 小时。<strong>先查参考再动手，不是提示词魔法</strong>——这条可直接迁移到做图和做视频。</p>
-    <div class="warn"><b>边界：</b>① 音效 / 配乐是短板，作者自己说调 Suno，别让一条 prompt 全包 ② 国内门槛是封号 / KYC，不是能力 ③ 官方要求 30 天数据保留 ④ 模型名和价格会变，用前现查官网。误拦截降幅、AA 分数、千子智能体造 OS 等为官方 / 作者自报，未独立核。</div>
-    <p class="src-note">来源：卡兹克《实测 Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10，一手实测）；官方参数与价格已核 Anthropic 官网。</p>
+    <h2>第四条路：现成 Skill 做白板手绘（2026-11-02 并入）</h2>
+    <p><code>srt-whiteboard-animation</code>（github.com/geeklee，实核 MIT / <span class="num">5349</span> 星 / <span class="num">842</span> fork，最后更新 2026-07-27）：把 SRT 字幕变成"一只手在画"的白板动画。工序链七步、每步人确认才往下走：解析字幕（按 <strong><span class="num">25—35</span> 秒/幕</strong>出分镜，一幕只讲一件事）→ 生成线稿（逐幕 16:9、暖米黄旧纸底 <code>#F5EBD7</code>、深灰素描线，<strong>必须靠生图模型</strong>）→ 图文对齐 annotation.json → 编号方向检查图 → 浏览器预览台拖拽调整 → 逐幕渲染 MP4 → 多幕合并。画法是每区域在自己掩码内做 stream 连续笔迹（ink 铺线稿、color 上色，权重 <span class="num">2:1</span>）；出图强制极简手绘、大量留白、只许红/橙/蓝少量点缀、<strong>绝对禁止图内任何文字</strong>。</p>
+    <div class="warn"><b>最值钱的教训（工序边界）：</b>这个 Skill 只负责渲染画面——第一版出来是哑巴视频，配音和字幕要另外让 Agent 做。不要把"Skill 能做的"和"Agent 能继续帮你做的"混为一谈，装了 Skill 不等于端到端出片。</div>
+    <p>成本与环境：60 秒内容约 <span class="num">6</span> 分钟出第一版（两幕）；Python 独立 venv，PyAV 自带 H.264 编码，不需要系统 ffmpeg。和前三路的分工：代码画＝代码直接画形状，文字永远对、图表和动效最强；白板手绘＝生图线稿 + 掩码笔迹，讲道理/讲故事有"人在画"的亲切感，但每幕限 <span class="num">25—35</span> 秒、生图一致性是最大变数。</p>
   </section>
 
   <section id="n1" class="reveal">
-    <h2>8. Video to Code：视频定视觉、代码写页面（2026-11-25 并入）</h2>
-    <p><strong>反过来的用法</strong>：先把视觉做成视频，再让代码模型照着写成网页。</p>
-    <ol>
-      <li><strong>六宫格分镜模板 → 视频模型</strong>：生成带连续转场动势的短片（作者实例：咖啡产品，配色 + 飘带 + 转场）。</li>
-      <li><strong>代码模型读视频</strong>：读它的配色与转场动势，写「一镜到底、滚动时元素持续平滑变化」的视差滚动页——第一版即可用，只微调字体排版与动画闪烁。</li>
-      <li><strong>音频补位</strong>：视频模型只出音效不出音乐，让代码模型生成一段电子乐；因 BPM 可控，可直接绑滚动速度（滚得快节奏就快）。</li>
-      <li><strong>素材复用</strong>：透明底产品图反向当网页贴纸素材，不用再抠。</li>
-    </ol>
-    <div class="warn"><b>核心判断：</b>让 AI 凭空用 CSS 画产品官网会土；<b>先有视频定视觉参考、再让 AI 对着写</b>，效果才稳。以前这套跑不通是因视频太贵，现在一条几毛钱且一次成片，双向流程才成立。</div>
-    <p><strong>边界：</strong>视频只提供视觉与动势，交互逻辑、响应式、可访问性仍要人验收；透明底素材与配色需自己把关，别把参考视频的瑕疵一起复刻。</p>
-    <p>它和 <a href="AI视频白模预演.html">AI视频白模预演</a> 的动作灰盒互为反向：那边是代码出动作骨架、视频模型重绘；这边是视频出视觉参考、代码写页面。</p>
-  </section>
-
-  <section id="n2" class="reveal">
-    <h2>9. 参考视频拆风格 + A/B 编排表（2026-12-07 并入）</h2>
-    <p>与上一节互补：<strong>Video to Code 管「视频定视觉、代码写页面」，这一条管「参考视频定剪辑风格、编排表定节奏」</strong>。一手实操、效果自述；工具平台会变。</p>
-
-    <h3>9.1 真正的差异点是「眼睛」</h3>
-    <div class="split">
-      <div>
-        <h3>CLI Agent 类</h3>
-        <p class="sp-sub">抽帧，再一张张看</p>
-        <ul>
-          <li>帧与帧之间<b>看不到，只能猜</b></li>
-          <li>知道哪里不对，得靠人补</li>
-        </ul>
-      </div>
-      <div class="win">
-        <h3>Gemini 4</h3>
-        <p class="sp-sub">直接读视频</p>
-        <ul>
-          <li>懂动作、节奏、镜头运动</li>
-          <li><b>能看到帧与帧之间</b></li>
-          <li>动手和看片在同一个模型，才能自己返工</li>
-        </ul>
-      </div>
-    </div>
-    <blockquote>剪辑最难的从来不是动手，是知道哪里不对。</blockquote>
-
-    <h3>9.2 三种剪法（两种不绑定模型）</h3>
+    <h2>工作室化：五部门流水线 + 程序化 3D（并入节）</h2>
+    <p><strong>五部门（Mori，2026-10-20）＝「挑剔导演自查」的进阶版：把自查拆成五个角色、五份文件。</strong>主线是 Remotion，桑老哥栈是 HyperFrames——只取方法不取栈。</p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>剪法</th><th>机制</th><th>可迁移性</th></tr></thead>
+      <thead><tr><th>阶段</th><th>职责</th><th>交出的文件</th></tr></thead>
       <tbody>
-        <tr><td><strong>Editroom 自动剪辑</strong></td><td>免费开源剪辑软件自带 40+ 个 MCP 按钮，口述即成片，交付时间轴</td><td>仅 macOS 14+ / Apple Silicon（README 已核），Windows 用不了</td></tr>
-        <tr><td><strong>HyperFrames 动效</strong></td><td>网页按 60 帧截成 MP4；2D 画布 / 网页元素 / 3D / 着色器四种画法</td><td><strong>跨平台，本机已有产线</strong></td></tr>
-        <tr><td><strong>数字人网感口播</strong></td><td>给一条对标视频 → 拆成规则 → 写编排表 → 按表搭</td><td>方法通用，用 HyperFrames 实现</td></tr>
+        <tr><td>导演 Director</td><td>片子在说什么</td><td><code>BRIEF.md</code></td></tr>
+        <tr><td>美术指导 Art Director</td><td>视觉规则（字体/配色/构图/动势）</td><td><code>STYLE.md</code></td></tr>
+        <tr><td>动画师 Animator</td><td>写动画代码</td><td>源码</td></tr>
+        <tr><td>渲染工程师 Render Engineer</td><td>导出、验分辨率帧率字体资源</td><td>MP4 + 静帧</td></tr>
+        <tr><td>评论家 Critic</td><td>挑毛病</td><td><code>reviews/findings.md</code></td></tr>
       </tbody>
     </table></div>
-
-    <h3>9.3 口播片四步（可套用）</h3>
-    <ol>
-      <li><strong>时间轴对齐</strong>：faster-whisper 转逐字时间轴，精确到毫秒；后面切镜、弹字、音效都卡在关键词出口那一刻。</li>
-      <li><strong>视觉编排表</strong>：让它当导演，把每句拆成「几秒到几秒 / 卡哪个词 / A 还是 B / 画面发生什么 / 配什么音效」；<strong>在表上改，比在成片上改便宜得多</strong>。</li>
-      <li><strong>搭工程</strong>：照表一镜一镜做；<strong>原片必须用框架原生视频播放</strong>（拆成图片会口型对不上）；可从口播截一帧做人像贴纸，零成本和出镜同一张脸。</li>
-      <li><strong>看片返工</strong>：每个镜头截一张图查文字溢出 / 元素相撞 / 挡脸 / 黑边；<strong>终版整条 MP4 看一遍</strong>（截图看不出卡顿与声画不同步）。</li>
-    </ol>
-
-    <h3>9.4 拆出来的规则长什么样（样例）</h3>
     <ul>
-      <li>色板只用 <strong>3 色</strong>（芥末黄 / 深藏青 / 暖朱红）。</li>
-      <li>吐槽、讽刺句 → 黄底报纸网点拼贴，一顿一顿的定格感。</li>
-      <li>对比句 → 藏青底，上下两块斜屏，中间一个 VS。</li>
-      <li>章节切换 → 整屏红底 + 巨大数字。</li>
-      <li><strong>出镜时画面要干净，贴纸只放胸前，不挡脸。</strong></li>
+      <li><strong>顺序不能乱</strong>：多数视觉失败发生在渲染之前——「故事不清楚，更好的动效也救不了它」。导演和美术指导都要先出文件、等批准，再让动画师碰代码；美术指导不抄图、抄规则——给 <span class="num">2—3</span> 个参考各指定一项用途（一个定字体、一个定转场、一个定节奏），并写清要避免什么，光说「高端极简电影感」等于没说</li>
+      <li><strong>一个角色一个文件</strong>：会话断了、任务跑几小时，靠文件恢复现场，不靠聊天记录还活着——长任务能不能扛住的真分界线</li>
+      <li><strong>评论家是真正的增量</strong>：① 干活的不给自己打分——开<strong>全新上下文</strong>，只喂原始简报 + 渲染出的帧，不喂制作过程的心路 ② 「渲染成功」只证明文件存在，不证明东西好 ③ 缺陷必须写成工单五件套：帧号 / 看见什么 / 为什么重要 / 最小修法 / <strong>PRESERVE 不许动什么</strong>（最易漏，防修一个崩三个）④ 修复只做局部：帧 <span class="num">210</span> 的毛病改帧 <span class="num">210</span>，不许重写分镜，只重渲染受影响帧 + 检查相邻接缝 ⑤ 同一缺陷最多修两轮，两轮不成停下说清卡点找人 ⑥ 绝不许为过验收而删验收要求</li>
+      <li><strong>交付观：一次渲染不是一份交付物</strong>——16:9 / 1:1 / 9:16 各自重新排版、各自抽帧各自验收，禁止裁切复用（与云舒「禁止横屏裁竖屏」同一条）；交付包 = 成片 + 封面帧 + 联系表 + 可编辑源文件 + 一页「还剩什么限制」；项目会结束、工作室不会——同一毛病反复出现就升级成一条规则（错题本机制），最后整套流程存成一个 Skill，第三个项目只剩填参数</li>
     </ul>
+    <p><strong>程序化 3D 页面：菜谱不是菜（卡兹克，2026-11-16）</strong>：几百 K 的单文件 3D 世界（<span class="num">1.4M</span> 单文件 3D 游戏约 <span class="num">700KB</span> 是 Three.js；<span class="num">97K</span> WebGPU 水世界）之所以这么小——文件里存的不是模型、贴图、录音，是"怎么生成"的规则，<strong>像菜谱，不是菜</strong>，打开网页那几秒是显卡按规则现算。两条提示词约束（做单文件 3D 页面直接加）：① 不用任何外部图片或模型文件，全部代码生成；② 一开始就拆成独立组件，改一栋楼、换一座桥不牵一发动全身。自审法与画看改循环同源：每改完一版，浏览器从几个固定角度各截一张图，让模型看着截图自己迭代。边界：纯代码难做人/动物这类曲线多的东西，可先 Blender/Tripo 做好模型再放进网页（体积变大）；极限压缩是地狱难度，日常直接用 Three.js。</p>
+  </section>
 
-    <h3>9.5 四条避坑</h3>
-    <div class="pair2">
-      <div class="p-card"><p class="p-t">卡点卡关键词</p><p class="p-b">不卡句首——卡句首会让整条片子系统性早一拍。</p></div>
-      <div class="p-card"><p class="p-t">原片别拆图</p><p class="p-b">别拆成图片再换，用原生播放才保口型。</p></div>
-      <div class="p-card"><p class="p-t">终版整条看</p><p class="p-b">截图看不出卡顿和声画不同步，必须整条过一遍。</p></div>
-      <div class="p-card"><p class="p-t">别复刻太像</p><p class="p-b">练手可以，长期做号要把颜色和梗换成自己的。</p></div>
+  <section id="s11" class="reveal">
+    <h2>模型三级分工：Fable 指挥、Opus 干活、Sol 打后端</h2>
+    <p>核心增量不是"新模型更强"，是<strong>"按价分工"</strong>。官方价已核（Fable 5.2，2026-11-09 发布，比 5.1 快最多 <span class="num">30%</span>）：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>角色</th><th>模型</th><th>官方价（输入/输出，每百万）</th><th>干什么</th></tr></thead>
+      <tbody>
+        <tr><td>宰相（指挥）</td><td>Fable 5.2</td><td class="n">$8 / $40</td><td>规划、诊断、最难的审美判断、指挥其他模型</td></tr>
+        <tr><td>主力（干活）</td><td>Opus 5.5</td><td class="n">$4 / $20</td><td>审美、前端、动效、日常批量</td></tr>
+        <tr><td>后端（补位）</td><td>GPT-6.2 Sol</td><td class="n">未核</td><td>算法、后端；审美仍弱于 Opus 5.5</td></tr>
+        <tr><td>便宜执行（可选）</td><td>Sonnet 5.5</td><td class="n">$2 / $10</td><td>批量执行，便宜一半</td></tr>
+      </tbody>
+    </table></div>
+    <p>成本实测（作者账）：200 刀 Ultra，4 小时 10 个任务烧掉总额度约 <span class="num">24%</span>，Fable 周额度用掉约 <span class="num">50%</span>。结论：<strong>贵模型只做指挥，不做抽卡和批量</strong>。审美实测最值钱的是过程不是结果：做上海 Apple 静安店 3D 还原（2.5 小时）时先搜报道、找真实照片挨张放大看细节（近 1 小时、上百张）再建模 1 小时——<strong>先查参考再动手，不是提示词魔法</strong>。原"省钱分工"两档（想方案 Opus + 执行 Sonnet）升级为三档；桑老哥当前用 Opus 5.5/Sonnet 就够，Fable 只在"最难的一次规划/诊断"上试。</p>
+  </section>
+
+  <section id="s12" class="reveal">
+    <h2>延伸四笔：反向与互补用法</h2>
+    <div class="ext4">
+      <div class="card">
+        <h3>Video to Code（歸藏，2026-11-25）</h3>
+        <p>反过来的用法：六宫格分镜模板 → 视频模型生成带连续转场动势的短片 → 代码模型读它的配色与转场动势，写"一镜到底"的视差滚动页，第一版即可用。音频补位：视频模型只出音效不出音乐，让代码模型生成电子乐，BPM 可控可直接绑滚动速度。核心判断：让 AI 凭空用 CSS 画产品官网会土，<strong>先有视频定视觉参考再对着写</strong>，效果才稳——以前跑不通是因视频太贵，现在一条几毛钱且一次成片才成立。边界：交互逻辑、响应式、可访问性仍要人验收。</p>
+      </div>
+      <div class="card">
+        <h3>参考视频拆风格（叶小叔，2026-12-07）</h3>
+        <p>差异点是"眼睛"：CLI Agent 看视频要抽帧再一张张看，Gemini 4 能直接读、懂动作节奏与镜头运动。<strong>剪辑最难的从来不是动手，是知道哪里不对</strong>。口播片四步：faster-whisper 逐字时间轴 → 视觉编排表（在表上改，比在成片上改便宜得多）→ 照表搭工程（原片必须框架原生播放，拆图片会口型对不上）→ 每镜截图查文字溢出/元素相撞/挡脸 + <strong>终版整条 MP4 看一遍</strong>（截图看不出卡顿与声画不同步）。避坑：卡点卡关键词不卡句首（卡句首系统性早一拍）；别复刻太像。心法：<strong>你给它看什么，它就剪成什么</strong>——最值钱的是眼光 + 会找参考。</p>
+      </div>
+      <div class="card">
+        <h3>给参考图 + 只指出问题（歸藏，2026-12-15）</h3>
+        <p>用强模型做视觉作品（3D 场景、SVG 动画、网页）时，操作法比提示词更重要：先给参考图（"纯从零开始，每个地方都差一点"）；改法只需指出问题，不需要说细节（"灰尘能不能做成动效"），模型自己补全；<strong>两轮就够</strong>——第一轮基本版，第二轮追加提细节（截图对照参考图、保留已做好的部分）。SVG 科普动画节奏骨架：好奇情境开场 → 讲完原理 → 回到此刻亲眼看到变化 → 最精彩一幕当封面。作者结论：<strong>"发现哪儿不对"这个能力越来越重要</strong>——审美不是"会画"，是"能看出哪不对、并说出来"，这正是设计师在 AI 时代的位置。</p>
+      </div>
+      <div class="card">
+        <h3>3D 演示三条硬规矩（卡尔，2026-12-15）</h3>
+        <ul>
+          <li><strong>不设旧体积上限，但锁死技术路线</strong>：Blender 高模 → Cycles 烘焙光影 → Meshopt 压缩 → Three.js 60 帧实时（卡死 5MB → 交低模沙盘；不锁路线 → 离线渲染八小时死视频）</li>
+          <li><strong>录完带音轨的视频，让它自己盲审</strong>：只看静帧抓不出跨时间轴毛病（标题比旁白早 <span class="num">8</span> 秒剧透、桥肩小孔提前出水、动作错位）</li>
+          <li><strong>像低模就直接拍丑图</strong>"把视觉精度拉高 <span class="num">100</span> 倍"：说"再优化一下"→ 原地微调（腰铁特写 <span class="num">90</span> 三角形 → 近 <span class="num">23</span> 万面）</li>
+        </ul>
+        <p>根因：赵州桥文件 <span class="num">20MB</span> 里语音占大头、三维只剩 <span class="num">3.34MB</span>——不是模型笨，是旧对话留下的"轻量化"惯性捆住了它。<strong>大改前新开会话，或明说"废除旧上限"。</strong></p>
+      </div>
     </div>
-
-    <h3>9.6 心法</h3>
-    <blockquote><strong>你给它看什么，它就剪成什么。</strong>提示词写得再长，不如丢一条好参考。</blockquote>
-    <p>所以最值钱的不再是「会用剪映」，是<strong>眼光 + 会找参考</strong>。</p>
-    <p class="src-note">来源：叶小叔《超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1》（公众号·叶小叔101 2026-11-30，WaytoAGI 飞书转载）。</p>
   </section>
 
   <section id="s13" class="reveal">
-    <h2>桑老哥适用场景</h2>
-    <div class="warn"><b>状态修正（2026-10-08）：</b>本词条所述路线桑老哥<b>已在生产一线使用近月</b>——视频工厂三系列全走 HyperFrames 线，声音时间线 / 字幕实测时长等铁律已内化成 SOP。下方起步类建议（先做小片试等）已过时；视频工厂踩坑账本（字体竞态 11 轮根治 / 渲染启动五连坑 / 气泡漂移静态抽帧验证被骗）是一手实证，比外部文章更硬，复用本词条知识时以那边为准。</div>
+    <h2>桑老哥适用</h2>
+    <div class="warn"><b>状态修正（2026-10-08）：</b>本词条所述路线桑老哥已在生产一线使用近月——视频工厂三系列（概念库 9/22 成片休眠、100 问 S4、好文 S03）全走 HyperFrames 线，声音时间线/字幕实测时长等铁律已内化成 SOP。起步类建议已过时；视频工厂踩坑账本（字体竞态 11 轮根治/渲染启动五连坑/气泡漂移静态抽帧验证被骗）是一手实证，比外部文章更硬，复用本词条知识以那边为准。</div>
     <ul>
-      <li><strong>省钱分工（2026-11-10 升级为三级，见上节）</strong>：想方案 / 定审美切 Opus，批量执行丢 Sonnet 5.5（便宜一半快三成效果不打折）；这活是该系列模型独门——CodeX 三败垫底（一个 case 用到底没合集感 / 缩放偷懒 / 配乐不卡点）。3D 也是 Opus 独门，Sonnet 只会干净执行不会"加戏"。<strong>Fable 5.2 只当指挥（贵一倍价），Opus 5.5 干活，算法后端给 GPT-6.2 Sol。</strong></li>
-      <li><strong>电商直接对口</strong>：实拍素材卡节拍剪发布片；口播剪成片（实测一单 $72）；零生成模型店铺片。配套提示词法——电商宣传片给网址自动截真实界面、找真实 logo 配色，<strong>禁止凭想象画界面</strong>；多尺寸同一套时间线分开做，<strong>禁止横屏裁竖屏</strong>。</li>
-      <li><strong>产品视频字幕不再乱码</strong>：卖点字幕用代码画路线，文字就是形状，画出来就是对的。</li>
-      <li>做熟的同类片打包成 skill = 「每周同类 → Skill」同构，下次口令直出。</li>
-      <li>宜家手册式分步讲解可迁移到 A+ / 详情页：一张图讲一步、只讲当下这步。</li>
-      <li><strong>2D 路线最合算</strong>：B 站三系列片头动画、风格化短视频直接对口，且不用另花钱买视频模型抽卡。</li>
+      <li><strong>省钱分工三级</strong>：Fable 5.2 只当指挥（贵一倍价），Opus 5.5 干活（审美天花板、会自己渲染找问题），算法后端给 GPT-6.2 Sol，批量执行丢 Sonnet 5.5（便宜一半快三成效果不打折）。这活是该系列模型独门——CodeX 三败垫底；3D 是 Opus 独门，Sonnet 只会干净执行不会"加戏"</li>
+      <li><strong>电商直接对口（云舒 50 案例挑三）</strong>：实拍素材卡节拍剪发布片；口播剪成片（实测一单 $72）；零生成模型店铺片。配套提示词法——给网址自动截真实界面、找真实 logo 配色，<strong>禁止凭想象画界面</strong>；多尺寸（9:16/1:1/16:9）同一套时间线分开做，<strong>禁止横屏裁竖屏</strong></li>
+      <li><strong>2D 路线最合算</strong>：B站三系列片头动画、风格化短视频直接对口，不用另花钱买视频模型抽卡</li>
+      <li><strong>产品视频字幕不再乱码</strong>：卖点字幕用代码画路线，文字就是形状，画出来就是对的</li>
+      <li>做熟的同类片打包成 skill＝「每周同类→Skill」同构，下次口令直出</li>
+      <li><strong>白板手绘产线（2026-11-02 装进视频工厂）</strong>：它要生图模型——线稿靠生图出，Skill 本身不含图像模型；适合"好文系列"里讲道理的段落，不适合需要图表精确对数的内容</li>
     </ul>
   </section>
 
   <section id="s14" class="reveal">
-    <h2>前提与局限</h2>
+    <h2>边界</h2>
     <ul>
-      <li>写实人物仍是短板（3D 路线人物模型需单独生成）。</li>
-      <li>混合路线不是一段提示词能完成的，需提前备工具和预算。</li>
-      <li>成本数字为作者自报、无第三方验证；但模板开源可查、方法论独立成立。</li>
-      <li><strong>代码画治不了"画面质感"</strong>——质感仍要视频模型或图片模型。与 <a href="视频生成提示词.html">AI视频提示语实战</a> 是配对关系：那条讲给视频模型写提示语，这条讲不用视频模型。</li>
+      <li>写实人物仍是短板（3D 路线人物模型需单独生成）</li>
+      <li>混合路线不是一段提示词能完成的，需提前备工具和预算</li>
+      <li>成本数字为作者自报、无第三方验证；但模板开源可查、方法论独立成立</li>
+      <li>代码画治不了"画面质感"——质感仍要视频模型或图片模型（与<a href="视频生成提示词.html">视频生成提示词</a>配对：那条讲给视频模型写提示语，这条讲不用视频模型）</li>
+      <li>白板 Skill 硬边界：每幕 <span class="num">25—35</span> 秒（长内容拆多幕）、线稿一致性靠提示词死守统一出图规范、图里一旦出现文字就废；渲染脚本与 opencv 自带 ffmpeg 可能抢同名动态库（本机有 libavdevice 重复告警，暂未影响渲染）</li>
     </ul>
   </section>
 
   <section id="s15" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../05-video/AI视频白模预演.html"><span class="rel-t">AI视频白模预演</span><span class="rel-d">钉死确定部分的两张脸：白模钉空间，代码画钉时间</span></a>
-      <a href="视频生成提示词.html"><span class="rel-t">AI视频提示语实战</span><span class="rel-d">配对：提示语路线 vs 代码画路线</span></a>
-      <a href="视频生成提示词.html"><span class="rel-t">AI视频抽卡策略</span><span class="rel-d">代码画=抽卡问题的定点修解法</span></a>
-      <a href="../05-video/AI视频连贯性手法.html"><span class="rel-t">AI视频连贯性手法</span><span class="rel-d">Codex + Blender 三维站位=代码画工具用进视频流程</span></a>
-      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">画看改循环=验证器思想的视频版；先做前半段=分阶段验收</span></a>
-      <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">五部门里的评论家=该词条的视频流水线落地</span></a>
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">98% 缓存读取=KV Cache 经济学活例</span></a>
-      <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">删装饰 ≠ 删指纹；减法死路的边界在哪</span></a>
-      <a href="../05-video/AI短剧制作流水线.html"><span class="rel-t">AI短剧制作流水线</span><span class="rel-d">同为"代码补模型短板"：监控 HUD / 时间码 / 字幕用 PIL + ffmpeg 画，文字永远清晰（2026-11-13 关联）</span></a>
+      <a href="AI视频白模预演.html"><span class="rel-t">AI视频白模预演</span><span class="rel-d">钉死确定部分的两张脸：白模钉空间，代码画钉时间</span></a>
+      <a href="视频生成提示词.html"><span class="rel-t">视频生成提示词</span><span class="rel-d">配对：提示语路线 vs 代码画路线；代码画＝定点修解法</span></a>
+      <a href="../01-ai/目标契约与五个闸门.html"><span class="rel-t">目标契约与五个闸门</span><span class="rel-d">画看改循环＝验证器思想视频版；先做前半段＝分阶段验收</span></a>
+      <a href="../01-ai/出稿评审分离法.html"><span class="rel-t">出稿评审分离法</span><span class="rel-d">五部门里的评论家＝干活的不自审、换干净上下文验收</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">98% 缓存读取＝KV Cache 经济学活例</span></a>
+      <a href="../07-ip/人味与AI味.html"><span class="rel-t">人味与AI味</span><span class="rel-d">去 AI 味三板斧＝该词条视觉版；删装饰≠删指纹的分界</span></a>
+      <a href="AI短剧制作流水线.html"><span class="rel-t">AI短剧制作流水线</span><span class="rel-d">同为"代码补模型短板"：HUD/时间码/字幕用 PIL+ffmpeg 画</span></a>
     </div>
   </section>
 
   <section id="s16" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>张梦飞i《Opus 5.5 实测！10 个案例拆解，全网模型审美天花板真的来了》（公众号 梦飞AI 2026-09-25，WaytoAGI 转载 YzMLwbAHtiwWxZkDESkcWRS5n9e）</li>
-      <li>Eian《Opus 5.5 动效视频指南：如何从 0 开始手搓视频？》（X @EianLu 2026-09-29，WaytoAGI 转载 IHB5wFejoiLl9TkMPLWcPMMgnFg，09-30 补 8 步 SOP）</li>
-      <li>云舒《Opus 5.5 能做出什么：我收藏的 50 个案例》（WaytoAGI 转载 S9TnwLwxaiqK6fkXh9PcYrlsnfX，09-30 补论点与电商三案例）</li>
-      <li>卡尔《实测 Sonnet 5.5：做 AI 代码动画断档领先 gpt6 但 3D 拉了》（公众号 AI沃茨 2026-09-29，WaytoAGI 转载 PgWywvBBmiViP9k4AuhcR1Fnnfd）</li>
-      <li>宝玉《Opus 5.5 是怎么做出视频的》（公众号 宝玉AI 2026-09-30，WaytoAGI 转载 Xz60wH0TMim27qkszjGctYHOnGJ，10-08 补 HyperFrames 与工程细节）</li>
-      <li>xilo《零基础入门 Opus 5.5 做视频，万字拆解 AI 是如何用代码做视频的》（X @xilo2991 2026-09-29，WaytoAGI 转载 G6MGwsALHi4xBCk657yca5oGnld，10-08 补 7 类工具箱）</li>
-      <li>成峰《Opus 5.5 正在吃掉科普视频！免费开源 15 种风格提示词》（公众号 AI产品自由 2026-10-07，WaytoAGI 转载 XhIBwaGrFi7jeWk4RK9cv2synLg）</li>
-      <li>Mori《动态工程：一个机器人，五个部门，整个工作室》（X @0xjmori 2026-10-18，WaytoAGI 转载 GoGtwOQ8libLZAkZwnRcsiT3nub，10-20 补五部门流水线）</li>
-      <li>空格丶《拆解 9 个方法，让 AI 写代码帮你做视频起号》（公众号·空格的键盘 2026-10-20，WaytoAGI 转载 VM7fwe8bEiQty5kikh4cqVMfnTd，10-21 补去 AI 味三板斧与 map-motion）</li>
-      <li>卡尔《分享 6 个新提示语去掉 DeepSeek 新模型的 AI 味》（公众号，WaytoAGI 转载 ZtWtwovAai2qZWkEqDfcQsE1n6c，2026-10-27 补版面去 AI 味六条；作者为前序「卡尔实测 Sonnet 5.5」同一人，二撞）</li>
-      <li>管三《我发现一个逆天Skill！丢进字幕，AI就能自动生成手绘动画视频》（公众号 2026-11-03，WaytoAGI 转载 VvMTwuga9iAZYgkCf4ccXbUanud → obj_token UrsidtPKYomCfzx4qbEcEAYQn4f，2026-11-02 并入第四条路；仓库 geeklee/srt-whiteboard-animation 已实核 MIT / 5349 星）</li>
-      <li>卡兹克《实测 Fable 5.2 — 审美与细节的绝对统治》（公众号·数字生命卡兹克 2026-11-10；2026-11-10 并入模型三级分工；官方参数与价格已核 anthropic.com/fable-and-mythos-5-2 与 platform.agents.com 模型页）</li>
-      <li>卡兹克《这些AI手搓的几百K的3D世界，正在让HTML再次伟大》（公众号·数字生命卡兹克 2026-11-16，mp.weixin.qq.com/s/ZJddy1ssHBvw_1sm12jrkg；现象观察 + 他人 demo，2026-11-16 并入程序化 3D）</li>
-      <li>歸藏《谷歌 Neon 加 MAGI-2 居然这么强！》（公众号 2026-11-25，WaytoAGI 飞书转载；Video to Code 与 Code to Video 2026-11-25 并入）</li>
-      <li>叶小叔《超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1》（公众号·叶小叔101 2026-11-30，WaytoAGI 飞书转载；参考视频拆风格 + A/B 编排表 + Editroom MCP，2026-12-07 并入 §9）</li>
+      <li>张梦飞i《Opus 5.5实测！10 个案例拆解，全网模型审美天花板真的来了》（公众号 梦飞AI 2026-09-25，WaytoAGI 转载）</li>
+      <li>云舒《Opus 5.5 能做出什么：我收藏的 50 个案例》（WaytoAGI 转载；2026-09-30 补论点与电商三案例）</li>
+      <li>Eian《Opus 5.5 动效视频指南：如何从 0 开始手搓视频？（附提示词）》（X @EianLu 2026-09-29；2026-09-30 补 8 步 SOP）</li>
+      <li>卡尔《实测 Sonnet 5.5：做 AI 代码动画断档领先 gpt6 但 3D 拉了》（公众号 AI沃茨 2026-09-29；2026-09-30 补模型选型）</li>
+      <li>宝玉《Opus 5.5 是怎么做出视频的》（公众号 2026-09-30；2026-10-08 补 HyperFrames 与工程细节）</li>
+      <li>xilo《零基础入门 Opus 5.5 做视频，万字拆解 AI 是如何用代码做视频的》（X @xilo2991 2026-09-29；2026-10-08 补 7 类工具箱）</li>
+      <li>成峰《Opus 5.5 正在吃掉科普视频！免费开源 15 种风格提示词》（公众号 2026-10-07）</li>
+      <li>Mori《动态工程：一个机器人，五个部门，整个工作室》（X @0xjmori 2026-10-18；npx 命令已核官方文档，2026-10-20 并入五部门流水线）</li>
+      <li>空格丶《拆解 9 个方法，让 AI 写代码帮你做视频起号》（公众号 2026-10-20；2026-10-21 补去 AI 味三板斧与 map-motion，81 Star 已核）</li>
+      <li>卡尔《分享6个新提示语去掉DeepSeek新模型的AI味》（2026-10-27；2026-10-27 补版面去 AI 味六条，与前序卡尔同一人，二撞）</li>
+      <li>歸藏《谷歌 Neon 加 MAGI-2 居然这么强！》（公众号 2026-11-25；Video to Code 与 Code to Video 并入）</li>
+      <li>管三《我发现一个逆天Skill！丢进字幕，AI就能自动生成手绘动画视频》（2026-11-03；仓库 geeklee/srt-whiteboard-animation 已实核 MIT/5349 星，2026-11-02 并入第四条路）</li>
+      <li>卡兹克《实测 Fable 5.2 — 审美与细节的绝对统治》（2026-11-10，并入模型三级分工；官方参数与价格已核 anthropic.com）｜《这些AI手搓的几百K的3D世界，正在让HTML再次伟大》（2026-11-16，并入程序化 3D 页面）</li>
+      <li>叶小叔《超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1》（2026-11-30；参考视频拆风格 + A/B 编排表 + Editroom MCP，2026-12-07 并入；Editroom 仅 macOS 已核 README）</li>
+      <li>歸藏《藏师傅的 6.3 Astra 玩法和提示词大全》（2026-12-13；给参考图 + 只指出问题 2026-12-15 并入）｜卡尔《烧掉 6 亿 token，我决定开源 1 个专为 GPT 6.3 Astra 而生的 3D PPT Skill》（2026-12-14；3D 演示三条硬规矩 2026-12-15 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI视频家族 · 代码画视频三路线</p>
-    <p>词条源：concepts(概念库)/AI视频制作/代码画视频三路线.md（2026-09-29 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI视频制作/代码画视频三路线.md（2026-09-29 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -564,24 +384,20 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">它怎么长成这样的</a></li>
+    <li><a href="#s2">来龙去脉</a></li>
     <li><a href="#s3">原理：翻页书</a></li>
-    <li><a href="#s4">两个杀手锏</a></li>
+    <li><a href="#s4">路线怎么选 ·核心</a></li>
     <li><a href="#s5">画看改循环</a></li>
-    <li><a href="#s6">三路线 + 延伸</a></li>
-    <li><a href="#s6b">第四条路：白板手绘</a></li>
-    <li><a href="#s7">实操清单</a></li>
-    <li><a href="#s8">8 步 SOP 精髓</a></li>
-    <li><a href="#s9">工具落地</a></li>
-    <li><a href="#s9b">程序化 3D 页面</a></li>
-    <li><a href="#s10">五部门流水线</a></li>
-    <li><a href="#s11">去 AI 味三层</a></li>
-    <li><a href="#s12">成本账</a></li>
-    <li><a href="#s12b">模型三级分工</a></li>
-    <li><a href="#n1">8. Video to Code</a></li>
-    <li><a href="#n2">9. 参考视频拆风格 + 编排表</a></li>
+    <li><a href="#s6">实操要点 + 自查打分</a></li>
+    <li><a href="#s7">三条军规 + 工具箱</a></li>
+    <li><a href="#s8">成本账</a></li>
+    <li><a href="#s9">去 AI 味</a></li>
+    <li><a href="#s10">第四条路 · 白板手绘</a></li>
+    <li><a href="#n1">五部门 + 程序化 3D</a></li>
+    <li><a href="#s11">模型三级分工</a></li>
+    <li><a href="#s12">延伸四笔</a></li>
     <li><a href="#s13">桑老哥适用</a></li>
-    <li><a href="#s14">前提与局限</a></li>
+    <li><a href="#s14">边界</a></li>
     <li><a href="#s15">关联词条</a></li>
     <li><a href="#s16">来源</a></li>
   </ul>

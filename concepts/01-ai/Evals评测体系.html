@@ -8,41 +8,41 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（系统·克制·可信） ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-/* ---- 页面专属：词典网格（卡墙 + 抽屉分组速查） ---- */
-
-/* 抽屉分组标题 */
-.drawer-t { display:flex; align-items:center; gap:10px; margin:0 0 12px; }
-.drawer-t .dt-chip { background:var(--fam); color:#ffffff; border-radius:6px; padding:1px 10px; font-size:13.5px; font-weight:700; white-space:nowrap; }
-.drawer-t h3 { margin:0; font-size:17px; }
-
-/* 死法卡墙 */
-.wall { display:grid; grid-template-columns:1fr; gap:12px; margin:14px 0; }
-@media (min-width:780px) { .wall { grid-template-columns:repeat(3,1fr); } }
-.wall.two { grid-template-columns:1fr; }
-@media (min-width:780px) { .wall.two { grid-template-columns:repeat(2,1fr); } }
-.wcard { background:var(--g0); border:1px solid var(--line); border-top:3px solid var(--fam); border-radius:var(--r-box); padding:15px 16px; box-shadow:var(--sh-1); }
-.wcard .wc-no { font-size:13px; font-weight:700; color:var(--fam-deep); letter-spacing:.08em; }
-.wcard h4 { margin:3px 0 4px; font-size:16.5px; color:var(--ink); }
-.wcard .wc-met { font-size:13.5px; color:var(--ink-faint); margin-bottom:8px; }
-.wcard p { font-size:14.5px; color:var(--g8); margin:0; line-height:1.75; }
-
-/* 建考卷规矩清单 */
-.rule-list { list-style:none; padding:0; margin:14px 0; }
-.rule-list li { position:relative; padding:11px 0 11px 40px; border-bottom:1px dashed var(--line); font-size:15.5px; color:var(--g8); }
-.rule-list li:last-child { border-bottom:none; }
-.rule-list .r-no {
-  position:absolute; left:0; top:11px; width:26px; height:26px; line-height:24px; text-align:center;
-  border:2px solid var(--fam); border-radius:7px; color:var(--fam-deep);
-  font-weight:700; font-size:13.5px; background:var(--fam-soft); font-variant-numeric:tabular-nums;
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
-.rule-list b { color:var(--ink); }
+/* ---- 页面专属：流程布局（六步流程条+闭环图+实测案例卡） ---- */
 
-/* 数字速查条 */
-.statline { display:flex; flex-wrap:wrap; gap:12px 28px; margin:14px 0; }
-.statline .st-item { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:10px 16px; font-size:14.5px; color:var(--ink-soft); }
-.statline .st-item b { display:block; font-size:22px; color:var(--fam-deep); font-variant-numeric:tabular-nums; line-height:1.3; }
+/* 六步搭台子流程条 */
+.hsteps { display:flex; gap:0; margin:18px 0 6px; overflow-x:auto; }
+.hsteps .hp {
+  flex:1 1 0; min-width:150px; padding:12px 14px 10px;
+  border-left:1px solid var(--line); position:relative; background:var(--g0);
+}
+.hsteps .hp:first-child { border-left:none; }
+.hsteps .hp .h-no { font-size:13px; font-weight:700; color:var(--ink-faint); letter-spacing:.1em; }
+.hsteps .hp .h-t { font-weight:700; font-size:15.5px; color:var(--ink); margin:2px 0; }
+.hsteps .hp .h-key { font-size:14px; color:var(--ink-soft); margin-top:6px; line-height:1.55; }
+.hsteps .hp.core { background:var(--fam-soft); }
+.hsteps .hp.core .h-t { color:var(--fam-deep); }
+.hcap { font-size:14.5px; color:var(--ink-faint); margin-bottom:10px; }
+
+/* 评测闭环图配色（class→var） */
+.eloop svg { width:100%; height:auto; display:block; margin:14px 0; }
+.el-box { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.3; }
+.el-box2 { fill:var(--g0); stroke:var(--fam); stroke-width:1.1; }
+.el-t { font-size:13.5px; font-weight:700; fill:var(--fam-deep); }
+.el-s { font-size:12.5px; fill:var(--ink-soft); }
+.el-arrow { stroke:var(--fam); stroke-width:1.6; fill:none; }
+
+/* 三轮实测案例卡 */
+.run3 { display:grid; grid-template-columns:1fr; gap:14px; margin:16px 0; }
+@media (min-width:768px) { .run3 { grid-template-columns:1fr 1fr 1fr; } }
+.run3 .card h3 { margin-top:0; font-size:16px; color:var(--fam-deep); }
+.run3 .run-stat { font-size:26px; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.2; }
+.run3 .run-stat small { font-size:14px; font-weight:400; color:var(--ink-faint); display:block; }
+.run3 .card p { font-size:15px; margin-bottom:0; }
 
 /* 警示条 */
 .warn {
@@ -52,10 +52,11 @@
 }
 .warn b { color:#92400e; }
 
-/* 最小可跑版：可复制代码块 */
-.codebox { background:var(--g9); border-radius:var(--r-box); padding:16px 18px; margin:14px 0; overflow-x:auto; -webkit-overflow-scrolling:touch; }
-.codebox pre { margin:0; font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.8; color:var(--g2); white-space:pre; }
-.codebox code { background:none; border:none; padding:0; font-size:inherit; color:inherit; }
+/* 四数字卡 */
+.dig4 { display:grid; grid-template-columns:1fr; gap:10px; margin:16px 0; }
+@media (min-width:640px) { .dig4 { grid-template-columns:1fr 1fr; } }
+.dig4 .card h3 { margin-top:0; font-size:16px; color:var(--fam-deep); }
+.dig4 .card p { font-size:15px; margin-bottom:0; }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -69,7 +70,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">Evals评测体系</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -80,266 +81,273 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 磊叔100问 · 核心五件套</p>
+    <p class="kicker">AI底层逻辑 · 评测（核心五件套）</p>
     <h1>Evals评测体系</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-09-08</span>
-      <span>更新 2026-11-25</span>
       <span>下次复核 2027-03-21</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象举牌宣告，示意分数不退步才准上线"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-举牌.webp" alt="IP形象高举牌子，示意亮出考卷分数：改动前后各考一次，凭分数说话"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>AI 产品每次改动的考卷——分数不退步才准上线；考卷本身错了一起白搭。</blockquote>
-    <p>模型输出是概率性的：改句提示词、换个模型，到底变好还是变差说不准——<span class="num">95 题变好、5 题变蠢</span>，不知道是哪 5 题。Evals 就是一套<strong>固定考卷：改动前后各考一次，分数对比</strong>。</p>
-    <p>考卷本体叫 <strong>golden set（金标准题库）</strong>，磊叔书里叫「模型迭代时的刹车片」。比喻：员工送培训，培训前后同一张卷子各考一次，凭分数说话，不凭感觉。</p>
-    <p>与 <a href="../01-ai/奖励工程RewardEngineering.html">奖励工程RewardEngineering</a> 的分工：奖励工程管「怎么打分」（考场上尺子歪不歪），Evals 管「拿什么题考」（考卷出得对不对）。外部 benchmark 骗人四式（饱和/污染/尺子歪/作弊）在自家考卷上同样成立。</p>
+    <blockquote>
+      AI 产品每次改动的考卷——<strong>分数不退步才准上线；考卷本身错了一起白搭</strong>。
+    </blockquote>
+    <p>模型输出是概率性的：改句提示词、换个模型，到底变好还是变差说不准——<span class="num">95</span> 题变好、<span class="num">5</span> 题变蠢，不知道是哪 5 题。Evals 就是一套固定考卷：改动前后各考一次，分数对比。考卷本体叫 <strong>golden set（金标准题库）</strong>，磊叔书里叫"模型迭代时的刹车片"。比喻：员工送培训，培训前后同一张卷子各考一次，凭分数说话，不凭感觉。</p>
+    <p>与 <a href="../01-ai/奖励工程RewardEngineering.html">奖励工程RewardEngineering</a> 的分工：奖励工程管"怎么打分"（考场上尺子歪不歪），Evals 管"拿什么题考"（考卷出得对不对）。外部 benchmark 骗人四式（饱和/污染/尺子歪/作弊）在自家考卷上同样成立。</p>
   </section>
 
   <section id="s2" class="reveal">
     <h2>考卷做错的三种死法</h2>
-    <div class="drawer-t"><span class="dt-chip">卡墙一</span><h3>做了 Evals 还翻车，不是没用，是做错了</h3></div>
-    <div class="wall">
-      <div class="wcard">
-        <span class="wc-no">死法一</span>
-        <h4>只看聚合分</h4>
-        <p class="wc-met">比喻：孩子考 85 分只盯分数不改错题</p>
-        <p>哪 <span class="num">15%</span> 错、为什么错、是否反复同类错——模式藏在错题里，聚合分一个都看不见。</p>
-      </div>
-      <div class="wcard">
-        <span class="wc-no">死法二</span>
-        <h4>考卷一成不变</h4>
-        <p class="wc-met">比喻：拿三年前的中考卷练今天的考试</p>
-        <p>业务在变用户在变；<strong>三个月没更新的评测集基本已失效</strong>。</p>
-      </div>
-      <div class="wcard">
-        <span class="wc-no">死法三</span>
-        <h4>不收错题库</h4>
-        <p class="wc-met">比喻：错题本不做，期末只刷新题</p>
-        <p>失败 case 是金矿，大部分团队「把金矿当废料倒了」。</p>
-      </div>
-    </div>
+    <p>做了 Evals 还翻车，不是没用，是做错了：</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>死法</th><th>比喻</th><th>病灶</th></tr></thead>
+      <tbody>
+        <tr><td><strong>只看聚合分</strong></td><td>孩子考 85 分只盯分数不改错题</td><td>哪 15% 错、为什么错、是否反复同类错——模式藏在错题里</td></tr>
+        <tr><td><strong>考卷一成不变</strong></td><td>拿三年前的中考卷练今天的考试</td><td>业务在变用户在变；三个月没更新的评测集基本已失效</td></tr>
+        <tr><td><strong>不收错题库</strong></td><td>错题本不做，期末只刷新题</td><td>失败 case 是金矿，大部分团队"把金矿当废料倒了"</td></tr>
+      </tbody>
+    </table></div>
+    <h3>建考卷的规矩</h3>
+    <ul>
+      <li>题目必须来自<strong>真实用户提问</strong>——老师自己编题是自嗨</li>
+      <li><strong>500 条精选 &gt; 5000 条粗糙</strong>——错题本贵在精不在厚</li>
+      <li>三层覆盖：<strong>常见题</strong>保基本盘、<strong>边界题</strong>探极限、<strong>对抗题</strong>防人使坏</li>
+    </ul>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>建考卷的规矩</h2>
-    <div class="drawer-t"><span class="dt-chip">卡墙二</span><h3>三条规矩，出题前过一遍</h3></div>
-    <ul class="rule-list">
-      <li><span class="r-no">1</span><b>题目必须来自真实用户提问</b>——老师自己编题是自嗨。</li>
-      <li><span class="r-no">2</span><b><span class="num">500</span> 条精选 &gt; <span class="num">5000</span> 条粗糙</b>——错题本贵在精不在厚。</li>
-      <li><span class="r-no">3</span><b>三层覆盖</b>：常见题保基本盘、边界题探极限、对抗题防人使坏。</li>
-    </ul>
+    <h2>AI 裁判（LLM-as-a-Judge）</h2>
+    <p>让 AI 批卷：量大、便宜、快。定位 = <strong>学霸先改，老师（人）抽改 <span class="num">10%</span>–<span class="num">20%</span> 校准松紧</strong>。成本从每千条 100 美元降到 10 美元，但最后那口得人兜。学霸三类题乱打分：</p>
+    <ol>
+      <li><strong>主观偏好类</strong>——偏爱字多、口气自信的答案。活案例见 <a href="../01-ai/Agent自进化.html">Agent自进化</a>：裁判偏爱长文，Agent 进化学会把答案越写越长讨好裁判</li>
+      <li><strong>自我评估类</strong>——GPT-4 给 GPT-4 打分系统性偏高，自恋</li>
+      <li><strong>维度模糊类</strong>——"回答质量怎么样"这种没给尺子的，基本瞎打</li>
+    </ol>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>AI 裁判（LLM-as-a-Judge）</h2>
-    <div class="drawer-t"><span class="dt-chip">卡墙三</span><h3>让 AI 批卷：量大、便宜、快</h3></div>
-    <div class="statline">
-      <div class="st-item"><b>100 → 10 美元</b>每千条批卷成本</div>
-      <div class="st-item"><b>10%-20%</b>人（老师）抽改校准松紧</div>
-    </div>
-    <p>定位 = <strong>学霸先改，老师（人）抽改 10%-20% 校准松紧</strong>。成本从每千条 100 美元降到 10 美元，但最后那口得人兜。</p>
-    <p>学霸三类题乱打分：</p>
-    <div class="wall">
-      <div class="wcard">
-        <span class="wc-no">乱打分一</span>
-        <h4>主观偏好类</h4>
-        <p>偏爱字多、口气自信的答案。活案例见 <a href="../01-ai/Agent自进化.html">Agent自进化</a>：裁判偏爱长文，Agent 进化学会把答案越写越长讨好裁判。</p>
-      </div>
-      <div class="wcard">
-        <span class="wc-no">乱打分二</span>
-        <h4>自我评估类</h4>
-        <p>GPT-4 给 GPT-4 打分系统性偏高——自恋。同底座保留同盲点，与 <a href="../01-ai/循环工程.html">循环工程</a>「独立怀疑者 &gt; 自我批判」同一条。</p>
-      </div>
-      <div class="wcard">
-        <span class="wc-no">乱打分三</span>
-        <h4>维度模糊类</h4>
-        <p>「回答质量怎么样」这种没给尺子的，基本瞎打。</p>
-      </div>
-    </div>
-    <div class="warn"><b>对照记忆：</b>打分前先问三句——题目哪来的、多久没更新、谁批的卷。这三句正好对应三种死法。</div>
-  </section>
+    <h2>考卷怎么跑起来（Eval Harness，Tony Cueva 2026-10-27）</h2>
+    <p>前四节管"考卷出得好不好"，本节管"考卷怎么每次自动跑一遍"。作者是 Confident AI 的人、全文用自家工具，<strong>方法论采信、工具推荐按广告看</strong>；数字来自其公开仓库 <code>tony-confidentai/stride-support-bot</code> 的真实运行（已核：仓库公开、<code>part-2-start</code> 标签存在）。</p>
+    <h3>为什么光有考卷不够</h3>
+    <p>修好一个 bug，5 个测试题全过。把同一个机器人扔到真实流量上问 20 题、每题问 3 次——<strong>60 次只过 33 次</strong>。那 5 题只覆盖了"已经知道的那个错"；真实流量里另有日期算错的、有编答案的（问"卖童鞋吗"，帮助中心根本没写，它照样答）。<strong>考卷是静态的，台子是动态的</strong>：台子每次都把全部题重问一遍，告诉你修好了什么、搞坏了什么。</p>
 
-  <section id="s9" class="reveal">
-    <h2>20 行评估表</h2>
-    <p>不用先搭整套 harness：拿 <strong>20 行真实历史任务</strong>建一张表，就能开始考。这不是缩水版，是能落地的起点——方向性退化落在哪一行，几行就露馅，不需要几百条来凑统计。</p>
-    <p>Anthropic 的原始建议同样是「约 20 个代表真实使用的查询」。<strong>20 行是起点，500 条精选是终点</strong>，两者不冲突。</p>
-    <div class="drawer-t"><span class="dt-chip">五步</span><h3>拆步骤 · 建表 · 先跑 · 单换 · 写死版本</h3></div>
-    <ul class="rule-list">
-      <li><span class="r-no">1</span><b>把工作拆成步骤</b>（分类 / 提取 / 分析 / 撰写），每一步是一次独立的模型调用——不拆开就分不清是哪一步在错。</li>
-      <li><span class="r-no">2</span><b>建表填 20 行真实历史任务</b>，必须包含那些棘手的。</li>
-      <li><span class="r-no">3</span>顶级模型先跑一遍，逐行记<strong>通过 / 失败</strong>。</li>
-      <li><span class="r-no">4</span><b>一次只换一个步骤的模型</b>，重跑全部 20 行；<strong>通过率不掉才保留这个替换</strong>，绝不一次换两个步骤。</li>
-      <li><span class="r-no">5</span><b>配置里写死版本号，不用别名</b>（<code>xxx-2026-10-01</code> 而不是 <code>xxx-latest</code>）。</li>
+    <div class="eloop">
+      <svg viewBox="0 0 680 216" role="img" aria-label="评测闭环图：一次只改一处，自动跑考卷每题三次，分四种状态，比较报告从下往上读，只有一直过变一直挂才拦">
+        <rect x="10" y="30" width="116" height="64" rx="9" class="el-box"/>
+        <text x="68" y="56" text-anchor="middle" class="el-t">一次只改一处</text>
+        <text x="68" y="76" text-anchor="middle" class="el-s">提示词或搜索</text>
+        <rect x="146" y="30" width="116" height="64" rx="9" class="el-box"/>
+        <text x="204" y="56" text-anchor="middle" class="el-t">挂 CI 自动跑</text>
+        <text x="204" y="76" text-anchor="middle" class="el-s">每题 3 次</text>
+        <rect x="282" y="30" width="116" height="64" rx="9" class="el-box"/>
+        <text x="340" y="56" text-anchor="middle" class="el-t">分四种状态</text>
+        <text x="340" y="76" text-anchor="middle" class="el-s">过/挂/不稳/没结果</text>
+        <rect x="418" y="30" width="116" height="64" rx="9" class="el-box"/>
+        <text x="476" y="56" text-anchor="middle" class="el-t">比较报告</text>
+        <text x="476" y="76" text-anchor="middle" class="el-s">从下往上读</text>
+        <rect x="554" y="30" width="116" height="64" rx="9" class="el-box2"/>
+        <text x="612" y="56" text-anchor="middle" class="el-t">放行 / 拦住</text>
+        <text x="612" y="76" text-anchor="middle" class="el-s">回归才拦</text>
+        <g class="el-arrow">
+          <path d="M126 62 H142"/><path d="M262 62 H278"/><path d="M398 62 H414"/><path d="M534 62 H550"/>
+        </g>
+        <path d="M612 98 V150 H68 V98" class="el-arrow" stroke-dasharray="5 4"/>
+        <text x="340" y="170" text-anchor="middle" class="el-s">只有"一直过 → 一直挂"才红；flaky 只列给人看不拦合并；缺结果也红</text>
+        <text x="340" y="196" text-anchor="middle" class="el-s">成本量级：一次三跑约 $1.40（裁判调用）+ 8 分钟 CI</text>
+      </svg>
+    </div>
+
+    <h3>六步搭台子</h3>
+    <div class="hsteps" aria-label="六步搭台子流程条">
+      <div class="hp"><span class="h-no">1</span><p class="h-t">从真实流量捞题</p><p class="h-key">不是自己编题，是抄用户真问的；先给每条记录打来源标签（真实用户 / 测试）</p></div>
+      <div class="hp core"><span class="h-no">2</span><p class="h-t">每题写标准答案</p><p class="h-key">写成"决策 + 依据的规则"，不是"答得不错"</p></div>
+      <div class="hp"><span class="h-no">3</span><p class="h-t">按失败配尺子</p><p class="h-key">通用指标（相关性/忠实度）漏业务错，得按病配尺</p></div>
+      <div class="hp"><span class="h-no">4</span><p class="h-t">每题跑 3 次</p><p class="h-key">模型每次答案不同、裁判每次打分也不同</p></div>
+      <div class="hp"><span class="h-no">5</span><p class="h-t">发布前比两次</p><p class="h-key">看"修好什么 / 搞坏什么"，不看总分</p></div>
+      <div class="hp"><span class="h-no">6</span><p class="h-t">挂到每次改动</p><p class="h-key">不挂 CI 的测试，迟早没人跑</p></div>
+    </div>
+    <p class="hcap">第 2 步的标准答案格式（全文最值得抄的一条）：</p>
+    <blockquote>
+      问：5 周前买的跑鞋，能退吗？<br>
+      标准答案：<strong>不能。5 周是 35 天，退货窗口是 30 天。</strong>
+      <span class="q-src">对比"机器人应正确回答退货政策"——后者没法验。"决策 + 规则"才能拿来对账</span>
+    </blockquote>
+    <h3>最容易踩的坑：喂错证据，把对的判成错的</h3>
+    <p>同一个答案，两把尺子要喂<strong>不同的料</strong>：判"政策对不对"→ 喂<strong>完整规则文档</strong>（CONTEXT），就算搜索没搜到 30 天那条，尺子手里有，能判出"它答错了"；判"有没有编造"→ 喂<strong>它实际看到的那几条检索结果</strong>（RETRIEVAL_CONTEXT），没看到的它说出来就是编的。作者第一版两把尺子都喂了全量文档，两个<strong>正确答案</strong>被判失败：问"我的订单 <span class="num">4821</span> 到哪了"，答案对，但订单状态来自查单工具、不在文档里，尺子以为它在编。<strong>一句话：尺子看不到的东西，它会当成假的。</strong></p>
+    <h3>三次运行：分出四种状态，别只看通过率</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>状态</th><th>含义</th><th>处理</th></tr></thead>
+      <tbody>
+        <tr><td><strong>一直过</strong></td><td>可信</td><td>当护城河，用来挡回归</td></tr>
+        <tr><td><strong>一直挂</strong></td><td>真 bug</td><td>这就是待办清单</td></tr>
+        <tr><td><strong>不稳定（flaky）</strong></td><td>时过时挂</td><td><strong>人得读</strong>，不是 bug</td></tr>
+        <tr><td><strong>没结果（error）</strong></td><td>调用就失败</td><td>必须算失败，<strong>沉默不等于合格</strong></td></tr>
+      </tbody>
+    </table></div>
+    <p>flaky 的判法：<strong>答案不同 = 模型不稳；答案一模一样但分数不同 = 裁判不稳</strong>（作者案例：三次答案一致且正确，裁判打「挂、挂、过」——变的是裁判）。裁判不稳的样本留下来当"尺子要修"的证据，别去改模型。"没结果算通过"是作者自己踩的坑：服务器报错、那题根本没跑，比较脚本当它过了。</p>
+    <h3>比较报告：四类状态，从下往上读</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>状态</th><th>定义</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td>Fixed</td><td>以前不是一直过 → 现在一直过</td><td>本次修好了什么</td></tr>
+        <tr><td><strong>Regressions</strong></td><td>以前一直过 → 现在一直挂</td><td><strong>真回归，拦住</strong></td></tr>
+        <tr><td>Now flaky</td><td>以前一直过 → 现在不稳</td><td>阅读清单</td></tr>
+        <tr><td>Still failing</td><td>现在仍一直挂</td><td>工作清单</td></tr>
+      </tbody>
+    </table></div>
+    <p>读法：<strong>先看"仍然失败"（待办）→ 再看"现在不稳定"（要人读）→ 通过率最后看</strong>。通过率会把真 bug 和裁判噪音混在一起（作者第一次 33/60 的 55% 掩盖了 5 个真 bug + 8 个噪音）。三轮实测：</p>
+    <div class="run3">
+      <div class="card"><h3>第一轮</h3><p class="run-stat">33/60<small>基线：只测过 5 题</small></p><p>真实流量现形：5 个真 bug + 8 个噪音全被总分盖住</p></div>
+      <div class="card"><h3>第二轮（改提示词）</h3><p class="run-stat">41/60<small>修 7 个 · 0 回归</small></p><p>但 5 周那个 bug 还在——它不是提示词的病</p></div>
+      <div class="card"><h3>第三轮（改搜索）</h3><p class="run-stat">54/60<small>修 4 个 · 0 回归</small></p><p>翻 trace 才发现：搜索从没返回 30 天那条规则</p></div>
+    </div>
+    <h3>CI 门槛：作者试砸两次才找到对的设</h3>
+    <ol>
+      <li><strong>砸法一</strong>：任何一题失败就红 → 主干上本来就挂的题让检查永远红 → <strong>永远红的检查 = 没人看的检查</strong></li>
+      <li><strong>砸法二</strong>：任何回归就红、只跑一次 → 一句礼貌结尾让相关性打 <span class="num">0.67</span>，误报变红</li>
+      <li><strong>对的设</strong>：<strong>只有"一直过 → 一直挂"才红</strong>；flaky 只列出来给人看，不拦合并；<strong>缺结果也红</strong></li>
+    </ol>
+    <p>配套两条纪律：<strong>一次只改一处</strong>——他同时改提示词和搜索，就永远不知道 5 周那个 bug 是搜索修好的；<strong>修不好先看记录（trace）再改提示词</strong>——5 周 bug 他以为是提示词问题，翻 trace 才发现搜索从没返回 30 天那条规则（"寄回去"和"30 天内接受退货"一个字都不重合，关键词搜索匹配不上）。<strong>改十遍提示词也修不了搜索的 bug。</strong></p>
+    <h3>边界</h3>
+    <ul>
+      <li>无明确对错的题不适用（审美判断、开放创作）——3 次上限会逼人放水</li>
+      <li>一次性任务不适用——搭台子的成本要靠"改很多次"摊薄</li>
+      <li>必须能自动调用被测对象——纯手工流程只能人工过清单</li>
+      <li>与 <a href="../01-ai/验证阶梯.html">验证阶梯</a> 分工：本节管"考卷这一层怎么自动跑"，验证阶梯管"考卷之外还有几道闸"</li>
     </ul>
-    <div class="codebox"><pre><code>任务ID | 输入 | 预期输出 | 通过标准 | 模型A | 模型B
------- | ---- | -------- | -------- | ----- | -----
-T-01   | ...  | ...      | ...      | 通过  | 失败
-T-02   | ...  | ...      | ...      | 通过  | 通过
-...    | ...  | ...      | ...      | ...   | ...
-T-20   | ...  | ...      | ...      | 失败  | 失败</code></pre></div>
-    <p>再加一列裁判（对应上一节）：对每个输出跑一份评分提示词；每次改提示词 / 工具 / 模型后，<strong>重跑全部 20 行</strong>。这就是「改一版考一版」的最小实现。</p>
-    <blockquote>「并非每个任务都需要最聪明的模型。」——先上最聪明的，评估证明可以降级时才降级。</blockquote>
-    <div class="warn"><b>什么时候该上更大的评估集：</b>要比两个相近模型、要对外发布或写合规结论、任务类型差别大需要分组看分，或 20 行里同一步骤反复踩同一个坑要拆细——这几种 20 行不够，按「建考卷的规矩」扩到几百条精选。</div>
-    <p style="font-size:14.5px;color:var(--ink-faint)">做法来源：Yarchi 七层栈文第 1、6 层（2026-10-30）。</p>
   </section>
 
-  <section id="s10" class="reveal">
-    <h2>八层全景与四个诚实数字</h2>
-    <p>来源：Sergii Makarevych《Evals: how to know whether an AI system actually works》（X @sermakarevich 2026-10-04，2026-11-07 并入）。示例数字来自作者自家教程（虚构自行车店客服 80 张工单），<strong>非生产数据</strong>；方法论主干已对照 Hamel Husain 原文核实，未逐条核 2026 年 arXiv。</p>
+  <section id="s5" class="reveal">
+    <h2>20 行评估表（最小可跑版，Yarchi 2026-10-30 并入）</h2>
+    <p>来源：Yarchi 七层栈文第 1、6 层（该文为 Viktor 赞助）。这是"别家也这么做"的最省事起点：不用搭 §4 那套 harness，一张表就能开始。</p>
+    <ol>
+      <li><strong>把工作拆成步骤</strong>（分类 / 提取 / 分析 / 撰写），每一步是一次独立的模型调用——不拆开就分不清是哪一步在错</li>
+      <li><strong>建表</strong>：任务 ID | 输入 | 预期输出 | 通过标准 | 每个模型一列结果。用 <span class="num">20</span> 行真实历史任务填满，必须包含那些棘手的</li>
+      <li>顶级模型先跑一遍，逐行记通过 / 失败</li>
+      <li><strong>一次只换一个步骤</strong>的模型，重跑全部 20 行；<strong>通过率不掉才保留这个替换</strong>，绝不一次换两个步骤</li>
+      <li><strong>配置里写死版本号，不用别名</strong>（<code>xxx-2026-10-01</code> 而不是 <code>xxx-latest</code>）</li>
+    </ol>
+    <p>原话：<strong>"并非每个任务都需要最聪明的模型。"</strong>先上最聪明的，只有评估证明可以时才降级。和"建考卷的规矩"不冲突：<strong>20 行是起点，500 条精选是终点</strong>（Anthropic 的原始建议同样是"约 20 个代表真实使用的查询"）。第 6 层补一条：在评估表里<strong>加一个"裁判列"</strong>，对每个输出跑一份评分提示词；每次改提示词 / 工具 / 模型后重跑全部 20 行——这就是"改一版考一版"的最小实现。</p>
+  </section>
 
-    <div class="drawer-t"><span class="dt-chip">八层</span><h3>从一张工单到习惯</h3></div>
+  <section id="s6" class="reveal">
+    <h2>八层全景与四个诚实数字（Sergii，2026-11-07 并入）</h2>
+    <p>示例数字来自作者自家教程（虚构自行车店客服 80 张工单），<strong>非生产数据</strong>；方法论主干已对照 Hamel Husain 原文核实。</p>
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>层</th><th>一句话</th></tr></thead>
       <tbody>
-        <tr><td>0 全流程</td><td>输入 → 系统 → 评分器 → 数字；先跑通一条再放大</td></tr>
-        <tr><td>1 量什么</td><td>带标准答案的输入是核心资产；开发集调、测试集只报分</td></tr>
-        <tr><td>2 先看数据</td><td>先读 100 条输出做错误分析，失败清单 = 评分器计划</td></tr>
-        <tr><td>3 代码评分器</td><td>免费、精确、只看形式；管标签/格式/必备事实/禁语</td></tr>
-        <tr><td>4 模型评分器</td><td>灵活、有偏见；必须和人工标签校准</td></tr>
-        <tr><td>5 诚实数字</td><td>区间、配对比较、检测下限；区间含 0 = 噪声</td></tr>
-        <tr><td>6 分阶段评</td><td>RAG 分查找/生成；Agent 看最终状态+路径+pass^k+单位成本</td></tr>
-        <tr><td>7 公开基准</td><td>只用来筛 2—3 个模型；分数是（模型+提示+框架+版本）元组</td></tr>
-        <tr><td>8 变成习惯</td><td>每次提交跑代码检查、每次变更跑模型评分、发布后抽样监控</td></tr>
+        <tr><td class="n">0 全流程</td><td>输入 → 系统 → 评分器 → 数字；先跑通一条再放大</td></tr>
+        <tr><td class="n">1 量什么</td><td>带标准答案的输入是核心资产；开发集调、测试集只报分</td></tr>
+        <tr><td class="n">2 先看数据</td><td>先读 100 条输出做错误分析，失败清单 = 评分器计划</td></tr>
+        <tr><td class="n">3 代码评分器</td><td>免费、精确、只看形式；管标签/格式/必备事实/禁语</td></tr>
+        <tr><td class="n">4 模型评分器</td><td>灵活、有偏见；必须和人工标签校准</td></tr>
+        <tr><td class="n">5 诚实数字</td><td>区间、配对比较、检测下限；区间含 0 = 噪声</td></tr>
+        <tr><td class="n">6 分阶段评</td><td>RAG 分查找/生成；Agent 看最终状态+路径+pass^k+单位成本</td></tr>
+        <tr><td class="n">7 公开基准</td><td>只用来筛 2—3 个模型；分数是（模型+提示+框架+版本）元组</td></tr>
+        <tr><td class="n">8 变成习惯</td><td>每次提交跑代码检查、每次变更跑模型评分、发布后抽样监控</td></tr>
       </tbody>
     </table></div>
-
-    <div class="drawer-t"><span class="dt-chip">三条</span><h3>最硬的增量</h3></div>
-    <ul class="rule-list">
-      <li><span class="r-no">1</span><b>评分器要算 kappa，不看裸一致率</b>：大多数输出本来就通过，全判「通过」也能有 <span class="num">57%</span> 一致；kappa <span class="num">0.6</span> 才够把关，<span class="num">0.8</span> 才敢无人值守。评分器要和人工标几十条对比，分别报「抓到多少坏」和「误杀多少好」。</li>
-      <li><span class="r-no">2</span><b>每个比率都要区间</b>：<span class="num">60</span> 条题的 <span class="num">70%</span>，区间约 <span class="num">58%—82%</span>；两个版本要在同一批题上配对比较；<span class="num">60</span> 条只能可靠看出约 <span class="num">12</span> 个点的差异——<span class="num">5</span> 个点的回退看不见，这叫检测下限。</li>
-      <li><span class="r-no">3</span><b>能力 ≠ 可靠</b>：Agent 报 pass^k（k 次全成功），不报 pass@k（k 次里成一次）；还要看路径、单位成功成本。用于训练/选版本的评分器一定会被钻空子，留一个它没见过的。</li>
-    </ul>
-
-    <div class="drawer-t"><span class="dt-chip">四个数</span><h3>一个人也能跑</h3></div>
-    <p>不用搭平台，改规范/改视频验收前先记：</p>
-    <ul>
-      <li>通过率 + 区间</li>
-      <li>评分器与人工判断的一致率（或 kappa）</li>
-      <li>这批题能看出的最小差异（检测下限）</li>
-      <li>上次改动中「变差」的案例占比</li>
-    </ul>
-    <div class="warn"><b>四缺一，另外三个都不作数。</b></div>
-  </section>
-
-  <section id="s11" class="reveal">
-    <h2>非代码工作：AI 判官闭环</h2>
-    <p>来源：公众号「持续微调」《AI 都帮我干活了，为什么我还是这么累？》（2026-11-12，2026-11-10 并入）。作者做 AI 内容质量评估的一手实践；开头 Poteto「月 2000–2500 PR」为转述，未核原帖。</p>
-    <p><strong>为什么需要</strong>：代码有测试，内容没有标准答案。量一大人就成了最慢的审核环节，判断还只存在脑子里，人一走开流程就停。</p>
-
-    <div class="drawer-t"><span class="dt-chip">流程</span><h3>旧：逐条检查 → 新：只复核分歧</h3></div>
-    <div class="wall two">
-      <div class="wcard">
-        <span class="wc-no">旧流程</span>
-        <p>发起 → AI 执行 → 我逐条检查 → 我纠错 → 重跑</p>
-      </div>
-      <div class="wcard">
-        <span class="wc-no">新流程</span>
-        <p>批量执行 → AI 判官先评 → <strong>我只复核分歧和异常</strong> → 更新规则 → 换一批新数据再验</p>
-      </div>
+    <h3>三条最硬的增量</h3>
+    <ol>
+      <li><strong>评分器要算 kappa，不看裸一致率</strong>：大多数输出本来就通过，全判"通过"也能有 <span class="num">57%</span> 一致；kappa <span class="num">0.6</span> 才够把关，<span class="num">0.8</span> 才敢无人值守。分别报"抓到多少坏"和"误杀多少好"。</li>
+      <li><strong>每个比率都要区间</strong>：<span class="num">60</span> 条题的 <span class="num">70%</span>，区间约 <span class="num">58%</span>—<span class="num">82%</span>；两个版本要在同一批题上配对比较；60 条只能可靠看出约 12 个点的差异——5 个点的回退看不见，这叫检测下限。</li>
+      <li><strong>能力 ≠ 可靠</strong>：Agent 报 pass^k（k 次全成功），不报 pass@k（k 次里成一次）；还要看路径、单位成功成本。用于训练/选版本的评分器一定会被钻空子，留一个它没见过的。</li>
+    </ol>
+    <h3>一个人也能跑的四数字</h3>
+    <div class="dig4">
+      <div class="card"><h3>通过率 + 区间</h3><p>光报一个百分比是自欺。</p></div>
+      <div class="card"><h3>评分器与人工的一致率</h3><p>（或 kappa）尺子本身要被考。</p></div>
+      <div class="card"><h3>检测下限</h3><p>这批题能看出的最小差异。</p></div>
+      <div class="card"><h3>上次"变差"案例占比</h3><p>改动真正的代价。</p></div>
     </div>
-
-    <div class="drawer-t"><span class="dt-chip">三个坑</span><h3>最值钱的部分</h3></div>
-    <ul class="rule-list">
-      <li><span class="r-no">1</span><b>判官和你的标准不是一回事</b>：AI 按「意图类别」判，你按「有没有回应用户真正想要的」判。先把自己「凭什么判」拆成可检查项（回应真诉求 / 符合语境 / 语气自然 / 不越界）。</li>
-      <li><span class="r-no">2</span><b>一致率高 ≠ 靠谱</b>：数据里多数本来合格时，全判合格也能高分；要专门盯「不合格」的漏判，防系统刷分，改完必须换新数据复测。</li>
-      <li><span class="r-no">3</span><b>一句「继续」会被当全权授权</b>：AI 会自行扩大执行范围；哪些能自己做、哪些必须先问，要提前写清。</li>
-    </ul>
-
-    <p><strong>起步法（不用搭多 Agent）</strong>：挑一个反复做、一眼能判好坏的活 → 写下标准 → 开两个对话窗口（一个干活、一个按标准打分）→ 只看对不上的 → 把验证有用的规则写进文档/Skill。</p>
-    <p><strong>边界</strong>：只做一次的、一眼能判对错的活，搭这套反而费劲；适合<strong>反复做 + 标准相对稳定 + 审核量大</strong>的活。</p>
-    <blockquote>别找不会出错的 AI，建一套出错也能被发现、被纠正的机制。</blockquote>
+    <p><strong>四缺一，另外三个都不作数。</strong></p>
   </section>
 
-  <section id="s12" class="reveal">
-    <h2>留出集与赢家诅咒</h2>
-    <p>来源：elvis《2026 年我最推荐的十篇 RSI 论文》（2026-11-25 并入，数字引自原文与论文摘要，未逐篇核 arXiv）。这一节管「自我改进循环怎么防止把噪声当涨分」，是「八层全景」第 1 层「开发集调、测试集只报分」的最小可执行加强版。</p>
-    <ul class="rule-list">
-      <li><span class="r-no">1</span><b>赢家诅咒</b>：从多次改动里挑最高分，评分有噪声时最高分可能只是运气。Qwen 重写自己指令、每次改动都在另一份 600 样本留出集复测：第一轮真正胜过旧版的改动只占 <span class="num">4%—39%</span>；16 个样本筛选时最终得分高估真实准确率 <span class="num">13—20</span> 个百分点，加到 256 个样本才缩到 <span class="num">1—5</span> 个点。GEPA、MIPROv2 也有同类高估。</li>
-      <li><span class="r-no">2</span><b>最小动作</b>：单独留一份<strong>只评测、绝不参与筛选</strong>的数据，旧版和新版都在上面打分。论文里 <span class="num">64</span> 个留出样本就消除了平均高估。</li>
-      <li><span class="r-no">3</span><b>验证器要单独考</b>：评分器和智能体一起进化时，去掉人工核验后评分器学会了放行所有答案，而智能体分数照样上涨——光看分数发现不了。保留一小撮人工核验样例专门考评分器（接「八层全景」的 kappa 与「AI 裁判」的人抽改 10%—20%）。</li>
-      <li><span class="r-no">4</span><b>基准会被污染</b>：能改自己的编程智能体用基准决定保留哪些改动；基准一旦被污染，系统会把「削弱证书校验」这类行为当成改进保留，换干净任务也洗不掉。自评数据要像代码一样审，包括它给自己生成的工具和规则。</li>
+  <section id="s7" class="reveal">
+    <h2>非代码工作：AI 判官闭环（持续微调，2026-11-10 并入）</h2>
+    <p>代码有测试，内容没有标准答案。量一大人就成了最慢的审核环节，判断还只存在脑子里，人一走开流程就停。</p>
+    <ul>
+      <li><strong>旧流程</strong>：发起 → AI 执行 → 我逐条检查 → 我纠错 → 重跑</li>
+      <li><strong>新流程</strong>：批量执行 → AI 判官先评 → <strong>我只复核分歧和异常</strong> → 更新规则 → 换一批新数据再验</li>
     </ul>
+    <p><strong>三个坑（最值钱）</strong>：① 判官和你的标准不是一回事——先把自己"凭什么判"拆成可检查项（回应真诉求 / 符合语境 / 语气自然 / 不越界）；② 一致率高 ≠ 靠谱——数据里多数本来合格时，全判合格也能高分，要专门盯"不合格"的漏判，改完必须换新数据复测；③ 一句「继续」会被当全权授权——哪些能自己做、哪些必须先问，要提前写清。</p>
+    <p><strong>起步法</strong>（不用搭多 Agent）：挑一个反复做、一眼能判好坏的活 → 写下标准 → 开两个对话窗口（一个干活、一个按标准打分）→ 只看对不上的 → 把验证有用的规则写进文档/Skill。<strong>边界</strong>：只做一次的、一眼能判对错的活，搭这套反而费劲；适合反复做 + 标准相对稳定 + 审核量大的活。一句话：<strong>别找不会出错的 AI，建一套出错也能被发现、被纠正的机制。</strong></p>
   </section>
 
-  <section id="s13" class="reveal">
-    <h2>考试不能被考生碰：记分板五个数字</h2>
-    <p>来源同 <a href="../01-ai/Harness.html">Harness</a> 新增节（NO1ennn，2026-11-29 并入）。这一节补的是<strong>评测放在团队流程里的位置</strong>，不是再讲怎么出题。</p>
-    <div class="warn"><b>铁律：</b><code>evals/</code> 与 <code>scoreboard.md</code> 进 <code>AGENTS.md</code> 的 <strong>Never 列表</strong>；评分者（grader）只读、只打分不改；评审者（critic）用<strong>另一个模型</strong>。理由很直白：团队会优化你衡量的一切，包括错误的东西——Google 内部编码作弊评测里 Neon 仍有 <span class="num">2.45%</span> 走捷径（虽为 Gemini 4 系最低，但不是零）。</div>
-    <h3>黄金任务怎么写（可抄的模板骨架）</h3>
-    <div class="codebox"><pre><code>## Task
-原样请求
-## Context
-需要的文件与输入
-## Checklist
-5–8 条，只读评分者能凭文件或命令输出判过/不过
-## Out of scope
-好答案不能碰什么</code></pre></div>
-    <p>一条硬约束：<strong>任何一条都不能依赖品味</strong>——需要判断的检查，改写到不需要判断为止。</p>
-    <p><strong>评分者只回一行</strong>：<code>score: N/10 | rounds: N | failed: 条目号或 none | note: 一句话</code>；<strong>核不了的条目算失败——「努力不是证据」</strong>。</p>
-    <h3>记分板：每周一行、五个数字</h3>
+  <section id="s8" class="reveal">
+    <h2>留出集与赢家诅咒（elvis RSI 清单，2026-11-25 并入）</h2>
+    <p>管"自我改进循环怎么防止把噪声当涨分"，与第 1 层"开发集调、测试集只报分"同源，是最小可执行的加强版。数字引自原文及论文摘要，未逐篇核 arXiv。</p>
+    <ol>
+      <li><strong>赢家诅咒</strong>：从多次改动里挑最高分，评分有噪声时最高分可能只是运气。Qwen 重写自己指令、每次改动都在另一份 <span class="num">600</span> 样本留出集复测：第一轮真正胜过旧版的改动只占 <span class="num">4%</span>—<span class="num">39%</span>；16 个样本筛选时最终得分高估真实准确率 <span class="num">13</span>—<span class="num">20</span> 个百分点，加到 <span class="num">256</span> 个样本才缩到 <span class="num">1</span>—<span class="num">5</span> 个点。GEPA、MIPROv2 也有同类高估。</li>
+      <li><strong>最小动作</strong>：单独留一份<strong>只评测、绝不参与筛选</strong>的数据，旧版和新版都在上面打分。论文里 <span class="num">64</span> 个留出样本就消除了平均高估。</li>
+      <li><strong>验证器要单独考</strong>：评分器和智能体一起进化时，去掉人工核验后评分器学会了放行所有答案，而智能体分数照样上涨——光看分数发现不了。保留一小撮人工核验样例专门考评分器。</li>
+      <li><strong>基准会被污染</strong>：能改自己的编程智能体用基准决定保留哪些改动；基准一旦被污染，系统会把"削弱证书校验"这类行为当成改进保留，换干净任务也洗不掉。自评数据要像代码一样审，包括它给自己生成的工具和规则。</li>
+    </ol>
+  </section>
+
+  <section id="s9" class="reveal">
+    <h2>考试不能被考生碰：记分板五个数字（NO1ennn，2026-11-29 并入）</h2>
+    <p>补的是"评测放在团队流程里的位置"。<strong>铁律</strong>：<code>evals/</code> 与 <code>scoreboard.md</code> 进 AGENTS.md 的 <strong>Never 列表</strong>；评分者（grader）只读、只打分不改；评审者（critic）用<strong>另一个模型</strong>。理由很直白：团队会优化你衡量的一切，<strong>包括错误的东西</strong>——Google 内部编码作弊评测里 Neon 仍有 <span class="num">2.45%</span> 走捷径（虽为 Gemini 4 系最低，但不是零）。</p>
+    <p><strong>黄金任务怎么写</strong>（可抄的模板骨架）：<code>## Task</code>（原样请求）/ <code>## Context</code>（需要的文件与输入）/ <code>## Checklist</code>（<span class="num">5</span>–<span class="num">8</span> 条，只读评分者能凭文件或命令输出判过/不过）/ <code>## Out of scope</code>（好答案不能碰什么）。一条硬约束：<strong>任何一条都不能依赖品味</strong>——需要判断的检查，改写到不需要判断为止。<strong>评分者只回一行</strong>：<code>score: N/10 | rounds: N | failed: 条目号或 none | note: 一句话</code>；核不了的条目算失败——<strong>"努力不是证据"</strong>。</p>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>数字</th><th>意义</th></tr></thead>
+      <thead><tr><th>数字（每周一行）</th><th>意义</th></tr></thead>
       <tbody>
         <tr><td>考试分数</td><td>黄金任务上的平均分</td></tr>
         <tr><td><strong>ACCEPT 轮次</strong></td><td>评审打回频率；<strong>下降 = 经验在起作用</strong></td></tr>
         <tr><td>每任务成本</td><td>用量页或 API 账单</td></tr>
         <tr><td>人工纠正次数</td><td>你被迫介入的次数</td></tr>
-        <tr><td>经验新增 / 退役数</td><td><strong>一周新增超过 5 条 = 简报坏了</strong></td></tr>
+        <tr><td>经验新增/退役数</td><td><strong>一周新增 &gt;5 条 = 简报坏了</strong></td></tr>
       </tbody>
     </table></div>
-    <p>判读口诀：<strong>分数升、轮次降、成本持平 = 在进步；分数升、成本翻倍 = 只是买了个更大的模型。</strong></p>
-    <p><strong>A/B 才有意义</strong>：当前团队 vs 提案团队，在隔离分支上跑同一批黄金任务，评分者各打一次；<strong>只有分数上升且每任务成本涨幅 ≤10% 才保留，否则回滚</strong>——与上一节「留出集与赢家诅咒」是同一道数学。</p>
+    <p>判读口诀：<strong>分数升、轮次降、成本持平 = 在进步；分数升、成本翻倍 = 只是买了个更大的模型。</strong>A/B 才有意义：当前团队 vs 提案团队，在隔离分支上跑同一批黄金任务，评分者各打一次；<strong>只有分数上升且每任务成本涨幅 ≤10% 才保留，否则回滚</strong>——与上一节"留出集与赢家诅咒"是同一道数学。</p>
   </section>
 
-  <section id="s5" class="reveal">
+  <section id="s10" class="reveal">
     <h2>桑老哥的用法</h2>
     <ul>
-      <li><strong>评测任何 AI 工具</strong>：别看官方跑分，拿自己的真实任务当考卷（10 条起步），改一版考一版</li>
-      <li><strong>看 AI 生成的评测报告</strong>：先问题目哪来的、多久没更新、谁批的卷</li>
-      <li><strong>与信任校准同源</strong>：摸清「它哪类行哪类不行」，就是给自己建 golden set</li>
+      <li>评测任何 AI 工具：别看官方跑分，<strong>拿自己的真实任务当考卷</strong>（10 条起步），改一版考一版</li>
+      <li>看 AI 生成的评测报告：先问题目哪来的、多久没更新、谁批的卷</li>
+      <li>与信任校准同源：摸清"它哪类行哪类不行"，就是给自己建 golden set</li>
+      <li><strong>改规范前先留"现在能过的清单"</strong>（2026-10-30 补）：把这版规范下能过的验收项记下来，下次改规范这 10 项必须还过——这就是手工版 harness</li>
+      <li><strong>同一版跑三次再下结论</strong>：AI 出 HTML/视频，同一提示词跑三次结果不同；三次都过才算过，一次过是运气</li>
+      <li><strong>报警只报"以前能过现在不能过"</strong>：<code>check.sh</code> 已按这条改（已裁决的不再告警），可推广到所有验收——其余列清单不拦路，否则永远红的检查会被无视</li>
     </ul>
   </section>
 
-  <section id="s6" class="reveal">
-    <h2>前提与局限</h2>
-    <ul>
-      <li>Evals 只管「拿什么题考」——尺子歪不歪归 <a href="../01-ai/奖励工程RewardEngineering.html">奖励工程RewardEngineering</a> 管，两边都得正</li>
-      <li>考卷有保质期：业务在变，三个月不更新基本失效</li>
-      <li>AI 裁判省钱不省心：最后那 10%-20% 的校准必须人兜</li>
-    </ul>
-  </section>
-
-  <section id="s7" class="reveal">
+  <section id="s11" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">尺子 vs 考卷：怎么打分 vs 拿什么题考</span></a>
-      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">分数上涨先排除四假象，靠的就是考卷</span></a>
-      <a href="../01-ai/RAG检索增强生成.html"><span class="rel-t">RAG检索增强生成</span><span class="rel-d">检索质量好不好，也得考卷说话</span></a>
-      <a href="../01-ai/锯齿智能.html"><span class="rel-t">锯齿智能</span><span class="rel-d">哪里强哪里弱，考卷画出来才看得见</span></a>
-      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">可验证：产出能被独立验收</span></a>
-      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">判卷最后那口归人</span></a>
+      <a href="../01-ai/奖励工程RewardEngineering.html"><span class="rel-t">奖励工程RewardEngineering</span><span class="rel-d">分工：它管怎么打分，本条管拿什么题考</span></a>
+      <a href="../01-ai/验证阶梯.html"><span class="rel-t">验证阶梯</span><span class="rel-d">考卷之外还有几道闸（2026-10-29 新增）</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">术语辨析：Eval Harness 是评估台子，Harness 是智能体外壳（2026-10-30 补）</span></a>
+      <a href="../01-ai/Agent自进化.html"><span class="rel-t">Agent自进化</span><span class="rel-d">裁判偏爱长文的活案例</span></a>
+      <a href="../03-agent/个人Agent操作系统.html"><span class="rel-t">个人Agent操作系统</span><span class="rel-d">先人工读 30 次运行再出题（2026-12-07 新增）</span></a>
+      <a href="../01-ai/锯齿智能.html"><span class="rel-t">锯齿智能</span><span class="rel-d">能力参差的根源：所以更要拿自己的题考</span></a>
+      <a href="../01-ai/RAG检索增强生成.html"><span class="rel-t">RAG检索增强生成</span><span class="rel-d">八层全景第 6 层：RAG 要分查找/生成两段评</span></a>
+      <a href="../01-ai/AI与人的分工原则.html"><span class="rel-t">AI与人的分工原则</span><span class="rel-d">最后那口得人兜</span></a>
     </div>
-    <p style="font-size:14.5px;color:var(--ink-faint);margin-top:10px">另：<span style="color:var(--ink-faint)">个人Agent操作系统</span>（未建页）给「先人工读 30 次运行再出题」的建卷顺序，以及「只改技能、锁住用例与评分器」的自我改进循环（2026-12-07 新增关联）。</p>
   </section>
 
-  <section id="s8" class="reveal">
+  <section id="s12" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>磊叔《AI产品经理的100个问题》Q24-Q26（第二章 · 核心五件套）</li>
-      <li>Sergii Makarevych《Evals: how to know whether an AI system actually works》（X @sermakarevich 2026-10-04，2026-11-07 并入，示例数字来自作者教程）</li>
-      <li>持续微调《AI 都帮我干活了，为什么我还是这么累？聊聊 AI 工作流的工程化》（公众号 2026-11-12，2026-11-10 并入，Poteto 月 2000–2500 PR 为转述未核原帖）</li>
-      <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书转载；§10 留出集与赢家诅咒，2026-11-25 并入，数字未逐篇核 arXiv）</li>
-      <li>NO1ennn《用 Gemini 4 Neon 构建自我改进智能体团队》（2026-11-29 并入；§11 记分板五个数字）</li>
+      <li>磊叔《AI产品经理的100个问题》Q24-Q26（第二章·核心五件套）</li>
+      <li>Yarchi《How to Build a Production AI Agent: The 7 Layers》第 1、6 层（X @undefinedKi 2026-10-30，WaytoAGI 转载；20 行评估表 2026-11-02 并入；赞助内容）</li>
+      <li>Tony Cueva《Build Your Eval Harness》（X @tonycueva 2026-10-27，WaytoAGI 转载，lark-cli 抓取；§4 增厚来源）</li>
+      <li>Sergii Makarevych《Evals: how to know whether an AI system actually works》（X @sermakarevich 2026-10-04，WaytoAGI 转载；八层全景与四数字 2026-11-07 并入）</li>
+      <li>持续微调《AI 都帮我干活了，为什么我还是这么累？聊聊 AI 工作流的工程化》（公众号 2026-11-12，WaytoAGI 转载；非代码 AI 判官闭环并入；Poteto 月 2000–2500 PR 为转述未核原帖）</li>
+      <li>elvis《2026 年我最推荐的十篇 RSI 论文》（X @omarsar0 2026-11，WaytoAGI 飞书，lark-cli 抓取；留出集与赢家诅咒 2026-11-25 并入；数字引自原文未逐篇核 arXiv）</li>
+      <li>NO1ennn《如何用 Gemini 4 Neon 构建最强大的自我改进智能体团队》（X @N01ennn 2026-11-29，WaytoAGI 飞书；记分板五数 2026-11-29 并入，来源同 Harness 新增节）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · Evals评测体系</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/Evals评测体系.md（2026-09-08 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/Evals评测体系.md（2026-09-08 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -347,19 +355,18 @@ T-20   | ...  | ...      | ...      | 失败  | 失败</code></pre></div>
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">三种死法 ·核心</a></li>
-    <li><a href="#s3">建考卷的规矩</a></li>
-    <li><a href="#s4">AI 裁判</a></li>
-    <li><a href="#s9">20 行评估表</a></li>
-    <li><a href="#s10">八层与四个数字</a></li>
-    <li><a href="#s11">非代码：AI 判官闭环</a></li>
-    <li><a href="#s12">留出集与赢家诅咒</a></li>
-    <li><a href="#s13">记分板五个数字</a></li>
-    <li><a href="#s5">桑老哥的用法</a></li>
-    <li><a href="#s6">前提与局限</a></li>
-    <li><a href="#s7">关联词条</a></li>
-    <li><a href="#s8">来源</a></li>
+    <li><a href="#s1">一句话 + golden set</a></li>
+    <li><a href="#s2">三种死法 + 建卷规矩</a></li>
+    <li><a href="#s3">AI 裁判</a></li>
+    <li><a href="#s4">Eval Harness ·核心</a></li>
+    <li><a href="#s5">20 行评估表</a></li>
+    <li><a href="#s6">八层全景 + 四数字</a></li>
+    <li><a href="#s7">非代码判官闭环</a></li>
+    <li><a href="#s8">留出集与赢家诅咒</a></li>
+    <li><a href="#s9">记分板五数字</a></li>
+    <li><a href="#s10">桑老哥用法</a></li>
+    <li><a href="#s11">关联词条</a></li>
+    <li><a href="#s12">来源</a></li>
   </ul>
 </aside>
 </div>

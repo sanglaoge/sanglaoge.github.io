@@ -8,51 +8,44 @@
 <link rel="stylesheet" href="../assets/base.css">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-/* ---- 家族皮肤：AI底层逻辑 · 工程蓝（系统·克制·可信） ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
+/* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
+}
 /* ---- 页面专属：阶梯布局（三层台阶逐级抬升） ---- */
 
-/* 三层记忆台阶 */
-.stairs { display:grid; grid-template-columns:1fr; gap:14px; margin:20px 0 8px; }
-@media (min-width:860px) { .stairs { grid-template-columns:1fr 1fr 1fr; align-items:end; } }
-.step { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-box); box-shadow:var(--sh-1); overflow:hidden; }
-.step .lift {
-  display:flex; align-items:flex-end; padding:10px 16px;
-  background:var(--fam-soft); border-bottom:2px solid var(--fam-line);
-  font-family:var(--font-head); font-weight:700; color:var(--fam-deep); font-size:17px;
+.stairs { display:flex; flex-direction:column; gap:12px; margin:18px 0; }
+@media (min-width:768px) {
+  .stairs { flex-direction:row; align-items:flex-start; gap:14px; }
+  .stairs .stair { flex:1; }
+  .stairs .stair:nth-child(1) { margin-top:72px; }
+  .stairs .stair:nth-child(2) { margin-top:36px; }
+  .stairs .stair:nth-child(3) { margin-top:0; }
 }
-.step .lift small { font-size:13px; font-weight:400; color:var(--ink-faint); margin-left:8px; }
-.step.s1 .lift { min-height:58px; }
-.step.s2 .lift { min-height:98px; }
-.step.s3 .lift { min-height:138px; }
-.step .bd { padding:13px 16px 16px; }
-.step .bd h3 { margin:0 0 4px; font-size:17px; color:var(--ink); }
-.step .bd .how { font-size:14.5px; color:var(--ink-soft); margin-bottom:8px; }
-.step .bd .use { font-size:14.5px; color:var(--g8); line-height:1.7; }
-.cost {
-  display:inline-block; margin-top:10px; padding:1px 10px; border-radius:999px;
-  font-size:13px; font-weight:600; background:var(--g2); color:var(--ink-soft); border:1px solid var(--line);
-}
-.cost.free { background:#f0fdf4; color:#166534; border-color:#bbf7d0; }
-.cost.paid { background:#fffbeb; color:#92400e; border-color:#fde68a; }
-.stairs-cap { font-size:14px; color:var(--ink-faint); }
+.stair { background:var(--g0); border:1px solid var(--fam-line); border-radius:var(--r-box); padding:14px 16px; }
+.stair.top { background:var(--fam-soft); }
+.stair .s-no { font-size:13px; font-weight:700; letter-spacing:.1em; color:var(--ink-faint); }
+.stair .s-t { font-weight:700; font-size:16.5px; color:var(--fam-deep); margin:2px 0; }
+.stair .s-how { font-size:14.5px; color:var(--g8); margin:4px 0 8px; }
+.stair .s-fee { font-size:14.5px; color:var(--ink-faint); border-top:1px dashed var(--line); padding-top:8px; }
+.stair .s-fee b { color:var(--ink-soft); }
 
-/* 便利贴 vs 档案柜 */
-.pair { display:grid; grid-template-columns:1fr; gap:10px; margin:14px 0; }
-@media (min-width:640px) { .pair { grid-template-columns:1fr 1fr; } }
-.pcard { border-radius:var(--r-el); padding:12px 14px; font-size:15px; }
-.pcard.note { background:var(--fam-soft); border:1.5px dashed var(--fam-line); }
-.pcard.cab { background:var(--g0); border:1px solid var(--line); }
-.pcard b { display:block; margin-bottom:4px; color:var(--fam-deep); }
-.pcard.cab b { color:var(--ink); }
-.pcard p { margin:0; color:var(--g8); }
-
-/* 参数条 */
-.params {
-  display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center;
+/* 增量编号列表 */
+.inc5 { counter-reset:inc; margin:16px 0; }
+.inc5 .inc {
+  position:relative; padding:10px 14px 10px 52px; margin-bottom:10px;
   background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
-  padding:10px 16px; margin:14px 0; font-size:15px; color:var(--ink-soft);
 }
+.inc5 .inc::before {
+  counter-increment:inc; content:counter(inc);
+  position:absolute; left:14px; top:12px; width:26px; height:26px; line-height:26px;
+  text-align:center; border-radius:50%; background:var(--fam); color:#fff;
+  font-weight:700; font-size:14.5px;
+}
+.inc5 .inc b { color:var(--ink); }
+
+/* 五大能力表行号 */
+.tbl td.n5 { font-weight:700; color:var(--fam-deep); white-space:nowrap; }
 
 /* 警示条 */
 .warn {
@@ -61,10 +54,6 @@
   color:#78350f; font-size:15.5px;
 }
 .warn b { color:#92400e; }
-
-/* 手搓五增量 */
-.five li { margin-bottom:12px; }
-.five b { color:var(--fam-deep); }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -78,7 +67,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">AI记忆系统三层架构</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -89,55 +78,52 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 地基四件套 · 记忆</p>
+    <p class="kicker">AI底层逻辑 · L6 知识记忆层（地基四件套）</p>
     <h1>AI记忆系统三层架构</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-03</span>
       <span>下次复核 2027-01-28</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象扒墙探头张望，示意记忆系统像档案柜——问到了才去翻"></div>
+    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象轻松微笑，示意记忆系统是入门地基：便利贴、档案柜、老档案三层由浅入深"></div>
   </div>
 
   <section id="s1" class="reveal">
     <h2>一句话说清楚</h2>
-    <blockquote>让 AI 跨会话记住重要信息。三层你中有我我中有你——索引常驻、详情按需、档案搜索。</blockquote>
-    <p>AI 每次对话都是「新员工」——不知道你是谁、上次聊了啥。记忆系统就是给 AI 一个「笔记本」，让它<strong>跨会话记住你的事</strong>。</p>
-    <p>三层怎么分工，正好呼应 <a href="../01-ai/上下文组织原则.html">上下文组织原则</a> 的分层加载：索引常驻、详情按需、档案搜索——一层对一层。</p>
+    <blockquote>
+      让 AI 跨会话记住重要信息。三层你中有我我中有你——<strong>索引常驻、详情按需、档案搜索</strong>。
+    </blockquote>
+    <p>AI 每次对话都是"新员工"——不知道你是谁、上次聊了啥。记忆系统就是给 AI 一个"笔记本"，让它跨会话记住你的事。</p>
   </section>
 
   <section id="s2" class="reveal">
-    <h2>三层台阶：越往上越进阶，也越贵</h2>
-    <div class="stairs" aria-label="记忆三层台阶图">
-      <div class="step s1">
-        <div class="lift">便利贴<small>第一层</small></div>
-        <div class="bd">
-          <h3>内置记忆</h3>
-          <p class="how">方式：MEMORY.md + USER.md（AGENTS.md 同层）</p>
-          <p class="use">每次自动注入，零成本。装高频小偏好：语言、工具路径这类每次都要用的。</p>
-          <span class="cost free">零成本 · 每次都带</span>
-        </div>
+    <h2>三层架构（台阶逐级抬升）</h2>
+    <div class="stairs">
+      <div class="stair">
+        <span class="s-no">第一层</span>
+        <p class="s-t">内置记忆</p>
+        <p class="s-how">MEMORY.md + USER.md</p>
+        <p class="s-fee"><b>每次自动注入，零成本</b>。用途：高频小偏好（语言、工具路径）。比喻：便利贴。</p>
       </div>
-      <div class="step s2">
-        <div class="lift">档案柜<small>第二层</small></div>
-        <div class="bd">
-          <h3>外部向量库</h3>
-          <p class="how">方式：MemOS，按相似度检索</p>
-          <p class="use">按意思翻、问到了才翻。装大段历史和知识。每轮至少 2 次 API 调用，贵。</p>
-          <span class="cost paid">贵 · 每轮至少 2 次 API</span>
-        </div>
+      <div class="stair">
+        <span class="s-no">第二层</span>
+        <p class="s-t">外部向量库</p>
+        <p class="s-how">MemOS</p>
+        <p class="s-fee"><b>按相似度检索，贵</b>（每轮至少 2 次 API）。用途：大段历史和知识。比喻：档案柜。</p>
       </div>
-      <div class="step s3">
-        <div class="lift">翻老档案<small>第三层</small></div>
-        <div class="bd">
-          <h3>Session 搜索</h3>
-          <p class="how">方式：全文检索历史对话</p>
-          <p class="use">用才花钱。平时不动，要翻很久以前的会话时才去搜。</p>
-          <span class="cost">用才花钱</span>
-        </div>
+      <div class="stair top">
+        <span class="s-no">第三层</span>
+        <p class="s-t">Session 搜索</p>
+        <p class="s-how">全文检索历史对话</p>
+        <p class="s-fee"><b>用才花钱</b>。用途：翻老档案。</p>
       </div>
     </div>
-    <p class="stairs-cap">台阶越高越进阶：第一层天天免费在用，第二三层按需再开。</p>
+    <h3>调优参数</h3>
+    <ul>
+      <li><code>memory_char_limit</code> 调到 <span class="num">4000</span>（默认 <span class="num">2200</span> 太容易满）</li>
+      <li><code>nudge_interval = 5</code>（每 5 轮提醒存记忆）</li>
+      <li>分层加载 = 这三层：索引常驻、详情按需、档案搜索（呼应 <a href="../01-ai/上下文组织原则.html">上下文组织原则</a>）</li>
+    </ul>
   </section>
 
   <section id="s3" class="reveal">
@@ -145,84 +131,115 @@
     <div class="tbl-scroll"><table class="tbl">
       <thead><tr><th>配置</th><th>属于哪层</th><th>说明</th></tr></thead>
       <tbody>
-        <tr><td>AGENTS.md（全局规则）</td><td>第一层 · 内置记忆</td><td>任何会话启动自动读，便利贴</td></tr>
-        <tr><td>AGENTS.md（项目规则）</td><td>第一层 · 内置记忆</td><td>进项目自动读，便利贴</td></tr>
-        <tr><td>MEMORY.md（对话中觉得重要让铁柱存）</td><td>第一层（动态便利贴）</td><td>跨会话自动带，内容是追加的</td></tr>
-        <tr><td>MemOS（向量库）</td><td>第二层 · 外部向量库</td><td>按相似度检索，按需翻，档案柜</td></tr>
-        <tr><td>跨对话 session 共享（A区聊B区能用）</td><td>第一层+第二层组合</td><td>MEMORY 共享文件被多会话读 + MemOS 跨会话检索</td></tr>
+        <tr><td>AGENTS.md（全局规则）</td><td>第一层·内置记忆</td><td>任何会话启动自动读，便利贴</td></tr>
+        <tr><td>AGENTS.md（项目规则）</td><td>第一层·内置记忆</td><td>进项目自动读，便利贴</td></tr>
+        <tr><td>MEMORY.md（对话中觉得重要让铁柱存）</td><td>第一层·内置记忆（动态便利贴）</td><td>跨会话自动带，内容是追加的</td></tr>
+        <tr><td>MemOS（向量库）</td><td>第二层·外部向量库</td><td>按相似度检索，按需翻，档案柜</td></tr>
+        <tr><td>跨对话 session 共享（A区聊B区能用）</td><td>第一层+第二层组合</td><td>MEMORY共享文件被多会话读 + MemOS跨会话检索</td></tr>
       </tbody>
     </table></div>
-    <div class="params num">
-      <span>调优：<code>memory_char_limit = 4000</code>（默认 2200 太容易满）</span>
-      <span><code>nudge_interval = 5</code>（每 5 轮提醒存记忆）</span>
-    </div>
-    <h3>关键区分：便利贴 vs 档案柜</h3>
-    <div class="pair">
-      <div class="pcard note"><b>MEMORY.md · 便利贴</b><p>每次开工自动全量读——「每次都带」。</p></div>
-      <div class="pcard cab"><b>MemOS · 档案柜</b><p>按意思检索才带——「问到了才翻」。</p></div>
-    </div>
-    <div class="warn"><b>注意（呼应三坑）：</b>MEMORY.md 别塞太满——它每次自动全量读，塞太多挤占对话窗口。存之前判断：每次都要用的偏好进 MEMORY.md，偶尔才查的背景进 MemOS。</div>
+    <p><strong>关键区分</strong>：MEMORY.md 每次开工自动全量读（每次都带）；MemOS 按意思检索才带（问到了才翻）。一个是便利贴，一个是档案柜。</p>
+    <div class="warn"><b>提醒（呼应三坑）：</b>MEMORY.md 别塞太满，它每次自动全量读，塞太多挤占对话窗口。存之前判断：每次都要用的偏好进 MEMORY.md，偶尔才查的背景进 MemOS。</div>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>从零手搓的记忆循环（2026-09-19 Jaydeep 并入）</h2>
-    <p>纯 Python + SQLite + Ollama 无框架实现（智能体记忆七部曲之三，GitHub 仓库 AI_AGENT_MEMORY 可跑），五个增量认识：</p>
-    <ol class="five">
-      <li><b>对话历史 ≠ 记忆</b>——把聊天记录原样发给模型只是复读，清空 messages 即失忆；记忆 = 对话结束之后还活着的东西（接 <a href="../01-ai/上下文工程.html">上下文工程</a>「草稿纸 ≠ 记忆」的钩子）。</li>
-      <li><b>检索与提取是两个独立问题</b>——检索答「旧记忆里哪条现在有用」，提取答「这条新消息值不值得记」。混在一起系统就是浆糊，分开做每半边可单独检查（与 <a href="../01-ai/出稿评审分离法.html">出稿评审分离法</a> 同思想）。</li>
-      <li><b>模型提建议，程序拍板</b>——LLM 只返回结构化建议（该记吗/记成什么/类型/重要度/置信度），存不存由代码决定，不给模型直连数据库的权限——判断归人的工程版，防模型往库里塞垃圾。</li>
-      <li><b>召回不是纯相似度</b>——评分 = 语义相似 <span class="num">70%</span> + 重要度 <span class="num">20%</span> + 置信度 <span class="num">10%</span>（作者自标非金科玉律，权重按实际检索质量调）。纯相似度会让重要的记忆淹没在「差不多」里。</li>
-      <li><b>存储容易找对难</b>——记忆系统全图是七问链：记什么→怎么表示→存哪里→何时取→多相关→注多少→还准吗→该忘吗。向量库只是其中一个零件。</li>
-    </ol>
+    <h2>从零手搓的记忆循环（Jaydeep，2026-09-19 并入）</h2>
+    <p>纯 Python+SQLite+Ollama 无框架实现（智能体记忆七部曲之三，GitHub 仓库 AI_AGENT_MEMORY 可跑），五个增量：</p>
+    <div class="inc5">
+      <div class="inc"><b>对话历史 ≠ 记忆</b>：把聊天记录原样发给模型只是复读，清空 messages 即失忆；记忆 = 对话结束之后还活着的东西（接 <a href="../01-ai/上下文工程.html">上下文工程</a>"草稿纸≠记忆"的钩子）</div>
+      <div class="inc"><b>检索与提取是两个独立问题</b>：检索答"旧记忆里哪条现在有用"，提取答"这条新消息值不值得记"——混在一起系统就是浆糊，分开做每半边可单独检查（=出稿评审分离法同思想）</div>
+      <div class="inc"><b>模型提建议，程序拍板</b>：LLM 只返回结构化建议（该记吗/记成什么/类型/重要度/置信度），存不存由代码决定——不给模型直连数据库的权限（判断归人的工程版，防模型往库里塞垃圾）</div>
+      <div class="inc"><b>召回不是纯相似度</b>：评分 = 语义相似 <span class="num">70%</span> + 重要度 <span class="num">20%</span> + 置信度 <span class="num">10%</span>（作者自标非金科玉律，权重按实际检索质量调）——纯相似度会让重要的记忆淹没在"差不多"里</div>
+      <div class="inc"><b>存储容易找对难</b>：记忆系统全图是七问链——记什么→怎么表示→存哪里→何时取→多相关→注多少→还准吗→该忘吗；向量库只是其中一个零件</div>
+    </div>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>前提与局限</h2>
-    <ul>
-      <li>内置记忆最常用，但窗口有限——不要塞太多</li>
-      <li>向量库贵——每轮都调 API，非高频不用</li>
-      <li>三层不是三选一：索引常驻打底，档案柜和老档案按需补</li>
-    </ul>
+    <h2>记忆的副作用：标签固化（元子，2026-11-23 并入）</h2>
+    <p>前面讲"怎么记"，这一节讲<strong>记错了会怎样</strong>。来源：元子《AI 的记忆在帮我，也好像困住了我》（公众号·Little Shock 2026-11-20），作者亲历 + 两篇论文类比，她自标"套到 AI 记忆是我的类比"，不是直接研究。</p>
+    <h3>一条为省事写的标签，会把建议全部窄化</h3>
+    <p>作者自我介绍写了"小白讲师"（讲得好，但不是主业），也给了 AI。结果让 AI 顺着某产业链找机会，查了 <span class="num">6</span> 个环节约 <span class="num">50</span> 家公司，结论绕一圈还是"去当讲师"。她当场回的那句可直接抄：</p>
+    <blockquote><strong>不要限制我的身份去找机会。</strong></blockquote>
+    <h3>双向强化：AI 反复说，人也开始信</h3>
+    <p>"AI 相信我可以，反复强化，好像我自己都快要信了。"记忆不只框住 AI，也在慢慢框住人——<strong>画地为牢是双方一起画的</strong>。机制是真相错觉效应（illusory truth effect）：Hasher 等 1977——同一批句子重复出现，不管真假，评分越来越偏"真"；Fazio 等 2015——<strong>即使本来知道正确答案，反复接触也会被带偏</strong>。</p>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>侧</th><th>做法</th></tr></thead>
+      <tbody>
+        <tr><td><strong>AI 侧</strong></td><td>删掉记忆里那几行标签；或问 AI"什么痕迹让你给我贴了这个标签"，一起抹掉</td></tr>
+        <tr><td><strong>人侧</strong></td><td><strong>先意识到</strong>——标签往往是自己写进自我介绍的，AI 只是顺着它给建议；人没发现就想不起去删</td></tr>
+      </tbody>
+    </table></div>
+    <p>跳出来的工具：<strong>自己的 log</strong>（手打笔记 + 每周/每月/每年回看身体、心情、在做什么）。AI 的记忆，是让它接着往下干活的；自己记的 log，是拿来回头看自己的。</p>
+    <p><strong>桑老哥落地</strong>：记忆里有"技术小白 / 不懂代码 / 设计师"——是真的，但别让它变成"所以只能给设计向建议"。可在记忆或项目规则里补一句：<strong>涉及工具与工程时照常给方案，不因标签省略或降级</strong>。</p>
   </section>
 
   <section id="s6" class="reveal">
-    <h2>桑老哥适用</h2>
+    <h2>记忆的边界与"做梦"五大能力（Chasen 带读 Anthropic，2026-12-15 并入）</h2>
+    <p>Agent Memory 特指"从交互和任务经验里学到、能跨会话保留、以后能读出"的上下文。<strong>不含</strong>三样：模型权重、上下文内学习（只在当前这轮生效）、上下文压缩（Compaction）。核心类比（克尔凯郭尔）：</p>
+    <blockquote><strong>生活只能向后理解，却必须向前度过。</strong>
+    <span class="q-src">人脑靠海马体白天快记、睡觉时离线重放筛进皮层；Agent 也一样——边干边记不够，必须有离线整理 = Dreaming（做梦）</span></blockquote>
+    <p class="num">（数字可回溯：CL-Bench 1.0、Harvey LAB、Stainless 内部文档；原文为 Anthropic 自家模型的内部评测）</p>
+    <h3>在线记笔记的三个反直觉</h3>
+    <ol>
+      <li><strong>记忆是对未来需求的预测</strong>——记一条规则 = 赌它以后还用得上。CL-Bench 代际跃迁：Sonnet 4.6 只散乱堆错题不验证 → Opus 4.7/Sonnet 5 整合单文档、区分已确认/未确认 → Opus 5/5.5 跑通"记失败 → 提假设 → 验证 → 写避坑指南"</li>
+      <li><strong>强模型已学会"什么不该记"</strong>——Fable 5 只记"屏幕上看不到、不记就会丢的"（路线/攻略/机制规律）；反例：Sonnet 3.7 到第 <span class="num">10,000</span> 步<strong>连续 17 步在维护过时记忆、游戏里一步没走</strong></li>
+      <li><strong>别给强模型写死"该记什么"</strong>——加了一条看似合理的"只记失败案例"，Opus 4.7 与 Opus 5 <strong>反而丢掉大部分记忆增益</strong>；显式规则只对弱模型有用（Sonnet 4.6 被硬提示后得分翻倍，Sonnet 5 不提示也有 <span class="num">90%</span> 自己先查）。Anthropic 现在只给一句"用户要求或明显值得记时写笔记"，判断权交给模型 → 与 <a href="../01-ai/Harness.html">Harness</a>「壳的尺子」同源</li>
+    </ol>
+    <h3>"做梦"五大能力</h3>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>#</th><th>干什么</th><th>关键证据</th></tr></thead>
+      <tbody>
+        <tr><td class="n5">①</td><td>对照原始日志纠错（Transcript 是真伪基准）</td><td>把宝可梦中心记反成"山体东侧"，连跌三次悬崖后崩溃退回；核对转录改正后直接通关</td></tr>
+        <tr><td class="n5">②</td><td>把日志编译成 Wiki（零散笔记 → 互链知识地图）</td><td class="num">35 万份文件/4.2 亿 tokens、25 题：纯 Wiki 13%→48%；Wiki + 搜索 54%→61%（纯搜索 53%），每题省约 2 万 token</td></tr>
+        <tr><td class="n5">③</td><td>精简顶层注入（细节下沉、顶层只留索引）</td><td>CLI Agent Auto Memory 每次只加载 <code>MEMORY.md</code> 前 <span class="num">200</span> 行或 <span class="num">25 KB</span></td></tr>
+        <tr><td class="n5">④</td><td>按目标对齐（防多 Agent 互写覆盖）</td><td>让它自己反思失败重写指令（每份合同一个 Agent、独立页面、逐字引用）→ 事实保留 <span class="num">72%</span>→<span class="num">100%</span></td></tr>
+        <tr><td class="n5">⑤</td><td>修补断链（跨会话扫出指向缺失页的链接）</td><td>修 <span class="num">9</span> 条、补 <span class="num">3</span> 页</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>适用边界</strong>：Wiki 对跨文档综合推理优势巨大（<span class="num">87%</span> vs 纯搜索 <span class="num">73%</span>）；对单文档直接检索几乎没优势；且会过度膨胀——某任务建出的 Wiki 比原始文档还大（"跟帝国一样大的地图"）。</p>
+    <h3>三个开放问题（Anthropic 也没解决）</h3>
     <ul>
-      <li>你的 AGENTS.md 就是第一层——每次铁柱启动自动读；MEMORY.md 跨会话记住你的偏好和决策</li>
-      <li>这是<strong>免费层，用好就够</strong>；MemOS（第二层）和 Session 搜索（第三层）是进阶，需要时再开</li>
-      <li>让铁柱读链接再回答比让它凭记忆答靠谱——用的就是「翻档案比背下来准」这条</li>
+      <li><strong>什么时候记</strong>：实时记分散主任务注意力；推给后台则当前会话用不上</li>
+      <li><strong>什么时候更新</strong>：全量重查不现实——只盯易变信息，或按访问频次触发</li>
+      <li><strong>怎么防表征腐烂</strong>："Wiki + 原始日志搜索"最好，但抽象层要持续花算力维护，否则幻觉越滚越大</li>
     </ul>
-  </section>
-
-  <section id="n1" class="reveal">
-    <h2>记忆的副作用：标签固化（元子，2026-11-23 并入）</h2>
-<blockquote>来源：元子《AI 的记忆在帮我，也好像困住了我》（公众号·Little Shock 2026-11-20，WaytoAGI 飞书 WgeJwTSkMig9Sek4gWac73OunSg → obj_token C3mvdQCxBo0L7VxKoWNclPLJnmc，lark-cli 抓取）。作者亲历 + 两篇论文（Hasher 1977 / Fazio 2015）作类比，她自标"套到 AI 记忆是我的类比"，不是直接研究。</blockquote>
-<p>前面几节讲"怎么记"，这一节讲<strong>记错了会怎样</strong>。</p>
+    <p><strong>桑老哥落地</strong>：顶层只留索引是 <code>AGENTS.md</code> 80 行硬限的原理，细节下沉到词条与账本；"做梦"已在做一半——周五对齐、概念馆周更就是离线重整，还缺"对照原始记录纠错"与"修补断链"；<strong>只记以后查不到的</strong>——与 <a href="../03-agent/Agent工程规范.html">Agent工程规范</a> §6.5"别处有的只存指针"同一条。</p>
   </section>
 
   <section id="s7" class="reveal">
-    <h2>关联词条</h2>
-    <div class="rel-grid">
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">草稿纸 ≠ 记忆：手搓循环的钩子在这</span></a>
-      <a href="../01-ai/上下文组织原则.html"><span class="rel-t">上下文组织原则</span><span class="rel-d">分层加载 = 这三层：索引常驻·详情按需·档案搜索</span></a>
-      <a href="../01-ai/上下文注入方法.html"><span class="rel-t">上下文注入方法</span><span class="rel-d">便利贴怎么贴进上下文</span></a>
-      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">记忆循环 = 自改进循环的存储半边</span></a>
-    </div>
-    <p style="font-size:14.5px;color:var(--ink-faint);margin-top:10px">另：<span style="color:var(--ink-faint)">个人Agent操作系统</span>（未建页）给 <code>brain/</code> 文件结构、<code>handoff.md</code> 与「每项任务结尾更新大脑」（2026-12-07 新增关联）。</p>
+    <h2>前提与局限</h2>
+    <ul>
+      <li>内置记忆是最常用的，但窗口有限（不要塞太多）</li>
+      <li>向量库贵——每轮都调 API，非高频不用</li>
+    </ul>
   </section>
 
   <section id="s8" class="reveal">
+    <h2>关联词条</h2>
+    <div class="rel-grid">
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">草稿纸≠记忆：窗口里放什么</span></a>
+      <a href="../01-ai/上下文组织原则.html"><span class="rel-t">上下文组织原则</span><span class="rel-d">分层加载 = 这三层的原理版</span></a>
+      <a href="../01-ai/上下文注入方法.html"><span class="rel-t">上下文注入方法</span><span class="rel-d">信息怎么进窗口</span></a>
+      <a href="../01-ai/循环工程.html"><span class="rel-t">循环工程</span><span class="rel-d">记忆让循环跨会话续命</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">壳的尺子同源：判断权交还模型</span></a>
+      <a href="../03-agent/Agent工程规范.html"><span class="rel-t">Agent工程规范</span><span class="rel-d">§6.5 别处有的只存指针</span></a>
+      <a href="../03-agent/个人Agent操作系统.html"><span class="rel-t">个人Agent操作系统</span><span class="rel-d">brain/ 文件结构与 handoff.md（2026-12-07 新增）</span></a>
+    </div>
+  </section>
+
+  <section id="s9" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>桑老哥 AGI 共学笔记 · 地基四件套 · 2026-07-14</li>
-      <li>概念库重建（从 HTML 可视化笔记恢复 2026-08-03）</li>
-      <li>Jaydeep《Building AI Agent Memory From Scratch》（X @_jaydeepkarale 2026-09-17，智能体记忆七部曲之三，WaytoAGI 转载；2026-09-19 并入手搓记忆循环）</li>
+      <li>概念库重建（从 HTML 可视化笔记恢复 2026-08-03）；桑老哥 AGI 共学笔记 · 地基四件套 · 2026-07-14</li>
+      <li>Jaydeep《Building AI Agent Memory From Scratch》（X @_jaydeepkarale 2026-09-17，智能体记忆七部曲之三，WaytoAGI 转载；手搓记忆循环 2026-09-19 并入）</li>
+      <li>元子《AI 的记忆在帮我，也好像困住了我》（公众号·Little Shock 2026-11-20，WaytoAGI 飞书，lark-cli 抓取；标签固化 + 真相错觉效应 + 两层解法 2026-11-23 并入）</li>
+      <li>Chasen《讲透 Agent Memory：从怎么记，到为什么需要"做梦"》（X @chasen_liao 2026-12-14，带读 Anthropic《The components of agent memory》，WaytoAGI 飞书，lark-cli 抓取；2026-12-15 并入）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · AI记忆系统三层架构</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/AI记忆系统三层架构.md（2026-08-03 建条）· 本页生成 2026-12-12</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/AI记忆系统三层架构.md（2026-08-03 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -231,14 +248,14 @@
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
     <li><a href="#s1">一句话说清楚</a></li>
-    <li><a href="#s2">三层台阶 ·核心</a></li>
-    <li><a href="#s3">配置映射</a></li>
-    <li><a href="#s4">手搓记忆循环五增量</a></li>
-    <li><a href="#s5">前提与局限</a></li>
-    <li><a href="#s6">桑老哥适用</a></li>
-    <li><a href="#n1">记忆的副作用：标签固化（元子，2026-11-23 并入）</a></li>
-    <li><a href="#s7">关联词条</a></li>
-    <li><a href="#s8">来源</a></li>
+    <li><a href="#s2">三层架构 ·核心</a></li>
+    <li><a href="#s3">实操配置映射</a></li>
+    <li><a href="#s4">手搓记忆循环</a></li>
+    <li><a href="#s5">标签固化副作用</a></li>
+    <li><a href="#s6">边界与"做梦"</a></li>
+    <li><a href="#s7">前提与局限</a></li>
+    <li><a href="#s8">关联词条</a></li>
+    <li><a href="#s9">来源</a></li>
   </ul>
 </aside>
 </div>

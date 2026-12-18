@@ -9,44 +9,52 @@
 <script>document.documentElement.classList.add('js')</script>
 <style>
 /* ---- 家族皮肤：AI底层逻辑 · 工程蓝 ---- */
-:root { --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe; }
-/* ---- 页面专属：判断路线布局 ---- */
-
-/* 词典金句 */
-.nav-quote {
-  font-family:var(--font-head); font-size:clamp(17px,2.8vw,21px); font-weight:700;
-  color:var(--fam-deep); line-height:1.8;
+:root {
+  --fam:#1d4ed8; --fam-deep:#1e3a8a; --fam-soft:#eff6ff; --fam-line:#bfdbfe;
 }
+/* ---- 页面专属：词典网格（卡墙+抽屉分组） ---- */
 
-/* SVG 七层地图配色（class → var） */
-.ly-r { fill:var(--fam-soft); stroke:var(--fam-line); stroke-width:1.2; }
-.ly-t { fill:var(--fam-deep); font-weight:700; }
-.ly-d { fill:var(--g7); }
-.ly-s { fill:var(--fam-deep); }
-.ly-cap { fill:var(--ink-faint); }
-.laymap { width:100%; height:auto; margin:14px 0; }
-
-/* 4 组易混关系卡 */
-.mix4 { display:grid; grid-template-columns:1fr; gap:12px; margin:16px 0; }
+/* 四组易混关系卡墙 */
+.mix4 { display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0; }
 @media (min-width:640px) { .mix4 { grid-template-columns:1fr 1fr; } }
-.mix4 .m { background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el); padding:12px 15px; }
-.mix4 .m .m-t { font-weight:700; color:var(--ink); font-size:15.5px; margin-bottom:4px; }
-.mix4 .m .m-t .m-no { color:var(--fam-deep); margin-right:6px; }
-.mix4 .m p { font-size:14.5px; color:var(--ink-soft); line-height:1.7; margin-bottom:0; }
-.mix4 .m p b { color:var(--ink); }
+.mix4 .card h3 { margin-top:0; font-size:16.5px; color:var(--fam-deep); }
+.mix4 .mix-vs { font-size:15.5px; color:var(--g8); margin-bottom:6px; }
+.mix4 .mix-eg { font-size:14.5px; color:var(--ink-faint); border-top:1px dashed var(--line); padding-top:8px; margin-top:8px; }
 
-/* 状态小标 */
-.st-learned { color:#166534; font-weight:600; white-space:nowrap; }
-.st-todo { color:var(--ink-faint); font-weight:600; white-space:nowrap; }
+/* 四层嵌套图配色（class→var，SVG 内不出 hex） */
+.nest { margin:18px 0; }
+.nest svg { width:100%; height:auto; display:block; }
+.nv-4 { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.6; }
+.nv-3 { fill:var(--g0); stroke:var(--fam); stroke-width:1.3; }
+.nv-2 { fill:var(--fam-soft); stroke:var(--fam); stroke-width:1.1; }
+.nv-1 { fill:var(--g0); stroke:var(--fam); stroke-width:1; }
+.nv-t { font-size:16px; font-weight:700; fill:var(--fam-deep); }
+.nv-s { font-size:13.5px; fill:var(--ink-soft); }
+.nv-key { font-size:14.5px; font-weight:700; fill:var(--fam-deep); }
+.nest-cap { font-size:14.5px; color:var(--ink-faint); margin-top:8px; }
+
+/* 学没学状态小章 */
+.chip-ok, .chip-no {
+  display:inline-block; padding:0 8px; border-radius:999px;
+  font-size:13px; font-weight:600; vertical-align:1px; white-space:nowrap;
+}
+.chip-ok { background:#f0fdf4; color:#166534; border:1px solid #bbf7d0; }
+.chip-no { background:#f5f5f4; color:#57534e; border:1px solid #e7e5e4; }
+.tbl td a { color:var(--fam-deep); }
 
 /* 用法三步 */
-.howto { counter-reset:how; list-style:none; padding-left:0; }
-.howto li { counter-increment:how; position:relative; padding-left:38px; margin-bottom:10px; color:var(--g8); }
-.howto li::before {
-  content:counter(how); position:absolute; left:0; top:2px;
-  width:24px; height:24px; line-height:24px; text-align:center; border-radius:50%;
-  background:var(--fam); color:#fff; font-weight:700; font-size:14.5px;
+.how3 { counter-reset:how; margin:16px 0; }
+.how3 .how-step {
+  position:relative; padding:10px 14px 10px 52px; margin-bottom:10px;
+  background:var(--g0); border:1px solid var(--line); border-radius:var(--r-el);
 }
+.how3 .how-step::before {
+  counter-increment:how; content:counter(how);
+  position:absolute; left:14px; top:12px; width:26px; height:26px; line-height:26px;
+  text-align:center; border-radius:50%; background:var(--fam); color:#fff;
+  font-weight:700; font-size:14.5px;
+}
+.how3 .how-step b { color:var(--ink); }
 
 /* 动效兜底：敏感用户全关 */
 @media (prefers-reduced-motion:reduce) {
@@ -60,7 +68,7 @@
 <header class="site-head">
   <nav class="crumbs" aria-label="面包屑">
     <a href="/">首页</a><span class="sep">›</span>
-    <a href="/concepts/">概念馆</a><span class="sep">›</span>
+    <a href="../index.html">概念馆</a><span class="sep">›</span>
     <span class="fam-pill">AI底层逻辑</span><span class="sep">›</span>
     <span class="here">AI概念导航图</span>
   <span class="gnav-mini"><a href="/videos/">放映厅</a><a href="/html/">文稿室</a><a href="/#about">关于</a></span></nav>
@@ -71,159 +79,138 @@
 <main class="main-col" id="top">
 
   <div class="entry-head">
-    <p class="kicker">AI底层逻辑 · 全库索引地图</p>
+    <p class="kicker">AI底层逻辑 · 全库导航地图</p>
     <h1>AI概念导航图</h1>
     <div class="entry-meta">
       <span class="st st-ok">稳定</span>
       <span>建条 2026-08-11</span>
       <span>下次复核 2027-05-14</span>
     </div>
-    <div class="ip-spot"><img src="../assets/ip/01-微笑.webp" alt="IP形象微笑递上地图，示意轻松入门的术语导航"></div>
+    <div class="ip-spot"><img src="../assets/ip/姿势-探墙.webp" alt="IP形象探头张望，示意在术语地图前找位置：每个概念站在哪一层"></div>
   </div>
 
   <section id="s1" class="reveal">
-    <h2>这张图是什么</h2>
-    <blockquote class="nav-quote">一张图看清每个 AI 术语站在哪一层、解决什么问题、你学过没。</blockquote>
-    <p>来源：《AI 名词小白入门白皮书》v1.0 + 概念库已学词条映射。用法：遇到新术语 → 先来这里定位层级 → 再跳对应词条深学。</p>
+    <h2>一句话说清楚</h2>
+    <blockquote>
+      一张图看清每个 AI 术语站在哪一层、解决什么问题、你学过没。
+      <span class="q-src">—— 用法：遇到新术语，先来这里定位层级，再跳对应词条深学</span>
+    </blockquote>
+    <p>底子是《AI 名词小白入门白皮书》v1.0 加概念库已学词条映射。它不替你记进度——<strong>学习状态的权威在<span style="color:var(--ink-faint)">学习账本</span>全库状态表，本图只做层级定位</strong>。</p>
   </section>
 
   <section id="s2" class="reveal">
     <h2>先理清 4 组最容易混的关系</h2>
+    <p>遇到新术语，先用这四组关系判断它属于哪类：</p>
     <div class="mix4">
-      <div class="m">
-        <p class="m-t"><span class="m-no num">1</span>模型 vs 产品 vs 公司</p>
-        <p>模型=能力 / 产品=界面 / 公司=训练运营。例：<b>GPT 是模型，ChatGPT 是产品，OpenAI 是公司</b>。</p>
+      <div class="card">
+        <h3>模型 vs 产品 vs 公司</h3>
+        <p class="mix-vs">模型=能力 · 产品=界面 · 公司=训练运营</p>
+        <p class="mix-eg">例：GPT 是模型，ChatGPT 是产品，OpenAI 是公司。</p>
       </div>
-      <div class="m">
-        <p class="m-t"><span class="m-no num">2</span>AI 看到的资料 vs AI 学过的知识</p>
-        <p>学过的（训练）/ 当前对话（上下文）/ 上传文件 / 知识库检索——不是一回事。<b>"AI 忘了"多半是这四者没分清</b>。</p>
+      <div class="card">
+        <h3>AI 看到的资料 vs AI 学过的知识</h3>
+        <p class="mix-vs">学过的（训练）/ 当前对话（上下文）/ 上传文件 / 知识库检索——不是一回事</p>
+        <p class="mix-eg">"AI 忘了"多半是这四者没分清。</p>
       </div>
-      <div class="m">
-        <p class="m-t"><span class="m-no num">3</span>生成文字 vs 执行任务</p>
-        <p>会写建议 不等于 有权限读文件/发邮件/改代码。中间隔着 <b>工具+权限+运行环境+确认</b>。</p>
+      <div class="card">
+        <h3>生成文字 vs 执行任务</h3>
+        <p class="mix-vs">会写建议 ≠ 有权限读文件、发邮件、改代码</p>
+        <p class="mix-eg">中间隔着：工具 + 权限 + 运行环境 + 确认。</p>
       </div>
-      <div class="m">
-        <p class="m-t"><span class="m-no num">4</span>Agent vs Workflow vs Loop vs Graph</p>
-        <p>Workflow=预设步骤 / Agent=动态决策 / Loop=迭代反馈 / Graph=编排结构。</p>
+      <div class="card">
+        <h3>Agent vs Workflow vs Loop vs Graph</h3>
+        <p class="mix-vs">Workflow=预设步骤 · Agent=动态决策 · Loop=迭代反馈 · Graph=编排结构</p>
+        <p class="mix-eg">四个词四种活法，别混着叫。</p>
       </div>
     </div>
   </section>
 
   <section id="s3" class="reveal">
-    <h2>AI 系统 7 层地图（·核心）</h2>
-    <svg class="laymap" viewBox="0 0 680 486" role="img" aria-label="AI系统七层地图，从上到下：L7工具执行、L6知识记忆、L5容量计费、L4指令上下文、L3使用入口、L2模型选型、L1能力基础">
-      <g>
-        <rect class="ly-r" x="30" y="14" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="37" font-size="15">L7 工具执行</text>
-        <text class="ly-d" x="50" y="57" font-size="12.5">怎么调工具做完事</text>
-        <text class="ly-s" x="630" y="46" font-size="12.5" text-anchor="end">MCP / Agent / Loop / Graph / Harness</text>
-      </g>
-      <g>
-        <rect class="ly-r" x="30" y="78" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="101" font-size="15">L6 知识记忆</text>
-        <text class="ly-d" x="50" y="121" font-size="12.5">AI 看到啥记住啥</text>
-        <text class="ly-s" x="630" y="110" font-size="12.5" text-anchor="end">Memory / RAG / Embedding</text>
-      </g>
-      <g>
-        <rect class="ly-r" x="30" y="142" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="165" font-size="15">L5 容量计费</text>
-        <text class="ly-d" x="50" y="185" font-size="12.5">成本怎么算</text>
-        <text class="ly-s" x="630" y="174" font-size="12.5" text-anchor="end">Token / Context Window</text>
-      </g>
-      <g>
-        <rect class="ly-r" x="30" y="206" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="229" font-size="15">L4 指令上下文</text>
-        <text class="ly-d" x="50" y="249" font-size="12.5">怎么下指令</text>
-        <text class="ly-s" x="630" y="238" font-size="12.5" text-anchor="end">Prompt / System Prompt / 上下文工程</text>
-      </g>
-      <g>
-        <rect class="ly-r" x="30" y="270" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="293" font-size="15">L3 使用入口</text>
-        <text class="ly-d" x="50" y="313" font-size="12.5">怎么调用</text>
-        <text class="ly-s" x="630" y="302" font-size="12.5" text-anchor="end">产品 vs API</text>
-      </g>
-      <g>
-        <rect class="ly-r" x="30" y="334" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="357" font-size="15">L2 模型选型</text>
-        <text class="ly-d" x="50" y="377" font-size="12.5">用哪个模型</text>
-        <text class="ly-s" x="630" y="366" font-size="12.5" text-anchor="end">GPT / Gemini / DeepSeek</text>
-      </g>
-      <g>
-        <rect class="ly-r" x="30" y="398" width="620" height="54" rx="10"/>
-        <text class="ly-t" x="50" y="421" font-size="15">L1 能力基础</text>
-        <text class="ly-d" x="50" y="441" font-size="12.5">AI 能力从哪来</text>
-        <text class="ly-s" x="630" y="430" font-size="12.5" text-anchor="end">AI/ML/DL/大模型/LLM/多模态</text>
-      </g>
-      <text class="ly-cap" x="50" y="478" font-size="12.5">从下往上盖楼：先有能力基础，最上层才是调工具干完事</text>
-    </svg>
+    <h2>四层工程：不是并列，是嵌套</h2>
+    <p>2026-11-23 并入（知识猫·Tintycke《你真的会写提示词吗！？》）。四个词成型时间差很远：提示词工程传了几年、上下文工程 2025 年传开、Harness 2026 年 2 月才正式命名、Loop 工程 2026 年 6 月出现。</p>
+    <div class="nest">
+      <svg viewBox="0 0 680 420" role="img" aria-label="四层工程嵌套图：循环工程套住 Harness，Harness 套住上下文工程，上下文工程套住提示词工程">
+        <rect x="8" y="8" width="664" height="404" rx="14" class="nv-4"/>
+        <text x="28" y="40" class="nv-t">④ 循环工程</text>
+        <text x="28" y="62" class="nv-s">管：它能不能自己转起来——设计替你下指令的循环 · Addy Osmani · 2026.06</text>
+        <rect x="36" y="76" width="608" height="320" rx="12" class="nv-3"/>
+        <text x="56" y="106" class="nv-t">③ Harness 驾驭工程</text>
+        <text x="56" y="128" class="nv-s">管：模型外面的世界——规矩+工具+检查+权限+知识 · Mitchell Hashimoto · 2026.02</text>
+        <rect x="64" y="142" width="552" height="238" rx="10" class="nv-2"/>
+        <text x="84" y="170" class="nv-t">② 上下文工程</text>
+        <text x="84" y="192" class="nv-s">管：整个窗口——找到最小高信号集合 · Karpathy 定义 / Anthropic 指南 · 2025</text>
+        <rect x="92" y="206" width="496" height="158" rx="8" class="nv-1"/>
+        <text x="112" y="236" class="nv-t">① 提示词工程</text>
+        <text x="112" y="258" class="nv-s">管：一句话——一轮里把话说清 · Anthropic 六段 · 传了几年</text>
+        <text x="340" y="316" text-anchor="middle" class="nv-key">关键：越往上管的范围越大，上层把下层整个装进去用</text>
+        <text x="340" y="342" text-anchor="middle" class="nv-s">分不清的代价很实：拿写提示词的劲管长任务，词越写越长还是跑偏；</text>
+        <text x="340" y="364" text-anchor="middle" class="nv-s">一句话能干完的活配一整套循环，纯属折腾。</text>
+      </svg>
+    </div>
     <div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th>层</th><th>解决什么</th><th>代表术语</th><th>你已学词条</th></tr></thead>
+      <thead><tr><th>层</th><th>管什么</th><th>一句话</th><th>代表出处</th></tr></thead>
       <tbody>
-        <tr><td>L1 能力基础</td><td>AI 能力从哪来</td><td>AI/ML/DL/大模型/LLM/多模态/推理模型</td><td><a href="../01-ai/AGI五级楼梯.html">AGI五级楼梯</a> · <a href="../01-ai/AI幻觉（Hallucination）.html">AI幻觉（Hallucination）</a> <span class="st-learned">已学</span></td></tr>
-        <tr><td>L2 模型选型</td><td>用哪个模型</td><td>GPT/Gemini/DeepSeek/MiniMax</td><td>查表即用，无需存概念</td></tr>
-        <tr><td>L3 使用入口</td><td>怎么调用</td><td>产品 vs API</td><td><a href="../01-ai/AI交互范式.html">AI交互范式</a> <span class="st-learned">已学</span></td></tr>
-        <tr><td>L4 指令上下文</td><td>怎么下指令</td><td>Prompt/System Prompt/上下文工程</td><td><a href="../01-ai/提示词工程.html">提示词工程</a> · <a href="../01-ai/上下文工程.html">上下文工程</a> · <a href="../01-ai/上下文组织原则.html">上下文组织原则</a> · <a href="../01-ai/上下文注入方法.html">上下文注入方法</a> <span class="st-learned">已学</span></td></tr>
-        <tr><td>L5 容量计费</td><td>成本怎么算</td><td>Token/Context Window</td><td><a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a> <span class="st-learned">已学</span></td></tr>
-        <tr><td>L6 知识记忆</td><td>AI 看到啥记住啥</td><td>Context/Memory/知识库/RAG/Embedding</td><td><a href="../01-ai/RAG检索增强生成.html">RAG检索增强生成</a> · <a href="../01-ai/AI记忆系统三层架构.html">AI记忆系统三层架构</a> <span class="st-learned">已学</span></td></tr>
-        <tr><td>L7 工具执行</td><td>怎么调工具做完事</td><td>Function Calling/CLI/MCP/Workflow/Agent/Loop/Graph/Harness</td><td><a href="../03-agent/MCP-Skill-Hook三件套.html">MCP-Skill-Hook三件套</a> <span class="st-todo">待学</span> · <a href="../01-ai/Agent（智能体）.html">Agent（智能体）</a> · <a href="../01-ai/循环工程.html">循环工程</a> · <a href="../01-ai/图谱工程.html">图谱工程</a> · <a href="../01-ai/Harness.html">Harness</a> <span class="st-learned">已学</span></td></tr>
+        <tr><td class="n">①</td><td><strong>一句话</strong></td><td>一轮里把话说清</td><td>Anthropic 六段</td></tr>
+        <tr><td class="n">②</td><td><strong>整个窗口</strong></td><td>找到最小高信号集合</td><td>Karpathy 定义 / Anthropic 指南</td></tr>
+        <tr><td class="n">③</td><td><strong>模型外面的世界</strong></td><td>规矩 + 工具 + 检查 + 权限 + 知识</td><td>Mitchell Hashimoto</td></tr>
+        <tr><td class="n">④</td><td><strong>它能不能自己转起来</strong></td><td>设计替你下指令的循环</td><td>Addy Osmani</td></tr>
       </tbody>
     </table></div>
   </section>
 
   <section id="s4" class="reveal">
-    <h2>覆盖情况</h2>
-    <ul>
-      <li>已学与否看每层表格的标记；学习状态权威见<span style="color:var(--ink-faint)">学习账本</span>全库状态表（本图只做层级定位，不重复记进度）</li>
-      <li>不用存概念：L2 选型（查这张表就够，模型换代快）</li>
-      <li>认知前提（横跨所有层，用 AI 必懂）：<a href="../01-ai/AI确认偏误.html">AI确认偏误</a> · <a href="../01-ai/钢人论证.html">钢人论证</a>（药）· <a href="../01-ai/锯齿智能.html">锯齿智能</a> · <a href="../01-ai/AI幻觉（Hallucination）.html">AI幻觉（Hallucination）</a></li>
-      <li>学习顺序：<span class="num">29</span> 主线概念分五段，详见<span style="color:var(--ink-faint)">学习账本</span>（2026-11-16 对齐）</li>
-    </ul>
+    <h2>AI 系统 7 层地图</h2>
+    <div class="tbl-scroll"><table class="tbl">
+      <thead><tr><th>层</th><th>解决什么</th><th>代表术语</th><th>你已学词条</th></tr></thead>
+      <tbody>
+        <tr><td class="n">L1</td><td>能力基础：AI 能力从哪来</td><td>AI/ML/DL/大模型/LLM/多模态/推理模型</td><td><a href="../01-ai/AGI五级楼梯.html">AGI五级楼梯</a> <span class="chip-ok">已学</span>　<a href="../01-ai/AI幻觉（Hallucination）.html">AI幻觉（Hallucination）</a> <span class="chip-ok">已学</span></td></tr>
+        <tr><td class="n">L2</td><td>模型选型：用哪个模型</td><td>GPT/Gemini/DeepSeek/MiniMax</td><td>查表即用，无需存概念（模型换代快）</td></tr>
+        <tr><td class="n">L3</td><td>使用入口：怎么调用</td><td>产品 vs API</td><td><a href="../01-ai/AI交互范式.html">AI交互范式</a> <span class="chip-ok">已学</span></td></tr>
+        <tr><td class="n">L4</td><td>指令上下文：怎么下指令</td><td>Prompt/System Prompt/上下文工程</td><td><a href="../01-ai/提示词工程.html">提示词工程</a> · <a href="../01-ai/上下文工程.html">上下文工程</a> · <a href="../01-ai/上下文组织原则.html">上下文组织原则</a> · <a href="../01-ai/上下文注入方法.html">上下文注入方法</a> <span class="chip-ok">已学</span></td></tr>
+        <tr><td class="n">L5</td><td>容量计费：成本怎么算</td><td>Token/Context Window</td><td><a href="../01-ai/Tokenmaxxing.html">Tokenmaxxing</a> <span class="chip-ok">已学</span></td></tr>
+        <tr><td class="n">L6</td><td>知识记忆：AI 看到啥记住啥</td><td>Context/Memory/知识库/RAG/Embedding</td><td><a href="../01-ai/RAG检索增强生成.html">RAG检索增强生成</a> · <a href="../01-ai/AI记忆系统三层架构.html">AI记忆系统三层架构</a> <span class="chip-ok">已学</span></td></tr>
+        <tr><td class="n">L7</td><td>工具执行：怎么调工具做完事</td><td>Function Calling/CLI/MCP/Workflow/Agent/Loop/Graph/Harness</td><td><a href="../03-agent/MCP-Skill-Hook三件套.html">MCP-Skill-Hook三件套</a> <span class="chip-no">待补</span>　<a href="../01-ai/Agent（智能体）.html">Agent（智能体）</a> · <a href="../01-ai/循环工程.html">循环工程</a> · <a href="../01-ai/图谱工程.html">图谱工程</a> · <a href="../01-ai/Harness.html">Harness</a> <span class="chip-ok">已学</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="nest-cap">已学与否看每层词条旁的小章；权威进度见<span style="color:var(--ink-faint)">学习账本</span>全库状态表（2026-11-16 对齐：29 主线概念分五段）。</p>
   </section>
 
   <section id="s5" class="reveal">
-    <h2>怎么用这张图</h2>
-    <ol class="howto">
-      <li>遇到新术语 → 先用 4 组关系判断它属于哪类 → 再在 7 层表定位</li>
-      <li>看这层你学过没 → 学过跳词条复习 / 没学标记待补</li>
-      <li>选模型/工具 → 沿 L2+L3 横向对比，别把模型当产品</li>
-    </ol>
-  </section>
-
-  <section id="n1" class="reveal">
-    <h2>四层工程：不是并列，是嵌套（2026-11-23 并入）</h2>
-<blockquote>来源：知识猫·Tintycke《你真的会写提示词吗！？》（X @Tynric_carter 2026-11-22，WaytoAGI 飞书 O0qkwI9FOi8JfZktl6RckQ3Dnme → obj_token OpHsdNKmBoBW6Kx5wSDc25nvnrg，lark-cli 抓取）。四个词成型时间差很远：提示词工程传了几年、上下文工程 2025 年传开、Harness 2026 年 2 月才正式命名、Loop 工程 2026 年 6 月出现。</blockquote>
-<p>层 ｜ 管什么 ｜ 一句话 ｜ 代表出处</p>
-<p>① 提示词工程 ｜ <strong>一句话</strong> ｜ 一轮里把话说清 ｜ Anthropic 六段</p>
-<p>② 上下文工程 ｜ <strong>整个窗口</strong> ｜ 找到最小高信号集合 ｜ Karpathy 定义 / Anthropic 指南</p>
-<p>③ Harness 驾驭工程 ｜ <strong>模型外面的世界</strong> ｜ 规矩 + 工具 + 检查 + 权限 + 知识 ｜ Mitchell Hashimoto</p>
-<p>④ 循环工程 ｜ <strong>它能不能自己转起来</strong> ｜ 设计替你下指令的循环 ｜ Addy Osmani</p>
-<p><strong>关键：越往上管的范围越大，上层把下层整个装进去用。</strong> 分不清的代价很实：拿写提示词的劲管长任务，词越写越长还是跑偏；一句话能干完的活配一整套循环，纯属折腾。</p>
+    <h2>覆盖情况与怎么用</h2>
+    <ul>
+      <li><strong>认知前提</strong>（横跨所有层，用 AI 必懂）：<a href="../01-ai/AI确认偏误.html">AI确认偏误</a>、<a href="../01-ai/钢人论证.html">钢人论证</a>（药）、<a href="../01-ai/锯齿智能.html">锯齿智能</a>、<a href="../01-ai/AI幻觉（Hallucination）.html">AI幻觉（Hallucination）</a></li>
+      <li><strong>不用存概念</strong>：L2 选型——查这张表就够，模型换代快</li>
+    </ul>
+    <div class="how3">
+      <div class="how-step"><b>遇到新术语</b>：先用上面 4 组关系判断它属于哪类，再在 7 层表定位。</div>
+      <div class="how-step"><b>看这层学过没</b>：学过就跳词条复习，没学标记待补。</div>
+      <div class="how-step"><b>选模型/工具</b>：沿 L2+L3 横向对比，别把模型当产品。</div>
+    </div>
   </section>
 
   <section id="s6" class="reveal">
     <h2>关联词条</h2>
     <div class="rel-grid">
-      <a href="../01-ai/AGI五级楼梯.html"><span class="rel-t">AGI五级楼梯</span><span class="rel-d">L1 能力基础的纵坐标</span></a>
-      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">L4 指令上下文的深学入口</span></a>
-      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">L7 工具执行的主词条</span></a>
-      <a href="AI原生开发手册.html"><span class="rel-t">AI工程技能地图</span><span class="rel-d">两套坐标一个方向：7 层定位 vs 6 技能练级</span></a>
-      <a href="../01-ai/AI原生开发手册.html"><span class="rel-t">AI原生开发手册</span><span class="rel-d">三图分工：组织怎么运转</span></a>
-      <a href="../01-ai/AI确认偏误.html"><span class="rel-t">AI确认偏误</span><span class="rel-d">横跨所有层的认知前提</span></a>
+      <a href="../01-ai/上下文工程.html"><span class="rel-t">上下文工程</span><span class="rel-d">L4 指令上下文：窗口里放什么</span></a>
+      <a href="../01-ai/Agent（智能体）.html"><span class="rel-t">Agent（智能体）</span><span class="rel-d">L7 工具执行：动态决策那一类</span></a>
+      <a href="../01-ai/AGI五级楼梯.html"><span class="rel-t">AGI五级楼梯</span><span class="rel-d">L1 能力基础：AI 能力从哪来</span></a>
+      <a href="../01-ai/Harness.html"><span class="rel-t">Harness</span><span class="rel-d">四层工程的第③层：模型外面的世界</span></a>
+      <div class="card" style="padding:10px 14px;"><span class="rel-t" style="color:var(--ink-faint)">index</span><span class="rel-d" style="color:var(--ink-faint)">知识库索引文件，不建概念馆页面</span></div>
     </div>
-    <p style="font-size:14.5px;color:var(--ink-faint)">另：<span style="color:var(--ink-faint)">index</span>（概念库总索引）与 <span style="color:var(--ink-faint)">学习账本</span> 不做页面。</p>
   </section>
 
   <section id="s7" class="reveal">
     <h2>来源</h2>
     <ul class="src-list">
-      <li>《AI 名词小白入门白皮书》v1.0（2026-08-09 核查，waytoagi 飞书 wiki）</li>
+      <li>《AI 名词小白入门白皮书》v1.0（king1818888，2026-08-09 核查，waytoagi 飞书 wiki）</li>
+      <li>知识猫·Tintycke《你真的会写提示词吗！？》（X @Tynric_carter 2026-11-22，WaytoAGI 飞书，lark-cli 抓取；四层工程嵌套图 2026-11-23 并入）</li>
       <li>概念库 80 词条映射（2026-11-16 对齐）</li>
     </ul>
   </section>
 
   <footer class="page-foot">
     <p><span class="foot-brand">概念馆</span> · AI底层逻辑家族 · AI概念导航图</p>
-    <p>词条源：concepts(概念库)/AI底层逻辑/AI概念导航图.md（2026-08-11 建条）· 本页生成 2026-11-23 · 2026-11-17 对齐主线数 29、词条 80</p>
+    <p>词条源：concepts(概念库)/AI底层逻辑/AI概念导航图.md（2026-08-11 建条）· 本页生成 2026-12-18</p>
   </footer>
 
 </main>
@@ -231,12 +218,11 @@
 <aside class="side" aria-label="章节导航">
   <p class="toc-t">本页章节</p>
   <ul class="toc" id="toc">
-    <li><a href="#s1">这张图是什么</a></li>
+    <li><a href="#s1">一句话说清楚</a></li>
     <li><a href="#s2">4 组易混关系</a></li>
-    <li><a href="#s3">7 层地图 ·核心</a></li>
-    <li><a href="#s4">覆盖情况</a></li>
-    <li><a href="#s5">怎么用这张图</a></li>
-    <li><a href="#n1">四层工程：不是并列，是嵌套（2026-11-23 并入）</a></li>
+    <li><a href="#s3">四层工程嵌套</a></li>
+    <li><a href="#s4">AI 系统 7 层地图</a></li>
+    <li><a href="#s5">覆盖与用法</a></li>
     <li><a href="#s6">关联词条</a></li>
     <li><a href="#s7">来源</a></li>
   </ul>
