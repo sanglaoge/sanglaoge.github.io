@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>破界视觉志 · 桑老哥个人展厅</title>
+<meta name="description" content="每期完全独立画风、少字多图、亲手拖拽把玩的跨学科认知互动特稿。">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="theme-color" content="#B8452F">
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #171717;
+    --soft: #5f5f5a;
+    --faint: #9a9a94;
+    --line: #ececea;
+    --line2: #e3e1dc;
+    --red: #B8452F;
+    --red-dim: rgba(184, 69, 47, .1);
+    --paper: #faf9f6;
+    --serif: Georgia, "Songti SC", "STSong", serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .serif { font-family: var(--serif); }
+  .num { font-variant-numeric: tabular-nums; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 28px 80px; }
+
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .topbar a.brand { font-size: 17px; font-weight: 600; letter-spacing: 3px; color: var(--ink); text-decoration: none; }
+  .topbar a.brand i { font-style: normal; color: var(--red); }
+  .topbar a.back { font-size: 14px; color: var(--soft); text-decoration: none; letter-spacing: 1px; }
+  .topbar a.back:hover { color: var(--red); }
+
+  header { padding: 60px 0 38px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  header h1 { font-size: clamp(32px, 5vw, 48px); letter-spacing: 2px; line-height: 1.2; margin-bottom: 14px; }
+  header p { font-size: 16px; color: var(--soft); max-width: 42em; }
+
+  .grid { display: grid; gap: 28px; }
+  .issue-card {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
+    padding: 24px; border: 1px solid var(--line2); border-radius: 14px;
+    background: var(--paper); text-decoration: none; color: inherit;
+    transition: border-color .22s ease, transform .22s ease, box-shadow .22s ease;
+  }
+  .issue-card:hover {
+    border-color: var(--red);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -18px rgba(23, 23, 23, .14);
+  }
+  .cover-wrap { border-radius: 10px; overflow: hidden; background: #faf6ec; border: 1px solid #e7decb; }
+  .cover-wrap img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .issue-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--soft); }
+  .tag { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; font-weight: 600; }
+  .tag-red { color: var(--red); border-color: rgba(184, 69, 47, .25); background: var(--red-dim); }
+  .issue-card h2 { font-size: 24px; line-height: 1.3; margin-bottom: 10px; letter-spacing: .5px; }
+  .issue-card p { font-size: 14.5px; color: var(--soft); margin-bottom: 16px; }
+  .go { font-size: 14px; font-weight: 600; color: var(--red); letter-spacing: 1px; }
+
+  .future {
+    margin-top: 32px; padding: 22px 24px; border: 1px dashed var(--line2); border-radius: 12px;
+    font-size: 14px; color: var(--faint);
+  }
+
+  footer {
+    margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+    font-size: 12.5px; color: var(--faint); text-align: center; letter-spacing: 1.5px;
+  }
+
+  @media (max-width: 720px) {
+    .issue-card { grid-template-columns: 1fr; padding: 18px; gap: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand serif" href="../">桑老哥<i>.</i></a>
+    <a class="back" href="../">← 返回展厅首页</a>
+  </div>
+
+  <header>
+    <h1 class="serif">破界视觉志</h1>
+    <p>每期完全独立画风、少字多图、亲手拖拽把玩的跨学科认知互动特稿。只挑打磨到足够惊艳的精品期，永久陈列于此。</p>
+  </header>
+
+  <main class="grid">
+    <a class="issue-card" href="2026-12-25/">
+      <div class="cover-wrap">
+        <img src="2026-12-25/cover.webp" alt="柠檬市场复古跑车剖面版画封面" loading="eager">
+      </div>
+      <div>
+        <div class="issue-meta num">
+          <span class="tag tag-red">第 003 期</span>
+          <span class="tag">经济学与博弈论</span>
+          <span class="tag">2026-12-25</span>
+        </div>
+        <h2 class="serif">好货是怎么被自己人<br>一步步挤出市场的？</h2>
+        <p>西西里版画风 · 二手车盲盒出价陷阱、滚动叙事死亡螺旋与 Spence 昂贵信号、2.35× 黄铜放大镜棉布验真。</p>
+        <span class="go">进入特稿把玩 →</span>
+      </div>
+    </a>
+  </main>
+
+  <div class="future">
+    更多跨学科互动特稿持续甄选中——宁缺毋滥，只收打磨过关的精品。
+  </div>
+
+  <footer>桑老哥 × AI 共创 · 破界视觉志特展室</footer>
+</div>
+</body>
+</html>

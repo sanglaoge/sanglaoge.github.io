@@ -149,7 +149,17 @@
     letter-spacing: 6px; margin: 18px 0; align-self: flex-start;
     min-height: 150px; font-family: var(--serif);
   }
-  @media (max-width: 639px) { .poster .pname { writing-mode: horizontal-tb; min-height: 0; letter-spacing: 3px; margin: 12px 0; } }
+  @media (max-width: 639px) {
+    .topbar { gap: 12px; }
+    .topbar .brand { white-space: nowrap; flex: none; }
+    .topbar nav { gap: 12px; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+    .topbar nav::-webkit-scrollbar { display: none; }
+    .topbar nav a { white-space: nowrap; font-size: 13px; letter-spacing: 1px; }
+    .poster .pname { writing-mode: horizontal-tb; min-height: 0; letter-spacing: 3px; margin: 12px 0; }
+    #pojie .hall-head { flex-wrap: wrap; gap: 8px 12px; }
+    #pojie .hall-head h2, #pojie .hall-no { white-space: nowrap; }
+    #pojie > a.rise { grid-template-columns: 1fr !important; }
+  }
   .poster .pstat { font-size: 12.5px; color: var(--soft); line-height: 1.7; }
   .poster .pstat b { color: var(--ink); font-variant-numeric: tabular-nums; }
   .poster .dot {
@@ -254,6 +264,7 @@
     <nav>
       <a href="#hall1">概念馆</a>
       <a href="#hall2">放映厅</a>
+      <a href="#pojie">破界志</a>
       <a href="#hall3">文稿室</a>
       <a href="https://sanglaoge.github.io/visual-hall/" title="近一年电商视觉作品">视觉厅 ↗</a>
       <a href="#about">关于</a>
@@ -363,6 +374,24 @@
       </a>
     </nav>
     <a class="hall-go" href="videos/index.html">进放映厅 →</a>
+  </section>
+
+  <section class="hall" id="pojie">
+    <div class="hall-head">
+      <span class="hall-no num">特展室</span>
+      <h2 class="serif">破界视觉志</h2>
+      <span class="en">INTERACTIVE ESSAYS</span>
+    </div>
+    <p class="hall-sub">跨学科可玩视觉特稿。每期完全独立画风、少字多图，只挑打磨过关的精品永久陈列。</p>
+    <a class="rise" href="pojie/2026-12-25/" style="display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px;border:1px solid var(--line2);border-radius:12px;background:var(--paper);text-decoration:none;color:inherit;margin-top:20px;transition:border-color .22s ease,box-shadow .22s ease;" onmouseover="this.style.borderColor='#B8452F';this.style.boxShadow='0 12px 30px -14px rgba(184,69,47,.18)'" onmouseout="this.style.borderColor='#e3e1dc';this.style.boxShadow='none'">
+      <img src="pojie/2026-12-25/cover.webp" alt="柠檬市场复古跑车剖面版画封面" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid #e7decb;display:block;">
+      <div>
+        <div class="num" style="font-size:11.5px;letter-spacing:2px;color:var(--red);font-weight:700;margin-bottom:8px;">第 003 期 · 经济学与博弈论 · 2026-12-25</div>
+        <div class="serif" style="font-size:21px;font-weight:700;line-height:1.35;margin-bottom:8px;">好货是怎么被自己人<br>一步步挤出市场的？</div>
+        <div style="font-size:13.5px;color:var(--soft);line-height:1.65;">西西里版画风 · 二手车盲盒陷阱、滚动叙事死亡螺旋、2.35× 黄铜放大镜验真。</div>
+      </div>
+    </a>
+    <a class="hall-go" href="pojie/">进破界视觉志 →</a>
   </section>
 
   <section class="hall" id="hall3">
